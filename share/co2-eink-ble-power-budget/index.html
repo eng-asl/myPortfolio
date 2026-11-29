@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>12-month CO2 / e-ink / BLE sensor: a first-pass power budget | Ahmed Ibrahim Asl</title>
+<meta name="description" content="A first-pass power budget for a battery-powered CO2 desk sensor with an e-ink display and BLE, from public datasheets.">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens from eng-asl.com */
+:root{
+  --ink-900:#0B0D11;--ink-800:#12161C;--ink-700:#1C2129;--ink-600:#262D37;--ink-500:#39424F;--ink-300:#8A93A1;--ink-100:#E6E8EB;--ink-050:#F4F5F7;
+  --gold-700:#8F6520;--gold-600:#B8842C;--gold-500:#D9A441;--gold-400:#E8BC66;
+  --bg-page:var(--ink-900);--bg-surface:var(--ink-800);--bg-sunken:#080A0D;
+  --text-primary:var(--ink-100);--text-secondary:var(--ink-300);--text-muted:#929CAB;--text-accent:var(--gold-500);
+  --line-hairline:var(--ink-600);--line-strong:var(--ink-500);
+  --accent:var(--gold-500);--focus-ring:var(--gold-400);
+  --ok:#5FA37A;--alert:#C4553D;
+  --c-co2:#D9A441;--c-eink:#6E8BA8;--c-ble:#9b86c4;--c-mcu:#5FA37A;
+  --r-1:2px;--r-2:4px;
+  --font-sans:"Archivo",system-ui,sans-serif;
+  --font-mono:"Space Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg-page:var(--ink-050);--bg-surface:#FFF;--bg-sunken:#E9EBEE;
+  --text-primary:var(--ink-900);--text-secondary:#2a303a;--text-muted:#4a5260;--text-accent:var(--gold-700);
+  --line-hairline:#D5D9DE;--line-strong:#B9BFC8;--accent:var(--gold-600);--focus-ring:var(--gold-700);
+  --c-co2:#B8842C;--c-eink:#4E6E8C;--c-ble:#6b55a0;--c-mcu:#326E4E;--ok:#326E4E;--alert:#A8432D;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font-family:var(--font-sans);line-height:1.65;font-size:16px}
+p,li{color:var(--text-secondary)}
+p{margin:0 0 12px}
+b,strong{color:var(--text-primary)}
+a{color:var(--text-accent)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.shell{max-width:920px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+header.top{border-bottom:1px solid var(--line-hairline)}
+header.top .shell{display:flex;align-items:center;gap:12px;height:56px}
+.brand{font-weight:700;text-decoration:none;color:var(--text-primary)}
+.brand small{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);font-weight:400;margin-left:8px}
+.spacer{margin-left:auto}
+.btn{font:inherit;font-family:var(--font-mono);font-size:13px;cursor:pointer;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--line-strong);border-radius:var(--r-2);padding:5px 12px;min-height:34px}
+.btn:hover{border-color:var(--accent)}
+.hero{padding:36px 0 22px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--text-accent);margin-bottom:8px;letter-spacing:.02em}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 14px;line-height:1.2}
+h2{font-size:21px;margin:0 0 12px}
+section{padding:26px 0;border-top:1px solid var(--line-hairline)}
+ul.find{padding-left:20px;margin:0}
+ul.find li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg-surface);border:1px solid var(--line-hairline)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line-hairline);text-align:left;vertical-align:top}
+th{background:var(--bg-sunken);font-weight:600;color:var(--text-primary);font-size:14px}
+td.num{font-family:var(--font-mono);text-align:right;white-space:nowrap;color:var(--text-primary)}
+.tablewrap{overflow-x:auto}
+.note{background:var(--bg-sunken);border:1px solid var(--line-hairline);border-left:3px solid var(--accent);border-radius:var(--r-2);padding:10px 14px;font-size:14.5px;color:var(--text-secondary);margin-top:14px}
+.note.ok{border-left-color:var(--ok)} .note.warn{border-left-color:var(--alert)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+@media (max-width:780px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--bg-surface);border:1px solid var(--line-hairline);border-radius:var(--r-2);padding:16px}
+.field{margin-bottom:14px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--text-primary);margin-bottom:4px}
+.field output{font-family:var(--font-mono);color:var(--text-accent)}
+.field small{display:block;color:var(--text-muted);font-size:13px;line-height:1.5}
+input[type=range]{width:100%;accent-color:var(--gold-500)}
+select,input[type=number]{width:100%;font:inherit;font-size:15px;background:var(--bg-sunken);color:var(--text-primary);border:1px solid var(--line-strong);border-radius:var(--r-2);padding:6px 8px}
+.bars{display:flex;flex-direction:column;gap:10px;margin:4px 0 16px}
+.bar{display:grid;grid-template-columns:96px 1fr 78px;gap:10px;align-items:center;font-size:14px}
+.track{height:14px;background:var(--bg-sunken);border-radius:var(--r-1);overflow:hidden}
+.fill{height:100%;background:var(--c);transition:width .25s}
+.bar .v{font-family:var(--font-mono);text-align:right;color:var(--text-primary)}
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--bg-sunken);border:1px solid var(--line-hairline);border-radius:var(--r-2);padding:8px 10px}
+.tile span{display:block;font-size:12.5px;color:var(--text-muted)}
+.tile b{font-family:var(--font-mono);font-size:20px}
+.src li{font-size:14px;margin-bottom:6px}
+footer{padding:22px 0 44px;color:var(--text-muted);font-size:13.5px;border-top:1px solid var(--line-hairline)}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <a class="brand" href="https://eng-asl.com">ASL<small>notes</small></a>
+  <span class="spacer"></span>
+  <button class="btn" id="theme" type="button">dark / light</button>
+</div></header>
+
+<main class="shell">
+<div class="hero">
+  <div class="eyebrow">FIRST-PASS POWER BUDGET · NOV 2026</div>
+  <h1>Can a CO2 desk sensor with e-ink and BLE run 12 months on one battery?</h1>
+  <p>The 12-month battery target got me curious, so I worked through it from public datasheets: a small desk device that measures CO2, temperature and humidity, shows them on a 1.5 to 2.5" e-ink display and shares them over BLE 4.2+. These are first-pass numbers, meant to show where the energy goes, not a final design.</p>
+</div>
+
+<section>
+  <h2>What stands out</h2>
+  <ul class="find">
+    <li><b>The CO2 sensor decides whether 12 months is possible.</b> A standard photoacoustic sensor (Sensirion SCD41, idle between single shots) averages about 0.46 mA at one reading every 5 minutes. That alone is about 4,000 mAh a year. A low-power NDIR sensor (Senseair Sunrise, single mode) averages about 3 µA at the same rate.</li>
+    <li><b>The measurement interval is the main knob, not MCU sleep.</b> A sleeping MCU costs a few µA. Changing how often the CO2 sensor measures moves the total by tens to hundreds of µA.</li>
+    <li><b>With a low-power sensor, the battery can be small.</b> The recommended settings below average about 35 µA, so around 1,000 mAh covers 12 months with large headroom.</li>
+    <li><b>After the sensor, BLE and the display share the budget.</b> Advertising interval and "refresh only when the value changes" become the next things worth tuning.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Recommended starting settings</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Setting</th><th>Choice</th><th>Why</th><th style="text-align:right">Avg</th></tr>
+    <tr><td>CO2 sensor</td><td>Low-power NDIR, single measurement mode, powered between readings</td><td>Sensor choice outweighs everything else</td><td class="num" rowspan="2">≈ 8 µA</td></tr>
+    <tr><td>Measurement interval</td><td>Every 2 minutes</td><td>Still catches a room filling up; 5 min halves the sensor cost again</td></tr>
+    <tr><td>E-ink display</td><td>Partial refresh only when the shown value changes, full refresh every 10th update</td><td>A static e-ink image costs nothing; full refreshes clear ghosting</td><td class="num">≈ 16 µA</td></tr>
+    <tr><td>BLE</td><td>Advertise every 2 s, readings in manufacturer data</td><td>Phone reads without connecting; 1 s doubles the cost</td><td class="num">≈ 8 µA</td></tr>
+    <tr><td>MCU</td><td>Deep sleep, RTC wake</td><td>Small, but it never turns off</td><td class="num">≈ 3 µA</td></tr>
+    <tr><td><b>Battery</b></td><td><b>~1,000 mAh</b></td><td>About 370 mAh a year with a 20% margin, so roughly 2.7 years of runtime</td><td class="num"><b>≈ 35 µA</b></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Try it yourself</h2>
+  <div class="calc">
+    <div class="panel">
+      <div class="field"><label for="sensor">CO2 sensor</label>
+        <select id="sensor">
+          <option value="sunrise" selected>Low-power NDIR (Sunrise, single mode)</option>
+          <option value="scd">Photoacoustic (SCD41, idle between shots)</option>
+        </select></div>
+      <div class="field"><label for="interval">Measure every <output id="intervalOut"></output></label>
+        <input type="range" id="interval" min="1" max="10" step="1" value="2"></div>
+      <div class="field"><label for="refresh">E-ink refresh</label>
+        <select id="refresh">
+          <option value="full">Full refresh on every reading</option>
+          <option value="partial">Partial on every reading (full every 10th)</option>
+          <option value="change" selected>Partial only when the value changes (full every 10th)</option>
+        </select></div>
+      <div class="field"><label for="ble">BLE advertising every <output id="bleOut"></output></label>
+        <input type="range" id="ble" min="0" max="3" step="1" value="2"></div>
+      <div class="field"><label for="cap">Battery capacity (mAh)</label>
+        <input type="number" id="cap" value="1000" min="100" step="100"></div>
+      <button class="btn" id="reset" type="button">Reset to recommended</button>
+    </div>
+    <div class="panel">
+      <div class="bars" id="bars"></div>
+      <div class="result">
+        <div class="tile"><span>Average current</span><b id="avg"></b></div>
+        <div class="tile"><span>Battery life (20% margin)</span><b id="life"></b></div>
+        <div class="tile"><span>Needed for 12 months</span><b id="need"></b></div>
+      </div>
+      <div class="note" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Assumptions and sources</h2>
+  <ul class="src">
+    <li><b>SCD41:</b> 77 mC per single shot and 0.20 mA idle at 3.3 V, from <a href="https://sensirion.com/en/media/documents/077BC86F/62BF01B9/CD_AN_SCD4x_Low_Power_Operation_D1.pdf">Sensirion's SCD4x low-power application note</a>.</li>
+    <li><b>Sunrise:</b> single mode, 8 samples: 17 µA at a 60 s period and 3 µA at 300 s, from the <a href="https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP16381.pdf">Senseair Sunrise DT datasheet</a>, table 4.3.1. Modelled as about 1 mC per measurement.</li>
+    <li><b>E-ink:</b> about 8 mA during refresh (26.4 mW at 3.3 V, <a href="https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_Manual">Waveshare 1.54"</a>), 2 s full and 0.3 s partial. Panel and driver specific.</li>
+    <li><b>BLE and MCU:</b> estimates (about 15 µA at a 1 s advertising interval, 3 µA sleep) until a specific SoC is chosen; check with the vendor's power profiler.</li>
+    <li>A flat 20% margin covers self-discharge, cold and ageing. Regulator efficiency and temperature/humidity sensing are not modelled.</li>
+  </ul>
+</section>
+</main>
+
+<footer><div class="shell">Ahmed Ibrahim Asl · embedded hardware and firmware · <a href="https://eng-asl.com">eng-asl.com</a> · general duty-cycle calculator: <a href="https://eng-asl.com/tools/battery-estimator/">battery estimator</a></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const BLE = [{s:"0.5 s",uA:30},{s:"1 s",uA:15},{s:"2 s",uA:8},{s:"5 s",uA:4}];
+const MCU_UA = 3, MARGIN = 1.2, HOURS = 8760;
+const DEFAULTS = {sensor:"sunrise",interval:2,refresh:"change",ble:2,cap:1000};
+const fmt = n => n>=100 ? Math.round(n).toLocaleString("en-US") : n.toFixed(1);
+function calc(){
+  const minutes = +$("interval").value, period = minutes*60;
+  $("intervalOut").textContent = minutes + " min";
+  const ble = BLE[+$("ble").value]; $("bleOut").textContent = ble.s;
+  const co2 = $("sensor").value === "scd" ? 77e3/period + 200 : 1.0e3/period;
+  const r = $("refresh").value;
+  const perUpdate = r === "full" ? 16 : 0.9*2.4 + 0.1*16;
+  const eink = perUpdate*1e3/period*(r === "change" ? 0.5 : 1);
+  const parts = [["CO2 sensor",co2,"--c-co2"],["E-ink",eink,"--c-eink"],["BLE",ble.uA,"--c-ble"],["MCU sleep",MCU_UA,"--c-mcu"]];
+  const total = parts.reduce((a,p)=>a+p[1],0), max = Math.max(...parts.map(p=>p[1]));
+  $("bars").innerHTML = parts.map(p=>`<div class="bar"><span>${p[0]}</span><div class="track"><div class="fill" style="width:${(p[1]/max*100).toFixed(1)}%;--c:var(${p[2]})"></div></div><span class="v">${fmt(p[1])} µA</span></div>`).join("");
+  const cap = Math.max(1, +$("cap").value || 0);
+  const months = cap/(total*MARGIN/1000)/730;
+  $("avg").textContent = fmt(total) + " µA";
+  $("life").textContent = months.toFixed(1) + " mo";
+  $("need").textContent = fmt(total*MARGIN/1000*HOURS) + " mAh";
+  $("verdict").className = "note " + (months >= 12 ? "ok" : "warn");
+  $("verdict").innerHTML = (months >= 12 ? "<b>Meets 12 months</b> with these settings." : "<b>Falls short of 12 months</b> with these settings.") + ` The CO2 sensor is ${Math.round(co2/total*100)}% of the budget.`;
+}
+["sensor","interval","refresh","ble","cap"].forEach(id=>$(id).addEventListener("input",calc));
+$("reset").addEventListener("click",()=>{for(const k in DEFAULTS) $(k).value = DEFAULTS[k]; calc();});
+$("theme").addEventListener("click",()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark"});
+calc();
+</script>
+</body>
+</html>
