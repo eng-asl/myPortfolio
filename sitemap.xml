@@ -717,4 +717,16 @@
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
+<url>
+<loc>https://eng-asl.com/notes/security/metasploit/</loc>
+<lastmod>2026-12-01T00:00:00.000Z</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://eng-asl.com/notes/security/metasploit/framework/</loc>
+<lastmod>2026-12-01T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
 </urlset>

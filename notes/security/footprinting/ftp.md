@@ -777,6 +777,20 @@ PORT   STATE SERVICE VERSION
 Service Info: OS: Unix
 ```
 
+**Identify FTP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/ftp/ftp_version
+msf6 auxiliary(scanner/ftp/ftp_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/ftp/ftp_version) > show options
+msf6 auxiliary(scanner/ftp/ftp_version) > show missing
+msf6 auxiliary(scanner/ftp/ftp_version) > run
+```
+
+*Record the FTP greeting from the isolated lab host as a version hint.*
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
 ### Nmap Script Trace
 
 Adding `--script-trace` logs network exchanges sent and received by NSE scripts.

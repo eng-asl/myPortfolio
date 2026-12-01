@@ -72,6 +72,20 @@ $ nmap -sV -p25,465,587 --script smtp-commands,ssl-cert 192.0.2.25
 
 Capture the 220 banner, send EHLO lab.example, and save the 250 capability lines. AUTH may appear only after TLS; after a STARTTLS upgrade, send EHLO again. A banner is a clue, not proof of an exact software build.
 
+**Identify SMTP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/smtp/smtp_version
+msf6 auxiliary(scanner/smtp/smtp_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/smtp/smtp_version) > show options
+msf6 auxiliary(scanner/smtp/smtp_version) > show missing
+msf6 auxiliary(scanner/smtp/smtp_version) > run
+```
+
+*Module options determine the supported port and TLS behavior. Review the options before running the scanner against the isolated lab host.*
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
 ## Connection Methods
 
 **Key takeaway:** Choose the connection method that matches the port and verify TLS before authentication.

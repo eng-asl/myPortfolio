@@ -94,6 +94,32 @@ $ nmap -sV -p110,143,993,995 --script imap-capabilities,pop3-capabilities,ssl-ce
 
 Certificate names may reveal a mail hostname; banners and capabilities may suggest the implementation. Mailbox names, message headers, senders, recipients, and content require an authorized account; capture only the lab evidence you need.
 
+Module options determine the supported port and TLS behavior. Review the options for each scanner before running it against the isolated lab host.
+
+**Identify IMAP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/imap/imap_version
+msf6 auxiliary(scanner/imap/imap_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/imap/imap_version) > show options
+msf6 auxiliary(scanner/imap/imap_version) > show missing
+msf6 auxiliary(scanner/imap/imap_version) > run
+```
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
+**Identify POP3 with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/pop3/pop3_version
+msf6 auxiliary(scanner/pop3/pop3_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/pop3/pop3_version) > show options
+msf6 auxiliary(scanner/pop3/pop3_version) > show missing
+msf6 auxiliary(scanner/pop3/pop3_version) > run
+```
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
 ## Connection Methods
 
 **Key takeaway:** Match the client tool to the TLS mode; require certificate validation for authenticated access.
