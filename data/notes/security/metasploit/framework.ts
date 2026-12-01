@@ -217,7 +217,7 @@ export const metasploitNote: SecurityNoteEntry = {
             { cells: ["use <module>", "Select by path or by index in the current results."] },
             { cells: ["info", "Read details and references for the selected module."] },
             { cells: ["show options / show advanced", "Review standard and advanced settings."] },
-            { cells: ["show missing", "List required options that are still unset."] },
+            { cells: ["show missing", "List required options that are still unset. An empty list does not confirm that the configured target or port is correct."] },
             { cells: ["show payloads", "List compatible payloads where supported."] },
             { cells: ["set OPTION VALUE / unset OPTION", "Set or clear an option."] },
             { cells: ["check", "Run the module's check if supported."] },
@@ -411,7 +411,8 @@ export const metasploitNote: SecurityNoteEntry = {
       shortDefinition: "A module packages one kind of task in the framework.",
       details: [
         "Use `search type:auxiliary` to narrow the catalog to supporting modules such as version scanners.",
-        "Encoders change byte representation. Post modules need an established session."
+        "Encoders change how bytes are represented. Encoding is not encryption and does not guarantee detection bypass.",
+        "Post modules need an established session."
       ]
     },
     "database-initialization": {
