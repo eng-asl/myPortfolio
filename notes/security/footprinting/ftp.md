@@ -7,7 +7,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/ftp.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-11-27
-- **Updated:** 2026-11-30
+- **Updated:** 2026-12-01
 - **Ports:** TCP 21 (Control), TCP 20 / PASV (Data)
 - **Daemon:** vsFTPd (/etc/vsftpd.conf)
 - **Tags:** Security, Footprinting, FTP, vsFTPd, Linux, Enumeration
@@ -74,6 +74,16 @@ On-demand TCP connection dedicated to transferring directory listings and file p
 **Key takeaway:** The client always opens Control (TCP 21), while Active mode connects back from the server and Passive mode connects outbound from the client.
 
 FTP supports two modes for establishing the Data Connection.
+
+#### Diagram: Active and passive FTP at a glance
+
+The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.webp
+
+Diagram description: White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.
+
+- The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
 
 | Mode | Connection initiator |
 | --- | --- |

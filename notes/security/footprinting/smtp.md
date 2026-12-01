@@ -7,12 +7,14 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/smtp.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-11-30
-- **Updated:** 2026-11-30
+- **Updated:** 2026-12-01
 - **Ports:** TCP 25 / 465 / 587
 - **Daemon:** Postfix / Exim / OpenSMTPD
 - **Tags:** Security, Footprinting, SMTP, Email, TLS, Enumeration
 
 ## Fundamentals
+
+**Key takeaway:** SMTP sends outgoing messages; IMAP and POP3 provide access to the recipient's mailbox.
 
 SMTP is an application-layer, text-based protocol for sending and relaying outgoing email.
 
@@ -20,7 +22,19 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 - Reference: [IMAP & POP3: mailbox access and retrieval](/notes/security/footprinting/imap-pop3/)
 
+#### Diagram: How an email reaches its recipient
+
+Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.webp
+
+Diagram description: White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.
+
+- Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
+
 ## Ports & Encryption
+
+**Key takeaway:** TCP 25 is used for relay; 587 upgrades with STARTTLS, while 465 starts with TLS.
 
 Separate server relay from client submission when interpreting an exposed port.
 
@@ -35,6 +49,8 @@ Separate server relay from client submission when interpreting an exposed port.
 Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy.
 
 ## Footprinting & Enumeration
+
+**Key takeaway:** Record the greeting and EHLO extensions, then compare capabilities before and after TLS.
 
 Start with service identification, then inspect advertised features before authenticating.
 
@@ -57,6 +73,8 @@ $ nmap -sV -p25,465,587 --script smtp-commands,ssl-cert 192.0.2.25
 Capture the 220 banner, send EHLO lab.example, and save the 250 capability lines. AUTH may appear only after TLS; after a STARTTLS upgrade, send EHLO again. A banner is a clue, not proof of an exact software build.
 
 ## Connection Methods
+
+**Key takeaway:** Choose the connection method that matches the port and verify TLS before authentication.
 
 Use plaintext for banner inspection; choose an encrypted session before credentials or message content.
 
@@ -88,6 +106,8 @@ OpenSSL: -crlf sends the line endings expected by mail protocols; -servername su
 
 ## Essential Protocol Commands
 
+**Key takeaway:** The envelope identifies routing addresses; DATA carries the message headers and body.
+
 Issue commands interactively and wait for each response before continuing.
 
 **SMTP command reference**
@@ -112,6 +132,8 @@ Issue commands interactively and wait for each response before continuing.
 | 550 | Permanent rejection; reason may be mailbox, policy, or relay restrictions. |
 
 ## Practical Workflow
+
+**Key takeaway:** Discover, inspect TLS, connect, then follow each server reply through a controlled session.
 
 Walk through discovery, encrypted interaction, and a controlled delivery test.
 
@@ -149,6 +171,8 @@ Keep the blank line between headers and body. A single period on its own line en
 Record the port, banner, TLS result, EHLO extensions, envelope responses, and final queue response. Local recipient acceptance alone does not establish an open relay.
 
 ## Dangerous Settings & Security Risks
+
+**Key takeaway:** Relay policy, sender identity, transport security, and daemon patch status are separate checks.
 
 Record the observed behavior and affected configuration; do not infer a vulnerability from a product name alone.
 
