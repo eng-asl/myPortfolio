@@ -116,7 +116,7 @@ Use `search -h` to check supported filters and record the full module path in yo
 | use <module> | Select by path or by index in the current results. |
 | info | Read details and references for the selected module. |
 | show options / show advanced | Review standard and advanced settings. |
-| show missing | List required options that are still unset. |
+| show missing | List required options that are still unset. An empty list does not confirm that the configured target or port is correct. |
 | show payloads | List compatible payloads where supported. |
 | set OPTION VALUE / unset OPTION | Set or clear an option. |
 | check | Run the module's check if supported. |
@@ -246,7 +246,8 @@ db_status → workspace → db_nmap → hosts/services
 A module packages one kind of task in the framework.
 
 - Use `search type:auxiliary` to narrow the catalog to supporting modules such as version scanners.
-- Encoders change byte representation. Post modules need an established session.
+- Encoders change how bytes are represented. Encoding is not encryption and does not guarantee detection bypass.
+- Post modules need an established session.
 
 ### Database initialization
 
