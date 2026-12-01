@@ -2895,6 +2895,56 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
+  "/media/notes/security/metasploit/framework/metasploit-workflow.webp": {
+    "source": "/media/notes/security/metasploit/framework/metasploit-workflow.webp",
+    "width": 1920,
+    "height": 640,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/320.webp",
+        "width": 320,
+        "bytes": 15704
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/480.webp",
+        "width": 480,
+        "bytes": 36448
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/640.webp",
+        "width": 640,
+        "bytes": 64268
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/768.webp",
+        "width": 768,
+        "bytes": 87404
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/960.webp",
+        "width": 960,
+        "bytes": 137334
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1280.webp",
+        "width": 1280,
+        "bytes": 235846
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1600.webp",
+        "width": 1600,
+        "bytes": 361736
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1920.webp",
+        "width": 1920,
+        "bytes": 492110
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
   "/media/optimized/profile-ahmed.webp": {
     "source": "/media/optimized/profile-ahmed.webp",
     "width": 960,

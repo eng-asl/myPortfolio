@@ -20,7 +20,19 @@ export const metasploitNote: SecurityNoteEntry = {
     { label: "Storage", value: "PostgreSQL and workspaces.", inspectorId: "database-initialization" },
     { label: "Discovery", value: "Nmap imports and auxiliary scanners.", inspectorId: "service-modules" }
   ],
-  diagrams: [],
+  diagrams: [
+    {
+      id: "metasploit-workflow",
+      figLabel: "Workflow",
+      partId: "fundamentals",
+      title: "Metasploit study and lab workflow",
+      summary: "Organize findings, discover services, select and validate a module, execute it in scope, then document the result.",
+      keyPoints: [],
+      imageSrc: "/media/notes/security/metasploit/framework/metasploit-workflow.webp",
+      swapPath: "public/media/notes/security/metasploit/framework/metasploit-workflow.webp",
+      alt: "Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation."
+    }
+  ],
   references: [
     {
       label: "Kali Linux Metasploit setup",
@@ -55,7 +67,7 @@ export const metasploitNote: SecurityNoteEntry = {
       title: "Metasploit Fundamentals",
       takeaway: "Start in `msfconsole` and choose a module by the job it performs.",
       intro: "Metasploit Framework is an open-source, modular penetration-testing toolkit. Its primary interface is `msfconsole`.",
-      diagramIds: [],
+      diagramIds: ["metasploit-workflow"],
       blocks: [
         {
           type: "callout",
@@ -65,6 +77,7 @@ export const metasploitNote: SecurityNoteEntry = {
             "`192.168.56.101` and `192.168.56.0/24` are isolated practice-network examples. Use only targets within your assigned lab scope."
           ]
         },
+        { type: "diagram-embed", diagramIds: ["metasploit-workflow"], layout: "single" },
         {
           type: "comparison-table",
           id: "msf-module-types",
