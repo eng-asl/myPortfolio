@@ -3,6 +3,7 @@ import type { SecurityFolderEntry, SecurityNoteEntry } from "@/types/security-no
 import { ftpNote } from "./footprinting/ftp";
 import { smtpNote } from "./footprinting/smtp";
 import { imapPop3Note } from "./footprinting/imap-pop3";
+import { metasploitNote } from "./metasploit/framework";
 
 export const securityFolders: SecurityFolderEntry[] = [
   {
@@ -12,6 +13,14 @@ export const securityFolders: SecurityFolderEntry[] = [
     summary:
       "Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.",
     notes: [ftpNote, smtpNote, imapPop3Note]
+  },
+  {
+    slug: "metasploit",
+    title: "Metasploit",
+    phaseCode: "TOOLKIT",
+    summary:
+      "Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.",
+    notes: [metasploitNote]
   }
 ];
 

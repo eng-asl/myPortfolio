@@ -1,0 +1,521 @@
+import type { SecurityNoteEntry } from "@/types/security-notes";
+
+export const metasploitNote: SecurityNoteEntry = {
+  slug: "framework",
+  folderSlug: "metasploit",
+  folderTitle: "Metasploit",
+  title: "Metasploit Framework",
+  summary:
+    "A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.",
+  publishedAt: "2026-12-01",
+  updatedAt: "2026-12-01",
+  difficulty: "Toolkit",
+  readingTime: 8,
+  tags: ["Security", "Metasploit", "PostgreSQL", "Nmap", "Enumeration"],
+  protocolBadge: "Security Toolkit",
+  ports: "Module-specific ports",
+  daemon: "PostgreSQL (optional database)",
+  quickFacts: [
+    { label: "Console", value: "msfconsole" },
+    { label: "Storage", value: "PostgreSQL and workspaces.", inspectorId: "database-initialization" },
+    { label: "Discovery", value: "Nmap imports and auxiliary scanners.", inspectorId: "service-modules" }
+  ],
+  diagrams: [],
+  references: [
+    {
+      label: "Kali Linux Metasploit setup",
+      href: "https://www.kali.org/docs/tools/starting-metasploit-framework-in-kali/",
+      detail: "PostgreSQL and msfdb commands for the Kali package."
+    },
+    {
+      label: "Metasploit database support",
+      href: "https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html",
+      detail: "Database setup, connection checks, and reset behavior."
+    },
+    {
+      label: "Metasploit console and modules",
+      href: "https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html",
+      detail: "Module search, selection, and options."
+    },
+    {
+      label: "Metasploit payload types",
+      href: "https://docs.metasploit.com/api/Msf/Payload/Type.html",
+      detail: "Framework definitions for singles, stages, and stagers."
+    },
+    {
+      label: "Nmap TCP SYN scan",
+      href: "https://nmap.org/book/synscan.html",
+      detail: "TCP response patterns and port states."
+    }
+  ],
+  parts: [
+    {
+      id: "fundamentals",
+      shortTitle: "Fundamentals",
+      title: "Metasploit Fundamentals",
+      takeaway: "Start in `msfconsole` and choose a module by the job it performs.",
+      intro: "Metasploit Framework is an open-source, modular penetration-testing toolkit. Its primary interface is `msfconsole`.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "callout",
+          tone: "warn",
+          title: "Authorized labs and CTFs only",
+          body: [
+            "`192.168.56.101` and `192.168.56.0/24` are isolated practice-network examples. Use only targets within your assigned lab scope."
+          ]
+        },
+        {
+          type: "comparison-table",
+          id: "msf-module-types",
+          columns: ["Module type", "Purpose"],
+          rows: [
+            { cells: ["Auxiliary", "Scan, enumerate, or perform other supporting tests."], inspectorId: "module-types" },
+            { cells: ["Payload", "Perform an action when executed."] },
+            { cells: ["Encoder", "Transform payload bytes to meet byte constraints."] },
+            { cells: ["Exploit", "Exercise a vulnerability."] },
+            { cells: ["Post", "Work through an existing session."] },
+            { cells: ["Evasion", "Test security detection controls."] },
+            { cells: ["NOP", "Generate no-operation instructions."] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "database",
+      shortTitle: "Database",
+      title: "Database Initialization",
+      takeaway: "Initialize PostgreSQL storage on first use and check the connection with `db_status` in each lab session.",
+      intro: "Metasploit can store hosts, services, and vulnerability records in PostgreSQL. Many standalone modules can run without a database.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-kali-db-status",
+            title: "Check database status on Kali",
+            environment: "LINUX",
+            lines: [
+              { kind: "command", text: "sudo systemctl status postgresql" },
+              { kind: "command", text: "sudo msfdb status" }
+            ]
+          }
+        },
+        {
+          type: "comparison-table",
+          id: "msf-db-commands",
+          columns: ["Command", "When to use it"],
+          rows: [
+            { cells: ["sudo systemctl start postgresql", "Start a stopped service."] },
+            { cells: ["sudo systemctl enable --now postgresql", "Start now and at boot."] },
+            { cells: ["sudo msfdb init", "Set up the database on first use."], inspectorId: "database-initialization" },
+            { cells: ["msfconsole", "Launch the console as your regular user."] }
+          ]
+        },
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-console-db-status",
+            title: "Confirm the PostgreSQL connection",
+            environment: "MSFCONSOLE",
+            caption: "Look for an active PostgreSQL connection.",
+            lines: [{ kind: "command", prompt: "msf6 >", text: "db_status" }]
+          }
+        }
+      ]
+    },
+    {
+      id: "workspaces",
+      shortTitle: "Workspaces",
+      title: "Workspace Management",
+      takeaway: "Confirm the active workspace before importing records or running a database-backed scan.",
+      intro: "A workspace groups database findings by lab or engagement.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-workspace-basics",
+            title: "Create, select, and list workspaces",
+            environment: "MSFCONSOLE",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "workspace -a lab01" },
+              { kind: "command", prompt: "msf6 >", text: "workspace lab01" },
+              { kind: "command", prompt: "msf6 >", text: "workspace" }
+            ]
+          }
+        },
+        { type: "term-chips", chipIds: ["workspace-management"] }
+      ]
+    },
+    {
+      id: "nmap-integration",
+      shortTitle: "Nmap Integration",
+      title: "Nmap Integration",
+      takeaway: "Use `db_nmap` or `db_import` to put Nmap findings in the active workspace.",
+      intro: "`db_nmap` accepts Nmap flags and imports supported results for later queries.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-db-nmap",
+            title: "Scan the lab host and query saved results",
+            environment: "MSFCONSOLE",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "db_nmap -sV 192.168.56.101" },
+              { kind: "command", prompt: "msf6 >", text: "hosts" },
+              { kind: "command", prompt: "msf6 >", text: "services" }
+            ]
+          }
+        },
+        {
+          type: "comparison-table",
+          id: "msf-db-query-commands",
+          columns: ["Command", "Purpose"],
+          rows: [
+            { cells: ["services -p 445", "Filter service records by port."] },
+            { cells: ["services -S http", "Search stored service records."] },
+            { cells: ["vulns", "List recorded vulnerabilities, if any."] },
+            { cells: ["db_import scan.xml", "Import an existing Nmap XML report."] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "console-commands",
+      shortTitle: "Console Commands",
+      title: "Essential Console Commands",
+      takeaway: "Read `info`, confirm the target and defaults in `show options`, and check required fields with `show missing`.",
+      intro: "Use `search -h` to check supported filters and record the full module path in your notes because result indices can change.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "comparison-table",
+          id: "msf-console-commands",
+          columns: ["Command", "Purpose"],
+          rows: [
+            { cells: ["help / ?", "List available commands."] },
+            { cells: ["banner", "Display the Metasploit banner."] },
+            { cells: ["search type:auxiliary name:ssh", "Find auxiliary modules by type and name."] },
+            { cells: ["use <module>", "Select by path or by index in the current results."] },
+            { cells: ["info", "Read details and references for the selected module."] },
+            { cells: ["show options / show advanced", "Review standard and advanced settings."] },
+            { cells: ["show missing", "List required options that are still unset."] },
+            { cells: ["show payloads", "List compatible payloads where supported."] },
+            { cells: ["set OPTION VALUE / unset OPTION", "Set or clear an option."] },
+            { cells: ["check", "Run the module's check if supported."] },
+            { cells: ["run", "Execute the selected module."] },
+            { cells: ["back", "Leave the current module."] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "module-options",
+      shortTitle: "Module Options",
+      title: "Common Module Options",
+      takeaway: "Use the exact option names shown by the selected module.",
+      intro: "Each module exposes its own set of required and optional fields.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "settings-table",
+          id: "msf-common-options",
+          rows: [
+            { setting: "LHOST", summary: "Local or callback address.", inspectorId: "lhost" },
+            { setting: "LPORT", summary: "Local callback or listener port.", inspectorId: "lport" },
+            { setting: "RHOST", summary: "Remote host for modules that expose it.", inspectorId: "rhost" },
+            { setting: "RHOSTS", summary: "Remote address, list, or range accepted by a scanner.", inspectorId: "rhosts" },
+            { setting: "RPORT", summary: "Remote service port.", inspectorId: "rport" },
+            { setting: "PORTS", summary: "Port list or range for a scanner.", inspectorId: "ports" },
+            { setting: "THREADS", summary: "Scanner concurrency.", inspectorId: "threads" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "payload-types",
+      shortTitle: "Payload Types",
+      title: "Staged and Stageless Payloads",
+      takeaway: "A staged payload uses a stager and a stage, while a stageless payload arrives in one piece.",
+      intro: "Staged and stageless describe how Metasploit packages the payload.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "comparison-table",
+          id: "msf-payload-types",
+          columns: ["Type", "Delivery"],
+          rows: [
+            { cells: ["Staged", "A small stager loads a larger stage."], inspectorId: "staged-payload" },
+            { cells: ["Stageless", "A single unit contains the payload."], inspectorId: "stageless-payload" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "directories",
+      shortTitle: "Directories",
+      title: "Kali Linux Directory Structure",
+      takeaway: "Look under `/usr/share/metasploit-framework/` for the Kali system package and `~/.msf4/` for user data.",
+      intro: "Installation paths vary by distribution and installer.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "comparison-table",
+          id: "msf-kali-paths",
+          columns: ["Path", "Contents"],
+          rows: [
+            { cells: ["/usr/share/metasploit-framework/modules/", "Built-in module directories."] },
+            { cells: ["/usr/share/metasploit-framework/data/wordlists/", "Framework-provided wordlists."] },
+            { cells: ["/usr/share/wordlists/", "Distribution-provided wordlists, if installed."] },
+            { cells: ["~/.msf4/", "User settings and data."] }
+          ]
+        },
+        {
+          type: "code-sample",
+          lines: [
+            "/usr/share/metasploit-framework/",
+            "├── modules/",
+            "│   ├── auxiliary/",
+            "│   ├── exploits/",
+            "│   ├── payloads/",
+            "│   ├── encoders/",
+            "│   ├── post/",
+            "│   ├── nops/",
+            "│   └── evasion/",
+            "├── data/",
+            "│   └── wordlists/",
+            "├── plugins/",
+            "└── tools/"
+          ]
+        }
+      ]
+    },
+    {
+      id: "port-scanning",
+      shortTitle: "Port Scanning",
+      title: "TCP SYN Port Scanning",
+      takeaway: "A SYN scan infers a TCP port's state from its response to an initial connection request.",
+      intro: "Nmap and Metasploit both support half-open SYN probes. Raw-packet scans commonly need elevated privileges.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-nmap-syn-example",
+            title: "Nmap SYN scan of selected lab ports",
+            environment: "LINUX",
+            lines: [{ kind: "command", text: "sudo nmap -sS -p 21,22,25,80,445 192.168.56.101" }]
+          }
+        },
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-auxiliary-syn-example",
+            title: "Metasploit SYN scan of the same lab ports",
+            environment: "MSFCONSOLE",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "use auxiliary/scanner/portscan/syn" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/portscan/syn) >", text: "set RHOSTS 192.168.56.101" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/portscan/syn) >", text: "set PORTS 21,22,25,80,445" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/portscan/syn) >", text: "show missing" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/portscan/syn) >", text: "run" }
+            ]
+          }
+        },
+        { type: "term-chips", chipIds: ["syn-scan"] }
+      ]
+    },
+    {
+      id: "service-enumeration",
+      shortTitle: "Service Enumeration",
+      title: "Service Enumeration",
+      takeaway: "Record scanner output as a service observation and verify vulnerability claims separately.",
+      intro: "A version scanner can report the service banner or protocol details. SMB may also report a dialect, operating system, or domain.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "msf-smb-version-example",
+            title: "Identify SMB on the lab host",
+            environment: "MSFCONSOLE",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "use auxiliary/scanner/smb/smb_version" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/smb/smb_version) >", text: "set RHOSTS 192.168.56.101" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/smb/smb_version) >", text: "show options" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/smb/smb_version) >", text: "show missing" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/smb/smb_version) >", text: "run" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/smb/smb_version) >", text: "back" }
+            ]
+          }
+        },
+        {
+          type: "comparison-table",
+          id: "msf-service-scanners",
+          columns: ["Protocol", "Version scanner"],
+          rows: [
+            { cells: ["SMB", "`auxiliary/scanner/smb/smb_version`"] },
+            { cells: ["SSH", "`auxiliary/scanner/ssh/ssh_version`"] },
+            { cells: ["FTP", "`auxiliary/scanner/ftp/ftp_version`"] },
+            { cells: ["SMTP", "`auxiliary/scanner/smtp/smtp_version`"] },
+            { cells: ["IMAP", "`auxiliary/scanner/imap/imap_version`"] },
+            { cells: ["POP3", "`auxiliary/scanner/pop3/pop3_version`"] },
+            { cells: ["HTTP", "`auxiliary/scanner/http/http_version`"] }
+          ]
+        },
+        { type: "term-chips", chipIds: ["service-modules"] }
+      ]
+    },
+    {
+      id: "quick-recall",
+      shortTitle: "Quick Recall",
+      title: "Quick Recall",
+      takeaway: "Review the workspace, selected scanner, and target options before `run`.",
+      intro: "Database-backed discovery and scanner selection in console order.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "code-sample",
+          lines: [
+            "db_status → workspace → db_nmap → hosts/services",
+            "→ search → use → info → show options → set → show missing → run"
+          ]
+        }
+      ]
+    }
+  ],
+  inspectors: {
+    "module-types": {
+      id: "module-types",
+      label: "Module types",
+      category: "Concept",
+      anchorSectionId: "fundamentals",
+      shortDefinition: "A module packages one kind of task in the framework.",
+      details: [
+        "Use `search type:auxiliary` to narrow the catalog to supporting modules such as version scanners.",
+        "Encoders change byte representation. Post modules need an established session."
+      ]
+    },
+    "database-initialization": {
+      id: "database-initialization",
+      label: "Database initialization",
+      category: "Command",
+      anchorSectionId: "database",
+      shortDefinition: "`msfdb init` prepares the database and its connection configuration.",
+      details: [
+        "On the Kali package, check the PostgreSQL service and `sudo msfdb status`. Start the service if it is stopped and initialize only if the database has never been configured.",
+        "`sudo systemctl enable postgresql` schedules the service for startup at boot. The `--now` flag starts it immediately as well.",
+        "If `db_status` shows no connection, inspect the running service and the connection configuration for your console user."
+      ],
+      securityNote: "`msfdb reinit` can remove existing database records. Back up records you need before resetting the database."
+    },
+    "workspace-management": {
+      id: "workspace-management",
+      label: "Workspace management",
+      category: "Command",
+      anchorSectionId: "workspaces",
+      shortDefinition: "A workspace is a named collection of Metasploit database records.",
+      details: [
+        "`workspace` marks the active workspace with `*`. Imported hosts and services go to the current workspace.",
+        "Use network controls such as a host-only virtual network to isolate the lab."
+      ],
+      securityNote: "`workspace -d lab01` deletes the workspace and its associated records. Switch away first and confirm you have saved any findings you need."
+    },
+    lhost: {
+      id: "lhost",
+      label: "LHOST",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The local-side address used by modules that expose this field.",
+      details: ["For a callback, the remote system needs a route to the address. A loopback address is local to its own host."]
+    },
+    lport: {
+      id: "lport",
+      label: "LPORT",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The local-side port a module uses for a listener or callback, where applicable.",
+      details: ["Review the option description with `show options`. A local listener can fail to bind if the port is already in use."]
+    },
+    rhost: {
+      id: "rhost",
+      label: "RHOST",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The remote host when the module exposes a singular host field.",
+      details: ["Check `show options` to see whether the module declares `RHOST` or `RHOSTS`."]
+    },
+    rhosts: {
+      id: "rhosts",
+      label: "RHOSTS",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The remote target or set of targets accepted by the selected module.",
+      details: ["A value such as `192.168.56.101` limits the example to one host. A range expands the scope to multiple addresses."]
+    },
+    rport: {
+      id: "rport",
+      label: "RPORT",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The port on the remote host where the module expects a service.",
+      details: ["Compare the module default with the observed lab service port and check whether the module accepts a different port."]
+    },
+    ports: {
+      id: "ports",
+      label: "PORTS",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The set of ports probed by a port scanner.",
+      details: ["The SYN scanner accepts a comma-separated selection like `21,22,25,80,445`. Consult `info` for its range syntax."]
+    },
+    threads: {
+      id: "threads",
+      label: "THREADS",
+      category: "Directive",
+      anchorSectionId: "module-options",
+      shortDefinition: "The number of scanner jobs the module can handle concurrently.",
+      details: ["Higher concurrency can increase traffic and load. Use the module default when checking behavior on one lab host."]
+    },
+    "staged-payload": {
+      id: "staged-payload",
+      label: "Staged payload",
+      category: "Concept",
+      anchorSectionId: "payload-types",
+      shortDefinition: "A staged payload consists of an initial stager and a separate stage.",
+      details: ["The stager establishes communication and loads the stage. Metasploit commonly separates the stage and stager names with `/`."]
+    },
+    "stageless-payload": {
+      id: "stageless-payload",
+      label: "Stageless payload",
+      category: "Concept",
+      anchorSectionId: "payload-types",
+      shortDefinition: "A stageless payload contains its code in a single delivery unit.",
+      details: ["Some names use `_` where related staged names use `/`. Confirm the type in the payload information."]
+    },
+    "syn-scan": {
+      id: "syn-scan",
+      label: "SYN scan",
+      category: "Concept",
+      anchorSectionId: "port-scanning",
+      shortDefinition: "A half-open TCP probe sends a SYN and reads the response before completing a handshake.",
+      details: [
+        "SYN-ACK indicates an open port. RST indicates a closed port. Filtering can prevent a response.",
+        "Host discovery, retries, and packet filtering can lead to different results across scanners. TCP SYN probes remain visible to network monitors."
+      ]
+    },
+    "service-modules": {
+      id: "service-modules",
+      label: "Service version modules",
+      category: "Concept",
+      anchorSectionId: "service-enumeration",
+      shortDefinition: "An auxiliary version scanner queries a service for identifiable responses.",
+      details: [
+        "Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.",
+        "Record the service, port, observed response, and scan date. Verify observations again if the service has changed."
+      ]
+    }
+  }
+};
