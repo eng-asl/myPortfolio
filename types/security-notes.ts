@@ -20,7 +20,15 @@ export interface TerminalLine {
 export interface TerminalBlockData {
   id: string;
   title: string;
-  environment: "LINUX" | "FTP CLIENT" | "CONFIG" | "BANNER" | "SMTP" | "IMAP" | "POP3";
+  environment:
+    | "LINUX"
+    | "FTP CLIENT"
+    | "CONFIG"
+    | "BANNER"
+    | "SMTP"
+    | "IMAP"
+    | "POP3"
+    | "MSFCONSOLE";
   caption?: string;
   sourceLabel?: ExampleSourceLabel;
   copyCommand?: string;
