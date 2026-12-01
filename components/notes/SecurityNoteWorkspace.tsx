@@ -528,7 +528,8 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
         if (!items.length) return null;
         const isPair = block.layout === "pair" && items.length > 1;
         return (
-          <div key={key} className={styles.diagramEmbedWrap}>
+          <details key={key} className={styles.diagramEmbedWrap}>
+            <summary className={styles.diagramDisclosure}>View diagrams ({items.length})</summary>
             <div className={isPair ? styles.diagramPairGrid : styles.diagramSingleWrap}>
               {items.map((diagram) => (
                 <DiagramPlate
@@ -548,7 +549,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
               ))}
             </div>
             {block.caption ? <p className={styles.diagramGroupCaption}>{block.caption}</p> : null}
-          </div>
+          </details>
         );
       }
 
@@ -952,7 +953,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
           <article className={styles.docBody} data-testid="vertical-note-article">
             {note.parts.map((part) => renderPartBody(part))}
 
-            <details
+            {Object.keys(note.inspectors).length > 0 ? <details
               id="extended-reference"
               className={styles.extendedRefDetails}
               data-testid="extended-reference-details"
@@ -1049,7 +1050,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
                   );
                 })}
               </div>
-            </details>
+            </details> : null}
 
             <footer className={styles.docAttribution} aria-label="Attribution and references">
               <p className={styles.docParagraph}>

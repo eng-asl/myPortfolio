@@ -1638,3 +1638,40 @@ h4.docSubheading {
     transition: none;
   }
 }
+
+/* Shared compact field-reference presentation. */
+.docContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.docBody { width: 100%; margin-inline: auto; }
+.docHeader {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--asl-line);
+  background: var(--asl-surface);
+}
+.docSection {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--asl-line);
+  background: var(--asl-surface);
+}
+.diagramDisclosure {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: var(--asl-gold);
+}
+.diagramEmbedWrap[open] > summary { margin-bottom: 12px; }
+.terminalBody, .settingCode {
+  font-family: var(--asl-mono, var(--font-loaded-space-mono, monospace));
+}
+.termLineCommand { flex-wrap: nowrap; }
+.termCommandText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.termKeyword { color: #d9a441; }
+.termOption { color: #6bc2ce; }
+.termString { color: #7cc497; }

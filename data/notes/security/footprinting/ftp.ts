@@ -8,7 +8,7 @@ export const ftpNote: SecurityNoteEntry = {
   summary:
     "Essential FTP fundamentals, Linux server configuration with vsFTPd, and practical footprinting and enumeration techniques.",
   publishedAt: "2026-11-27",
-  updatedAt: "2026-11-27",
+  updatedAt: "2026-11-30",
   difficulty: "Core Service",
   readingTime: 6,
   tags: ["Security", "Footprinting", "FTP", "vsFTPd", "Linux", "Enumeration"],

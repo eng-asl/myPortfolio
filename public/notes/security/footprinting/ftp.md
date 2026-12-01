@@ -7,7 +7,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/ftp.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-11-27
-- **Updated:** 2026-11-27
+- **Updated:** 2026-11-30
 - **Ports:** TCP 21 (Control), TCP 20 / PASV (Data)
 - **Daemon:** vsFTPd (/etc/vsftpd.conf)
 - **Tags:** Security, Footprinting, FTP, vsFTPd, Linux, Enumeration

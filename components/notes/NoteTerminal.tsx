@@ -34,7 +34,24 @@ function getToneClass(tone?: string): string {
   }
 }
 
-function renderTerminalLine(line: TerminalLine, index: number) {
+function highlightCommand(text: string, environment: TerminalBlockData["environment"]) {
+  let wordIndex = 0;
+  return text.split(/("[^"]*"|'[^']*'|\s+)/).map((token, index) => {
+    if (!token || /^\s+$/.test(token)) return token;
+    const position = wordIndex++;
+    const isKeyword = position === 0 || (environment === "IMAP" && position === 1);
+    const className = isKeyword
+      ? styles.termKeyword
+      : /^--?\w/.test(token)
+        ? styles.termOption
+        : /^["']/.test(token)
+          ? styles.termString
+          : undefined;
+    return <span key={index} className={className}>{token}</span>;
+  });
+}
+
+function renderTerminalLine(line: TerminalLine, index: number, environment: TerminalBlockData["environment"]) {
   if (line.kind === "command") {
     return (
       <div key={index} className={styles.termLineCommand}>
@@ -127,7 +144,7 @@ export function NoteTerminal({ terminal, compact = false }: NoteTerminalProps) {
       </div>
 
       <div className={styles.terminalBody} role="region" aria-label={terminal.title}>
-        {terminal.lines.map((line, index) => renderTerminalLine(line, index))}
+        {terminal.lines.map((line, index) => renderTerminalLine(line, index, terminal.environment))}
       </div>
 
       {terminal.caption ? <p className={styles.terminalCaption}>{terminal.caption}</p> : null}

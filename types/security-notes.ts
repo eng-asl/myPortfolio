@@ -20,7 +20,7 @@ export interface TerminalLine {
 export interface TerminalBlockData {
   id: string;
   title: string;
-  environment: "LINUX" | "FTP CLIENT" | "CONFIG" | "BANNER";
+  environment: "LINUX" | "FTP CLIENT" | "CONFIG" | "BANNER" | "SMTP" | "IMAP" | "POP3";
   caption?: string;
   sourceLabel?: ExampleSourceLabel;
   copyCommand?: string;
@@ -266,7 +266,7 @@ export interface SecurityNoteEntry {
   protocolBadge: string;
   ports: string;
   daemon: string;
-  overviewSheetImage: string;
+  overviewSheetImage?: string;
   quickFacts: QuickFactItem[];
   parts: NotePart[];
   diagrams: DiagramSlot[];

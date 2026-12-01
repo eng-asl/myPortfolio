@@ -1,6 +1,8 @@
 import type { Post } from "@/types/content";
 import type { SecurityFolderEntry, SecurityNoteEntry } from "@/types/security-notes";
 import { ftpNote } from "./footprinting/ftp";
+import { smtpNote } from "./footprinting/smtp";
+import { imapPop3Note } from "./footprinting/imap-pop3";
 
 export const securityFolders: SecurityFolderEntry[] = [
   {
@@ -9,7 +11,7 @@ export const securityFolders: SecurityFolderEntry[] = [
     phaseCode: "PHASE 01",
     summary:
       "Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.",
-    notes: [ftpNote]
+    notes: [ftpNote, smtpNote, imapPop3Note]
   }
 ];
 
