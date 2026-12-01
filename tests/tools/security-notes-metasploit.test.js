@@ -24,14 +24,14 @@ for (const [note, sectionId, protocols] of protocolSections) {
   const { blocks } = note.parts.find((part) => part.id === sectionId);
 
   for (const protocol of protocols) {
-    test(`${protocol.toUpperCase()} has a Metasploit version scanner card for the lab host`, () => {
-      const moduleCommand = `use auxiliary/scanner/${protocol}/${protocol}_version`;
-      const cards = blocks
-        .filter((block) => block.type === "terminal")
-        .map((block) => block.terminal);
-      const card = cards.find((terminal) => terminal.lines[0].text === moduleCommand);
+    const moduleCommand = `use auxiliary/scanner/${protocol}/${protocol}_version`;
+    const cardIndex = blocks.findIndex(
+      (block) => block.type === "terminal" && block.terminal.lines[0]?.text === moduleCommand
+    );
 
-      assert.ok(card, `Missing console card for ${moduleCommand}`);
+    test(`${protocol.toUpperCase()} has a Metasploit version scanner card for the lab host`, () => {
+      assert.ok(cardIndex >= 0, `Missing console card for ${moduleCommand}`);
+      const card = blocks[cardIndex].terminal;
       assert.equal(card.environment, "MSFCONSOLE");
       assert.deepEqual(card.lines.map((line) => line.text), [
         moduleCommand,
@@ -41,15 +41,14 @@ for (const [note, sectionId, protocols] of protocolSections) {
         "run"
       ]);
     });
+
+    test(`${protocol.toUpperCase()} card is followed by the Metasploit Framework reference link`, () => {
+      assert.ok(cardIndex >= 0, `Missing console card for ${moduleCommand}`);
+      const nextBlock = blocks[cardIndex + 1];
+      assert.equal(nextBlock?.type, "context-links");
+      assert.deepEqual(nextBlock.links, [referenceLink]);
+    });
   }
-
-  test(`${note.slug} enumeration links once to the Metasploit Framework reference`, () => {
-    const links = blocks
-      .filter((block) => block.type === "context-links")
-      .flatMap((block) => block.links);
-
-    assert.deepEqual(links.filter((link) => link.href === referenceLink.href), [referenceLink]);
-  });
 }
 
 test("The FTP Metasploit card fits within the existing 12 sections", () => {

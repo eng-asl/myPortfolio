@@ -304,6 +304,15 @@ export const imapPop3Note: SecurityNoteEntry = {
           }
         },
         {
+          "type": "context-links",
+          "links": [
+            {
+              "label": "Open the Metasploit Framework reference",
+              "href": "/notes/security/metasploit/framework/"
+            }
+          ]
+        },
+        {
           "type": "terminal",
           "terminal": {
             "id": "pop3-metasploit-version",
