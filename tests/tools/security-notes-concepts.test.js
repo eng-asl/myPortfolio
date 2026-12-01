@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { register } from "node:module";
+import sharp from "sharp";
 
 register("../../scripts/ts-loader.mjs", import.meta.url);
 
@@ -115,6 +116,22 @@ test("the language switcher is Arabic-first and exposes a visible English choice
   assert.match(component, />العربية</);
   assert.match(component, />English</);
   assert.match(component, /aria-pressed/);
+});
+
+test("note article cards use the available reading column and diagrams do not force horizontal strips", () => {
+  const styles = readFileSync("components/notes/SecurityNotes.module.css", "utf8");
+  const plate = readFileSync("components/notes/DiagramPlate.tsx", "utf8");
+  assert.match(styles, /\.docBody\s*\{[^}]*max-width:\s*none;[^}]*margin-inline:\s*0;/s);
+  assert.doesNotMatch(plate, /styles\.panoramicCanvas/);
+  assert.doesNotMatch(plate, /Scroll horizontally to see all stages/);
+});
+
+test("Arabic and English taxonomy visuals share the same canvas", async () => {
+  const [arabic, english] = await Promise.all([
+    sharp("public/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp").metadata(),
+    sharp("public/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp").metadata()
+  ]);
+  assert.deepEqual([english.width, english.height], [arabic.width, arabic.height]);
 });
 
 test("Bind and reverse shell diagram keeps roles and colors fixed", () => {

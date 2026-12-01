@@ -3382,49 +3382,49 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
   },
   "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp": {
     "source": "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp",
-    "width": 1920,
-    "height": 1080,
+    "width": 1672,
+    "height": 941,
     "avif": [],
     "webp": [
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/320.webp",
         "width": 320,
-        "bytes": 40282
+        "bytes": 77604
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/480.webp",
         "width": 480,
-        "bytes": 74364
+        "bytes": 157960
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/640.webp",
         "width": 640,
-        "bytes": 128356
+        "bytes": 268754
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/768.webp",
         "width": 768,
-        "bytes": 175808
+        "bytes": 366258
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/960.webp",
         "width": 960,
-        "bytes": 234744
+        "bytes": 512396
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1280.webp",
         "width": 1280,
-        "bytes": 375990
+        "bytes": 832994
       },
       {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1600.webp",
         "width": 1600,
-        "bytes": 540378
+        "bytes": 1188108
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1920.webp",
-        "width": 1920,
-        "bytes": 701946
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1672.webp",
+        "width": 1672,
+        "bytes": 1288026
       }
     ],
     "role": "gallery-evidence",

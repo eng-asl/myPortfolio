@@ -32,17 +32,14 @@ export function DiagramPlate({
       <div
         className={`${styles.diagramCanvas} ${
           diagram.imageSrc ? styles.diagramCanvasLightMat : styles.diagramCanvasBlueprint
-        } ${diagram.panoramic ? styles.panoramicCanvas : ""}`}
-        tabIndex={diagram.panoramic ? 0 : undefined}
-        role={diagram.panoramic ? "region" : undefined}
-        aria-label={diagram.panoramic ? `${diagram.title}. Scroll horizontally to see all stages.` : undefined}
+        }`}
       >
         {diagram.imageSrc ? (
           <PublicImage
             src={diagram.imageSrc}
             alt={diagram.alt}
             className={styles.diagramImg}
-            sizes={diagram.panoramic ? "(min-width: 960px) 900px, 800px" : sizes}
+            sizes={sizes}
             loading="lazy"
           />
         ) : diagram.placeholderKind ? (
@@ -53,7 +50,6 @@ export function DiagramPlate({
       <figcaption className={styles.docFigcaption}>
         <div className={styles.docFigcaptionCopy}>
           <strong className={styles.docFigureTitle}>{diagram.title}</strong>
-          {diagram.panoramic && <p className={styles.panHint}>Scroll horizontally to see all stages.</p>}
           {!hideSummary ? (
             <p className={styles.docFigureSummary}>{diagram.summary}</p>
           ) : null}
