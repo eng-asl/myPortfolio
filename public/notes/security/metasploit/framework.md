@@ -364,6 +364,23 @@ Diagram description: Metasploit attempt flow from handler and SMB connection thr
 
 Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise.
 
+## Must Memorize: Choose the Exploit
+
+**Key takeaway:** Compatibility is a chain: platform, version, preconditions, and reliability all need evidence.
+
+Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.
+
+> **A version match is not proof**
+> A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created.
+
+#### Diagram: Must memorize: exploit selection checklist
+
+Check platform and architecture, service and exact version, required access and configuration, then module rank and side effects.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-selection-checklist.webp
+
+Diagram description: Four-card Metasploit exploit-selection checklist covering platform and architecture, target service and exact version, required access and configuration, and module rank, side effects, and recovery.
+
 ## Additional Extended Reference
 
 ### Module types

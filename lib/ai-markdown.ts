@@ -221,6 +221,21 @@ function serializeBlocks(
         }
         break;
 
+      case "diagram-language-switcher": {
+        const entries = [
+          ["Arabic (default)", block.arabicDiagramId],
+          ["English", block.englishDiagramId]
+        ];
+        for (const [label, id] of entries) {
+          const diagram = diagramsById[id];
+          if (!diagram) continue;
+          embeddedDiagramIds.add(diagram.id);
+          lines.push(`#### ${label}`, "", ...renderDiagramMarkdown(diagram, "#####"));
+        }
+        if (block.caption) lines.push(`*${cleanDashes(block.caption)}*`, "");
+        break;
+      }
+
       case "context-links":
         for (const link of block.links) {
           if (link.href) {

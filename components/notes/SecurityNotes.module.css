@@ -652,6 +652,63 @@ h4.docSubheading {
   color: var(--asl-muted);
 }
 
+.diagramLanguageBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.diagramLanguageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--asl-line);
+  background: #0b0d11;
+}
+
+.diagramLanguageLabel {
+  margin: 0;
+  color: var(--asl-muted);
+  font: 700 0.72rem/1.2 var(--font-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diagramLanguageTabs {
+  display: inline-flex;
+  border: 1px solid var(--asl-line);
+  background: #080a0d;
+}
+
+.diagramLanguageTab,
+.diagramLanguageTabActive {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 0;
+  color: var(--asl-muted);
+  background: transparent;
+  font: 700 0.82rem/1 var(--font-mono, monospace);
+  cursor: pointer;
+}
+
+.diagramLanguageTab + .diagramLanguageTab,
+.diagramLanguageTabActive + .diagramLanguageTab,
+.diagramLanguageTab + .diagramLanguageTabActive {
+  border-inline-start: 1px solid var(--asl-line);
+}
+
+.diagramLanguageTabActive {
+  color: #111318;
+  background: var(--asl-gold);
+}
+
+.diagramLanguageTab:focus-visible,
+.diagramLanguageTabActive:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .docFigure {
   margin: 0;
   display: grid;

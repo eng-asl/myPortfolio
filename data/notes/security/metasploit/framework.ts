@@ -60,6 +60,17 @@ export const metasploitNote: SecurityNoteEntry = {
       panoramic: true,
       swapPath: "public/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
       alt: "Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result."
+    },
+    {
+      id: "exploit-selection-checklist",
+      figLabel: "Exploit checklist",
+      partId: "exploit-selection-checklist",
+      title: "Must memorize: exploit selection checklist",
+      summary: "Check platform and architecture, service and exact version, required access and configuration, then module rank and side effects.",
+      keyPoints: [],
+      imageSrc: "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp",
+      swapPath: "public/media/notes/security/metasploit/framework/exploit-selection-checklist.webp",
+      alt: "Four-card Metasploit exploit-selection checklist covering platform and architecture, target service and exact version, required access and configuration, and module rank, side effects, and recovery."
     }
   ],
   references: [
@@ -644,6 +655,29 @@ export const metasploitNote: SecurityNoteEntry = {
           footnote: "Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise."
         },
         { type: "term-chips", chipIds: ["no-session-diagnosis"] }
+      ]
+    },
+    {
+      id: "exploit-selection-checklist",
+      shortTitle: "Choose Exploit",
+      title: "Must Memorize: Choose the Exploit",
+      takeaway: "Compatibility is a chain: platform, version, preconditions, and reliability all need evidence.",
+      intro: "Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.",
+      diagramIds: ["exploit-selection-checklist"],
+      blocks: [
+        {
+          type: "callout",
+          tone: "warn",
+          title: "A version match is not proof",
+          body: [
+            "A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created."
+          ]
+        },
+        {
+          type: "diagram-embed",
+          diagramIds: ["exploit-selection-checklist"],
+          layout: "single"
+        }
       ]
     }
   ],

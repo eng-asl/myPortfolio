@@ -183,6 +183,13 @@ export type NoteContentBlock =
       caption?: string;
     }
   | {
+      type: "diagram-language-switcher";
+      arabicDiagramId: string;
+      englishDiagramId: string;
+      defaultLanguage?: "ar" | "en";
+      caption?: string;
+    }
+  | {
       type: "context-links";
       links: NoteContextLink[];
     }

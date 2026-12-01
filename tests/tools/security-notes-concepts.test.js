@@ -53,7 +53,8 @@ test("CVE note explains the ecosystem without equating identifiers and exploits"
   const note = cveModule.understandingCveNote;
   assert.equal(note.title, "Understanding CVE: IDs, Severity, Weaknesses, and Exploits");
   assert.deepEqual(note.parts.map((part) => part.id), [
-    "cve-basics", "security-taxonomy", "zero-day-lifecycle", "triage-workflow", "research-sources"
+    "cve-basics", "security-taxonomy", "zero-day-lifecycle", "triage-workflow", "research-sources",
+    "memory-map"
   ]);
   const content = JSON.stringify(note);
   for (const term of [
@@ -65,6 +66,12 @@ test("CVE note explains the ecosystem without equating identifiers and exploits"
   assert.match(content, /CVE.*identifier.*not.*exploit|identifier.*not.*exploit/i);
   assert.match(content, /vulnerability.*without.*public exploit|not every vulnerability.*exploit/i);
   assert.ok(note.references.some((reference) => reference.href === "https://lnkd.in/p/eFyErKJx"));
+  const memoryPart = note.parts.at(-1);
+  const switcher = memoryPart.blocks.at(-1);
+  assert.equal(switcher.type, "diagram-language-switcher");
+  assert.equal(switcher.defaultLanguage, "ar");
+  assert.equal(switcher.arabicDiagramId, "cve-memory-ar");
+  assert.equal(switcher.englishDiagramId, "cve-memory-en");
 });
 
 for (const [noteGetter, id, src] of [
@@ -85,6 +92,30 @@ for (const [noteGetter, id, src] of [
     assert.ok(publicImageManifest[src]?.webp.length);
   });
 }
+
+for (const [id, src] of [
+  ["cve-memory-ar", "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp"],
+  ["cve-memory-en", "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp"]
+]) {
+  test(`${id} is a project-owned bilingual memory diagram`, () => {
+    const diagram = cveModule.understandingCveNote.diagrams.find((item) => item.id === id);
+    assert.ok(diagram);
+    assert.equal(diagram.imageSrc, src);
+    assert.equal(diagram.swapPath, `public${src}`);
+    const image = readFileSync(diagram.swapPath);
+    assert.equal(image.toString("ascii", 0, 4), "RIFF");
+    assert.equal(image.toString("ascii", 8, 12), "WEBP");
+    assert.ok(publicImageManifest[src]?.webp.length);
+  });
+}
+
+test("the language switcher is Arabic-first and exposes a visible English choice", () => {
+  const component = readFileSync("components/notes/DiagramLanguageSwitcher.tsx", "utf8");
+  assert.match(component, /useState<DiagramLanguage>\(defaultLanguage\)/);
+  assert.match(component, />العربية</);
+  assert.match(component, />English</);
+  assert.match(component, /aria-pressed/);
+});
 
 test("Bind and reverse shell diagram keeps roles and colors fixed", () => {
   const diagram = metasploitNote.diagrams.find((item) => item.id === "bind-vs-reverse-shell");

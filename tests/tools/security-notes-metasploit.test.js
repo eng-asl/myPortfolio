@@ -74,7 +74,7 @@ test("Metasploit has the complete quick-reference inventory", () => {
     "console-commands", "module-options", "payload-types", "directories",
     "port-scanning", "service-enumeration", "quick-recall",
     "exploitation-jobs-sessions", "bind-reverse-shells", "meterpreter-payloads",
-    "post-exploitation-extensions", "exploit-no-session"
+    "post-exploitation-extensions", "exploit-no-session", "exploit-selection-checklist"
   ]);
   const servicePart = metasploitNote.parts.find((part) => part.id === "service-enumeration");
   const scannerTable = servicePart.blocks.find((block) => block.id === "msf-service-scanners");
@@ -102,7 +102,8 @@ test("Metasploit expansion distinguishes jobs, sessions, payload context, and fa
 
 for (const [id, partId, src] of [
   ["bind-vs-reverse-shell", "bind-reverse-shells", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"],
-  ["exploit-session-outcome", "exploit-no-session", "/media/notes/security/metasploit/framework/exploit-session-outcome.webp"]
+  ["exploit-session-outcome", "exploit-no-session", "/media/notes/security/metasploit/framework/exploit-session-outcome.webp"],
+  ["exploit-selection-checklist", "exploit-selection-checklist", "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp"]
 ]) {
   test(`${id} is a project-owned accessible diagram`, () => {
     const diagram = metasploitNote.diagrams.find((item) => item.id === id);
@@ -119,6 +120,17 @@ for (const [id, partId, src] of [
     assert.ok(publicImageManifest[src]?.webp.length);
   });
 }
+
+test("the final Metasploit section shows the exploit-selection memory card directly", () => {
+  const part = metasploitNote.parts.at(-1);
+  assert.equal(part.id, "exploit-selection-checklist");
+  assert.equal(part.blocks.at(-1).type, "diagram-embed");
+  assert.deepEqual(part.blocks.at(-1).diagramIds, ["exploit-selection-checklist"]);
+  const content = JSON.stringify(part);
+  for (const phrase of ["platform and architecture", "service and exact version", "required access", "module rank"])
+    assert.match(content, new RegExp(phrase, "i"));
+  assert.doesNotMatch(content, /every exploit can work only/i);
+});
 
 test("the module-type inspector explains both limits of encoding", () => {
   const details = metasploitNote.inspectors["module-types"].details.join(" ");

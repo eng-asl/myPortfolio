@@ -23,6 +23,7 @@ import { slugifyHeading } from "@/lib/ai-markdown";
 import type { NoteWindowPosition } from "./useNoteDraggable";
 import { NoteTerminal } from "./NoteTerminal";
 import { DiagramPlate } from "./DiagramPlate";
+import { DiagramLanguageSwitcher } from "./DiagramLanguageSwitcher";
 import { FloatingNoteWindow } from "./FloatingNoteWindow";
 import {
   NoteTableOfContents,
@@ -566,6 +567,22 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
             </div>
             {block.caption ? <p className={styles.diagramGroupCaption}>{block.caption}</p> : null}
           </div>
+        );
+      }
+
+      case "diagram-language-switcher": {
+        const arabicDiagram = diagramsById[block.arabicDiagramId];
+        const englishDiagram = diagramsById[block.englishDiagramId];
+        if (!arabicDiagram || !englishDiagram) return null;
+        return (
+          <DiagramLanguageSwitcher
+            key={key}
+            arabicDiagram={arabicDiagram}
+            englishDiagram={englishDiagram}
+            defaultLanguage={block.defaultLanguage ?? "ar"}
+            caption={block.caption}
+            onZoomDiagram={(item, event) => openDiagramPreview(item, event)}
+          />
         );
       }
 

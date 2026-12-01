@@ -3080,6 +3080,56 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
+  "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp": {
+    "source": "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp",
+    "width": 1800,
+    "height": 820,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/320.webp",
+        "width": 320,
+        "bytes": 14354
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/480.webp",
+        "width": 480,
+        "bytes": 27858
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/640.webp",
+        "width": 640,
+        "bytes": 46092
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/768.webp",
+        "width": 768,
+        "bytes": 62010
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/960.webp",
+        "width": 960,
+        "bytes": 77134
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1280.webp",
+        "width": 1280,
+        "bytes": 122910
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1600.webp",
+        "width": 1600,
+        "bytes": 171980
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1800.webp",
+        "width": 1800,
+        "bytes": 189750
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
   "/media/notes/security/metasploit/framework/exploit-session-outcome.webp": {
     "source": "/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
     "width": 1672,
@@ -3275,6 +3325,106 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1752.webp",
         "width": 1752,
         "bytes": 436332
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp": {
+    "source": "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp",
+    "width": 1672,
+    "height": 941,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/320.webp",
+        "width": 320,
+        "bytes": 96018
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/480.webp",
+        "width": 480,
+        "bytes": 196614
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/640.webp",
+        "width": 640,
+        "bytes": 334048
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/768.webp",
+        "width": 768,
+        "bytes": 458006
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/960.webp",
+        "width": 960,
+        "bytes": 653578
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/1280.webp",
+        "width": 1280,
+        "bytes": 1069720
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/1600.webp",
+        "width": 1600,
+        "bytes": 1533782
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar/1672.webp",
+        "width": 1672,
+        "bytes": 1679664
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp": {
+    "source": "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp",
+    "width": 1920,
+    "height": 1080,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/320.webp",
+        "width": 320,
+        "bytes": 40282
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/480.webp",
+        "width": 480,
+        "bytes": 74364
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/640.webp",
+        "width": 640,
+        "bytes": 128356
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/768.webp",
+        "width": 768,
+        "bytes": 175808
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/960.webp",
+        "width": 960,
+        "bytes": 234744
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1280.webp",
+        "width": 1280,
+        "bytes": 375990
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1600.webp",
+        "width": 1600,
+        "bytes": 540378
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1920.webp",
+        "width": 1920,
+        "bytes": 701946
       }
     ],
     "role": "gallery-evidence",
