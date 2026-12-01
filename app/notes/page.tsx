@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./NotesIndex.module.css";
 import { WritingIndex } from "@/components/WritingIndex";
 import { PlannedNotes } from "@/components/PlannedNotes";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
@@ -18,7 +19,7 @@ export default function WritingPage() {
   const posts = [...securityPosts, ...allPosts];
 
   return (
-    <div className="asl-page asl-field-notes">
+    <div className={"asl-page asl-field-notes " + styles.notesIndex}>
       <section className="page-intro shell writing-intro asl-page-intro">
         <p className="eyebrow">Field notes / reproducible methods</p>
         <h1>Linux Walkthroughs and Engineering Tutorials</h1>

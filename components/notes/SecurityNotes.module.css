@@ -1656,13 +1656,6 @@ h4.docSubheading {
   border: 1px solid var(--asl-line);
   background: var(--asl-surface);
 }
-.diagramDisclosure {
-  min-height: 44px;
-  align-content: center;
-  cursor: pointer;
-  color: var(--asl-gold);
-}
-.diagramEmbedWrap[open] > summary { margin-bottom: 12px; }
 .terminalBody, .settingCode {
   font-family: var(--asl-mono, var(--font-loaded-space-mono, monospace));
 }

@@ -528,8 +528,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
         if (!items.length) return null;
         const isPair = block.layout === "pair" && items.length > 1;
         return (
-          <details key={key} className={styles.diagramEmbedWrap}>
-            <summary className={styles.diagramDisclosure}>View diagrams ({items.length})</summary>
+          <div key={key} className={styles.diagramEmbedWrap}>
             <div className={isPair ? styles.diagramPairGrid : styles.diagramSingleWrap}>
               {items.map((diagram) => (
                 <DiagramPlate
@@ -549,7 +548,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
               ))}
             </div>
             {block.caption ? <p className={styles.diagramGroupCaption}>{block.caption}</p> : null}
-          </details>
+          </div>
         );
       }
 

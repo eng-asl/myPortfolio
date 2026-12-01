@@ -7,12 +7,14 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/imap-pop3.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-11-30
-- **Updated:** 2026-11-30
+- **Updated:** 2026-12-01
 - **Ports:** TCP 143 / 993 / 110 / 995
 - **Daemon:** Dovecot / Courier
 - **Tags:** Security, Footprinting, IMAP, POP3, Dovecot, Email, TLS, Enumeration
 
 ## Fundamentals
+
+**Key takeaway:** IMAP synchronizes server mailbox state; POP3 retrieves messages for local use.
 
 IMAP and POP3 access incoming mail; SMTP handles sending.
 
@@ -33,7 +35,19 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 - Reference: [SMTP: sending, relay, and submission](/notes/security/footprinting/smtp/)
 
+#### Diagram: Synchronize with IMAP, retrieve with POP3
+
+IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp
+
+Diagram description: White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.
+
+- IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
+
 ## Ports & Encryption
+
+**Key takeaway:** Use 993 and 995 for implicit TLS, or upgrade 143 with STARTTLS and 110 with STLS.
 
 Identify the transport before sending authentication commands.
 
@@ -49,6 +63,8 @@ Identify the transport before sending authentication commands.
 Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy.
 
 ## Footprinting & Enumeration
+
+**Key takeaway:** Enumerate IMAP and POP3 separately and record their capabilities and certificate evidence.
 
 Enumerate IMAP and POP3 separately, then compare their hostname, TLS, and authentication evidence.
 
@@ -79,6 +95,8 @@ $ nmap -sV -p110,143,993,995 --script imap-capabilities,pop3-capabilities,ssl-ce
 Certificate names may reveal a mail hostname; banners and capabilities may suggest the implementation. Mailbox names, message headers, senders, recipients, and content require an authorized account; capture only the lab evidence you need.
 
 ## Connection Methods
+
+**Key takeaway:** Match the client tool to the TLS mode; require certificate validation for authenticated access.
 
 Netcat is for plaintext banner/capability inspection; use OpenSSL or cURL with TLS for authenticated access.
 
@@ -170,6 +188,8 @@ The -k examples bypass certificate verification for controlled labs only. For ve
 
 ## Essential Protocol Commands
 
+**Key takeaway:** IMAP uses tagged commands; POP3 replies with +OK or -ERR and handles deletion separately.
+
 Use message numbers returned by the current session; message 1 is only an example and may not exist.
 
 **IMAP command reference**
@@ -208,6 +228,8 @@ IMAP tags such as a1 and a2 match commands to completion responses. Wait for the
 POP3 replies begin with +OK or -ERR. DELE marks a message; deletion is normally committed when QUIT successfully enters the update phase after authentication. RETR alone does not delete mail; use RSET before QUIT to cancel pending deletions.
 
 ## Practical Workflow
+
+**Key takeaway:** Inspect capabilities, authenticate inside TLS, and list a mailbox before fetching a message.
 
 Establish an encrypted connection and use valid credentials for an authorized mailbox.
 
@@ -252,6 +274,8 @@ Discover Ports → Identify Service & Version → Inspect TLS & Capabilities →
 Record service/version hints, certificate names, TLS behavior, authentication capabilities, mailbox names, and relevant message headers. Note the distinction between successful authentication and actual mailbox access.
 
 ## Dangerous Settings & Security Risks
+
+**Key takeaway:** Protect credentials in transit and in logs, and check Dovecot settings against its installed version.
 
 Check credential transport, account policy, logging, and version-specific configuration.
 

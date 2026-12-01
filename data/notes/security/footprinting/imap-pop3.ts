@@ -4,10 +4,25 @@ export const imapPop3Note: SecurityNoteEntry = {
   "folderSlug": "footprinting",
   "folderTitle": "Footprinting",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "difficulty": "Core Service",
   "protocolBadge": "TCP/IP Application Layer",
-  "diagrams": [],
+  "diagrams": [
+    {
+      "id": "imap-pop3-mail-access",
+      "figLabel": "Visual guide",
+      "partId": "fundamentals",
+      "title": "Synchronize with IMAP, retrieve with POP3",
+      "summary": "IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.",
+      "keyPoints": [
+        "IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action."
+      ],
+      "imageSrc": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
+      "swapPath": "public/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
+      "alt": "White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.",
+      "aspectRatio": "3 / 2"
+    }
+  ],
   "inspectors": {},
   "slug": "imap-pop3",
   "title": "IMAP & POP3 (Mail Access Protocols)",
@@ -50,7 +65,9 @@ export const imapPop3Note: SecurityNoteEntry = {
       "shortTitle": "Fundamentals",
       "title": "Fundamentals",
       "intro": "IMAP and POP3 access incoming mail; SMTP handles sending.",
-      "diagramIds": [],
+      "diagramIds": [
+        "imap-pop3-mail-access"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -117,8 +134,17 @@ export const imapPop3Note: SecurityNoteEntry = {
               "href": "/notes/security/footprinting/smtp/"
             }
           ]
+        },
+        {
+          "type": "diagram-embed",
+          "diagramIds": [
+            "imap-pop3-mail-access"
+          ],
+          "layout": "single",
+          "hideSummary": true
         }
-      ]
+      ],
+      "takeaway": "IMAP synchronizes server mailbox state; POP3 retrieves messages for local use."
     },
     {
       "id": "ports",
@@ -172,7 +198,8 @@ export const imapPop3Note: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy."
         }
-      ]
+      ],
+      "takeaway": "Use 993 and 995 for implicit TLS, or upgrade 143 with STARTTLS and 110 with STLS."
     },
     {
       "id": "enumeration",
@@ -237,7 +264,8 @@ export const imapPop3Note: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Certificate names may reveal a mail hostname; banners and capabilities may suggest the implementation. Mailbox names, message headers, senders, recipients, and content require an authorized account; capture only the lab evidence you need."
         }
-      ]
+      ],
+      "takeaway": "Enumerate IMAP and POP3 separately and record their capabilities and certificate evidence."
     },
     {
       "id": "connections",
@@ -429,7 +457,8 @@ export const imapPop3Note: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "The -k examples bypass certificate verification for controlled labs only. For verified TLS, remove -k, use a hostname matching the certificate, and add --cacert ./lab-ca.pem when using a private lab CA; verbose logs may contain sensitive session data."
         }
-      ]
+      ],
+      "takeaway": "Match the client tool to the TLS mode; require certificate validation for authenticated access."
     },
     {
       "id": "commands",
@@ -595,7 +624,8 @@ export const imapPop3Note: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "POP3 replies begin with +OK or -ERR. DELE marks a message; deletion is normally committed when QUIT successfully enters the update phase after authentication. RETR alone does not delete mail; use RSET before QUIT to cancel pending deletions."
         }
-      ]
+      ],
+      "takeaway": "IMAP uses tagged commands; POP3 replies with +OK or -ERR and handles deletion separately."
     },
     {
       "id": "workflow",
@@ -737,7 +767,8 @@ export const imapPop3Note: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Record service/version hints, certificate names, TLS behavior, authentication capabilities, mailbox names, and relevant message headers. Note the distinction between successful authentication and actual mailbox access."
         }
-      ]
+      ],
+      "takeaway": "Inspect capabilities, authenticate inside TLS, and list a mailbox before fetching a message."
     },
     {
       "id": "risks",
@@ -803,7 +834,8 @@ export const imapPop3Note: SecurityNoteEntry = {
             "Authentication and protocol debug logs may expose passwords, account names, and message data; restrict access and disable unnecessary sensitive logging."
           ]
         }
-      ]
+      ],
+      "takeaway": "Protect credentials in transit and in logs, and check Dovecot settings against its installed version."
     }
   ],
   "authorAttributionNote": "Examples use fictional lab hosts and controlled accounts for authorized testing.",

@@ -4,10 +4,25 @@ export const smtpNote: SecurityNoteEntry = {
   "folderSlug": "footprinting",
   "folderTitle": "Footprinting",
   "publishedAt": "2026-11-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "difficulty": "Core Service",
   "protocolBadge": "TCP/IP Application Layer",
-  "diagrams": [],
+  "diagrams": [
+    {
+      "id": "smtp-mail-flow",
+      "figLabel": "Visual guide",
+      "partId": "fundamentals",
+      "title": "How an email reaches its recipient",
+      "summary": "Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.",
+      "keyPoints": [
+        "Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message."
+      ],
+      "imageSrc": "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
+      "swapPath": "public/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
+      "alt": "White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.",
+      "aspectRatio": "3 / 2"
+    }
+  ],
   "inspectors": {},
   "slug": "smtp",
   "title": "SMTP (Simple Mail Transfer Protocol)",
@@ -48,7 +63,9 @@ export const smtpNote: SecurityNoteEntry = {
       "shortTitle": "Fundamentals",
       "title": "Fundamentals",
       "intro": "SMTP is an application-layer, text-based protocol for sending and relaying outgoing email.",
-      "diagramIds": [],
+      "diagramIds": [
+        "smtp-mail-flow"
+      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -62,8 +79,17 @@ export const smtpNote: SecurityNoteEntry = {
               "href": "/notes/security/footprinting/imap-pop3/"
             }
           ]
+        },
+        {
+          "type": "diagram-embed",
+          "diagramIds": [
+            "smtp-mail-flow"
+          ],
+          "layout": "single",
+          "hideSummary": true
         }
-      ]
+      ],
+      "takeaway": "SMTP sends outgoing messages; IMAP and POP3 provide access to the recipient's mailbox."
     },
     {
       "id": "ports",
@@ -110,7 +136,8 @@ export const smtpNote: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy."
         }
-      ]
+      ],
+      "takeaway": "TCP 25 is used for relay; 587 upgrades with STARTTLS, while 465 starts with TLS."
     },
     {
       "id": "enumeration",
@@ -158,7 +185,8 @@ export const smtpNote: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Capture the 220 banner, send EHLO lab.example, and save the 250 capability lines. AUTH may appear only after TLS; after a STARTTLS upgrade, send EHLO again. A banner is a clue, not proof of an exact software build."
         }
-      ]
+      ],
+      "takeaway": "Record the greeting and EHLO extensions, then compare capabilities before and after TLS."
     },
     {
       "id": "connections",
@@ -223,7 +251,8 @@ export const smtpNote: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "OpenSSL: -crlf sends the line endings expected by mail protocols; -servername supplies TLS SNI. These diagnostic sessions do not enforce certificate verification: add -verify_return_error -verify_hostname mail.lab.example -CAfile ./lab-ca.pem to validate against your lab CA."
         }
-      ]
+      ],
+      "takeaway": "Choose the connection method that matches the port and verify TLS before authentication."
     },
     {
       "id": "commands",
@@ -321,7 +350,8 @@ export const smtpNote: SecurityNoteEntry = {
             }
           ]
         }
-      ]
+      ],
+      "takeaway": "The envelope identifies routing addresses; DATA carries the message headers and body."
     },
     {
       "id": "workflow",
@@ -445,7 +475,8 @@ export const smtpNote: SecurityNoteEntry = {
           "type": "paragraph",
           "text": "Record the port, banner, TLS result, EHLO extensions, envelope responses, and final queue response. Local recipient acceptance alone does not establish an open relay."
         }
-      ]
+      ],
+      "takeaway": "Discover, inspect TLS, connect, then follow each server reply through a controlled session."
     },
     {
       "id": "risks",
@@ -466,7 +497,8 @@ export const smtpNote: SecurityNoteEntry = {
             "CVE-2020-7247: historical OpenSMTPD remote code execution through address handling. Relevant only to affected releases and configurations; verify vendor patch status."
           ]
         }
-      ]
+      ],
+      "takeaway": "Relay policy, sender identity, transport security, and daemon patch status are separate checks."
     }
   ],
   "authorAttributionNote": "Examples use fictional lab hosts and controlled accounts for authorized testing.",

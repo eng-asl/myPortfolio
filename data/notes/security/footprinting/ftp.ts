@@ -8,7 +8,7 @@ export const ftpNote: SecurityNoteEntry = {
   summary:
     "Essential FTP fundamentals, Linux server configuration with vsFTPd, and practical footprinting and enumeration techniques.",
   publishedAt: "2026-11-27",
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-01",
   difficulty: "Core Service",
   readingTime: 6,
   tags: ["Security", "Footprinting", "FTP", "vsFTPd", "Linux", "Enumeration"],
@@ -73,6 +73,20 @@ export const ftpNote: SecurityNoteEntry = {
     }
   ],
   diagrams: [
+    {
+     "id": "ftp-modes-overview",
+     "figLabel": "Visual guide",
+     "partId": "active-and-passive-ftp",
+     "title": "Active and passive FTP at a glance",
+     "summary": "The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.",
+     "keyPoints": [
+       "The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client."
+     ],
+     "imageSrc": "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
+     "swapPath": "public/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
+     "alt": "White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.",
+     "aspectRatio": "3 / 2"
+   },
     {
       id: "ftp-two-channels",
       figLabel: "Summary Diagram",
@@ -309,8 +323,9 @@ export const ftpNote: SecurityNoteEntry = {
         "The client always opens Control (TCP 21), while Active mode connects back from the server and Passive mode connects outbound from the client.",
       intro:
         "FTP supports two modes for establishing the Data Connection.",
-      diagramIds: ["ftp-active-mode", "ftp-passive-mode"],
+      diagramIds: ["ftp-modes-overview", "ftp-active-mode", "ftp-passive-mode"],
       blocks: [
+        { type: "diagram-embed", diagramIds: ["ftp-modes-overview"], layout: "single", hideSummary: true },
         {
           type: "comparison-table",
           id: "tbl-ftp-modes",
