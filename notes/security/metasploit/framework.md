@@ -1,6 +1,6 @@
 # Metasploit Framework Quick Reference
 
-> A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
+> A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/metasploit/framework/
@@ -10,7 +10,7 @@
 - **Updated:** 2026-12-01
 - **Ports:** Module-specific ports
 - **Daemon:** PostgreSQL (optional database)
-- **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration
+- **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration, Meterpreter, Sessions
 
 ## Metasploit Fundamentals
 
@@ -239,6 +239,131 @@ db_status → workspace → db_nmap → hosts/services
 → search → use → info → show options → set → show missing → run
 ```
 
+## Exploitation Jobs and Sessions
+
+**Key takeaway:** A background exploit is a job; only a completed connection appears in the sessions list.
+
+Separate framework execution state from target access when reading console output.
+
+> **SMB checkpoint**
+> TCP 445 usually carries SMB directly, while TCP 139 carries SMB through the NetBIOS Session Service. An open port proves service reachability, not vulnerability.
+
+| Command | Console behavior |
+| --- | --- |
+| `exploit` | Runs the selected module in the foreground. |
+| `exploit -j` | Starts the selected module as a background job and returns the console prompt. |
+
+**Inspect and enter a Meterpreter session**
+
+```text
+msf6 > sessions
+msf6 > sessions -i 1
+meterpreter > sysinfo
+meterpreter > shell
+meterpreter > ?
+```
+
+*These commands require an established session for the session-specific steps.*
+
+## Bind and Reverse Shells
+
+**Key takeaway:** The shell type decides which side listens and which side initiates the TCP connection.
+
+Connection direction changes the routing, firewall, and NAT conditions that must be satisfied.
+
+#### Diagram: Bind shell and reverse shell connection direction
+
+A bind shell listens on the target, while a reverse shell makes the target connect back to the tester's listener.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
+
+Diagram description: Side-by-side bind shell and reverse shell paths showing which system listens and which system initiates the connection.
+
+| Shell | Listener | Connection | Common constraint |
+| --- | --- | --- | --- |
+| Bind | Target | Tester connects to target | Inbound firewall or NAT rules can block access. |
+| Reverse | Tester | Target connects back | Routing and egress filtering can block the callback. |
+
+> **Why reverse connections are common**
+> An authorized tester may choose a reverse connection when the lab target can make an outbound connection but cannot accept a new inbound connection. Success still depends on routing, filtering, listener settings, and payload compatibility.
+
+## Meterpreter and Payload Notes
+
+**Key takeaway:** Match payload architecture and connection direction to the lab without treating payload selection as proof of access.
+
+Payload names describe architecture and behavior, but the current process privileges control what an established session can do.
+
+| Payload | Study meaning |
+| --- | --- |
+| `windows/meterpreter/reverse_tcp` | Windows Meterpreter reverse TCP payload. |
+| `windows/exec` | Runs a predefined command with an x86 payload. |
+| `windows/x64/exec` | Runs a predefined command with an x64 payload. |
+| `payload/windows/adduser` | Creates a user only when the current privileges and settings permit it. |
+
+> **No automatic privilege escalation**
+> An add-user payload runs with the privileges of the current process. Administrative membership depends on the payload settings and the access already available; the payload does not create higher privileges by itself.
+
+## Post-Exploitation Extensions and Windows Credential Stores
+
+**Key takeaway:** Load extensions only inside an authorized Meterpreter session and treat credential material as sensitive data.
+
+Meterpreter extensions add commands to an existing session; they do not create the session.
+
+**Load Kiwi and inspect its command list**
+
+```text
+meterpreter > load kiwi
+meterpreter > ?
+Reference commands: creds_all and lsa_dump_sam
+```
+
+*Credential commands require explicit authorization and sufficient session privileges.*
+
+| Item | Purpose |
+| --- | --- |
+| Kiwi | Meterpreter extension based on Mimikatz for authorized Windows credential inspection. |
+| `creds_all` | Requests credential material exposed by supported Windows authentication packages. |
+| `lsa_dump_sam` | Requests local account records and password hashes from SAM when privileges permit it. |
+| Espia | Legacy screen-capture extension. |
+| Stdapi `screenshot` | Modern standard Meterpreter screenshot command. |
+
+> **Sensitive lab data**
+> Run credential-related commands only with explicit authorization. Do not store, reuse, or publish extracted credentials or hashes.
+
+## Exploit Completed but No Session
+
+**Key takeaway:** Exploit completed means the framework finished the attempt; it does not prove that payload execution or session creation succeeded.
+
+Read the output stage by stage and mark only directly observed events as successful.
+
+#### Diagram: Exploit attempt and session result
+
+A handler and service connection can succeed even when the trigger, payload, callback, or session remains unconfirmed.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-session-outcome.webp
+
+Diagram description: Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result.
+
+| Stage | Observed result |
+| --- | --- |
+| Reverse TCP handler on TCP 4444 | Successful |
+| Connection to target SMB port 445 | Successful |
+| Windows XP SP3 fingerprint | Successful |
+| Vulnerability trigger | Unconfirmed |
+| Payload execution | Unconfirmed |
+| Reverse TCP callback | Unconfirmed |
+| Meterpreter session | Failed |
+
+**High-level failure categories**
+
+- The vulnerability trigger did not succeed.
+- The payload did not match the target architecture or environment.
+- Routing, egress filtering, or listener settings blocked the callback.
+- The target service or payload process crashed.
+- The callback occurred but session initialization failed.
+
+Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise.
+
 ## Additional Extended Reference
 
 ### Module types
@@ -335,6 +460,79 @@ An auxiliary version scanner queries a service for identifiable responses.
 
 - Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.
 - Record the service, port, observed response, and scan date. Verify observations again if the service has changed.
+
+### Exploit job
+
+A background job is framework work that continues while the console remains available.
+
+- A job can run without producing a target session. Use `jobs` for jobs and `sessions` for established sessions.
+
+### Meterpreter session
+
+A Meterpreter session is an established interaction channel, not a background job.
+
+- Use `sessions -i 1` to enter session 1 after it appears in the sessions list.
+
+### Bind shell
+
+The target listens and the tester initiates the connection to it.
+
+- The listening target port must be reachable through the lab firewall and network path.
+
+### Reverse shell
+
+The tester listens and the target initiates the callback.
+
+- The target needs a route to the listener and permission to make the outbound connection.
+
+### Payload architecture
+
+The payload architecture must match the execution environment.
+
+- A legacy 32-bit Windows XP lab commonly needs an x86 payload; verify the actual target before selection.
+
+### Add-user privilege context
+
+User creation inherits the privileges already available to the current process.
+
+- Creating an account does not elevate the session by itself.
+
+**Security Note:** Account changes alter the target. Use only a disposable authorized VM and remove test accounts after the exercise.
+
+### Kiwi
+
+Kiwi is a Meterpreter extension based on Mimikatz for Windows credential inspection.
+
+- Load it only from an established Meterpreter session and use `?` to view available commands.
+
+**Security Note:** Credential material is sensitive. Use only explicit lab authorization and do not retain extracted values.
+
+### Windows SAM
+
+SAM stores local Windows account records and password hashes, not plaintext passwords.
+
+- The protected file is commonly located at `C:\Windows\System32\config\SAM`.
+- Active Directory domain account data is stored primarily in `NTDS.dit` on a domain controller.
+
+**Security Note:** Do not publish, reuse, or retain hashes obtained during an authorized exercise.
+
+### Espia
+
+Espia is a legacy Meterpreter screen-capture extension.
+
+- Its historical command is `screengrab`; modern sessions normally use Stdapi instead.
+
+### Stdapi screenshot
+
+Stdapi supplies the standard Meterpreter `screenshot` command.
+
+- Loading Espia is usually unnecessary for modern Meterpreter screen capture.
+
+### No-session diagnosis
+
+A completed attempt can stop before payload execution, callback, or session initialization.
+
+- Separate observed successes from unconfirmed stages before changing the lab configuration.
 
 ## References and Source Attribution
 
