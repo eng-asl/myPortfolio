@@ -273,11 +273,11 @@ Connection direction changes the routing, firewall, and NAT conditions that must
 
 #### Diagram: Bind shell and reverse shell connection direction
 
-A bind shell listens on the target, while a reverse shell makes the target connect back to the tester's listener.
+The attacker stays left in blue and the target stays right in gold; only the listener and connection direction change.
 
 Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
 
-Diagram description: Side-by-side bind shell and reverse shell paths showing which system listens and which system initiates the connection.
+Diagram description: Side-by-side shell paths with the blue attacker fixed on the left and the gold target fixed on the right: bind connects attacker to target, while reverse connects target back to attacker.
 
 | Shell | Listener | Connection | Common constraint |
 | --- | --- | --- | --- |

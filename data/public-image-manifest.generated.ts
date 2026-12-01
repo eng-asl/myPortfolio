@@ -3039,42 +3039,42 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/320.webp",
         "width": 320,
-        "bytes": 20692
+        "bytes": 35928
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/480.webp",
         "width": 480,
-        "bytes": 38542
+        "bytes": 66390
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/640.webp",
         "width": 640,
-        "bytes": 58944
+        "bytes": 103582
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/768.webp",
         "width": 768,
-        "bytes": 77192
+        "bytes": 136904
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/960.webp",
         "width": 960,
-        "bytes": 96374
+        "bytes": 166926
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1280.webp",
         "width": 1280,
-        "bytes": 145444
+        "bytes": 261434
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1600.webp",
         "width": 1600,
-        "bytes": 205388
+        "bytes": 375012
       },
       {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1672.webp",
         "width": 1672,
-        "bytes": 192410
+        "bytes": 341052
       }
     ],
     "role": "gallery-evidence",
@@ -3175,6 +3175,106 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1920.webp",
         "width": 1920,
         "bytes": 492110
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp": {
+    "source": "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp",
+    "width": 1752,
+    "height": 897,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/320.webp",
+        "width": 320,
+        "bytes": 33944
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/480.webp",
+        "width": 480,
+        "bytes": 65370
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/640.webp",
+        "width": 640,
+        "bytes": 105424
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/768.webp",
+        "width": 768,
+        "bytes": 138072
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/960.webp",
+        "width": 960,
+        "bytes": 179454
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1280.webp",
+        "width": 1280,
+        "bytes": 282166
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1600.webp",
+        "width": 1600,
+        "bytes": 406840
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1752.webp",
+        "width": 1752,
+        "bytes": 438522
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp": {
+    "source": "/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp",
+    "width": 1752,
+    "height": 897,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/320.webp",
+        "width": 320,
+        "bytes": 36044
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/480.webp",
+        "width": 480,
+        "bytes": 68672
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/640.webp",
+        "width": 640,
+        "bytes": 106528
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/768.webp",
+        "width": 768,
+        "bytes": 137134
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/960.webp",
+        "width": 960,
+        "bytes": 177820
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1280.webp",
+        "width": 1280,
+        "bytes": 275758
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1600.webp",
+        "width": 1600,
+        "bytes": 403458
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1752.webp",
+        "width": 1752,
+        "bytes": 436332
       }
     ],
     "role": "gallery-evidence",

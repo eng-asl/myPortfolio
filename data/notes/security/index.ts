@@ -4,6 +4,8 @@ import { ftpNote } from "./footprinting/ftp";
 import { smtpNote } from "./footprinting/smtp";
 import { imapPop3Note } from "./footprinting/imap-pop3";
 import { metasploitNote } from "./metasploit/framework";
+import { pivotingLateralMovementNote } from "./post-exploitation/pivoting-lateral-movement";
+import { understandingCveNote } from "./vulnerability-management/understanding-cve";
 
 export const securityFolders: SecurityFolderEntry[] = [
   {
@@ -21,6 +23,22 @@ export const securityFolders: SecurityFolderEntry[] = [
     summary:
       "Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.",
     notes: [metasploitNote]
+  },
+  {
+    slug: "post-exploitation",
+    title: "Post-Exploitation",
+    phaseCode: "PHASE 04",
+    summary:
+      "Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.",
+    notes: [pivotingLateralMovementNote]
+  },
+  {
+    slug: "vulnerability-management",
+    title: "Vulnerability Management",
+    phaseCode: "ANALYSIS",
+    summary:
+      "Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.",
+    notes: [understandingCveNote]
   }
 ];
 

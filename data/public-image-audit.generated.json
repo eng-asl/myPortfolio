@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-01T12:02:41.791Z",
+  "generatedAt": "2026-12-01T12:57:19.527Z",
   "roleCounts": {
     "project-cover": 20,
     "portrait": 4,
     "decorative": 1,
     "tool-cover": 70,
-    "gallery-evidence": 59,
+    "gallery-evidence": 61,
     "tutorial-cover": 3,
     "interface-screenshot": 17,
     "social": 2
   },
-  "referenced": 176,
+  "referenced": 178,
   "unreferenced": [
     "/brand/portrait-asl.png",
     "/images/Human Follower.jpg",
