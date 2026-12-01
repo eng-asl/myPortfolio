@@ -4,7 +4,7 @@ export const metasploitNote: SecurityNoteEntry = {
   slug: "framework",
   folderSlug: "metasploit",
   folderTitle: "Metasploit",
-  title: "Metasploit Framework",
+  title: "Metasploit Framework Quick Reference",
   summary:
     "A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.",
   publishedAt: "2026-12-01",
@@ -29,6 +29,7 @@ export const metasploitNote: SecurityNoteEntry = {
       summary: "Organize findings, discover services, select and validate a module, execute it in scope, then document the result.",
       keyPoints: [],
       imageSrc: "/media/notes/security/metasploit/framework/metasploit-workflow.webp",
+      panoramic: true,
       swapPath: "public/media/notes/security/metasploit/framework/metasploit-workflow.webp",
       alt: "Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation."
     }

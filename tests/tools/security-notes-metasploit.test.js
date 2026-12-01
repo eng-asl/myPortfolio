@@ -56,6 +56,7 @@ test("The FTP Metasploit card fits within the existing 12 sections", () => {
 });
 
 test("Metasploit is an independent Security note with the complete quick-reference inventory", () => {
+  assert.equal(metasploitNote.title, "Metasploit Framework Quick Reference");
   const index = read("data/notes/security/index.ts");
   const note = read("data/notes/security/metasploit/framework.ts");
   assert.match(index, /slug: "metasploit"/);
@@ -81,6 +82,7 @@ test("Metasploit Fundamentals embeds its accessible workflow diagram with zoom e
 
   assert.ok(diagram, "The workflow must resolve by its diagram ID");
   assert.equal(diagram.partId, fundamentals.id);
+  assert.equal(diagram.panoramic, true);
   assert.equal(diagram.imageSrc, imageSrc);
   assert.equal(diagram.swapPath, `public${imageSrc}`);
   assert.equal(

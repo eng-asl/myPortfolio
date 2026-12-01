@@ -22,6 +22,10 @@
 - [Security Field Notes](https://eng-asl.com/notes/security/): Structured cybersecurity reconnaissance, hardening, and protocol notes.
 - [Footprinting folder](https://eng-asl.com/notes/security/footprinting/): Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.
   - [FTP Footprinting](https://eng-asl.com/notes/security/footprinting/ftp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/ftp.md)): Essential FTP fundamentals, Linux server configuration with vsFTPd, and practical footprinting and enumeration techniques.
+  - [SMTP (Simple Mail Transfer Protocol)](https://eng-asl.com/notes/security/footprinting/smtp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/smtp.md)): A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
+  - [IMAP & POP3 (Mail Access Protocols)](https://eng-asl.com/notes/security/footprinting/imap-pop3/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/imap-pop3.md)): Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
+- [Metasploit folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
+  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
 
 ## Public projects
 
@@ -115,7 +119,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/ftp.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-11-27
-- **Updated:** 2026-11-27
+- **Updated:** 2026-12-01
 - **Ports:** TCP 21 (Control), TCP 20 / PASV (Data)
 - **Daemon:** vsFTPd (/etc/vsftpd.conf)
 - **Tags:** Security, Footprinting, FTP, vsFTPd, Linux, Enumeration
@@ -182,6 +186,16 @@ On-demand TCP connection dedicated to transferring directory listings and file p
 **Key takeaway:** The client always opens Control (TCP 21), while Active mode connects back from the server and Passive mode connects outbound from the client.
 
 FTP supports two modes for establishing the Data Connection.
+
+#### Diagram: Active and passive FTP at a glance
+
+The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.webp
+
+Diagram description: White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.
+
+- The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
 
 | Mode | Connection initiator |
 | --- | --- |
@@ -875,6 +889,20 @@ PORT   STATE SERVICE VERSION
 Service Info: OS: Unix
 ```
 
+**Identify FTP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/ftp/ftp_version
+msf6 auxiliary(scanner/ftp/ftp_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/ftp/ftp_version) > show options
+msf6 auxiliary(scanner/ftp/ftp_version) > show missing
+msf6 auxiliary(scanner/ftp/ftp_version) > run
+```
+
+*Record the FTP greeting from the isolated lab host as a version hint.*
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
 ### Nmap Script Trace
 
 Adding `--script-trace` logs network exchanges sent and received by NSE scripts.
@@ -1032,3 +1060,910 @@ SSL-Session:
 - [Nmap Scripting Engine (NSE)](https://nmap.org/book/nse.html): FTP discovery and enumeration script documentation.
 - [OpenSSL s_client Manual](https://docs.openssl.org/master/man1/openssl-s_client/): STARTTLS inspection for FTPS control channels.
 - [Hack The Box Academy (Footprinting)](https://academy.hackthebox.com/): Learning resource referenced for authorized lab examples on 10.129.14.136.
+
+---
+
+# SMTP (Simple Mail Transfer Protocol)
+
+> A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/footprinting/smtp/
+- **Markdown URL:** https://eng-asl.com/notes/security/footprinting/smtp.md
+- **Category:** Security / Footprinting
+- **Published:** 2026-11-30
+- **Updated:** 2026-12-01
+- **Ports:** TCP 25 / 465 / 587
+- **Daemon:** Postfix / Exim / OpenSMTPD
+- **Tags:** Security, Footprinting, SMTP, Email, TLS, Enumeration
+
+## Fundamentals
+
+**Key takeaway:** SMTP sends outgoing messages; IMAP and POP3 provide access to the recipient's mailbox.
+
+SMTP is an application-layer, text-based protocol for sending and relaying outgoing email.
+
+Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it with your authorized target; use only controlled accounts and messages.
+
+- Reference: [IMAP & POP3: mailbox access and retrieval](/notes/security/footprinting/imap-pop3/)
+
+#### Diagram: How an email reaches its recipient
+
+Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.webp
+
+Diagram description: White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.
+
+- Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
+
+## Ports & Encryption
+
+**Key takeaway:** TCP 25 is used for relay; 587 upgrades with STARTTLS, while 465 starts with TLS.
+
+Separate server relay from client submission when interpreting an exposed port.
+
+**SMTP ports**
+
+| Port | Purpose | Encryption |
+| --- | --- | --- |
+| TCP 25 | Server-to-server mail relay | Plaintext or STARTTLS, according to policy. |
+| TCP 465 | Client submission (submissions) | Implicit TLS. |
+| TCP 587 | Client submission | Usually STARTTLS; authenticate only after TLS. |
+
+Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy.
+
+## Footprinting & Enumeration
+
+**Key takeaway:** Record the greeting and EHLO extensions, then compare capabilities before and after TLS.
+
+Start with service identification, then inspect advertised features before authenticating.
+
+**Discover SMTP services**
+
+```bash
+$ nmap -sV -sC -p25,465,587 192.0.2.25
+```
+
+*Record open ports, service/version hints, hostname, and script output. Certificate and capability details depend on which scripts run.*
+
+**Enumerate SMTP capabilities**
+
+```bash
+$ nmap -sV -p25,465,587 --script smtp-commands,ssl-cert 192.0.2.25
+```
+
+*Look for EHLO extensions such as SIZE, AUTH, and STARTTLS; compare results across relay and submission ports.*
+
+Capture the 220 banner, send EHLO lab.example, and save the 250 capability lines. AUTH may appear only after TLS; after a STARTTLS upgrade, send EHLO again. A banner is a clue, not proof of an exact software build.
+
+**Identify SMTP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/smtp/smtp_version
+msf6 auxiliary(scanner/smtp/smtp_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/smtp/smtp_version) > show options
+msf6 auxiliary(scanner/smtp/smtp_version) > show missing
+msf6 auxiliary(scanner/smtp/smtp_version) > run
+```
+
+*Module options determine the supported port and TLS behavior. Review the options before running the scanner against the isolated lab host.*
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
+## Connection Methods
+
+**Key takeaway:** Choose the connection method that matches the port and verify TLS before authentication.
+
+Use plaintext for banner inspection; choose an encrypted session before credentials or message content.
+
+**Plaintext banner on port 25**
+
+```bash
+$ nc 192.0.2.25 25
+```
+
+*Look for 220, then issue EHLO lab.example and QUIT. If the server requires CRLF, use a compatible Netcat CRLF option or send commands with printf 'EHLO lab.example\r\nQUIT\r\n' | nc 192.0.2.25 25.*
+
+**Implicit TLS on port 465**
+
+```bash
+$ openssl s_client -connect 192.0.2.25:465 -servername mail.lab.example -crlf -quiet
+```
+
+*TLS starts immediately; wait for the SMTP greeting, then send EHLO.*
+
+**STARTTLS on port 587**
+
+```bash
+$ openssl s_client -starttls smtp -connect 192.0.2.25:587 -servername mail.lab.example -crlf -quiet
+```
+
+*OpenSSL performs the TLS upgrade. Send EHLO again to inspect capabilities inside TLS.*
+
+OpenSSL: -crlf sends the line endings expected by mail protocols; -servername supplies TLS SNI. These diagnostic sessions do not enforce certificate verification: add -verify_return_error -verify_hostname mail.lab.example -CAfile ./lab-ca.pem to validate against your lab CA.
+
+## Essential Protocol Commands
+
+**Key takeaway:** The envelope identifies routing addresses; DATA carries the message headers and body.
+
+Issue commands interactively and wait for each response before continuing.
+
+**SMTP command reference**
+
+| Command | Purpose / what to look for |
+| --- | --- |
+| HELO lab.example | Identify the client using basic SMTP. |
+| EHLO lab.example | Identify the client and request extended capabilities (250 lines). |
+| MAIL FROM:<sender@lab.example> | Set the envelope sender; separate from the visible From header. |
+| RCPT TO:<recipient@lab.example> | Set the envelope recipient; inspect acceptance or rejection. |
+| DATA | Request message entry; wait for 354 before sending headers/body. |
+| RSET | Discard the current mail transaction without disconnecting. |
+| QUIT | End the session; normally receives 221. |
+
+**Important response codes**
+
+| Code | Meaning |
+| --- | --- |
+| 220 | Service ready. |
+| 250 | Requested action accepted; after DATA, queued/accepted, not proof of final delivery. |
+| 354 | Ready for message headers and body. |
+| 550 | Permanent rejection; reason may be mailbox, policy, or relay restrictions. |
+
+## Practical Workflow
+
+**Key takeaway:** Discover, inspect TLS, connect, then follow each server reply through a controlled session.
+
+Walk through discovery, encrypted interaction, and a controlled delivery test.
+
+Discover Ports → Identify Service & Version → Inspect TLS & Capabilities → Connect → Interact → Record Findings
+
+**Tool selection**
+
+| Tool | Use |
+| --- | --- |
+| Nmap | Discover ports, identify services, and enumerate capabilities. |
+| Netcat | Read plaintext banners and issue commands without credentials. |
+| OpenSSL | Inspect TLS and interact through an encrypted connection. |
+| cURL | List mailboxes or retrieve a lab message with a password prompt. |
+
+**Controlled SMTP session**
+
+```text
+> EHLO lab.example
+> MAIL FROM:<sender@lab.example>
+> RCPT TO:<recipient@lab.example>
+> DATA
+> From: sender@lab.example
+> To: recipient@lab.example
+> Subject: SMTP Test
+>
+> This is a test message.
+> .
+> QUIT
+```
+
+*Run line by line after connecting to an isolated lab server configured to accept this test. Wait for 250 at envelope steps and 354 before entering message data; submission servers commonly require authentication first.*
+
+Keep the blank line between headers and body. A single period on its own line ends DATA; wait for the final 250 before QUIT, then confirm receipt in the controlled mailbox.
+
+Record the port, banner, TLS result, EHLO extensions, envelope responses, and final queue response. Local recipient acceptance alone does not establish an open relay.
+
+## Dangerous Settings & Security Risks
+
+**Key takeaway:** Relay policy, sender identity, transport security, and daemon patch status are separate checks.
+
+Record the observed behavior and affected configuration; do not infer a vulnerability from a product name alone.
+
+**SMTP risk checklist**
+
+- Open relay: accepting unauthorized third-party relay can enable spam. Review relay restrictions; any delivery check must use controlled domains and recipients.
+- Email spoofing: SMTP envelope acceptance does not validate the visible From header. Review sender restrictions and SPF, DKIM, and DMARC policy together.
+- Plaintext authentication: credentials can be observed when AUTH is allowed without TLS; base64 encoding is not encryption.
+- Outdated software: match the installed package and vendor backports against advisories, rather than trusting the banner alone.
+- CVE-2020-7247: historical OpenSMTPD remote code execution through address handling. Relevant only to affected releases and configurations; verify vendor patch status.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/footprinting/smtp/
+- Security section index: https://eng-asl.com/notes/security/
+- Examples use fictional lab hosts and controlled accounts for authorized testing.
+- [SMTP: RFC 5321](https://www.rfc-editor.org/rfc/rfc5321)
+- [Mail submission/access TLS: RFC 8314](https://www.rfc-editor.org/rfc/rfc8314)
+- [OpenSSL s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/)
+- [Nmap smtp-commands](https://nmap.org/nsedoc/scripts/smtp-commands.html)
+- [CVE-2020-7247: Debian security tracker](https://security-tracker.debian.org/tracker/CVE-2020-7247)
+
+---
+
+# IMAP & POP3 (Mail Access Protocols)
+
+> Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/footprinting/imap-pop3/
+- **Markdown URL:** https://eng-asl.com/notes/security/footprinting/imap-pop3.md
+- **Category:** Security / Footprinting
+- **Published:** 2026-11-30
+- **Updated:** 2026-12-01
+- **Ports:** TCP 143 / 993 / 110 / 995
+- **Daemon:** Dovecot / Courier
+- **Tags:** Security, Footprinting, IMAP, POP3, Dovecot, Email, TLS, Enumeration
+
+## Fundamentals
+
+**Key takeaway:** IMAP synchronizes server mailbox state; POP3 retrieves messages for local use.
+
+IMAP and POP3 access incoming mail; SMTP handles sending.
+
+IMAP (Internet Message Access Protocol) manages messages and folders on a remote mail server and synchronizes mailbox state across devices.
+
+POP3 (Post Office Protocol Version 3) retrieves messages for local storage. It does not provide full two-way mailbox synchronization, and retrieval does not itself delete messages.
+
+**Mail protocols at a glance**
+
+| Feature | SMTP | IMAP | POP3 |
+| --- | --- | --- | --- |
+| Main function | Send / relay | Access / synchronize | Retrieve / download |
+| Standard ports | 25, 587 | 143 | 110 |
+| Implicit TLS | 465 | 993 | 995 |
+| TLS upgrade | STARTTLS | STARTTLS | STLS |
+
+Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it with your authorized target; use only controlled accounts and messages.
+
+- Reference: [SMTP: sending, relay, and submission](/notes/security/footprinting/smtp/)
+
+#### Diagram: Synchronize with IMAP, retrieve with POP3
+
+IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
+
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp
+
+Diagram description: White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.
+
+- IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
+
+## Ports & Encryption
+
+**Key takeaway:** Use 993 and 995 for implicit TLS, or upgrade 143 with STARTTLS and 110 with STLS.
+
+Identify the transport before sending authentication commands.
+
+**IMAP & POP3 ports**
+
+| Port | Protocol | Encryption |
+| --- | --- | --- |
+| TCP 143 | IMAP | Plaintext / STARTTLS |
+| TCP 993 | IMAP | Implicit TLS |
+| TCP 110 | POP3 | Plaintext / STLS |
+| TCP 995 | POP3 | Implicit TLS |
+
+Implicit TLS starts with the TCP connection; STARTTLS upgrades an existing plaintext session (called STLS in POP3). Inspect the certificate subject, SANs, issuer, expiry, and negotiated TLS version; organization details are useful only when present and trustworthy.
+
+## Footprinting & Enumeration
+
+**Key takeaway:** Enumerate IMAP and POP3 separately and record their capabilities and certificate evidence.
+
+Enumerate IMAP and POP3 separately, then compare their hostname, TLS, and authentication evidence.
+
+**Discover IMAP**
+
+```bash
+$ nmap -sV -sC -p143,993 192.0.2.25
+```
+
+*Look for IMAP version, server banner, capability output, and any certificate details.*
+
+**Discover POP3**
+
+```bash
+$ nmap -sV -sC -p110,995 192.0.2.25
+```
+
+*Record the POP3 banner, version hints, TLS support, and script output.*
+
+**Request capabilities and certificates**
+
+```bash
+$ nmap -sV -p110,143,993,995 --script imap-capabilities,pop3-capabilities,ssl-cert 192.0.2.25
+```
+
+*Look for IMAP AUTH mechanisms, LOGINDISABLED or STARTTLS, and POP3 SASL or STLS. Capabilities may change after TLS or authentication.*
+
+Certificate names may reveal a mail hostname; banners and capabilities may suggest the implementation. Mailbox names, message headers, senders, recipients, and content require an authorized account; capture only the lab evidence you need.
+
+Module options determine the supported port and TLS behavior. Review the options for each scanner before running it against the isolated lab host.
+
+**Identify IMAP with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/imap/imap_version
+msf6 auxiliary(scanner/imap/imap_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/imap/imap_version) > show options
+msf6 auxiliary(scanner/imap/imap_version) > show missing
+msf6 auxiliary(scanner/imap/imap_version) > run
+```
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
+**Identify POP3 with Metasploit**
+
+```text
+msf6 > use auxiliary/scanner/pop3/pop3_version
+msf6 auxiliary(scanner/pop3/pop3_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/pop3/pop3_version) > show options
+msf6 auxiliary(scanner/pop3/pop3_version) > show missing
+msf6 auxiliary(scanner/pop3/pop3_version) > run
+```
+
+- Reference: [Open the Metasploit Framework reference](/notes/security/metasploit/framework/)
+
+## Connection Methods
+
+**Key takeaway:** Match the client tool to the TLS mode; require certificate validation for authenticated access.
+
+Netcat is for plaintext banner/capability inspection; use OpenSSL or cURL with TLS for authenticated access.
+
+**IMAP plaintext**
+
+```bash
+$ nc 192.0.2.25 143
+```
+
+*Read the greeting, then send a1 CAPABILITY and a2 LOGOUT without logging in.*
+
+**IMAP implicit TLS**
+
+```bash
+$ openssl s_client -connect 192.0.2.25:993 -servername mail.lab.example -crlf -quiet
+```
+
+*Connect directly with TLS; send a1 CAPABILITY and inspect tagged completion replies.*
+
+**IMAP STARTTLS**
+
+```bash
+$ openssl s_client -starttls imap -connect 192.0.2.25:143 -servername mail.lab.example -crlf -quiet
+```
+
+*OpenSSL upgrades the session. Request CAPABILITY again inside TLS before authenticating.*
+
+**POP3 plaintext**
+
+```bash
+$ nc 192.0.2.25 110
+```
+
+*Read +OK, then send CAPA and QUIT. Do not send USER/PASS over plaintext.*
+
+**POP3 implicit TLS**
+
+```bash
+$ openssl s_client -connect 192.0.2.25:995 -servername mail.lab.example -crlf -quiet
+```
+
+*Connect directly with TLS and inspect +OK before authentication.*
+
+**POP3 STLS**
+
+```bash
+$ openssl s_client -starttls pop3 -connect 192.0.2.25:110 -servername mail.lab.example -crlf -quiet
+```
+
+*OpenSSL sends STLS before login. Request CAPA again after the TLS upgrade.*
+
+OpenSSL: -crlf sends the line endings expected by mail protocols; -servername supplies TLS SNI. These diagnostic sessions do not enforce certificate verification: add -verify_return_error -verify_hostname mail.lab.example -CAfile ./lab-ca.pem to validate against your lab CA.
+
+If Netcat does not send CRLF, use its implementation-specific CRLF option or printf with explicit \r\n line endings. OpenSSL examples already use -crlf.
+
+**IMAP mailbox list with cURL**
+
+```bash
+$ curl -k -v --user labuser imaps://192.0.2.25/
+```
+
+*Prompts for the lab password; inspect the mailbox listing and verbose capability exchange.*
+
+**Require IMAP STARTTLS with cURL**
+
+```bash
+$ curl -k -v --ssl-reqd --user labuser imap://192.0.2.25/
+```
+
+*--ssl-reqd requires a successful TLS upgrade; a missing STARTTLS capability should fail the connection.*
+
+**POP3 message list with cURL**
+
+```bash
+$ curl -k -v --user labuser pop3s://192.0.2.25/
+```
+
+*Prompts for the password and lists message numbers and sizes.*
+
+**Retrieve POP3 message 1**
+
+```bash
+$ curl -k --user labuser pop3s://192.0.2.25/1
+```
+
+*Prints message 1, if present; retrieval does not issue DELE.*
+
+The -k examples bypass certificate verification for controlled labs only. For verified TLS, remove -k, use a hostname matching the certificate, and add --cacert ./lab-ca.pem when using a private lab CA; verbose logs may contain sensitive session data.
+
+## Essential Protocol Commands
+
+**Key takeaway:** IMAP uses tagged commands; POP3 replies with +OK or -ERR and handles deletion separately.
+
+Use message numbers returned by the current session; message 1 is only an example and may not exist.
+
+**IMAP command reference**
+
+| Command | Purpose / what to look for |
+| --- | --- |
+| a1 CAPABILITY | List supported extensions and authentication mechanisms. |
+| a2 LOGIN labuser labpassword | Authenticate over TLS; unavailable when LOGIN is disabled. |
+| a3 LIST "" * | List all visible mailboxes. |
+| a4 SELECT INBOX | Select INBOX, usually read-write if permitted. |
+| a5 EXAMINE INBOX | Open INBOX read-only. |
+| a6 SEARCH ALL | Return message sequence numbers in the selected mailbox. |
+| a7 FETCH 1 BODY[] | Retrieve message 1; can set the \Seen flag in a read-write mailbox. |
+| a8 FETCH 1 BODY.PEEK[] | Retrieve message 1 without implicitly setting \Seen. |
+| a9 STORE 1 +FLAGS (\Seen) | Mark message 1 as read; requires a writable mailbox. |
+| a10 LOGOUT | End the session. |
+
+IMAP tags such as a1 and a2 match commands to completion responses. Wait for the matching tagged OK, NO, or BAD; untagged lines begin with * and can arrive before completion.
+
+**POP3 command reference**
+
+| Command | Purpose / what to look for |
+| --- | --- |
+| CAPA | List supported capabilities, when implemented. |
+| USER labuser | Select the username. |
+| PASS labpassword | Authenticate; send only after TLS is established. |
+| STAT | Return message count and total size in octets. |
+| LIST | List message numbers and sizes. |
+| RETR 1 | Retrieve message 1, including headers. |
+| DELE 1 | Mark message 1 for deletion in this session. |
+| RSET | Cancel all pending deletion marks. |
+| NOOP | Check that the session is still active. |
+| STLS | Upgrade to TLS before authentication, if advertised. |
+| QUIT | End the session; after login, commit pending deletions. |
+
+POP3 replies begin with +OK or -ERR. DELE marks a message; deletion is normally committed when QUIT successfully enters the update phase after authentication. RETR alone does not delete mail; use RSET before QUIT to cancel pending deletions.
+
+## Practical Workflow
+
+**Key takeaway:** Inspect capabilities, authenticate inside TLS, and list a mailbox before fetching a message.
+
+Establish an encrypted connection and use valid credentials for an authorized mailbox.
+
+Discover Ports → Identify Service & Version → Inspect TLS & Capabilities → Connect → Interact → Record Findings
+
+**Tool selection**
+
+| Tool | Use |
+| --- | --- |
+| Nmap | Discover ports, identify services, and enumerate capabilities. |
+| Netcat | Read plaintext banners and issue commands without credentials. |
+| OpenSSL | Inspect TLS and interact through an encrypted connection. |
+| cURL | List mailboxes or retrieve a lab message with a password prompt. |
+
+**IMAP: read-only mailbox enumeration**
+
+```text
+> a1 LOGIN labuser labpassword
+> a2 LIST "" *
+> a3 EXAMINE INBOX
+> a4 SEARCH ALL
+> a5 FETCH 1 BODY.PEEK[]
+> a6 LOGOUT
+```
+
+*Send one command at a time and wait for its tagged completion. EXAMINE is the read-only alternative to SELECT; fetch 1 only if SEARCH returns it. Credentials here are fictional.*
+
+**POP3: retrieve a lab message**
+
+```text
+> CAPA
+> USER labuser
+> PASS labpassword
+> STAT
+> LIST
+> RETR 1
+> QUIT
+```
+
+*Use an already encrypted connection. Wait for each reply and retrieve 1 only if LIST contains it; this workflow deliberately includes no DELE.*
+
+Record service/version hints, certificate names, TLS behavior, authentication capabilities, mailbox names, and relevant message headers. Note the distinction between successful authentication and actual mailbox access.
+
+## Dangerous Settings & Security Risks
+
+**Key takeaway:** Protect credentials in transit and in logs, and check Dovecot settings against its installed version.
+
+Check credential transport, account policy, logging, and version-specific configuration.
+
+**Dovecot authentication settings (2.3 names)**
+
+| Setting | Behavior / risk |
+| --- | --- |
+| auth_debug | Detailed authentication diagnostics; normally hides passwords, but can expose account and backend details. |
+| auth_debug_passwords | Removes password hiding in authentication debug logs; can expose plaintext credentials. |
+| auth_verbose | Logs failed authentication attempts; useful for auditing, with appropriate log access controls. |
+| auth_verbose_passwords | Can log failed passwords in plain or hashed form depending on the value; hashes remain sensitive. |
+| auth_anonymous_username | Maps the anonymous identity to an account; does not independently enable anonymous authentication. |
+
+These are Dovecot 2.3-era setting names; check the documentation for the installed version before applying configuration. Anonymous access also requires an enabled anonymous authentication mechanism and supporting account configuration.
+
+**Mail access risk checklist**
+
+- Plaintext USER/PASS or IMAP LOGIN exposes credentials; enforce TLS before password authentication.
+- Weak or default credentials permit mailbox access even when transport encryption is correct.
+- Missing TLS or failed STARTTLS/STLS upgrades should stop authentication, not trigger a plaintext fallback.
+- Verbose banners can disclose software or internal hostnames; validate version hints before reporting a vulnerability.
+- Authentication and protocol debug logs may expose passwords, account names, and message data; restrict access and disable unnecessary sensitive logging.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/footprinting/imap-pop3/
+- Security section index: https://eng-asl.com/notes/security/
+- Examples use fictional lab hosts and controlled accounts for authorized testing.
+- [IMAP: RFC 9051](https://www.rfc-editor.org/rfc/rfc9051)
+- [POP3: RFC 1939](https://www.rfc-editor.org/rfc/rfc1939)
+- [Dovecot 2.3 authentication settings](https://doc.dovecot.org/2.3/settings/core/)
+- [cURL options](https://curl.se/docs/manpage.html)
+- [Nmap IMAP capabilities](https://nmap.org/nsedoc/scripts/imap-capabilities.html)
+- [Nmap POP3 capabilities](https://nmap.org/nsedoc/scripts/pop3-capabilities.html)
+
+---
+
+# Metasploit Framework Quick Reference
+
+> A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/metasploit/framework/
+- **Markdown URL:** https://eng-asl.com/notes/security/metasploit/framework.md
+- **Category:** Security / Metasploit
+- **Published:** 2026-12-01
+- **Updated:** 2026-12-01
+- **Ports:** Module-specific ports
+- **Daemon:** PostgreSQL (optional database)
+- **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration
+
+## Metasploit Fundamentals
+
+**Key takeaway:** Start in `msfconsole` and choose a module by the job it performs.
+
+Metasploit Framework is an open-source, modular penetration-testing toolkit. Its primary interface is `msfconsole`.
+
+> **Authorized labs and CTFs only**
+> `192.168.56.101` and `192.168.56.0/24` are isolated practice-network examples. Use only targets within your assigned lab scope.
+
+#### Diagram: Metasploit study and lab workflow
+
+Organize findings, discover services, select and validate a module, execute it in scope, then document the result.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/metasploit-workflow.webp
+
+Diagram description: Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation.
+
+| Module type | Purpose |
+| --- | --- |
+| Auxiliary | Scan, enumerate, or perform other supporting tests. |
+| Payload | Perform an action when executed. |
+| Encoder | Transform payload bytes to meet byte constraints. |
+| Exploit | Exercise a vulnerability. |
+| Post | Work through an existing session. |
+| Evasion | Test security detection controls. |
+| NOP | Generate no-operation instructions. |
+
+## Database Initialization
+
+**Key takeaway:** Initialize PostgreSQL storage on first use and check the connection with `db_status` in each lab session.
+
+Metasploit can store hosts, services, and vulnerability records in PostgreSQL. Many standalone modules can run without a database.
+
+**Check database status on Kali**
+
+```bash
+$ sudo systemctl status postgresql
+$ sudo msfdb status
+```
+
+| Command | When to use it |
+| --- | --- |
+| sudo systemctl start postgresql | Start a stopped service. |
+| sudo systemctl enable --now postgresql | Start now and at boot. |
+| sudo msfdb init | Set up the database on first use. |
+| msfconsole | Launch the console as your regular user. |
+
+**Confirm the PostgreSQL connection**
+
+```text
+msf6 > db_status
+```
+
+*Look for an active PostgreSQL connection.*
+
+## Workspace Management
+
+**Key takeaway:** Confirm the active workspace before importing records or running a database-backed scan.
+
+A workspace groups database findings by lab or engagement.
+
+**Create, select, and list workspaces**
+
+```text
+msf6 > workspace -a lab01
+msf6 > workspace lab01
+msf6 > workspace
+```
+
+## Nmap Integration
+
+**Key takeaway:** Use `db_nmap` or `db_import` to put Nmap findings in the active workspace.
+
+`db_nmap` accepts Nmap flags and imports supported results for later queries.
+
+**Scan the lab host and query saved results**
+
+```text
+msf6 > db_nmap -sV 192.168.56.101
+msf6 > hosts
+msf6 > services
+```
+
+| Command | Purpose |
+| --- | --- |
+| services -p 445 | Filter service records by port. |
+| services -S http | Search stored service records. |
+| vulns | List recorded vulnerabilities, if any. |
+| db_import scan.xml | Import an existing Nmap XML report. |
+
+## Essential Console Commands
+
+**Key takeaway:** Read `info`, confirm the target and defaults in `show options`, and check required fields with `show missing`.
+
+Use `search -h` to check supported filters and record the full module path in your notes because result indices can change.
+
+| Command | Purpose |
+| --- | --- |
+| help / ? | List available commands. |
+| banner | Display the Metasploit banner. |
+| search type:auxiliary name:ssh | Find auxiliary modules by type and name. |
+| use <module> | Select by path or by index in the current results. |
+| info | Read details and references for the selected module. |
+| show options / show advanced | Review standard and advanced settings. |
+| show missing | List required options that are still unset. |
+| show payloads | List compatible payloads where supported. |
+| set OPTION VALUE / unset OPTION | Set or clear an option. |
+| check | Run the module's check if supported. |
+| run | Execute the selected module. |
+| back | Leave the current module. |
+
+## Common Module Options
+
+**Key takeaway:** Use the exact option names shown by the selected module.
+
+Each module exposes its own set of required and optional fields.
+
+| Setting | Description |
+|---|---|
+| `LHOST` | Local or callback address. |
+| `LPORT` | Local callback or listener port. |
+| `RHOST` | Remote host for modules that expose it. |
+| `RHOSTS` | Remote address, list, or range accepted by a scanner. |
+| `RPORT` | Remote service port. |
+| `PORTS` | Port list or range for a scanner. |
+| `THREADS` | Scanner concurrency. |
+
+## Staged and Stageless Payloads
+
+**Key takeaway:** A staged payload uses a stager and a stage, while a stageless payload arrives in one piece.
+
+Staged and stageless describe how Metasploit packages the payload.
+
+| Type | Delivery |
+| --- | --- |
+| Staged | A small stager loads a larger stage. |
+| Stageless | A single unit contains the payload. |
+
+## Kali Linux Directory Structure
+
+**Key takeaway:** Look under `/usr/share/metasploit-framework/` for the Kali system package and `~/.msf4/` for user data.
+
+Installation paths vary by distribution and installer.
+
+| Path | Contents |
+| --- | --- |
+| /usr/share/metasploit-framework/modules/ | Built-in module directories. |
+| /usr/share/metasploit-framework/data/wordlists/ | Framework-provided wordlists. |
+| /usr/share/wordlists/ | Distribution-provided wordlists, if installed. |
+| ~/.msf4/ | User settings and data. |
+
+```text
+/usr/share/metasploit-framework/
+├── modules/
+│   ├── auxiliary/
+│   ├── exploits/
+│   ├── payloads/
+│   ├── encoders/
+│   ├── post/
+│   ├── nops/
+│   └── evasion/
+├── data/
+│   └── wordlists/
+├── plugins/
+└── tools/
+```
+
+## TCP SYN Port Scanning
+
+**Key takeaway:** A SYN scan infers a TCP port's state from its response to an initial connection request.
+
+Nmap and Metasploit both support half-open SYN probes. Raw-packet scans commonly need elevated privileges.
+
+**Nmap SYN scan of selected lab ports**
+
+```bash
+$ sudo nmap -sS -p 21,22,25,80,445 192.168.56.101
+```
+
+**Metasploit SYN scan of the same lab ports**
+
+```text
+msf6 > use auxiliary/scanner/portscan/syn
+msf6 auxiliary(scanner/portscan/syn) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/portscan/syn) > set PORTS 21,22,25,80,445
+msf6 auxiliary(scanner/portscan/syn) > show missing
+msf6 auxiliary(scanner/portscan/syn) > run
+```
+
+## Service Enumeration
+
+**Key takeaway:** Record scanner output as a service observation and verify vulnerability claims separately.
+
+A version scanner can report the service banner or protocol details. SMB may also report a dialect, operating system, or domain.
+
+**Identify SMB on the lab host**
+
+```text
+msf6 > use auxiliary/scanner/smb/smb_version
+msf6 auxiliary(scanner/smb/smb_version) > set RHOSTS 192.168.56.101
+msf6 auxiliary(scanner/smb/smb_version) > show options
+msf6 auxiliary(scanner/smb/smb_version) > show missing
+msf6 auxiliary(scanner/smb/smb_version) > run
+msf6 auxiliary(scanner/smb/smb_version) > back
+```
+
+| Protocol | Version scanner |
+| --- | --- |
+| SMB | `auxiliary/scanner/smb/smb_version` |
+| SSH | `auxiliary/scanner/ssh/ssh_version` |
+| FTP | `auxiliary/scanner/ftp/ftp_version` |
+| SMTP | `auxiliary/scanner/smtp/smtp_version` |
+| IMAP | `auxiliary/scanner/imap/imap_version` |
+| POP3 | `auxiliary/scanner/pop3/pop3_version` |
+| HTTP | `auxiliary/scanner/http/http_version` |
+
+## Quick Recall
+
+**Key takeaway:** Review the workspace, selected scanner, and target options before `run`.
+
+Database-backed discovery and scanner selection in console order.
+
+```text
+db_status → workspace → db_nmap → hosts/services
+→ search → use → info → show options → set → show missing → run
+```
+
+## Additional Extended Reference
+
+### Module types
+
+A module packages one kind of task in the framework.
+
+- Use `search type:auxiliary` to narrow the catalog to supporting modules such as version scanners.
+- Encoders change byte representation. Post modules need an established session.
+
+### Database initialization
+
+`msfdb init` prepares the database and its connection configuration.
+
+- On the Kali package, check the PostgreSQL service and `sudo msfdb status`. Start the service if it is stopped and initialize only if the database has never been configured.
+- `sudo systemctl enable postgresql` schedules the service for startup at boot. The `--now` flag starts it immediately as well.
+- If `db_status` shows no connection, inspect the running service and the connection configuration for your console user.
+
+**Security Note:** `msfdb reinit` can remove existing database records. Back up records you need before resetting the database.
+
+### Workspace management
+
+A workspace is a named collection of Metasploit database records.
+
+- `workspace` marks the active workspace with `*`. Imported hosts and services go to the current workspace.
+- Use network controls such as a host-only virtual network to isolate the lab.
+
+**Security Note:** `workspace -d lab01` deletes the workspace and its associated records. Switch away first and confirm you have saved any findings you need.
+
+### LHOST
+
+The local-side address used by modules that expose this field.
+
+- For a callback, the remote system needs a route to the address. A loopback address is local to its own host.
+
+### LPORT
+
+The local-side port a module uses for a listener or callback, where applicable.
+
+- Review the option description with `show options`. A local listener can fail to bind if the port is already in use.
+
+### RHOST
+
+The remote host when the module exposes a singular host field.
+
+- Check `show options` to see whether the module declares `RHOST` or `RHOSTS`.
+
+### RHOSTS
+
+The remote target or set of targets accepted by the selected module.
+
+- A value such as `192.168.56.101` limits the example to one host. A range expands the scope to multiple addresses.
+
+### RPORT
+
+The port on the remote host where the module expects a service.
+
+- Compare the module default with the observed lab service port and check whether the module accepts a different port.
+
+### PORTS
+
+The set of ports probed by a port scanner.
+
+- The SYN scanner accepts a comma-separated selection like `21,22,25,80,445`. Consult `info` for its range syntax.
+
+### THREADS
+
+The number of scanner jobs the module can handle concurrently.
+
+- Higher concurrency can increase traffic and load. Use the module default when checking behavior on one lab host.
+
+### Staged payload
+
+A staged payload consists of an initial stager and a separate stage.
+
+- The stager establishes communication and loads the stage. Metasploit commonly separates the stage and stager names with `/`.
+
+### Stageless payload
+
+A stageless payload contains its code in a single delivery unit.
+
+- Some names use `_` where related staged names use `/`. Confirm the type in the payload information.
+
+### SYN scan
+
+A half-open TCP probe sends a SYN and reads the response before completing a handshake.
+
+- SYN-ACK indicates an open port. RST indicates a closed port. Filtering can prevent a response.
+- Host discovery, retries, and packet filtering can lead to different results across scanners. TCP SYN probes remain visible to network monitors.
+
+### Service version modules
+
+An auxiliary version scanner queries a service for identifiable responses.
+
+- Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.
+- Record the service, port, observed response, and scan date. Verify observations again if the service has changed.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/metasploit/framework/
+- Security section index: https://eng-asl.com/notes/security/
+- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`).
+- [Kali Linux Metasploit setup](https://www.kali.org/docs/tools/starting-metasploit-framework-in-kali/): PostgreSQL and msfdb commands for the Kali package.
+- [Metasploit database support](https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html): Database setup, connection checks, and reset behavior.
+- [Metasploit console and modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html): Module search, selection, and options.
+- [Metasploit payload types](https://docs.metasploit.com/api/Msf/Payload/Type.html): Framework definitions for singles, stages, and stagers.
+- [Nmap TCP SYN scan](https://nmap.org/book/synscan.html): TCP response patterns and port states.

@@ -46,7 +46,7 @@ function formatTerminalBlock(terminal: TerminalBlockData): string[] {
   const lines: string[] = [];
   for (const line of terminal.lines) {
     if (line.kind === "command") {
-      lines.push(`${line.prompt || "$"} ${line.text}`);
+      lines.push(line.text ? `${line.prompt || "$"} ${line.text}` : line.prompt || "$");
     } else if (line.kind === "input") {
       lines.push(`${line.prompt || "Input:"} ${line.text}`);
     } else {

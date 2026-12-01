@@ -51,6 +51,7 @@ export interface DiagramSlot {
   summary: string;
   keyPoints: string[];
   imageSrc?: string;
+  panoramic?: boolean;
   swapPath: string;
   alt: string;
   placeholderKind?: DiagramPlaceholderKind;

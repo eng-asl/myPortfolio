@@ -118,14 +118,17 @@ export function FloatingNoteWindow({
               diagramPreview.imageSrc
                 ? styles.diagramCanvasLightMat
                 : styles.diagramCanvasBlueprint
-            }`}
+            } ${diagramPreview.panoramic ? styles.panoramicCanvas : ""}`}
+            tabIndex={diagramPreview.panoramic ? 0 : undefined}
+            role={diagramPreview.panoramic ? "region" : undefined}
+            aria-label={diagramPreview.panoramic ? `${diagramPreview.title}. Scroll horizontally to see all stages.` : undefined}
           >
             {diagramPreview.imageSrc ? (
               <PublicImage
                 src={diagramPreview.imageSrc}
                 alt={diagramPreview.alt}
                 className={styles.diagramImg}
-                sizes="(max-width: 760px) 100vw, 720px"
+                sizes={diagramPreview.panoramic ? "1080px" : "(max-width: 760px) 100vw, 720px"}
                 loading="eager"
               />
             ) : diagramPreview.placeholderKind ? (
@@ -137,6 +140,7 @@ export function FloatingNoteWindow({
           </div>
 
           <p className={styles.floatingLead}>{renderInlineCode(diagramPreview.summary)}</p>
+          {diagramPreview.panoramic && <p className={styles.panHint}>Scroll horizontally to see all stages.</p>}
 
           {diagramPreview.keyPoints.length > 0 ? (
             <ul className={styles.floatingDetailList}>
