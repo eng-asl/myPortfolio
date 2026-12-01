@@ -6,12 +6,12 @@ export const metasploitNote: SecurityNoteEntry = {
   folderTitle: "Metasploit",
   title: "Metasploit Framework Quick Reference",
   summary:
-    "A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.",
+    "A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.",
   publishedAt: "2026-12-01",
   updatedAt: "2026-12-01",
   difficulty: "Toolkit",
-  readingTime: 8,
-  tags: ["Security", "Metasploit", "PostgreSQL", "Nmap", "Enumeration"],
+  readingTime: 14,
+  tags: ["Security", "Metasploit", "PostgreSQL", "Nmap", "Enumeration", "Meterpreter", "Sessions"],
   protocolBadge: "Security Toolkit",
   ports: "Module-specific ports",
   daemon: "PostgreSQL (optional database)",
@@ -34,6 +34,32 @@ export const metasploitNote: SecurityNoteEntry = {
       panoramic: true,
       swapPath: "public/media/notes/security/metasploit/framework/metasploit-workflow.webp",
       alt: "Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation."
+    },
+    {
+      id: "bind-vs-reverse-shell",
+      figLabel: "Shell direction",
+      partId: "bind-reverse-shells",
+      title: "Bind shell and reverse shell connection direction",
+      summary:
+        "A bind shell listens on the target, while a reverse shell makes the target connect back to the tester's listener.",
+      keyPoints: [],
+      imageSrc: "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp",
+      panoramic: true,
+      swapPath: "public/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp",
+      alt: "Side-by-side bind shell and reverse shell paths showing which system listens and which system initiates the connection."
+    },
+    {
+      id: "exploit-session-outcome",
+      figLabel: "Session outcome",
+      partId: "exploit-no-session",
+      title: "Exploit attempt and session result",
+      summary:
+        "A handler and service connection can succeed even when the trigger, payload, callback, or session remains unconfirmed.",
+      keyPoints: [],
+      imageSrc: "/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
+      panoramic: true,
+      swapPath: "public/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
+      alt: "Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result."
     }
   ],
   references: [
@@ -400,6 +426,225 @@ export const metasploitNote: SecurityNoteEntry = {
           ]
         }
       ]
+    },
+    {
+      id: "exploitation-jobs-sessions",
+      shortTitle: "Jobs and Sessions",
+      title: "Exploitation Jobs and Sessions",
+      takeaway:
+        "A background exploit is a job; only a completed connection appears in the sessions list.",
+      intro:
+        "Separate framework execution state from target access when reading console output.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "callout",
+          tone: "warn",
+          title: "SMB checkpoint",
+          body: [
+            "TCP 445 usually carries SMB directly, while TCP 139 carries SMB through the NetBIOS Session Service. An open port proves service reachability, not vulnerability."
+          ]
+        },
+        {
+          type: "comparison-table",
+          id: "msf-exploit-foreground-background",
+          columns: ["Command", "Console behavior"],
+          rows: [
+            {
+              cells: ["`exploit`", "Runs the selected module in the foreground."],
+              inspectorId: "exploit-job"
+            },
+            {
+              cells: ["`exploit -j`", "Starts the selected module as a background job and returns the console prompt."],
+              inspectorId: "exploit-job"
+            }
+          ]
+        },
+        {
+          type: "terminal",
+          terminal: {
+            id: "term-msf-session-basics",
+            title: "Inspect and enter a Meterpreter session",
+            environment: "MSFCONSOLE",
+            caption: "These commands require an established session for the session-specific steps.",
+            copyCommand: "sessions\nsessions -i 1\nsysinfo\nshell\n?",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "sessions" },
+              { kind: "command", prompt: "msf6 >", text: "sessions -i 1" },
+              { kind: "command", prompt: "meterpreter >", text: "sysinfo" },
+              { kind: "command", prompt: "meterpreter >", text: "shell" },
+              { kind: "command", prompt: "meterpreter >", text: "?" }
+            ]
+          }
+        },
+        { type: "term-chips", chipIds: ["exploit-job", "meterpreter-session"] }
+      ]
+    },
+    {
+      id: "bind-reverse-shells",
+      shortTitle: "Shell Direction",
+      title: "Bind and Reverse Shells",
+      takeaway:
+        "The shell type decides which side listens and which side initiates the TCP connection.",
+      intro:
+        "Connection direction changes the routing, firewall, and NAT conditions that must be satisfied.",
+      diagramIds: ["bind-vs-reverse-shell"],
+      blocks: [
+        {
+          type: "diagram-embed",
+          diagramIds: ["bind-vs-reverse-shell"],
+          layout: "single"
+        },
+        {
+          type: "comparison-table",
+          id: "msf-bind-reverse-comparison",
+          columns: ["Shell", "Listener", "Connection", "Common constraint"],
+          rows: [
+            {
+              cells: ["Bind", "Target", "Tester connects to target", "Inbound firewall or NAT rules can block access."],
+              inspectorId: "bind-shell"
+            },
+            {
+              cells: ["Reverse", "Tester", "Target connects back", "Routing and egress filtering can block the callback."],
+              inspectorId: "reverse-shell"
+            }
+          ]
+        },
+        {
+          type: "callout",
+          tone: "info",
+          title: "Why reverse connections are common",
+          body: [
+            "An authorized tester may choose a reverse connection when the lab target can make an outbound connection but cannot accept a new inbound connection. Success still depends on routing, filtering, listener settings, and payload compatibility."
+          ]
+        }
+      ]
+    },
+    {
+      id: "meterpreter-payloads",
+      shortTitle: "Meterpreter",
+      title: "Meterpreter and Payload Notes",
+      takeaway:
+        "Match payload architecture and connection direction to the lab without treating payload selection as proof of access.",
+      intro:
+        "Payload names describe architecture and behavior, but the current process privileges control what an established session can do.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "comparison-table",
+          id: "msf-payload-reference",
+          columns: ["Payload", "Study meaning"],
+          rows: [
+            { cells: ["`windows/meterpreter/reverse_tcp`", "Windows Meterpreter reverse TCP payload."] },
+            { cells: ["`windows/exec`", "Runs a predefined command with an x86 payload."] },
+            { cells: ["`windows/x64/exec`", "Runs a predefined command with an x64 payload."] },
+            {
+              cells: ["`payload/windows/adduser`", "Creates a user only when the current privileges and settings permit it."],
+              inspectorId: "adduser-privilege-context"
+            }
+          ]
+        },
+        {
+          type: "callout",
+          tone: "warn",
+          title: "No automatic privilege escalation",
+          body: [
+            "An add-user payload runs with the privileges of the current process. Administrative membership depends on the payload settings and the access already available; the payload does not create higher privileges by itself."
+          ],
+          inspectorIds: ["payload-architecture"]
+        }
+      ]
+    },
+    {
+      id: "post-exploitation-extensions",
+      shortTitle: "Extensions",
+      title: "Post-Exploitation Extensions and Windows Credential Stores",
+      takeaway:
+        "Load extensions only inside an authorized Meterpreter session and treat credential material as sensitive data.",
+      intro:
+        "Meterpreter extensions add commands to an existing session; they do not create the session.",
+      diagramIds: [],
+      blocks: [
+        {
+          type: "terminal",
+          terminal: {
+            id: "term-meterpreter-kiwi-reference",
+            title: "Load Kiwi and inspect its command list",
+            environment: "MSFCONSOLE",
+            caption: "Credential commands require explicit authorization and sufficient session privileges.",
+            copyCommand: "load kiwi\n?",
+            lines: [
+              { kind: "command", prompt: "meterpreter >", text: "load kiwi" },
+              { kind: "command", prompt: "meterpreter >", text: "?" },
+              { kind: "comment", text: "Reference commands: creds_all and lsa_dump_sam" }
+            ]
+          }
+        },
+        {
+          type: "comparison-table",
+          id: "msf-post-extension-reference",
+          columns: ["Item", "Purpose"],
+          rows: [
+            { cells: ["Kiwi", "Meterpreter extension based on Mimikatz for authorized Windows credential inspection."], inspectorId: "kiwi-extension" },
+            { cells: ["`creds_all`", "Requests credential material exposed by supported Windows authentication packages."] },
+            { cells: ["`lsa_dump_sam`", "Requests local account records and password hashes from SAM when privileges permit it."], inspectorId: "windows-sam" },
+            { cells: ["Espia", "Legacy screen-capture extension."], inspectorId: "espia-extension" },
+            { cells: ["Stdapi `screenshot`", "Modern standard Meterpreter screenshot command."], inspectorId: "stdapi-screenshot" }
+          ]
+        },
+        {
+          type: "callout",
+          tone: "alert",
+          title: "Sensitive lab data",
+          body: [
+            "Run credential-related commands only with explicit authorization. Do not store, reuse, or publish extracted credentials or hashes."
+          ]
+        }
+      ]
+    },
+    {
+      id: "exploit-no-session",
+      shortTitle: "No Session",
+      title: "Exploit Completed but No Session",
+      takeaway:
+        "Exploit completed means the framework finished the attempt; it does not prove that payload execution or session creation succeeded.",
+      intro:
+        "Read the output stage by stage and mark only directly observed events as successful.",
+      diagramIds: ["exploit-session-outcome"],
+      blocks: [
+        {
+          type: "diagram-embed",
+          diagramIds: ["exploit-session-outcome"],
+          layout: "single"
+        },
+        {
+          type: "comparison-table",
+          id: "msf-no-session-stages",
+          columns: ["Stage", "Observed result"],
+          rows: [
+            { cells: ["Reverse TCP handler on TCP 4444", "Successful"] },
+            { cells: ["Connection to target SMB port 445", "Successful"] },
+            { cells: ["Windows XP SP3 fingerprint", "Successful"] },
+            { cells: ["Vulnerability trigger", "Unconfirmed"] },
+            { cells: ["Payload execution", "Unconfirmed"] },
+            { cells: ["Reverse TCP callback", "Unconfirmed"] },
+            { cells: ["Meterpreter session", "Failed"] }
+          ]
+        },
+        {
+          type: "risk-list",
+          title: "High-level failure categories",
+          items: [
+            "The vulnerability trigger did not succeed.",
+            "The payload did not match the target architecture or environment.",
+            "Routing, egress filtering, or listener settings blocked the callback.",
+            "The target service or payload process crashed.",
+            "The callback occurred but session initialization failed."
+          ],
+          footnote: "Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise."
+        },
+        { type: "term-chips", chipIds: ["no-session-diagnosis"] }
+      ]
     }
   ],
   inspectors: {
@@ -533,6 +778,100 @@ export const metasploitNote: SecurityNoteEntry = {
         "Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.",
         "Record the service, port, observed response, and scan date. Verify observations again if the service has changed."
       ]
+    },
+    "exploit-job": {
+      id: "exploit-job",
+      label: "Exploit job",
+      category: "Concept",
+      anchorSectionId: "exploitation-jobs-sessions",
+      shortDefinition: "A background job is framework work that continues while the console remains available.",
+      details: ["A job can run without producing a target session. Use `jobs` for jobs and `sessions` for established sessions."]
+    },
+    "meterpreter-session": {
+      id: "meterpreter-session",
+      label: "Meterpreter session",
+      category: "Concept",
+      anchorSectionId: "exploitation-jobs-sessions",
+      shortDefinition: "A Meterpreter session is an established interaction channel, not a background job.",
+      details: ["Use `sessions -i 1` to enter session 1 after it appears in the sessions list."]
+    },
+    "bind-shell": {
+      id: "bind-shell",
+      label: "Bind shell",
+      category: "Concept",
+      anchorSectionId: "bind-reverse-shells",
+      shortDefinition: "The target listens and the tester initiates the connection to it.",
+      details: ["The listening target port must be reachable through the lab firewall and network path."]
+    },
+    "reverse-shell": {
+      id: "reverse-shell",
+      label: "Reverse shell",
+      category: "Concept",
+      anchorSectionId: "bind-reverse-shells",
+      shortDefinition: "The tester listens and the target initiates the callback.",
+      details: ["The target needs a route to the listener and permission to make the outbound connection."]
+    },
+    "payload-architecture": {
+      id: "payload-architecture",
+      label: "Payload architecture",
+      category: "Concept",
+      anchorSectionId: "meterpreter-payloads",
+      shortDefinition: "The payload architecture must match the execution environment.",
+      details: ["A legacy 32-bit Windows XP lab commonly needs an x86 payload; verify the actual target before selection."]
+    },
+    "adduser-privilege-context": {
+      id: "adduser-privilege-context",
+      label: "Add-user privilege context",
+      category: "Risk",
+      anchorSectionId: "meterpreter-payloads",
+      shortDefinition: "User creation inherits the privileges already available to the current process.",
+      details: ["Creating an account does not elevate the session by itself."],
+      securityNote: "Account changes alter the target. Use only a disposable authorized VM and remove test accounts after the exercise."
+    },
+    "kiwi-extension": {
+      id: "kiwi-extension",
+      label: "Kiwi",
+      category: "Risk",
+      anchorSectionId: "post-exploitation-extensions",
+      shortDefinition: "Kiwi is a Meterpreter extension based on Mimikatz for Windows credential inspection.",
+      details: ["Load it only from an established Meterpreter session and use `?` to view available commands."],
+      securityNote: "Credential material is sensitive. Use only explicit lab authorization and do not retain extracted values."
+    },
+    "windows-sam": {
+      id: "windows-sam",
+      label: "Windows SAM",
+      category: "Concept",
+      anchorSectionId: "post-exploitation-extensions",
+      shortDefinition: "SAM stores local Windows account records and password hashes, not plaintext passwords.",
+      details: [
+        "The protected file is commonly located at `C:\\Windows\\System32\\config\\SAM`.",
+        "Active Directory domain account data is stored primarily in `NTDS.dit` on a domain controller."
+      ],
+      securityNote: "Do not publish, reuse, or retain hashes obtained during an authorized exercise."
+    },
+    "espia-extension": {
+      id: "espia-extension",
+      label: "Espia",
+      category: "Concept",
+      anchorSectionId: "post-exploitation-extensions",
+      shortDefinition: "Espia is a legacy Meterpreter screen-capture extension.",
+      details: ["Its historical command is `screengrab`; modern sessions normally use Stdapi instead."]
+    },
+    "stdapi-screenshot": {
+      id: "stdapi-screenshot",
+      label: "Stdapi screenshot",
+      category: "Command",
+      anchorSectionId: "post-exploitation-extensions",
+      shortDefinition: "Stdapi supplies the standard Meterpreter `screenshot` command.",
+      details: ["Loading Espia is usually unnecessary for modern Meterpreter screen capture."]
+    },
+    "no-session-diagnosis": {
+      id: "no-session-diagnosis",
+      label: "No-session diagnosis",
+      category: "Concept",
+      anchorSectionId: "exploit-no-session",
+      shortDefinition: "A completed attempt can stop before payload execution, callback, or session initialization.",
+      details: ["Separate observed successes from unconfirmed stages before changing the lab configuration."]
     }
   }
 };

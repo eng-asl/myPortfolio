@@ -354,8 +354,13 @@ function serializeBlocks(
   return lines;
 }
 
-export function renderSecurityNoteMarkdown(note: SecurityNoteEntry): string {
-  const canonicalUrl = `${SITE_ORIGIN}/notes/security/${note.folderSlug}/${note.slug}/`;
+export function renderSecurityNoteMarkdown(
+  note: SecurityNoteEntry,
+  options?: { canonicalPathname?: string; markdownPathname?: string }
+): string {
+  const canonicalPathname =
+    options?.canonicalPathname ?? `/notes/security/${note.folderSlug}/${note.slug}/`;
+  const canonicalUrl = `${SITE_ORIGIN}${canonicalPathname}`;
   const markdownUrl = `${SITE_ORIGIN}/notes/security/${note.folderSlug}/${note.slug}.md`;
   const diagramsById = Object.fromEntries(note.diagrams.map((d) => [d.id, d]));
   const embeddedDiagramIds = new Set<string>();
@@ -483,6 +488,7 @@ export interface LlmsContextInput {
     socials: Array<{ label: string; href: string }>;
   };
   securityFolders: SecurityFolderEntry[];
+  virtualizationNotes: SecurityNoteEntry[];
   posts: Post[];
   projectGroups: Array<{
     id: string;
@@ -499,6 +505,7 @@ export function renderLlmsTxt(input: LlmsContextInput): string {
   const {
     profile,
     securityFolders,
+    virtualizationNotes,
     posts,
     projectGroups,
     publications,
@@ -538,6 +545,19 @@ export function renderLlmsTxt(input: LlmsContextInput): string {
     for (const note of folder.notes) {
       const htmlUrl = `${SITE_ORIGIN}/notes/security/${note.folderSlug}/${note.slug}/`;
       const mdUrl = `${SITE_ORIGIN}/notes/security/${note.folderSlug}/${note.slug}.md`;
+      lines.push(
+        `  - [${cleanDashes(note.title)}](${htmlUrl}) ([Markdown version](${mdUrl})): ${cleanDashes(note.summary)}`
+      );
+    }
+  }
+
+  if (virtualizationNotes.length > 0) {
+    lines.push(
+      `- [Virtualization Field Notes](${SITE_ORIGIN}/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.`
+    );
+    for (const note of virtualizationNotes) {
+      const htmlUrl = `${SITE_ORIGIN}/notes/virtualization/${note.slug}/`;
+      const mdUrl = `${SITE_ORIGIN}/notes/virtualization/${note.slug}.md`;
       lines.push(
         `  - [${cleanDashes(note.title)}](${htmlUrl}) ([Markdown version](${mdUrl})): ${cleanDashes(note.summary)}`
       );

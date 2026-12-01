@@ -2750,6 +2750,51 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
+  "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp": {
+    "source": "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
+    "width": 1536,
+    "height": 1024,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/320.webp",
+        "width": 320,
+        "bytes": 51562
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/480.webp",
+        "width": 480,
+        "bytes": 102092
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/640.webp",
+        "width": 640,
+        "bytes": 163590
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/768.webp",
+        "width": 768,
+        "bytes": 188516
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/960.webp",
+        "width": 960,
+        "bytes": 277420
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/1280.webp",
+        "width": 1280,
+        "bytes": 453512
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/1536.webp",
+        "width": 1536,
+        "bytes": 565746
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
   "/media/notes/security/footprinting/ftp/ftp-overview-full.jpg": {
     "source": "/media/notes/security/footprinting/ftp/ftp-overview-full.jpg",
     "width": 1024,
@@ -2895,6 +2940,196 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
+  "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp": {
+    "source": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
+    "width": 1536,
+    "height": 1024,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/320.webp",
+        "width": 320,
+        "bytes": 60274
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/480.webp",
+        "width": 480,
+        "bytes": 119862
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/640.webp",
+        "width": 640,
+        "bytes": 193276
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/768.webp",
+        "width": 768,
+        "bytes": 230140
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/960.webp",
+        "width": 960,
+        "bytes": 337412
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/1280.webp",
+        "width": 1280,
+        "bytes": 549884
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/1536.webp",
+        "width": 1536,
+        "bytes": 696640
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp": {
+    "source": "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
+    "width": 1536,
+    "height": 1024,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/320.webp",
+        "width": 320,
+        "bytes": 40696
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/480.webp",
+        "width": 480,
+        "bytes": 80792
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/640.webp",
+        "width": 640,
+        "bytes": 131164
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/768.webp",
+        "width": 768,
+        "bytes": 151828
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/960.webp",
+        "width": 960,
+        "bytes": 224294
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/1280.webp",
+        "width": 1280,
+        "bytes": 363700
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/1536.webp",
+        "width": 1536,
+        "bytes": 459684
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp": {
+    "source": "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp",
+    "width": 1672,
+    "height": 941,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/320.webp",
+        "width": 320,
+        "bytes": 20692
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/480.webp",
+        "width": 480,
+        "bytes": 38542
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/640.webp",
+        "width": 640,
+        "bytes": 58944
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/768.webp",
+        "width": 768,
+        "bytes": 77192
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/960.webp",
+        "width": 960,
+        "bytes": 96374
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1280.webp",
+        "width": 1280,
+        "bytes": 145444
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1600.webp",
+        "width": 1600,
+        "bytes": 205388
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/bind-vs-reverse-shell/1672.webp",
+        "width": 1672,
+        "bytes": 192410
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/metasploit/framework/exploit-session-outcome.webp": {
+    "source": "/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
+    "width": 1672,
+    "height": 941,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/320.webp",
+        "width": 320,
+        "bytes": 33766
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/480.webp",
+        "width": 480,
+        "bytes": 64436
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/640.webp",
+        "width": 640,
+        "bytes": 103454
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/768.webp",
+        "width": 768,
+        "bytes": 136508
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/960.webp",
+        "width": 960,
+        "bytes": 179644
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1280.webp",
+        "width": 1280,
+        "bytes": 285546
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1600.webp",
+        "width": 1600,
+        "bytes": 401974
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1672.webp",
+        "width": 1672,
+        "bytes": 407128
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
   "/media/notes/security/metasploit/framework/metasploit-workflow.webp": {
     "source": "/media/notes/security/metasploit/framework/metasploit-workflow.webp",
     "width": 1920,
@@ -2940,6 +3175,56 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
         "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1920.webp",
         "width": 1920,
         "bytes": 492110
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp": {
+    "source": "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp",
+    "width": 1672,
+    "height": 941,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/320.webp",
+        "width": 320,
+        "bytes": 22002
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/480.webp",
+        "width": 480,
+        "bytes": 41372
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/640.webp",
+        "width": 640,
+        "bytes": 64706
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/768.webp",
+        "width": 768,
+        "bytes": 85000
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/960.webp",
+        "width": 960,
+        "bytes": 107988
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1280.webp",
+        "width": 1280,
+        "bytes": 172020
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1600.webp",
+        "width": 1600,
+        "bytes": 243468
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1672.webp",
+        "width": 1672,
+        "bytes": 236864
       }
     ],
     "role": "gallery-evidence",

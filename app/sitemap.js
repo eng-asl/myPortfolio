@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 
 import { getAllPosts } from "@/lib/content";
 import { getAllSecurityFolders, getAllSecurityNotes } from "@/data/notes/security";
+import { getAllVirtualizationNotes } from "@/data/notes/virtualization";
 import { siteConfig } from "@/lib/site";
 import { getAllTools } from "@/lib/tools";
 import { gradifySections } from "@/data/gradify-sections";
@@ -28,13 +29,14 @@ const routes = [
 export default function sitemap() {
   const allPosts = getAllPosts();
   const allSecurityNotes = getAllSecurityNotes();
+  const allVirtualizationNotes = getAllVirtualizationNotes();
 
   const latestSecurityDate = allSecurityNotes
     .map((note) => new Date(note.updatedAt || note.publishedAt))
     .filter((date) => !Number.isNaN(date.getTime()))
     .sort((a, b) => b.getTime() - a.getTime())[0];
 
-  const latestNotesDate = [...allPosts, ...allSecurityNotes]
+  const latestNotesDate = [...allPosts, ...allSecurityNotes, ...allVirtualizationNotes]
     .map((entry) => new Date(entry.updatedAt || entry.publishedAt))
     .filter((date) => !Number.isNaN(date.getTime()))
     .sort((a, b) => b.getTime() - a.getTime())[0];
@@ -81,6 +83,26 @@ export default function sitemap() {
     priority: 0.8
   }));
 
+  const latestVirtualizationDate = allVirtualizationNotes
+    .map((note) => new Date(note.updatedAt || note.publishedAt))
+    .filter((date) => !Number.isNaN(date.getTime()))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
+  const virtualizationNotes = [
+    {
+      url: `${siteConfig.url}/notes/virtualization/`,
+      ...(latestVirtualizationDate ? { lastModified: latestVirtualizationDate } : {}),
+      changeFrequency: "weekly",
+      priority: 0.8
+    },
+    ...allVirtualizationNotes.map((note) => ({
+      url: `${siteConfig.url}/notes/virtualization/${note.slug}/`,
+      lastModified: new Date(note.updatedAt || note.publishedAt),
+      changeFrequency: "monthly",
+      priority: 0.75
+    }))
+  ];
+
   const calculators = getAllTools().map((tool) => ({
     url: `${siteConfig.url}/tools/${tool.slug}/`,
     changeFrequency: "yearly",
@@ -111,5 +133,5 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.65
   }));
-  return [...new Map([...pages, ...calculators, ...posts, ...securityFolders, ...securityNotes, ...gradify, ...categories, ...work, ...satellite, ...rf, ...arabicRoutes].map(entry => [entry.url, entry])).values()];
+  return [...new Map([...pages, ...calculators, ...posts, ...securityFolders, ...securityNotes, ...virtualizationNotes, ...gradify, ...categories, ...work, ...satellite, ...rf, ...arabicRoutes].map(entry => [entry.url, entry])).values()];
 }

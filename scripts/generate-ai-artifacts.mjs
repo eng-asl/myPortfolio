@@ -7,6 +7,7 @@ register("./ts-loader.mjs", pathToFileURL(path.join(process.cwd(), "scripts", "t
 
 const [
   { getAllSecurityFolders, getAllSecurityNotes },
+  { getAllVirtualizationNotes },
   { getAllPosts },
   { profile, projects, publications },
   { groupWork },
@@ -20,6 +21,7 @@ const [
   }
 ] = await Promise.all([
   import("@/data/notes/security"),
+  import("@/data/notes/virtualization"),
   import("@/lib/content"),
   import("@/data/portfolio"),
   import("@/data/work-categories.js"),
@@ -39,6 +41,7 @@ rmSync(publicNotesDir, { recursive: true, force: true });
 
 const securityFolders = getAllSecurityFolders();
 const securityNotes = getAllSecurityNotes();
+const virtualizationNotes = getAllVirtualizationNotes();
 const publishedPosts = getAllPosts({ includeDrafts: false });
 
 const securityDocs = [];
@@ -46,6 +49,17 @@ for (const note of securityNotes) {
   const md = renderSecurityNoteMarkdown(note);
   securityDocs.push(md);
   const outPath = path.join(publicNotesDir, "security", note.folderSlug, `${note.slug}.md`);
+  writeUtf8Lf(outPath, md);
+}
+
+const virtualizationDocs = [];
+for (const note of virtualizationNotes) {
+  const md = renderSecurityNoteMarkdown(note, {
+    canonicalPathname: `/notes/virtualization/${note.slug}/`,
+    markdownPathname: `/notes/virtualization/${note.slug}.md`
+  });
+  virtualizationDocs.push(md);
+  const outPath = path.join(publicNotesDir, "virtualization", `${note.slug}.md`);
   writeUtf8Lf(outPath, md);
 }
 
@@ -61,6 +75,7 @@ for (const post of publishedPosts) {
 const llmsTxt = renderLlmsTxt({
   profile,
   securityFolders,
+  virtualizationNotes,
   posts: publishedPosts,
   projectGroups: groupWork(projects),
   publications,
@@ -70,7 +85,7 @@ const llmsTxt = renderLlmsTxt({
 
 const llmsFullTxt = renderLlmsFullTxt({
   summaryTxt: llmsTxt,
-  securityNotesMarkdown: securityDocs,
+  securityNotesMarkdown: [...securityDocs, ...virtualizationDocs],
   postsMarkdown: postDocs
 });
 
@@ -78,5 +93,5 @@ writeUtf8Lf(path.join(process.cwd(), "public", "llms.txt"), llmsTxt);
 writeUtf8Lf(path.join(process.cwd(), "public", "llms-full.txt"), llmsFullTxt);
 
 console.log(
-  `Generated ${securityDocs.length} security .md file(s), ${postDocs.length} note .md file(s), llms.txt, and llms-full.txt.`
+  `Generated ${securityDocs.length} security .md file(s), ${virtualizationDocs.length} virtualization .md file(s), ${postDocs.length} note .md file(s), llms.txt, and llms-full.txt.`
 );

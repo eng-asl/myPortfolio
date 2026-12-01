@@ -209,9 +209,19 @@ export function createArticleJsonLd(post: Post): JsonLdData {
   };
 }
 
-export function createTechArticleJsonLd(note: SecurityNoteEntry): JsonLdData {
-  const url = absoluteUrl(`/notes/security/${note.folderSlug}/${note.slug}/`);
-  const markdownUrl = absoluteUrl(`/notes/security/${note.folderSlug}/${note.slug}.md`);
+export function createTechArticleJsonLd(
+  note: SecurityNoteEntry,
+  options?: {
+    pathname?: string;
+    markdownPathname?: string;
+    articleSection?: string;
+  }
+): JsonLdData {
+  const pathname = options?.pathname ?? `/notes/security/${note.folderSlug}/${note.slug}/`;
+  const markdownPathname =
+    options?.markdownPathname ?? `/notes/security/${note.folderSlug}/${note.slug}.md`;
+  const url = absoluteUrl(pathname);
+  const markdownUrl = absoluteUrl(markdownPathname);
 
   return {
     "@context": "https://schema.org",
@@ -225,7 +235,7 @@ export function createTechArticleJsonLd(note: SecurityNoteEntry): JsonLdData {
     datePublished: note.publishedAt,
     dateModified: note.updatedAt || note.publishedAt,
     inLanguage: "en",
-    articleSection: `Security / ${note.folderTitle}`,
+    articleSection: options?.articleSection ?? `Security / ${note.folderTitle}`,
     proficiencyLevel: note.difficulty,
     keywords: note.tags.join(", "),
     encoding: {

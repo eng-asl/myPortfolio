@@ -72,7 +72,9 @@ test("Metasploit has the complete quick-reference inventory", () => {
   assert.deepEqual(metasploitNote.parts.map((part) => part.id), [
     "fundamentals", "database", "workspaces", "nmap-integration",
     "console-commands", "module-options", "payload-types", "directories",
-    "port-scanning", "service-enumeration", "quick-recall"
+    "port-scanning", "service-enumeration", "quick-recall",
+    "exploitation-jobs-sessions", "bind-reverse-shells", "meterpreter-payloads",
+    "post-exploitation-extensions", "exploit-no-session"
   ]);
   const servicePart = metasploitNote.parts.find((part) => part.id === "service-enumeration");
   const scannerTable = servicePart.blocks.find((block) => block.id === "msf-service-scanners");
@@ -84,6 +86,39 @@ test("Metasploit has the complete quick-reference inventory", () => {
     "auxiliary/scanner/http/http_version"
   ]) assert.ok(paths.includes(modulePath));
 });
+
+test("Metasploit expansion distinguishes jobs, sessions, payload context, and failed outcomes", () => {
+  const content = JSON.stringify(metasploitNote);
+  for (const value of [
+    "exploit -j", "sessions -i 1", "sysinfo", "shell",
+    "windows/meterpreter/reverse_tcp", "windows/exec", "windows/x64/exec",
+    "load kiwi", "creds_all", "lsa_dump_sam", "screenshot", "NTDS.dit"
+  ]) assert.ok(content.includes(value), `Missing ${value}`);
+  assert.ok(content.includes("C:\\\\Windows\\\\System32\\\\config\\\\SAM"));
+  assert.match(content, /does not create higher privileges by itself/i);
+  assert.match(content, /does not prove that payload execution or session creation succeeded/i);
+  assert.match(content, /routing, filtering, listener settings, and payload compatibility/i);
+});
+
+for (const [id, partId, src] of [
+  ["bind-vs-reverse-shell", "bind-reverse-shells", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"],
+  ["exploit-session-outcome", "exploit-no-session", "/media/notes/security/metasploit/framework/exploit-session-outcome.webp"]
+]) {
+  test(`${id} is a project-owned accessible diagram`, () => {
+    const diagram = metasploitNote.diagrams.find((item) => item.id === id);
+    const part = metasploitNote.parts.find((item) => item.id === partId);
+    assert.ok(diagram);
+    assert.equal(diagram.partId, part.id);
+    assert.equal(diagram.imageSrc, src);
+    assert.equal(diagram.swapPath, `public${src}`);
+    assert.ok(diagram.alt.length > 40);
+    assert.ok(part.blocks.some((block) => block.type === "diagram-embed" && block.diagramIds.includes(id)));
+    const image = readFileSync(diagram.swapPath);
+    assert.equal(image.toString("ascii", 0, 4), "RIFF");
+    assert.equal(image.toString("ascii", 8, 12), "WEBP");
+    assert.ok(publicImageManifest[src]?.webp.length);
+  });
+}
 
 test("the module-type inspector explains both limits of encoding", () => {
   const details = metasploitNote.inspectors["module-types"].details.join(" ");

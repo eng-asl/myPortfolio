@@ -3,6 +3,7 @@ import styles from "./NotesIndex.module.css";
 import { WritingIndex } from "@/components/WritingIndex";
 import { PlannedNotes } from "@/components/PlannedNotes";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { getVirtualizationNotesAsPostSummaries } from "@/data/notes/virtualization";
 import { getAllPosts, toPostSummary } from "@/lib/content";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -16,7 +17,8 @@ export const metadata = createPageMetadata({
 export default function WritingPage() {
   const allPosts = getAllPosts().map(toPostSummary);
   const securityPosts = getSecurityNotesAsPostSummaries();
-  const posts = [...securityPosts, ...allPosts];
+  const virtualizationPosts = getVirtualizationNotesAsPostSummaries();
+  const posts = [...securityPosts, ...virtualizationPosts, ...allPosts];
 
   return (
     <div className={"asl-page asl-field-notes " + styles.notesIndex}>

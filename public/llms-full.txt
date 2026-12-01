@@ -25,7 +25,9 @@
   - [SMTP (Simple Mail Transfer Protocol)](https://eng-asl.com/notes/security/footprinting/smtp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/smtp.md)): A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
   - [IMAP & POP3 (Mail Access Protocols)](https://eng-asl.com/notes/security/footprinting/imap-pop3/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/imap-pop3.md)): Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
 - [Metasploit folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
-  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
+  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
+- [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
+  - [VirtualBox Guest Tools on Linux](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
 
 ## Public projects
 
@@ -1621,7 +1623,7 @@ These are Dovecot 2.3-era setting names; check the documentation for the install
 
 # Metasploit Framework Quick Reference
 
-> A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
+> A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/metasploit/framework/
@@ -1631,7 +1633,7 @@ These are Dovecot 2.3-era setting names; check the documentation for the install
 - **Updated:** 2026-12-01
 - **Ports:** Module-specific ports
 - **Daemon:** PostgreSQL (optional database)
-- **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration
+- **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration, Meterpreter, Sessions
 
 ## Metasploit Fundamentals
 
@@ -1860,6 +1862,131 @@ db_status → workspace → db_nmap → hosts/services
 → search → use → info → show options → set → show missing → run
 ```
 
+## Exploitation Jobs and Sessions
+
+**Key takeaway:** A background exploit is a job; only a completed connection appears in the sessions list.
+
+Separate framework execution state from target access when reading console output.
+
+> **SMB checkpoint**
+> TCP 445 usually carries SMB directly, while TCP 139 carries SMB through the NetBIOS Session Service. An open port proves service reachability, not vulnerability.
+
+| Command | Console behavior |
+| --- | --- |
+| `exploit` | Runs the selected module in the foreground. |
+| `exploit -j` | Starts the selected module as a background job and returns the console prompt. |
+
+**Inspect and enter a Meterpreter session**
+
+```text
+msf6 > sessions
+msf6 > sessions -i 1
+meterpreter > sysinfo
+meterpreter > shell
+meterpreter > ?
+```
+
+*These commands require an established session for the session-specific steps.*
+
+## Bind and Reverse Shells
+
+**Key takeaway:** The shell type decides which side listens and which side initiates the TCP connection.
+
+Connection direction changes the routing, firewall, and NAT conditions that must be satisfied.
+
+#### Diagram: Bind shell and reverse shell connection direction
+
+A bind shell listens on the target, while a reverse shell makes the target connect back to the tester's listener.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
+
+Diagram description: Side-by-side bind shell and reverse shell paths showing which system listens and which system initiates the connection.
+
+| Shell | Listener | Connection | Common constraint |
+| --- | --- | --- | --- |
+| Bind | Target | Tester connects to target | Inbound firewall or NAT rules can block access. |
+| Reverse | Tester | Target connects back | Routing and egress filtering can block the callback. |
+
+> **Why reverse connections are common**
+> An authorized tester may choose a reverse connection when the lab target can make an outbound connection but cannot accept a new inbound connection. Success still depends on routing, filtering, listener settings, and payload compatibility.
+
+## Meterpreter and Payload Notes
+
+**Key takeaway:** Match payload architecture and connection direction to the lab without treating payload selection as proof of access.
+
+Payload names describe architecture and behavior, but the current process privileges control what an established session can do.
+
+| Payload | Study meaning |
+| --- | --- |
+| `windows/meterpreter/reverse_tcp` | Windows Meterpreter reverse TCP payload. |
+| `windows/exec` | Runs a predefined command with an x86 payload. |
+| `windows/x64/exec` | Runs a predefined command with an x64 payload. |
+| `payload/windows/adduser` | Creates a user only when the current privileges and settings permit it. |
+
+> **No automatic privilege escalation**
+> An add-user payload runs with the privileges of the current process. Administrative membership depends on the payload settings and the access already available; the payload does not create higher privileges by itself.
+
+## Post-Exploitation Extensions and Windows Credential Stores
+
+**Key takeaway:** Load extensions only inside an authorized Meterpreter session and treat credential material as sensitive data.
+
+Meterpreter extensions add commands to an existing session; they do not create the session.
+
+**Load Kiwi and inspect its command list**
+
+```text
+meterpreter > load kiwi
+meterpreter > ?
+Reference commands: creds_all and lsa_dump_sam
+```
+
+*Credential commands require explicit authorization and sufficient session privileges.*
+
+| Item | Purpose |
+| --- | --- |
+| Kiwi | Meterpreter extension based on Mimikatz for authorized Windows credential inspection. |
+| `creds_all` | Requests credential material exposed by supported Windows authentication packages. |
+| `lsa_dump_sam` | Requests local account records and password hashes from SAM when privileges permit it. |
+| Espia | Legacy screen-capture extension. |
+| Stdapi `screenshot` | Modern standard Meterpreter screenshot command. |
+
+> **Sensitive lab data**
+> Run credential-related commands only with explicit authorization. Do not store, reuse, or publish extracted credentials or hashes.
+
+## Exploit Completed but No Session
+
+**Key takeaway:** Exploit completed means the framework finished the attempt; it does not prove that payload execution or session creation succeeded.
+
+Read the output stage by stage and mark only directly observed events as successful.
+
+#### Diagram: Exploit attempt and session result
+
+A handler and service connection can succeed even when the trigger, payload, callback, or session remains unconfirmed.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-session-outcome.webp
+
+Diagram description: Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result.
+
+| Stage | Observed result |
+| --- | --- |
+| Reverse TCP handler on TCP 4444 | Successful |
+| Connection to target SMB port 445 | Successful |
+| Windows XP SP3 fingerprint | Successful |
+| Vulnerability trigger | Unconfirmed |
+| Payload execution | Unconfirmed |
+| Reverse TCP callback | Unconfirmed |
+| Meterpreter session | Failed |
+
+**High-level failure categories**
+
+- The vulnerability trigger did not succeed.
+- The payload did not match the target architecture or environment.
+- Routing, egress filtering, or listener settings blocked the callback.
+- The target service or payload process crashed.
+- The callback occurred but session initialization failed.
+
+Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise.
+
 ## Additional Extended Reference
 
 ### Module types
@@ -1957,6 +2084,79 @@ An auxiliary version scanner queries a service for identifiable responses.
 - Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.
 - Record the service, port, observed response, and scan date. Verify observations again if the service has changed.
 
+### Exploit job
+
+A background job is framework work that continues while the console remains available.
+
+- A job can run without producing a target session. Use `jobs` for jobs and `sessions` for established sessions.
+
+### Meterpreter session
+
+A Meterpreter session is an established interaction channel, not a background job.
+
+- Use `sessions -i 1` to enter session 1 after it appears in the sessions list.
+
+### Bind shell
+
+The target listens and the tester initiates the connection to it.
+
+- The listening target port must be reachable through the lab firewall and network path.
+
+### Reverse shell
+
+The tester listens and the target initiates the callback.
+
+- The target needs a route to the listener and permission to make the outbound connection.
+
+### Payload architecture
+
+The payload architecture must match the execution environment.
+
+- A legacy 32-bit Windows XP lab commonly needs an x86 payload; verify the actual target before selection.
+
+### Add-user privilege context
+
+User creation inherits the privileges already available to the current process.
+
+- Creating an account does not elevate the session by itself.
+
+**Security Note:** Account changes alter the target. Use only a disposable authorized VM and remove test accounts after the exercise.
+
+### Kiwi
+
+Kiwi is a Meterpreter extension based on Mimikatz for Windows credential inspection.
+
+- Load it only from an established Meterpreter session and use `?` to view available commands.
+
+**Security Note:** Credential material is sensitive. Use only explicit lab authorization and do not retain extracted values.
+
+### Windows SAM
+
+SAM stores local Windows account records and password hashes, not plaintext passwords.
+
+- The protected file is commonly located at `C:\Windows\System32\config\SAM`.
+- Active Directory domain account data is stored primarily in `NTDS.dit` on a domain controller.
+
+**Security Note:** Do not publish, reuse, or retain hashes obtained during an authorized exercise.
+
+### Espia
+
+Espia is a legacy Meterpreter screen-capture extension.
+
+- Its historical command is `screengrab`; modern sessions normally use Stdapi instead.
+
+### Stdapi screenshot
+
+Stdapi supplies the standard Meterpreter `screenshot` command.
+
+- Loading Espia is usually unnecessary for modern Meterpreter screen capture.
+
+### No-session diagnosis
+
+A completed attempt can stop before payload execution, callback, or session initialization.
+
+- Separate observed successes from unconfirmed stages before changing the lab configuration.
+
 ## References and Source Attribution
 
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
@@ -1968,3 +2168,129 @@ An auxiliary version scanner queries a service for identifiable responses.
 - [Metasploit console and modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html): Module search, selection, and options.
 - [Metasploit payload types](https://docs.metasploit.com/api/Msf/Payload/Type.html): Framework definitions for singles, stages, and stagers.
 - [Nmap TCP SYN scan](https://nmap.org/book/synscan.html): TCP response patterns and port states.
+
+---
+
+# VirtualBox Guest Tools on Linux
+
+> A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/
+- **Markdown URL:** https://eng-asl.com/notes/security/virtualization/virtualbox-guest-tools.md
+- **Category:** Security / Virtualization
+- **Published:** 2026-12-01
+- **Updated:** 2026-12-01
+- **Ports:** N/A
+- **Daemon:** VirtualBox guest services
+- **Tags:** virtualbox, virtualization, linux, guest-additions, lab-setup
+
+## What Guest Tools Provide
+
+**Key takeaway:** Guest services connect the Linux desktop to VirtualBox features while the VM settings still control whether each feature is enabled.
+
+VirtualBox guest packages improve interaction between the host and a Linux virtual machine.
+
+> **Guest context**
+> Run package and reboot commands inside the Linux guest, not on the host operating system.
+
+#### Diagram: How VirtualBox guest integration fits together
+
+The host runs VirtualBox, the Linux guest loads guest services, and the VM settings decide which integration features are available.
+
+Illustration URL: https://eng-asl.com/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp
+
+Diagram description: VirtualBox integration path from the host operating system through VirtualBox and the Linux guest to display resize, pointer, and clipboard features.
+
+- **Display resize:** The guest desktop can follow the VM window size when the display service is active.
+- **Pointer integration:** The host and guest can share pointer movement without manual mouse capture.
+- **Shared clipboard:** Clipboard exchange works only when VirtualBox settings permit it.
+
+## Reinstall on a Debian-Based Guest
+
+**Key takeaway:** Refresh package metadata, reinstall the X11 guest package, then reboot the guest.
+
+Use the distribution package when the guest is Debian-based and its repositories are available.
+
+**Reinstall guest integration**
+
+```bash
+$ sudo apt update
+$ sudo apt install --reinstall virtualbox-guest-x11 -y
+$ sudo reboot
+```
+
+*Run all three commands inside the Linux guest.*
+
+#### Package availability
+
+apt can reinstall the package only when the configured repositories provide it.
+
+- Run apt update first and read any repository or package error before retrying.
+
+## Reboot and Verify
+
+**Key takeaway:** Verify integration after reboot by resizing the window and testing only the features enabled in the VM settings.
+
+A successful package command is not the final check; the guest must load the services after reboot.
+
+- **Resize:** Resize the VirtualBox window and confirm that the Linux desktop follows it.
+- **Pointer:** Move the pointer between host and guest without repeated capture and release.
+- **Clipboard:** Enable the intended clipboard mode in VirtualBox, then test a harmless text value.
+
+> **Settings still matter**
+> Installing the package does not override a disabled Shared Clipboard or Drag and Drop setting.
+
+## Troubleshooting Checklist
+
+**Key takeaway:** Confirm the guest distribution, repositories, package state, reboot, and VM feature settings before changing anything else.
+
+Use a short evidence-first checklist when integration still does not work.
+
+- Confirm that the commands ran inside a Debian-based Linux guest.
+- Confirm that apt repositories are reachable and the package exists for the guest release.
+- Reboot after the reinstall so the guest services can load.
+- Check VirtualBox Shared Clipboard and Drag and Drop settings separately.
+- Verify display resize, pointer integration, and clipboard behavior one feature at a time.
+
+## Additional Extended Reference
+
+### Host vs guest context
+
+The host runs VirtualBox; the guest is the Linux system inside the VM.
+
+- Run apt and reboot commands in the guest terminal.
+
+### Automatic resize
+
+The guest display follows changes to the VirtualBox window size.
+
+- Test it after reboot by changing the VM window dimensions.
+
+### Pointer integration
+
+The host and guest coordinate pointer movement without repeated capture.
+
+- A working desktop service should let the pointer cross the VM boundary cleanly.
+
+### Shared clipboard
+
+VirtualBox can exchange clipboard text between host and guest.
+
+- The VM setting must enable the intended one-way or bidirectional mode.
+
+**Security Note:** Copy only non-sensitive test text while verifying the feature.
+
+### Reboot verification
+
+The reboot loads the installed guest services into the new desktop session.
+
+- Verify resize, pointer, and clipboard separately after the guest returns.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/
+- Security section index: https://eng-asl.com/notes/security/
+- The commands describe a Debian-based Linux guest running in an isolated VirtualBox lab.
+- [VirtualBox User Manual: Guest Additions](https://www.virtualbox.org/manual/ch04.html): Guest integration concepts and configuration.

@@ -31,8 +31,16 @@ import {
 } from "./NoteTableOfContents";
 import styles from "./SecurityNotes.module.css";
 
+export interface NoteWorkspaceNavigation {
+  root: { label: string; href: string };
+  folder?: { label: string; href: string };
+  articleHref: string;
+  markdownHref: string;
+}
+
 interface SecurityNoteWorkspaceProps {
   note: SecurityNoteEntry;
+  navigation?: NoteWorkspaceNavigation;
 }
 
 function renderCodeSegments(text: string, keyPrefix = ""): React.ReactNode {
@@ -278,7 +286,16 @@ function renderActionIcon(actionKind?: NoteActionKind) {
   }
 }
 
-export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
+export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspaceProps) {
+  const noteNavigation: NoteWorkspaceNavigation = navigation ?? {
+    root: { label: "Security", href: "/notes/security" },
+    folder: {
+      label: note.folderTitle,
+      href: `/notes/security/${note.folderSlug}`
+    },
+    articleHref: `/notes/security/${note.folderSlug}/${note.slug}/`,
+    markdownHref: `/notes/security/${note.folderSlug}/${note.slug}.md`
+  };
   const [activeInspectorId, setActiveInspectorId] = useState<string | null>(null);
   const [previewDiagram, setPreviewDiagram] = useState<DiagramSlot | null>(null);
   const [floatingPos, setFloatingPos] = useState<NoteWindowPosition | undefined>(undefined);
@@ -895,15 +912,19 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
           <span className={styles.breadcrumbSep} aria-hidden="true">
             /
           </span>
-          <Link href="/notes/security" className={styles.breadcrumbLink}>
-            Security
+          <Link href={noteNavigation.root.href} className={styles.breadcrumbLink}>
+            {noteNavigation.root.label}
           </Link>
-          <span className={styles.breadcrumbSep} aria-hidden="true">
-            /
-          </span>
-          <Link href={`/notes/security/${note.folderSlug}`} className={styles.breadcrumbLink}>
-            {note.folderTitle}
-          </Link>
+          {noteNavigation.folder ? (
+            <>
+              <span className={styles.breadcrumbSep} aria-hidden="true">
+                /
+              </span>
+              <Link href={noteNavigation.folder.href} className={styles.breadcrumbLink}>
+                {noteNavigation.folder.label}
+              </Link>
+            </>
+          ) : null}
           <span className={styles.breadcrumbSep} aria-hidden="true">
             /
           </span>
@@ -931,7 +952,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
 
           <div className={styles.docActionRow}>
             <a
-              href={`/notes/security/${note.folderSlug}/${note.slug}.md`}
+              href={noteNavigation.markdownHref}
               type="text/markdown"
               className={styles.contextExternalLink}
               data-testid="markdown-source-link"
@@ -1059,7 +1080,7 @@ export function SecurityNoteWorkspace({ note }: SecurityNoteWorkspaceProps) {
                   : "Authorized lab examples reference Hack The Box Academy host 10.129.14.136. "}
                 Plain{" "}
                 <a
-                  href={`/notes/security/${note.folderSlug}/${note.slug}.md`}
+                  href={noteNavigation.markdownHref}
                   type="text/markdown"
                 >
                   Markdown version

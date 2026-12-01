@@ -25,7 +25,9 @@
   - [SMTP (Simple Mail Transfer Protocol)](https://eng-asl.com/notes/security/footprinting/smtp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/smtp.md)): A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
   - [IMAP & POP3 (Mail Access Protocols)](https://eng-asl.com/notes/security/footprinting/imap-pop3/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/imap-pop3.md)): Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
 - [Metasploit folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
-  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, PostgreSQL workspaces, Nmap imports, module options, and service enumeration in authorized labs.
+  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
+- [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
+  - [VirtualBox Guest Tools on Linux](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
 
 ## Public projects
 

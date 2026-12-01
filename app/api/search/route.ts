@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/content";
 import { getAllPrompts } from "@/lib/prompts";
 import { getAllSecurityNotes } from "@/data/notes/security";
+import { getAllVirtualizationNotes } from "@/data/notes/virtualization";
 import { engineeringTools } from "@/data/tools";
 
 export const dynamic = 'force-static';
@@ -10,6 +11,7 @@ export async function GET() {
   const posts = getAllPosts();
   const prompts = getAllPrompts();
   const securityNotes = getAllSecurityNotes();
+  const virtualizationNotes = getAllVirtualizationNotes();
 
   const searchIndex = [
     ...securityNotes.map(n => ({
@@ -17,6 +19,13 @@ export async function GET() {
       title: `${n.folderTitle} / ${n.title}`,
       summary: n.summary,
       url: `/notes/security/${n.folderSlug}/${n.slug}`,
+      tags: n.tags
+    })),
+    ...virtualizationNotes.map(n => ({
+      type: "note",
+      title: `Virtualization / ${n.title}`,
+      summary: n.summary,
+      url: `/notes/virtualization/${n.slug}`,
       tags: n.tags
     })),
     ...posts.map(p => ({
