@@ -74,6 +74,18 @@ test("Metasploit is an independent Security note with the complete quick-referen
   ]) assert.ok(note.includes(modulePath));
 });
 
+test("the Metasploit article and both Markdown exports attribute its private lab examples", () => {
+  const attribution = metasploitNote.authorAttributionNote;
+  assert.match(attribution ?? "", /isolated lab/);
+  assert.ok(attribution.includes("192.168.56.101"));
+  assert.ok(attribution.includes("192.168.56.0/24"));
+  const article = read("public/notes/security/metasploit/framework.md");
+  const full = read("public/llms-full.txt");
+  assert.ok(article.includes(attribution));
+  assert.doesNotMatch(article, /Hack The Box|HTB Academy|10\.129\.14\.136/);
+  assert.ok(full.includes(article.trim()));
+});
+
 test("Metasploit Fundamentals embeds its accessible workflow diagram with zoom enabled", () => {
   const diagramId = "metasploit-workflow";
   const imageSrc = "/media/notes/security/metasploit/framework/metasploit-workflow.webp";

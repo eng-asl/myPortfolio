@@ -1961,7 +1961,7 @@ An auxiliary version scanner queries a service for identifiable responses.
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
 - Canonical article: https://eng-asl.com/notes/security/metasploit/framework/
 - Security section index: https://eng-asl.com/notes/security/
-- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`).
+- The examples use host 192.168.56.101 on the private 192.168.56.0/24 subnet to illustrate an isolated lab.
 - [Kali Linux Metasploit setup](https://www.kali.org/docs/tools/starting-metasploit-framework-in-kali/): PostgreSQL and msfdb commands for the Kali package.
 - [Metasploit database support](https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html): Database setup, connection checks, and reset behavior.
 - [Metasploit console and modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html): Module search, selection, and options.

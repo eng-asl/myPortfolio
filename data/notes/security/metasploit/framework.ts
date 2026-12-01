@@ -15,6 +15,8 @@ export const metasploitNote: SecurityNoteEntry = {
   protocolBadge: "Security Toolkit",
   ports: "Module-specific ports",
   daemon: "PostgreSQL (optional database)",
+  authorAttributionNote:
+    "The examples use host 192.168.56.101 on the private 192.168.56.0/24 subnet to illustrate an isolated lab.",
   quickFacts: [
     { label: "Console", value: "msfconsole" },
     { label: "Storage", value: "PostgreSQL and workspaces.", inspectorId: "database-initialization" },
