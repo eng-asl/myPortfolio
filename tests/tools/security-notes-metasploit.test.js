@@ -1,10 +1,60 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { ftpNote } from "../../data/notes/security/footprinting/ftp.ts";
+import { imapPop3Note } from "../../data/notes/security/footprinting/imap-pop3.ts";
+import { smtpNote } from "../../data/notes/security/footprinting/smtp.ts";
 import { metasploitNote } from "../../data/notes/security/metasploit/framework.ts";
 import { publicImageManifest } from "../../data/public-image-manifest.generated.ts";
 
 const read = (filePath) => readFileSync(filePath, "utf8");
+
+const protocolSections = [
+  [ftpNote, "nmap-footprinting", ["ftp"]],
+  [smtpNote, "enumeration", ["smtp"]],
+  [imapPop3Note, "enumeration", ["imap", "pop3"]]
+];
+
+const referenceLink = {
+  label: "Open the Metasploit Framework reference",
+  href: "/notes/security/metasploit/framework/"
+};
+
+for (const [note, sectionId, protocols] of protocolSections) {
+  const { blocks } = note.parts.find((part) => part.id === sectionId);
+
+  for (const protocol of protocols) {
+    test(`${protocol.toUpperCase()} has a Metasploit version scanner card for the lab host`, () => {
+      const moduleCommand = `use auxiliary/scanner/${protocol}/${protocol}_version`;
+      const cards = blocks
+        .filter((block) => block.type === "terminal")
+        .map((block) => block.terminal);
+      const card = cards.find((terminal) => terminal.lines[0].text === moduleCommand);
+
+      assert.ok(card, `Missing console card for ${moduleCommand}`);
+      assert.equal(card.environment, "MSFCONSOLE");
+      assert.deepEqual(card.lines.map((line) => line.text), [
+        moduleCommand,
+        "set RHOSTS 192.168.56.101",
+        "show options",
+        "show missing",
+        "run"
+      ]);
+    });
+  }
+
+  test(`${note.slug} enumeration links once to the Metasploit Framework reference`, () => {
+    const links = blocks
+      .filter((block) => block.type === "context-links")
+      .flatMap((block) => block.links);
+
+    assert.deepEqual(links.filter((link) => link.href === referenceLink.href), [referenceLink]);
+  });
+}
+
+test("The FTP Metasploit card fits within the existing 12 sections", () => {
+  assert.equal(ftpNote.parts.length, 12);
+});
 
 test("Metasploit is an independent Security note with the complete quick-reference inventory", () => {
   const index = read("data/notes/security/index.ts");

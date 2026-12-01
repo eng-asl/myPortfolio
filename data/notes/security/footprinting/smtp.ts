@@ -184,6 +184,51 @@ export const smtpNote: SecurityNoteEntry = {
         {
           "type": "paragraph",
           "text": "Capture the 220 banner, send EHLO lab.example, and save the 250 capability lines. AUTH may appear only after TLS; after a STARTTLS upgrade, send EHLO again. A banner is a clue, not proof of an exact software build."
+        },
+        {
+          "type": "terminal",
+          "terminal": {
+            "id": "smtp-metasploit-version",
+            "title": "Identify SMTP with Metasploit",
+            "environment": "MSFCONSOLE",
+            "caption": "Module options determine the supported port and TLS behavior. Review the options before running the scanner against the isolated lab host.",
+            "lines": [
+              {
+                "kind": "command",
+                "prompt": "msf6 >",
+                "text": "use auxiliary/scanner/smtp/smtp_version"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/smtp/smtp_version) >",
+                "text": "set RHOSTS 192.168.56.101"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/smtp/smtp_version) >",
+                "text": "show options"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/smtp/smtp_version) >",
+                "text": "show missing"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/smtp/smtp_version) >",
+                "text": "run"
+              }
+            ]
+          }
+        },
+        {
+          "type": "context-links",
+          "links": [
+            {
+              "label": "Open the Metasploit Framework reference",
+              "href": "/notes/security/metasploit/framework/"
+            }
+          ]
         }
       ],
       "takeaway": "Record the greeting and EHLO extensions, then compare capabilities before and after TLS."

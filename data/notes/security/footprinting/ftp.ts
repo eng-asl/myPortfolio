@@ -1014,6 +1014,31 @@ export const ftpNote: SecurityNoteEntry = {
           ]
         },
         {
+          type: "terminal",
+          terminal: {
+            id: "term-ftp-metasploit-version",
+            title: "Identify FTP with Metasploit",
+            environment: "MSFCONSOLE",
+            caption: "Record the FTP greeting from the isolated lab host as a version hint.",
+            lines: [
+              { kind: "command", prompt: "msf6 >", text: "use auxiliary/scanner/ftp/ftp_version" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/ftp/ftp_version) >", text: "set RHOSTS 192.168.56.101" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/ftp/ftp_version) >", text: "show options" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/ftp/ftp_version) >", text: "show missing" },
+              { kind: "command", prompt: "msf6 auxiliary(scanner/ftp/ftp_version) >", text: "run" }
+            ]
+          }
+        },
+        {
+          type: "context-links",
+          links: [
+            {
+              label: "Open the Metasploit Framework reference",
+              href: "/notes/security/metasploit/framework/"
+            }
+          ]
+        },
+        {
           type: "subheading",
           id: "nmap-script-trace",
           text: "Nmap Script Trace",

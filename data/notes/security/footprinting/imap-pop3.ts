@@ -263,6 +263,89 @@ export const imapPop3Note: SecurityNoteEntry = {
         {
           "type": "paragraph",
           "text": "Certificate names may reveal a mail hostname; banners and capabilities may suggest the implementation. Mailbox names, message headers, senders, recipients, and content require an authorized account; capture only the lab evidence you need."
+        },
+        {
+          "type": "paragraph",
+          "text": "Module options determine the supported port and TLS behavior. Review the options for each scanner before running it against the isolated lab host."
+        },
+        {
+          "type": "terminal",
+          "terminal": {
+            "id": "imap-metasploit-version",
+            "title": "Identify IMAP with Metasploit",
+            "environment": "MSFCONSOLE",
+            "lines": [
+              {
+                "kind": "command",
+                "prompt": "msf6 >",
+                "text": "use auxiliary/scanner/imap/imap_version"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/imap/imap_version) >",
+                "text": "set RHOSTS 192.168.56.101"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/imap/imap_version) >",
+                "text": "show options"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/imap/imap_version) >",
+                "text": "show missing"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/imap/imap_version) >",
+                "text": "run"
+              }
+            ]
+          }
+        },
+        {
+          "type": "terminal",
+          "terminal": {
+            "id": "pop3-metasploit-version",
+            "title": "Identify POP3 with Metasploit",
+            "environment": "MSFCONSOLE",
+            "lines": [
+              {
+                "kind": "command",
+                "prompt": "msf6 >",
+                "text": "use auxiliary/scanner/pop3/pop3_version"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/pop3/pop3_version) >",
+                "text": "set RHOSTS 192.168.56.101"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/pop3/pop3_version) >",
+                "text": "show options"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/pop3/pop3_version) >",
+                "text": "show missing"
+              },
+              {
+                "kind": "command",
+                "prompt": "msf6 auxiliary(scanner/pop3/pop3_version) >",
+                "text": "run"
+              }
+            ]
+          }
+        },
+        {
+          "type": "context-links",
+          "links": [
+            {
+              "label": "Open the Metasploit Framework reference",
+              "href": "/notes/security/metasploit/framework/"
+            }
+          ]
         }
       ],
       "takeaway": "Enumerate IMAP and POP3 separately and record their capabilities and certificate evidence."
