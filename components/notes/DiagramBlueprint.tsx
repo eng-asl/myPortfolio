@@ -3,6 +3,7 @@
 import React from "react";
 import type { DiagramPlaceholderKind } from "@/types/security-notes";
 import styles from "./SecurityNotes.module.css";
+import { StudyDiagram, type StudyDiagramKind } from "./StudyDiagram";
 
 interface DiagramBlueprintProps {
   kind: DiagramPlaceholderKind;
@@ -10,6 +11,7 @@ interface DiagramBlueprintProps {
 }
 
 export function DiagramBlueprint({ kind, alt }: DiagramBlueprintProps) {
+  if (kind.startsWith("study-")) return <StudyDiagram kind={kind as StudyDiagramKind} alt={alt} />;
   if (kind === "chroot-sandbox") {
     return (
       <svg

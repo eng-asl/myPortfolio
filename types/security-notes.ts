@@ -35,7 +35,10 @@ export interface TerminalBlockData {
   lines: TerminalLine[];
 }
 
+export type StudyDiagramKind = "study-session" | "study-handler" | "study-payload" | "study-callback" | "study-loader" | "study-analysis" | "study-pivot";
+
 export type DiagramPlaceholderKind =
+  | StudyDiagramKind
   | "chroot-sandbox"
   | "protocol-security"
   | "anon-enum"
@@ -156,6 +159,7 @@ export type NoteContentBlock =
   | {
       type: "paragraph";
       text: string;
+      language?: "ar" | "en";
       terms?: InlineTermRef[];
     }
   | {

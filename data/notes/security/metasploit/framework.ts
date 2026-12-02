@@ -8,7 +8,7 @@ export const metasploitNote: SecurityNoteEntry = {
   summary:
     "A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.",
   publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  updatedAt: "2026-12-02",
   difficulty: "Toolkit",
   readingTime: 14,
   tags: ["Security", "Metasploit", "PostgreSQL", "Nmap", "Enumeration", "Meterpreter", "Sessions"],
@@ -132,6 +132,41 @@ export const metasploitNote: SecurityNoteEntry = {
             { cells: ["NOP", "Generate no-operation instructions."] }
           ]
         }
+      ]
+    },
+    {
+      id: "study-navigation",
+      shortTitle: "Study Notes",
+      title: "Follow the Topic You Are Studying",
+      takeaway: "Use the dedicated notes for session basics, receivers, generation options, and source-analysis concepts.",
+      intro: "Keep framework navigation here and open the detailed subject when you need it.",
+      diagramIds: [],
+      blocks: [{ type: "context-links", links: [
+        { label: "Meterpreter Basics", href: "/notes/security/meterpreter/basics/" },
+        { label: "Callbacks & Handlers", href: "/notes/security/meterpreter/callbacks-handlers/" },
+        { label: "MSFVenom Basics", href: "/notes/security/msfvenom/basics/" },
+        { label: "Callback Execution", href: "/notes/security/meterpreter/callback-execution/" },
+        { label: "Loader Concepts", href: "/notes/security/meterpreter/loader-analysis/" },
+        { label: "Session routing in Pivoting", href: "/notes/security/post-exploitation/pivoting-lateral-movement/#part-session-routing" }
+      ] }]
+    },
+    {
+      id: "private-modules",
+      shortTitle: "External Modules",
+      title: "Private Modules and Historical Examples",
+      takeaway: "Load trusted modules with the expected directory structure; verify the exact target environment.",
+      intro: "A module from an external source runs with your console user's access. Read it before loading it.",
+      diagramIds: [],
+      blocks: [
+        { type: "terminal", terminal: { id: "private-module-path", title: "Load a reviewed local module directory", environment: "MSFCONSOLE", lines: [
+          { kind: "command", text: "loadpath /home/kali/study/modules" }, { kind: "command", text: "reload_all" }
+        ] } },
+        { type: "paragraph", text: "The directory should contain module-type subdirectories such as exploits or auxiliary with the required categories beneath them. Loading an arbitrary exploit file does not turn it into a valid Framework module or prove it is a zero-day." },
+        { type: "callout", tone: "info", title: "Aurora is a historical compatibility example", body: ["exploit/windows/browser/ms10_002_aurora belongs to an old Internet Explorer vulnerability context. A Windows XP course demonstration is not a claim that a clicked link creates a session on current Windows or browser versions. Check the module's targets, service packs, browser version, and prerequisites."] },
+        { type: "context-links", links: [
+          { label: "Rapid7: private modules", href: "https://docs.metasploit.com/docs/using-metasploit/intermediate/running-private-modules.html" },
+          { label: "SearchSploit and Metasploit search", href: "/notes/security/vulnerability-management/understanding-cve/#part-research-sources" }
+        ] }
       ]
     },
     {

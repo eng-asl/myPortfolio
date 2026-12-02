@@ -6,8 +6,19 @@ import { imapPop3Note } from "./footprinting/imap-pop3";
 import { metasploitNote } from "./metasploit/framework";
 import { pivotingLateralMovementNote } from "./post-exploitation/pivoting-lateral-movement";
 import { understandingCveNote } from "./vulnerability-management/understanding-cve";
+import { meterpreterBasicsNote, callbacksHandlersNote, callbackExecutionNote, loaderAnalysisNote, msfvenomBasicsNote } from "./meterpreter/study";
 
 export const securityFolders: SecurityFolderEntry[] = [
+  {
+    slug: "meterpreter", title: "Meterpreter", phaseCode: "TOOLKIT",
+    summary: "Session basics, callbacks and handlers, and static studies of callback execution and loader concepts.",
+    notes: [meterpreterBasicsNote, callbacksHandlersNote, callbackExecutionNote, loaderAnalysisNote]
+  },
+  {
+    slug: "msfvenom", title: "MSFVenom", phaseCode: "TOOLKIT",
+    summary: "Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.",
+    notes: [msfvenomBasicsNote]
+  },
   {
     slug: "footprinting",
     title: "Footprinting",

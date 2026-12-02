@@ -483,7 +483,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
       case "paragraph":
         return (
           <div key={key} id={`para-${key}`} className={styles.paragraphBlock}>
-            <p className={styles.docParagraph}>{renderInlineCode(block.text)}</p>
+            <p className={styles.docParagraph} lang={block.language} dir={block.language === "ar" ? "rtl" : block.language === "en" ? "ltr" : undefined}>{renderInlineCode(block.text)}</p>
             {block.terms?.length ? (
               <div className={styles.contextLinksRow}>
                 {block.terms.map((term) => (

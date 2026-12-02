@@ -70,7 +70,7 @@ test("Metasploit owns the Framework note as a top-level Security folder", () => 
 test("Metasploit has the complete quick-reference inventory", () => {
   assert.equal(metasploitNote.title, "Metasploit Framework Quick Reference");
   assert.deepEqual(metasploitNote.parts.map((part) => part.id), [
-    "fundamentals", "database", "workspaces", "nmap-integration",
+    "fundamentals", "study-navigation", "private-modules", "database", "workspaces", "nmap-integration",
     "console-commands", "module-options", "payload-types", "directories",
     "port-scanning", "service-enumeration", "quick-recall",
     "exploitation-jobs-sessions", "bind-reverse-shells", "meterpreter-payloads",

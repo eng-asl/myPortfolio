@@ -35,7 +35,7 @@ test("Pivoting note separates route creation from lateral access", () => {
   const note = pivotModule.pivotingLateralMovementNote;
   assert.equal(note.title, "Pivoting & Lateral Movement");
   assert.deepEqual(note.parts.map((part) => part.id), [
-    "mental-model", "pivot-path", "ssh-socks-lab", "lateral-movement", "field-checklist"
+    "mental-model", "pivot-path", "ssh-socks-lab", "session-routing", "lateral-movement", "field-checklist"
   ]);
   const content = JSON.stringify(note);
   for (const term of [
