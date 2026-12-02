@@ -7,7 +7,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/metasploit/framework.md
 - **Category:** Security / Metasploit
 - **Published:** 2026-12-01
-- **Updated:** 2026-12-01
+- **Updated:** 2026-12-02
 - **Ports:** Module-specific ports
 - **Daemon:** PostgreSQL (optional database)
 - **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration, Meterpreter, Sessions
@@ -38,6 +38,46 @@ Diagram description: Metasploit workflow from database and workspace setup throu
 | Post | Work through an existing session. |
 | Evasion | Test security detection controls. |
 | NOP | Generate no-operation instructions. |
+
+## Follow the Topic You Are Studying
+
+**Key takeaway:** Use the dedicated notes for session basics, receivers, generation options, and source-analysis concepts.
+
+Keep framework navigation here and open the detailed subject when you need it.
+
+- Reference: [Meterpreter Basics](/notes/security/meterpreter/basics/)
+
+- Reference: [Callbacks & Handlers](/notes/security/meterpreter/callbacks-handlers/)
+
+- Reference: [MSFVenom Basics](/notes/security/msfvenom/basics/)
+
+- Reference: [Callback Execution](/notes/security/meterpreter/callback-execution/)
+
+- Reference: [Loader Concepts](/notes/security/meterpreter/loader-analysis/)
+
+- Reference: [Session routing in Pivoting](/notes/security/post-exploitation/pivoting-lateral-movement/#part-session-routing)
+
+## Private Modules and Historical Examples
+
+**Key takeaway:** Load trusted modules with the expected directory structure; verify the exact target environment.
+
+A module from an external source runs with your console user's access. Read it before loading it.
+
+**Load a reviewed local module directory**
+
+```text
+$ loadpath /home/kali/study/modules
+$ reload_all
+```
+
+The directory should contain module-type subdirectories such as exploits or auxiliary with the required categories beneath them. Loading an arbitrary exploit file does not turn it into a valid Framework module or prove it is a zero-day.
+
+> **Aurora is a historical compatibility example**
+> exploit/windows/browser/ms10_002_aurora belongs to an old Internet Explorer vulnerability context. A Windows XP course demonstration is not a claim that a clicked link creates a session on current Windows or browser versions. Check the module's targets, service packs, browser version, and prerequisites.
+
+- Reference: [Rapid7: private modules](https://docs.metasploit.com/docs/using-metasploit/intermediate/running-private-modules.html)
+
+- Reference: [SearchSploit and Metasploit search](/notes/security/vulnerability-management/understanding-cve/#part-research-sources)
 
 ## Database Initialization
 
