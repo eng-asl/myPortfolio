@@ -23,6 +23,7 @@ export function getVirtualizationNotesAsPostSummaries(): Post[] {
   return getAllVirtualizationNotes().map((note) => ({
     slug: `virtualization-${note.slug}`,
     href: `/notes/virtualization/${note.slug}/`,
+    folderTitle: virtualizationFolder.title,
     title: `Virtualization / ${note.title}`,
     summary: note.summary,
     category: "Virtualization",

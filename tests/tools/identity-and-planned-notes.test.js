@@ -21,12 +21,8 @@ test("About explains transliteration without repeating an alias list", () => {
   assert.match(about, /Arabic family name/);
 });
 
-test("Notes exposes six useful planned topics without empty article links", () => {
-  const data = readFileSync("data/planned-notes.ts", "utf8");
-  const ui = readFileSync("components/PlannedNotes.tsx", "utf8");
-  for (const topic of ["Embedded prototyping", "ESP32 & IoT", "RF & satellite", "Robotics & ROV", "Image processing & ML", "Engineering tools"]) {
-    assert.match(data, new RegExp(topic.replace(/[&]/g, "&")));
-  }
-  assert.doesNotMatch(ui, /<Link|href=/);
-  assert.match(ui, /Planned/);
+test("English and Arabic Notes show only published material", () => {
+  const landing = readFileSync("components/notes/NotesLanding.tsx", "utf8");
+  assert.match(landing, /<WritingIndex /);
+  assert.doesNotMatch(landing, /PlannedNotes|planned-notes/);
 });

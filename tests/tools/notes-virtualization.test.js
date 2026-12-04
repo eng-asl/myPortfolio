@@ -46,7 +46,10 @@ test("VirtualBox article preserves the guest reinstall workflow", () => {
 test("Virtualization routes and discovery surfaces are registered", () => {
   assert.ok(existsSync("app/notes/virtualization/page.tsx"));
   assert.ok(existsSync("app/notes/virtualization/[slug]/page.tsx"));
-  assert.match(read("app/notes/page.tsx"), /getVirtualizationNotesAsPostSummaries/);
+  for (const page of ["app/notes/page.tsx", "app/ar/notes/page.tsx"]) {
+    assert.match(read(page), /<NotesLanding /);
+  }
+  assert.match(read("components/notes/NotesLanding.tsx"), /getVirtualizationNotesAsPostSummaries/);
   assert.match(read("app/api/search/route.ts"), /getAllVirtualizationNotes/);
   assert.match(read("app/notes/topics/[topic]/page.tsx"), /getVirtualizationNotesAsPostSummaries/);
   assert.match(read("app/sitemap.js"), /notes\/virtualization/);

@@ -13,6 +13,7 @@ export interface PostFrontmatter {
 }
 
 export interface Post {
+  folderTitle?: string;
   slug: string;
   href?: string;
   title: string;

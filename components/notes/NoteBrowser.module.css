@@ -1,0 +1,142 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--asl-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem .25rem;
+  border-bottom: 1px solid var(--asl-line);
+  color: var(--asl-text);
+  text-decoration: none;
+}
+.row strong { font-size: 1.08rem; }
+.row p { margin: .3rem 0; color: var(--asl-text-secondary); }
+.row small { color: var(--asl-muted); }
+.row svg, .node svg { flex: none; }
+.row:hover, .row:focus-visible { color: var(--asl-gold); }
+
+.controls, .zoom, .controls label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.controls button, .controls select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.5rem;
+  padding: .35rem .75rem;
+  border: 1px solid var(--asl-line);
+  background: var(--asl-surface);
+  color: var(--asl-text);
+  border-radius: var(--asl-radius-control);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.controls button[aria-pressed="true"] {
+  border-color: var(--asl-gold);
+  color: var(--asl-text);
+  background: var(--asl-gold-a12);
+}
+.controls button:disabled { opacity: .45; cursor: default; }
+.controls button:enabled:hover, .node:hover { border-color: var(--asl-gold); }
+.map :focus-visible, .row:focus-visible {
+  outline: 2px solid var(--asl-gold);
+  outline-offset: 2px;
+}
+.map { min-width: 0; border: 1px solid var(--asl-line); }
+.controls { padding: .75rem; border-bottom: 1px solid var(--asl-line); }
+.controls label, .zoom output { font-size: .85rem; color: var(--asl-text-secondary); }
+.zoom { margin-inline-start: auto; }
+.zoom output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.canvas {
+  height: clamp(22rem, 58vh, 37rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--asl-page);
+}
+.canvas:active { cursor: grabbing; }
+.canvas[data-grid="true"] {
+  background-image: radial-gradient(var(--asl-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.tree {
+  width: max-content;
+  padding: 2rem;
+  --connector: 1px solid var(--asl-line);
+}
+.tree, .branches > li { display: flex; align-items: center; }
+.branches {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.branches > li { position: relative; padding: .35rem 0 .35rem 1.5rem; padding-inline: 1.5rem 0; }
+.branches > li::before, .branches > li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: .75rem;
+  width: .75rem;
+  height: 50%;
+  border-inline-start: var(--connector);
+}
+.branches > li::before { top: 0; border-bottom: var(--connector); }
+.branches > li::after { top: 50%; }
+.branches > li:first-child::before, .branches > li:last-child::after { border-inline-start: 0; }
+.branches { position: relative; }
+.branches::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0;
+  width: .75rem;
+  border-top: var(--connector);
+}
+.node, .root {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  border: 1px solid var(--asl-line);
+  background: var(--asl-surface);
+  color: var(--asl-text);
+  padding: .7rem .9rem;
+  font: inherit;
+  line-height: 1.35;
+  font-size: .95rem;
+  max-width: 17rem;
+  text-align: start;
+  text-decoration: none;
+}
+.node { cursor: pointer; }
+.node svg, .root { color: var(--asl-gold); }
+.root { font-weight: 700; border-color: var(--asl-gold); }
+.tree[data-top="true"], .tree[data-top="true"] li { flex-direction: column; }
+.tree[data-top="true"] ul { flex-direction: row; }
+.tree[data-top="true"] li { padding: 1.5rem .35rem 0; }
+.tree[data-top="true"] ul::before {
+  inset: 0 auto auto 50%; width: 0; height: .75rem; border: 0; border-left: var(--connector);
+}
+.tree[data-top="true"] li::before, .tree[data-top="true"] li::after {
+  inset: .75rem auto auto 0; width: 50%; height: .75rem; border: 0; border-top: var(--connector);
+}
+.tree[data-top="true"] li::before { border-right: var(--connector); }
+.tree[data-top="true"] li::after { left: 50%; }
+.tree[data-top="true"] li:first-child::before, .tree[data-top="true"] li:last-child::after { border-top: 0; }
+
+@media (max-width: 600px) {
+  .zoom { margin-inline-start: 0; }
+  .tree { padding: 1rem; }
+}

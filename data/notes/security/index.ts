@@ -8,17 +8,8 @@ import { pivotingLateralMovementNote } from "./post-exploitation/pivoting-latera
 import { understandingCveNote } from "./vulnerability-management/understanding-cve";
 import { meterpreterBasicsNote, callbacksHandlersNote, callbackExecutionNote, loaderAnalysisNote, msfvenomBasicsNote } from "./meterpreter/study";
 
+// Folder order and each notes array define the public reading order.
 export const securityFolders: SecurityFolderEntry[] = [
-  {
-    slug: "meterpreter", title: "Meterpreter", phaseCode: "TOOLKIT",
-    summary: "Session basics, callbacks and handlers, and static studies of callback execution and loader concepts.",
-    notes: [meterpreterBasicsNote, callbacksHandlersNote, callbackExecutionNote, loaderAnalysisNote]
-  },
-  {
-    slug: "msfvenom", title: "MSFVenom", phaseCode: "TOOLKIT",
-    summary: "Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.",
-    notes: [msfvenomBasicsNote]
-  },
   {
     slug: "footprinting",
     title: "Footprinting",
@@ -26,6 +17,14 @@ export const securityFolders: SecurityFolderEntry[] = [
     summary:
       "Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.",
     notes: [ftpNote, smtpNote, imapPop3Note]
+  },
+  {
+    slug: "vulnerability-management",
+    title: "Vulnerability Management",
+    phaseCode: "ANALYSIS",
+    summary:
+      "Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.",
+    notes: [understandingCveNote]
   },
   {
     slug: "metasploit",
@@ -36,20 +35,22 @@ export const securityFolders: SecurityFolderEntry[] = [
     notes: [metasploitNote]
   },
   {
+    slug: "msfvenom", title: "MSFVenom", phaseCode: "TOOLKIT",
+    summary: "Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.",
+    notes: [msfvenomBasicsNote]
+  },
+  {
+    slug: "meterpreter", title: "Meterpreter", phaseCode: "TOOLKIT",
+    summary: "Session basics, callbacks and handlers, and static studies of callback execution and loader concepts.",
+    notes: [meterpreterBasicsNote, callbacksHandlersNote, callbackExecutionNote, loaderAnalysisNote]
+  },
+  {
     slug: "post-exploitation",
     title: "Post-Exploitation",
     phaseCode: "PHASE 04",
     summary:
       "Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.",
     notes: [pivotingLateralMovementNote]
-  },
-  {
-    slug: "vulnerability-management",
-    title: "Vulnerability Management",
-    phaseCode: "ANALYSIS",
-    summary:
-      "Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.",
-    notes: [understandingCveNote]
   }
 ];
 
@@ -75,6 +76,7 @@ export function getSecurityNotesAsPostSummaries(): Post[] {
   return getAllSecurityNotes().map((note) => ({
     slug: `security-${note.folderSlug}-${note.slug}`,
     href: `/notes/security/${note.folderSlug}/${note.slug}/`,
+    folderTitle: note.folderTitle,
     title: `${note.folderTitle} / ${note.title}`,
     summary: note.summary,
     category: "Cybersecurity",

@@ -1,14 +1,19 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
-import { PostCard } from "@/components/PostCard";
+import { NoteFileMap } from "@/components/notes/NoteFileMap";
 import { Post } from "@/types/content";
+
+import type { Locale } from "@/lib/i18n/types";
+import { folderLabel, mapLabels } from "@/components/notes/mapLabels";
 
 interface WritingIndexProps {
   posts: Post[];
+  locale?: Locale;
 }
 
-export function WritingIndex({ posts }: WritingIndexProps) {
+export function WritingIndex({ posts, locale = "en" }: WritingIndexProps) {
+  const labels = mapLabels[locale];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const categories = ["All", ...Array.from(new Set(posts.map((post) => post.category)))];
@@ -36,27 +41,30 @@ export function WritingIndex({ posts }: WritingIndexProps) {
         post.title,
         post.summary,
         post.category,
+        folderLabel(post.category, locale),
+        folderLabel(post.folderTitle ?? "", locale),
         ...post.tags
       ]
         .join(" ")
         .toLowerCase();
       return inCategory && (!needle || haystack.includes(needle));
     });
-  }, [posts, query, category]);
+  }, [posts, query, category, locale]);
 
   return (
     <>
       <div className="writing-tools">
         <label className="search-field">
-          <span className="sr-only">Search published engineering articles</span>
-          <span className="mono" aria-hidden="true">SEARCH</span>
+          <span className="sr-only">{labels.searchLabel}</span>
+          <span className="mono" aria-hidden="true">{labels.search}</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by topic, tool, or command"
+            dir="auto"
+            placeholder={labels.placeholder}
           />
         </label>
-        <div className="filter-row" aria-label="Filter articles by category">
+        <div className="filter-row" aria-label={labels.filters}>
           {categories.map((item) => (
             <button
               className={category === item ? "active" : ""}
@@ -65,21 +73,24 @@ export function WritingIndex({ posts }: WritingIndexProps) {
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
             >
-              {item}
+              {folderLabel(item, locale)}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="post-list">
-        {filtered.map((post, index) => (
-          <PostCard key={post.slug} post={post} index={index} />
-        ))}
-      </div>
+      {filtered.length > 0 && (
+        <NoteFileMap
+          locale={locale}
+          posts={filtered}
+          filterKey={JSON.stringify([query.trim(), category])}
+          searching={Boolean(query.trim()) || category !== "All"}
+        />
+      )}
 
       {!filtered.length ? (
         <div className="empty-state">
-          <h2>Change the search term or choose another category.</h2>
+          <h2>{labels.empty}</h2>
         </div>
       ) : null}
     </>

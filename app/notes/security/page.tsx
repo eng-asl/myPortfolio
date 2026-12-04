@@ -1,6 +1,6 @@
 import React from "react";
+import { NoteList } from "@/components/notes/NoteList";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { getAllSecurityFolders } from "@/data/notes/security";
 import { createBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
@@ -56,24 +56,13 @@ export default function SecurityNotesIndexPage() {
               </div>
               <p className={styles.indexFolderSummary}>{folder.summary}</p>
 
-              <ul className={styles.indexArticleList}>
-                {folder.notes.map((note) => (
-                  <li key={note.slug} className={styles.indexArticleItem}>
-                    <Link
-                      href={`/notes/security/${folder.slug}/${note.slug}`}
-                      className={styles.indexArticleLink}
-                    >
-                      <div>
-                        <strong>{note.title}</strong>
-                        <span className={styles.indexArticleMeta}>
-                          {note.ports} / {note.readingTime} min read
-                        </span>
-                      </div>
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <NoteList notes={folder.notes.map((note) => ({
+                href: `/notes/security/${folder.slug}/${note.slug}`,
+                title: note.title,
+                summary: note.summary,
+                context: note.ports,
+                readingTime: note.readingTime
+              }))} />
             </section>
           ))}
         </div>
