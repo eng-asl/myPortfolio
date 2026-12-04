@@ -20,6 +20,7 @@ export const mapLabels = {
     grid: "Grid", zoomOut: "Zoom out", zoomIn: "Zoom in", fit: "Fit",
     searchLabel: "Search published engineering articles", search: "Search",
     placeholder: "Search by topic, tool, or command", filters: "Filter articles by category",
+    emptyFolder: "No matching notes in this folder. Try another search.",
     empty: "Change the search term or choose another category."
   },
   ar: {
@@ -28,6 +29,7 @@ export const mapLabels = {
     grid: "الشبكة", zoomOut: "تصغير", zoomIn: "تكبير", fit: "احتواء الخريطة",
     searchLabel: "ابحث في الملاحظات الهندسية المنشورة", search: "بحث",
     placeholder: "ابحث عن موضوع أو أداة أو أمر", filters: "تصفية المقالات حسب الفئة",
+    emptyFolder: "لا توجد ملاحظات مطابقة في هذا المجلد. جرّب كلمة بحث أخرى.",
     empty: "جرّب كلمة بحث أخرى أو اختر فئة مختلفة."
   }
 };

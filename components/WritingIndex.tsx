@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
-import { NoteFileMap } from "@/components/notes/NoteFileMap";
+import { NoteFileMap, type MapScope } from "@/components/notes/NoteFileMap";
 import { Post } from "@/types/content";
 
 import type { Locale } from "@/lib/i18n/types";
@@ -10,9 +10,10 @@ import { folderLabel, mapLabels } from "@/components/notes/mapLabels";
 interface WritingIndexProps {
   posts: Post[];
   locale?: Locale;
+  scope?: MapScope;
 }
 
-export function WritingIndex({ posts, locale = "en" }: WritingIndexProps) {
+export function WritingIndex({ posts, locale = "en", scope }: WritingIndexProps) {
   const labels = mapLabels[locale];
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -64,7 +65,7 @@ export function WritingIndex({ posts, locale = "en" }: WritingIndexProps) {
             placeholder={labels.placeholder}
           />
         </label>
-        <div className="filter-row" aria-label={labels.filters}>
+        {!scope && <div className="filter-row" aria-label={labels.filters}>
           {categories.map((item) => (
             <button
               className={category === item ? "active" : ""}
@@ -76,11 +77,12 @@ export function WritingIndex({ posts, locale = "en" }: WritingIndexProps) {
               {folderLabel(item, locale)}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       {filtered.length > 0 && (
         <NoteFileMap
+          scope={scope}
           locale={locale}
           posts={filtered}
           filterKey={JSON.stringify([query.trim(), category])}
@@ -90,7 +92,7 @@ export function WritingIndex({ posts, locale = "en" }: WritingIndexProps) {
 
       {!filtered.length ? (
         <div className="empty-state">
-          <h2>{labels.empty}</h2>
+          <h2>{scope ? labels.emptyFolder : labels.empty}</h2>
         </div>
       ) : null}
     </>

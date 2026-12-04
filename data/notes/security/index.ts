@@ -72,8 +72,8 @@ export function getSecurityNote(folderSlug: string, noteSlug: string): SecurityN
   return folder.notes.find((note) => note.slug === noteSlug) ?? null;
 }
 
-export function getSecurityNotesAsPostSummaries(): Post[] {
-  return getAllSecurityNotes().map((note) => ({
+export function getSecurityNotesAsPostSummaries(notes = getAllSecurityNotes()): Post[] {
+  return notes.map((note) => ({
     slug: `security-${note.folderSlug}-${note.slug}`,
     href: `/notes/security/${note.folderSlug}/${note.slug}/`,
     folderTitle: note.folderTitle,

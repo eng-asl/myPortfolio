@@ -1,8 +1,8 @@
 import React from "react";
-import { NoteList } from "@/components/notes/NoteList";
+import { WritingIndex } from "@/components/WritingIndex";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { getAllSecurityFolders } from "@/data/notes/security";
+import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
 import { createBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import styles from "@/components/notes/SecurityNotes.module.css";
 
@@ -14,7 +14,6 @@ export const metadata = createPageMetadata({
 });
 
 export default function SecurityNotesIndexPage() {
-  const folders = getAllSecurityFolders();
   const breadcrumb = createBreadcrumbJsonLd([
     { name: "Home", pathname: "/" },
     { name: "Notes", pathname: "/notes/" },
@@ -22,7 +21,7 @@ export default function SecurityNotesIndexPage() {
   ]);
 
   return (
-    <div className="asl-page">
+    <div className="asl-page asl-field-notes">
       <JsonLd data={breadcrumb} />
       <div className={`shell ${styles.indexShell}`}>
         <nav className={styles.breadcrumbBar} aria-label="Breadcrumb">
@@ -43,28 +42,8 @@ export default function SecurityNotesIndexPage() {
           </p>
         </header>
 
-        <div className={styles.indexList}>
-          {folders.map((folder) => (
-            <section key={folder.slug} className={styles.indexFolderBlock}>
-              <div className={styles.indexFolderHead}>
-                <h2>
-                  <Link href={`/notes/security/${folder.slug}`}>{folder.title}</Link>
-                </h2>
-                <span className={styles.indexCount}>
-                  {folder.notes.length} {folder.notes.length === 1 ? "article" : "articles"}
-                </span>
-              </div>
-              <p className={styles.indexFolderSummary}>{folder.summary}</p>
-
-              <NoteList notes={folder.notes.map((note) => ({
-                href: `/notes/security/${folder.slug}/${note.slug}`,
-                title: note.title,
-                summary: note.summary,
-                context: note.ports,
-                readingTime: note.readingTime
-              }))} />
-            </section>
-          ))}
+        <div className={styles.folderBrowser}>
+          <WritingIndex posts={getSecurityNotesAsPostSummaries()} scope={{ kind: "category", title: "Cybersecurity" }} />
         </div>
       </div>
     </div>

@@ -1426,12 +1426,17 @@ h4.docSubheading {
 }
 
 .indexShell {
-  max-width: 860px;
+  max-width: 1200px;
+  grid-template-columns: minmax(0, 1fr);
   margin-inline: auto;
   padding-top: clamp(28px, 4vw, 48px);
   padding-bottom: clamp(64px, 8vw, 96px);
   display: grid;
   gap: 24px;
+}
+
+.folderBrowser :global(.writing-tools) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .indexHero {

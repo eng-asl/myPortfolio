@@ -1,9 +1,9 @@
 import React from "react";
-import { NoteList } from "@/components/notes/NoteList";
+import { WritingIndex } from "@/components/WritingIndex";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { getAllSecurityFolders, getSecurityFolder } from "@/data/notes/security";
+import { getAllSecurityFolders, getSecurityFolder, getSecurityNotesAsPostSummaries } from "@/data/notes/security";
 import { createBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import styles from "@/components/notes/SecurityNotes.module.css";
 
@@ -42,7 +42,7 @@ export default async function SecurityFolderPage({ params }: PageProps) {
   ]);
 
   return (
-    <div className="asl-page">
+    <div className="asl-page asl-field-notes">
       <JsonLd data={breadcrumb} />
       <div className={`shell ${styles.indexShell}`}>
         <nav className={styles.breadcrumbBar} aria-label="Breadcrumb">
@@ -66,13 +66,9 @@ export default async function SecurityFolderPage({ params }: PageProps) {
           <p>{folder.summary}</p>
         </header>
 
-        <NoteList notes={folder.notes.map((note) => ({
-          href: `/notes/security/${folder.slug}/${note.slug}`,
-          title: note.title,
-          summary: note.summary,
-          context: note.ports,
-          readingTime: note.readingTime
-        }))} />
+        <div className={styles.folderBrowser}>
+          <WritingIndex posts={getSecurityNotesAsPostSummaries(folder.notes)} scope={{ kind: "folder", title: folder.title }} />
+        </div>
       </div>
     </div>
   );

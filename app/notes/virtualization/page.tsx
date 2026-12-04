@@ -1,8 +1,8 @@
 import React from "react";
-import { NoteList } from "@/components/notes/NoteList";
+import { WritingIndex } from "@/components/WritingIndex";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { virtualizationFolder } from "@/data/notes/virtualization";
+import { virtualizationFolder, getVirtualizationNotesAsPostSummaries } from "@/data/notes/virtualization";
 import { createBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import styles from "@/components/notes/SecurityNotes.module.css";
 
@@ -20,7 +20,7 @@ export default function VirtualizationNotesIndexPage() {
   ]);
 
   return (
-    <div className="asl-page">
+    <div className="asl-page asl-field-notes">
       <JsonLd data={breadcrumb} />
       <div className={`shell ${styles.indexShell}`}>
         <nav className={styles.breadcrumbBar} aria-label="Breadcrumb">
@@ -34,13 +34,9 @@ export default function VirtualizationNotesIndexPage() {
           <p>{virtualizationFolder.summary}</p>
         </header>
 
-        <NoteList notes={virtualizationFolder.notes.map((note) => ({
-          href: `/notes/virtualization/${note.slug}`,
-          title: note.title,
-          summary: note.summary,
-          context: note.protocolBadge,
-          readingTime: note.readingTime
-        }))} />
+        <div className={styles.folderBrowser}>
+          <WritingIndex posts={getVirtualizationNotesAsPostSummaries()} scope={{ kind: "folder", title: virtualizationFolder.title }} />
+        </div>
       </div>
     </div>
   );

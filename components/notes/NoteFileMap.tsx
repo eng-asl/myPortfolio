@@ -26,11 +26,19 @@ function mapFolder(post: Post) {
   return post.folderTitle;
 }
 
-function groupNotes(posts: Post[]) {
-  const root = branch("Notes");
+export interface MapScope {
+  kind: "category" | "folder";
+  title: string;
+}
+
+function groupNotes(posts: Post[], rootTitle: string, scope?: MapScope) {
+  const root = branch(rootTitle);
   for (const post of posts) {
     let parent = root;
-    for (const name of new Set([post.category, mapFolder(post)])) {
+    const path = new Set([post.category, mapFolder(post)]);
+    if (scope) path.delete(post.category);
+    if (scope?.kind === "folder") path.clear();
+    for (const name of path) {
       if (!name) continue;
       if (!parent.folders.has(name)) parent.folders.set(name, branch(name));
       parent = parent.folders.get(name)!;
@@ -40,7 +48,7 @@ function groupNotes(posts: Post[]) {
   return root;
 }
 
-function FolderTree({ posts, expanded, locale }: { posts: Post[]; expanded: boolean; locale: Locale }) {
+function FolderTree({ root, expanded, locale }: { root: Branch; expanded: boolean; locale: Locale }) {
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
 
   function children(parent: Branch, path: string[]) {
@@ -73,18 +81,20 @@ function FolderTree({ posts, expanded, locale }: { posts: Post[]; expanded: bool
     );
   }
 
-  return children(groupNotes(posts), []);
+  return children(root, []);
 }
 
 interface MapProps {
+  scope?: MapScope;
   posts: Post[];
   locale: Locale;
   searching: boolean;
   filterKey: string;
 }
 
-export function NoteFileMap({ posts, searching, filterKey, locale }: MapProps) {
+export function NoteFileMap({ posts, searching, filterKey, locale, scope }: MapProps) {
   const labels = mapLabels[locale];
+  const root = groupNotes(posts, scope ? folderLabel(scope.title, locale) : labels.root, scope);
   const [direction, setDirection] = useState(locale === "ar" ? "rtl" : "ltr");
   const [grid, setGrid] = useState(true);
   const [zoom, setZoom] = useState(1);
@@ -121,7 +131,9 @@ export function NoteFileMap({ posts, searching, filterKey, locale }: MapProps) {
           <option value="rtl">{labels.rtl}</option>
           <option value="top">{labels.top}</option>
         </select></label>
-        <button type="button" onClick={() => setCollapse({ revision: collapse.revision + 1, filter: filterKey })}>{labels.collapse}</button>
+        {root.folders.size > 0 && (
+          <button type="button" onClick={() => setCollapse({ revision: collapse.revision + 1, filter: filterKey })}>{labels.collapse}</button>
+        )}
         <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>{labels.grid}</button>
         <div className={styles.zoom}>
           <button type="button" aria-label={labels.zoomOut} disabled={zoom <= 0.25} onClick={() => setZoom(Math.max(0.25, zoom - 0.25))}>−</button>
@@ -134,8 +146,8 @@ export function NoteFileMap({ posts, searching, filterKey, locale }: MapProps) {
         onPointerDown={startPan} onPointerMove={pan} onLostPointerCapture={() => { drag.current = null; }}
         tabIndex={0} role="region" aria-label={labels.folders}>
         <div ref={tree} className={styles.tree} data-top={direction === "top"} style={{ zoom }}>
-          <span className={styles.root}>{labels.root}</span>
-          <FolderTree locale={locale} key={JSON.stringify([filterKey, collapse.revision])} posts={posts}
+          <span className={styles.root}>{root.title}</span>
+          <FolderTree locale={locale} key={JSON.stringify([filterKey, collapse.revision])} root={root}
             expanded={searching && filterKey !== collapse.filter} />
         </div>
       </div>
