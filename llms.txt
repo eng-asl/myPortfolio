@@ -38,7 +38,7 @@
 - [Vulnerability Management folder](https://eng-asl.com/notes/security/vulnerability-management/): Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.
   - [Understanding CVE: IDs, Severity, Weaknesses, and Exploits](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/) ([Markdown version](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md)): A compact guide to CVE, CVSS, CWE, CPE, CAPEC, zero-days, N-days, exploit availability, and a practical vulnerability-record reading workflow.
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
-  - [VirtualBox Guest Tools on Linux](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
+  - [Linux Guest Tools for VirtualBox and VMware](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
 
 ## Public projects
 
