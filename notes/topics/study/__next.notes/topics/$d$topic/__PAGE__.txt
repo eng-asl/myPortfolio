@@ -1,48 +1,53 @@
 1:"$Sreact.fragment"
-2:I[91591,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/0i2e6fkxth18j.js"],"WritingIndex"]
-3:I[97367,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"OutletBoundary"]
+2:I[91591,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js","/notes-assets/file-map-20261204/_next/static/chunks/1x8zm6gogosm_.js"],"WritingIndex"]
+3:I[97367,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-8:I[97367,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"ViewportBoundary"]
-9:I[97367,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"MetadataBoundary"]
+8:I[97367,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"ViewportBoundary"]
+9:I[97367,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"MetadataBoundary"]
+:HL["/notes-assets/file-map-20261204/_next/static/chunks/2el0hun0az7qo.css","style"]
 7:X
-23:X
-23:C
-0:{"buildId":"DUwFDXj_YGtsuUuFF9IQ_","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"asl-page asl-field-notes","children":[["$","section",null,{"className":"page-intro shell writing-intro asl-page-intro","children":[["$","p",null,{"className":"eyebrow","children":"Topic filtered view"}],["$","h1",null,{"className":"capitalize","children":"study"}],["$","p",null,{"className":"page-lede","children":["Found ",5," ","notes"," in this topic."]}]]}],["$","section",null,{"className":"shell page-section writing-index-section","children":["$","$L2",null,{"posts":[{"slug":"security-meterpreter-basics","href":"/notes/security/meterpreter/basics/","title":"Meterpreter / Meterpreter Basics","summary":"Sessions, command context, architecture, extensions, and the privileges you actually have.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-callbacks-handlers","href":"/notes/security/meterpreter/callbacks-handlers/","title":"Meterpreter / Callbacks & Handlers","summary":"Bind versus reverse TCP, inbound and outbound, matching receivers, and a handler that survives its first session.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-callback-execution","href":"/notes/security/meterpreter/callback-execution/","title":"Meterpreter / Callback Execution: A Static Study","summary":"Distinguish a Windows function callback from a network callback and read the supplied project as evidence, not as a promise of invisibility.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-loader-analysis","href":"/notes/security/meterpreter/loader-analysis/","title":"Meterpreter / Loader Concepts: A Static Study","summary":"Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-msfvenom-basics","href":"/notes/security/msfvenom/basics/","title":"MSFVenom / MSFVenom: Payloads, Formats & Encoding","summary":"Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""}]}]}]]}],[["$","script","script-0",{"src":"/notes-assets/meterpreter-study-20261202/_next/static/chunks/0i2e6fkxth18j.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Notes on study"}],["$","meta","1",{"name":"description","content":"Read technical notes and tutorials about study."}],["$","link","2",{"rel":"author","href":"https://eng-asl.com/about/"}],["$","meta","3",{"name":"author","content":"Ahmed Ibrahim Asl"}],["$","meta","4",{"name":"keywords","content":"Ahmed Ibrahim Asl,Ahmed Asl,Ahmed Ibrahim Assal,Ahmed Assal,Ahmed Ibrahim Assl,Ahmed Assl,أحمد إبراهيم عسل,أحمد عسل,embedded systems engineer,IoT R&D engineer,engineering calculators"}],"$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e"]}]}]}],"$L1f"]}],"isPartial":"$@20","staleTime":"$7","varyParams":null},{"rsc":"$L21","isPartial":"$@22","staleTime":"$7","varyParams":"$23"},{"rsc":"$L24","isPartial":"$@25","staleTime":"$7","varyParams":"$23"},{"rsc":"$L26","isPartial":"$@27","staleTime":"$7","varyParams":"$23"}],"isUpgradeableISRFallback":false,"a":"$@28","rootVaryParams":null,"needsRuntimeRequest":"$@29"}
-2a:I[27201,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"IconMark"]
-2b:I[39756,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"default"]
-2c:I[37457,["/notes-assets/meterpreter-study-20261202/_next/static/chunks/3fntmmi971322.js","/notes-assets/meterpreter-study-20261202/_next/static/chunks/1cxrmu3gabwy5.js"],"default"]
+27:X
+27:C
+0:{"buildId":"trablZNlQn-uH2vnQdhS6","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"asl-page asl-field-notes","children":[["$","section",null,{"className":"page-intro shell writing-intro asl-page-intro","children":[["$","p",null,{"className":"eyebrow","children":"Topic filtered view"}],["$","h1",null,{"className":"capitalize","children":"study"}],["$","p",null,{"className":"page-lede","children":["Found ",5," ","notes"," in this topic."]}]]}],["$","section",null,{"className":"shell page-section writing-index-section","children":["$","$L2",null,{"posts":[{"slug":"security-msfvenom-basics","href":"/notes/security/msfvenom/basics/","folderTitle":"MSFVenom","title":"MSFVenom / MSFVenom: Payloads, Formats & Encoding","summary":"Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-basics","href":"/notes/security/meterpreter/basics/","folderTitle":"Meterpreter","title":"Meterpreter / Meterpreter Basics","summary":"Sessions, command context, architecture, extensions, and the privileges you actually have.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-callbacks-handlers","href":"/notes/security/meterpreter/callbacks-handlers/","folderTitle":"Meterpreter","title":"Meterpreter / Callbacks & Handlers","summary":"Bind versus reverse TCP, inbound and outbound, matching receivers, and a handler that survives its first session.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-callback-execution","href":"/notes/security/meterpreter/callback-execution/","folderTitle":"Meterpreter","title":"Meterpreter / Callback Execution: A Static Study","summary":"Distinguish a Windows function callback from a network callback and read the supplied project as evidence, not as a promise of invisibility.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""},{"slug":"security-meterpreter-loader-analysis","href":"/notes/security/meterpreter/loader-analysis/","folderTitle":"Meterpreter","title":"Meterpreter / Loader Concepts: A Static Study","summary":"Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.","category":"Cybersecurity","tags":["Security","Meterpreter","Metasploit","Study"],"publishedAt":"2026-12-02","updatedAt":"2026-12-02","readingTime":8,"draft":false,"series":"Security Field Notes","difficulty":"Study Reference","content":"","html":""}]}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/notes-assets/file-map-20261204/_next/static/chunks/2el0hun0az7qo.css","precedence":"next"}],["$","script","script-0",{"src":"/notes-assets/file-map-20261204/_next/static/chunks/1x8zm6gogosm_.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Notes on study"}],"$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22"]}]}]}],"$L23"]}],"isPartial":"$@24","staleTime":"$7","varyParams":null},{"rsc":"$L25","isPartial":"$@26","staleTime":"$7","varyParams":"$27"},{"rsc":"$L28","isPartial":"$@29","staleTime":"$7","varyParams":"$27"},{"rsc":"$L2a","isPartial":"$@2b","staleTime":"$7","varyParams":"$27"}],"isUpgradeableISRFallback":false,"a":"$@2c","rootVaryParams":null,"needsRuntimeRequest":"$@2d"}
+2e:I[27201,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"IconMark"]
+2f:I[39756,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"default"]
+30:I[37457,["/notes-assets/file-map-20261204/_next/static/chunks/3fntmmi971322.js","/notes-assets/file-map-20261204/_next/static/chunks/1cxrmu3gabwy5.js"],"default"]
 5:null
-a:["$","meta","5",{"name":"creator","content":"Ahmed Ibrahim Asl"}]
-b:["$","meta","6",{"name":"robots","content":"index, follow"}]
-c:["$","meta","7",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}]
-d:["$","meta","8",{"name":"category","content":"technology"}]
-e:["$","link","9",{"rel":"canonical","href":"https://eng-asl.com/notes/topics/study/"}]
-f:["$","meta","10",{"property":"og:title","content":"Notes on study | Ahmed Asl"}]
-10:["$","meta","11",{"property":"og:description","content":"Read technical notes and tutorials about study."}]
-11:["$","meta","12",{"property":"og:url","content":"https://eng-asl.com/notes/topics/study/"}]
-12:["$","meta","13",{"property":"og:site_name","content":"Ahmed Asl"}]
-13:["$","meta","14",{"property":"og:locale","content":"en_US"}]
-14:["$","meta","15",{"property":"og:image","content":"https://eng-asl.com/opengraph-image.png"}]
-15:["$","meta","16",{"property":"og:image:width","content":"1200"}]
-16:["$","meta","17",{"property":"og:image:height","content":"630"}]
-17:["$","meta","18",{"property":"og:image:alt","content":"Ahmed Ibrahim Asl, Embedded Systems & IoT R&D Engineer"}]
-18:["$","meta","19",{"property":"og:type","content":"website"}]
-19:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
-1a:["$","meta","21",{"name":"twitter:title","content":"Notes on study | Ahmed Asl"}]
-1b:["$","meta","22",{"name":"twitter:description","content":"Read technical notes and tutorials about study."}]
-1c:["$","meta","23",{"name":"twitter:image","content":"https://eng-asl.com/twitter-image.png"}]
-1d:["$","link","24",{"rel":"icon","href":"/icon.svg?icon.0yv64dno9_oy9.svg","sizes":"any","type":"image/svg+xml"}]
-1e:["$","$L2a","25",{}]
-1f:["$","meta",null,{"name":"next-size-adjust","content":""}]
-21:["$","$1","c",{"children":[null,["$","$L2b",null,{"parallelRouterKey":"children","template":["$","$L2c",null,{}]}]]}]
-24:["$","$1","c",{"children":[null,["$","$L2b",null,{"parallelRouterKey":"children","template":["$","$L2c",null,{}]}]]}]
-26:["$","$1","c",{"children":[null,["$","$L2b",null,{"parallelRouterKey":"children","template":["$","$L2c",null,{}]}]]}]
-29:true
+a:["$","meta","1",{"name":"description","content":"Read technical notes and tutorials about study."}]
+b:["$","link","2",{"rel":"author","href":"https://eng-asl.com/about/"}]
+c:["$","meta","3",{"name":"author","content":"Ahmed Ibrahim Asl"}]
+d:["$","meta","4",{"name":"keywords","content":"Ahmed Ibrahim Asl,Ahmed Asl,Ahmed Ibrahim Assal,Ahmed Assal,Ahmed Ibrahim Assl,Ahmed Assl,أحمد إبراهيم عسل,أحمد عسل,embedded systems engineer,IoT R&D engineer,engineering calculators"}]
+e:["$","meta","5",{"name":"creator","content":"Ahmed Ibrahim Asl"}]
+f:["$","meta","6",{"name":"robots","content":"index, follow"}]
+10:["$","meta","7",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}]
+11:["$","meta","8",{"name":"category","content":"technology"}]
+12:["$","link","9",{"rel":"canonical","href":"https://eng-asl.com/notes/topics/study/"}]
+13:["$","meta","10",{"property":"og:title","content":"Notes on study | Ahmed Asl"}]
+14:["$","meta","11",{"property":"og:description","content":"Read technical notes and tutorials about study."}]
+15:["$","meta","12",{"property":"og:url","content":"https://eng-asl.com/notes/topics/study/"}]
+16:["$","meta","13",{"property":"og:site_name","content":"Ahmed Asl"}]
+17:["$","meta","14",{"property":"og:locale","content":"en_US"}]
+18:["$","meta","15",{"property":"og:image","content":"https://eng-asl.com/opengraph-image.png"}]
+19:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+1a:["$","meta","17",{"property":"og:image:height","content":"630"}]
+1b:["$","meta","18",{"property":"og:image:alt","content":"Ahmed Ibrahim Asl, Embedded Systems & IoT R&D Engineer"}]
+1c:["$","meta","19",{"property":"og:type","content":"website"}]
+1d:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+1e:["$","meta","21",{"name":"twitter:title","content":"Notes on study | Ahmed Asl"}]
+1f:["$","meta","22",{"name":"twitter:description","content":"Read technical notes and tutorials about study."}]
+20:["$","meta","23",{"name":"twitter:image","content":"https://eng-asl.com/twitter-image.png"}]
+21:["$","link","24",{"rel":"icon","href":"/icon.svg?icon.0yv64dno9_oy9.svg","sizes":"any","type":"image/svg+xml"}]
+22:["$","$L2e","25",{}]
+23:["$","meta",null,{"name":"next-size-adjust","content":""}]
+25:["$","$1","c",{"children":[null,["$","$L2f",null,{"parallelRouterKey":"children","template":["$","$L30",null,{}]}]]}]
+28:["$","$1","c",{"children":[null,["$","$L2f",null,{"parallelRouterKey":"children","template":["$","$L30",null,{}]}]]}]
+2a:["$","$1","c",{"children":[null,["$","$L2f",null,{"parallelRouterKey":"children","template":["$","$L30",null,{}]}]]}]
+2d:true
 7:300
 7:C
-28:0
-20:"$undefined"
-22:"$undefined"
-25:"$undefined"
-27:"$undefined"
+2c:0
+24:"$undefined"
+26:"$undefined"
+29:"$undefined"
+2b:"$undefined"
 6:"$undefined"
