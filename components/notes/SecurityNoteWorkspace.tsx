@@ -1089,42 +1089,44 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
               </div>
             </details> : null}
 
-            <footer className={styles.docAttribution} aria-label="Attribution and references">
-              <p className={styles.docParagraph}>
-                Written by <Link href="/about">Ahmed Ibrahim Asl (ASL)</Link>.{" "}
-                {note.authorAttributionNote
-                  ? `${note.authorAttributionNote} `
-                  : "Authorized lab examples reference Hack The Box Academy host 10.129.14.136. "}
-                Plain{" "}
-                <a
-                  href={noteNavigation.markdownHref}
-                  type="text/markdown"
-                >
-                  Markdown version
-                </a>
-                .
-              </p>
-              {note.references?.length ? (
-                <ul className={styles.docList}>
-                  {note.references.map((refItem) => (
-                    <li key={refItem.label}>
-                      {refItem.href ? (
-                        <a
-                          href={refItem.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {refItem.label}
-                        </a>
-                      ) : (
-                        <strong>{refItem.label}</strong>
-                      )}
-                      {refItem.detail ? `: ${refItem.detail}` : ""}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </footer>
+            {(note.references?.length !== 0 || note.authorAttributionNote) && (
+              <footer className={styles.docAttribution} aria-label="Attribution and references">
+                <p className={styles.docParagraph}>
+                  Written by <Link href="/about">Ahmed Ibrahim Asl (ASL)</Link>.{" "}
+                  {note.authorAttributionNote
+                    ? `${note.authorAttributionNote} `
+                    : "Authorized lab examples reference Hack The Box Academy host 10.129.14.136. "}
+                  Plain{" "}
+                  <a
+                    href={noteNavigation.markdownHref}
+                    type="text/markdown"
+                  >
+                    Markdown version
+                  </a>
+                  .
+                </p>
+                {note.references?.length ? (
+                  <ul className={styles.docList}>
+                    {note.references.map((refItem) => (
+                      <li key={refItem.label}>
+                        {refItem.href ? (
+                          <a
+                            href={refItem.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {refItem.label}
+                          </a>
+                        ) : (
+                          <strong>{refItem.label}</strong>
+                        )}
+                        {refItem.detail ? `: ${refItem.detail}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </footer>
+            )}
           </article>
         </div>
       </div>

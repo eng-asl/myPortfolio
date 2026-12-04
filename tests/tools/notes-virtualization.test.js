@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { register } from "node:module";
 import { virtualboxGuestToolsNote } from "../../data/notes/virtualization/virtualbox-guest-tools.ts";
-import { publicImageManifest } from "../../data/public-image-manifest.generated.ts";
 
 register("../../scripts/ts-loader.mjs", import.meta.url);
 const {
@@ -26,21 +25,17 @@ test("Virtualization owns one VirtualBox Guest Tools article outside Security", 
   ]);
 });
 
-test("VirtualBox article preserves the guest reinstall workflow", () => {
-  assert.equal(virtualboxGuestToolsNote.title, "VirtualBox Guest Tools on Linux");
-  assert.deepEqual(virtualboxGuestToolsNote.parts.map((part) => part.id), [
-    "guest-tools", "reinstall", "verify", "troubleshooting"
-  ]);
-  const reinstall = virtualboxGuestToolsNote.parts.find((part) => part.id === "reinstall");
-  const terminal = reinstall.blocks.find((block) => block.type === "terminal").terminal;
-  assert.equal(terminal.environment, "LINUX");
-  assert.deepEqual(terminal.lines.map((line) => line.text), [
-    "sudo apt update",
-    "sudo apt install --reinstall virtualbox-guest-x11 -y",
-    "sudo reboot"
-  ]);
-  assert.match(JSON.stringify(virtualboxGuestToolsNote), /inside the Linux guest/i);
-  assert.match(JSON.stringify(virtualboxGuestToolsNote), /does not override a disabled Shared Clipboard/i);
+test("Guest tools are explained first, then installed for each platform", () => {
+  const { parts, diagrams, inspectors, references } = virtualboxGuestToolsNote;
+  assert.deepEqual(parts.map(part => part.id), ["guest-tools", "virtualbox", "vmware"]);
+  assert.equal(parts.some(part => part.takeaway), false);
+  assert.deepEqual([diagrams, inspectors, references], [[], {}, []]);
+  const commands = part => part.blocks
+    .filter(block => block.type === "terminal")
+    .flatMap(block => block.terminal.lines.map(line => line.text));
+  assert.equal(parts.flatMap(part => part.blocks).filter(block => block.type === "terminal").length, 4);
+  assert.ok(commands(parts[1]).includes("sudo sh ./VBoxLinuxAdditions.run"));
+  assert.ok(commands(parts[2]).includes("sudo apt install open-vm-tools-desktop"));
 });
 
 test("Virtualization routes and discovery surfaces are registered", () => {
@@ -54,21 +49,4 @@ test("Virtualization routes and discovery surfaces are registered", () => {
   assert.match(read("app/notes/topics/[topic]/page.tsx"), /getVirtualizationNotesAsPostSummaries/);
   assert.match(read("app/sitemap.js"), /notes\/virtualization/);
   assert.match(read("scripts/generate-ai-artifacts.mjs"), /publicNotesDir, "virtualization"/);
-});
-
-test("VirtualBox embeds its accessible integration diagram", () => {
-  const id = "virtualbox-guest-integration";
-  const src = "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp";
-  const diagram = virtualboxGuestToolsNote.diagrams.find((item) => item.id === id);
-  const section = virtualboxGuestToolsNote.parts.find((part) => part.id === "guest-tools");
-  assert.ok(diagram);
-  assert.equal(diagram.partId, section.id);
-  assert.equal(diagram.imageSrc, src);
-  assert.equal(diagram.swapPath, `public${src}`);
-  assert.ok(diagram.alt.length > 40);
-  assert.ok(section.blocks.some((block) => block.type === "diagram-embed" && block.diagramIds.includes(id)));
-  const image = readFileSync(diagram.swapPath);
-  assert.equal(image.toString("ascii", 0, 4), "RIFF");
-  assert.equal(image.toString("ascii", 8, 12), "WEBP");
-  assert.ok(publicImageManifest[src]?.webp.length);
 });

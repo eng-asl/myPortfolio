@@ -38,7 +38,7 @@
 - [Vulnerability Management folder](https://eng-asl.com/notes/security/vulnerability-management/): Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.
   - [Understanding CVE: IDs, Severity, Weaknesses, and Exploits](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/) ([Markdown version](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md)): A compact guide to CVE, CVSS, CWE, CPE, CAPEC, zero-days, N-days, exploit availability, and a practical vulnerability-record reading workflow.
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
-  - [VirtualBox Guest Tools on Linux](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
+  - [Linux Guest Tools for VirtualBox and VMware](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
 
 ## Public projects
 
@@ -3239,126 +3239,67 @@ Evidence that code or a repeatable technique can exercise the vulnerability unde
 
 ---
 
-# VirtualBox Guest Tools on Linux
+# Linux Guest Tools for VirtualBox and VMware
 
-> A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.
+> Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/
-- **Markdown URL:** https://eng-asl.com/notes/security/virtualization/virtualbox-guest-tools.md
-- **Category:** Security / Virtualization
+- **Markdown URL:** https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md
+- **Category:** Virtualization
 - **Published:** 2026-12-01
-- **Updated:** 2026-12-01
-- **Ports:** N/A
-- **Daemon:** VirtualBox guest services
-- **Tags:** virtualbox, virtualization, linux, guest-additions, lab-setup
+- **Updated:** 2026-12-04
+- **Tags:** virtualbox, vmware, virtualization, linux, guest-additions, open-vm-tools, debian, lab-setup
 
-## What Guest Tools Provide
+## What are guest tools?
 
-**Key takeaway:** Guest services connect the Linux desktop to VirtualBox features while the VM settings still control whether each feature is enabled.
+The host is the computer running the VM. The guest is the operating system inside it.
 
-VirtualBox guest packages improve interaction between the host and a Linux virtual machine.
+Guest tools are drivers and services installed inside the guest so it can use features the host provides, such as display resizing and clipboard sharing.
 
-> **Guest context**
-> Run package and reboot commands inside the Linux guest, not on the host operating system.
+- If you run your VM in VirtualBox, use Guest Additions.
+- If you run your Linux VM in VMware, use your distribution’s `open-vm-tools` package.
 
-#### Diagram: How VirtualBox guest integration fits together
+Follow the Debian instructions below for VirtualBox or VMware.
 
-The host runs VirtualBox, the Linux guest loads guest services, and the VM settings decide which integration features are available.
+## VirtualBox Guest Additions on Debian
 
-Illustration URL: https://eng-asl.com/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp
+In a terminal inside the Debian VM, install the compiler and headers for its running kernel. The Guest Additions installer uses them to build its drivers.
 
-Diagram description: VirtualBox integration path from the host operating system through VirtualBox and the Linux guest to display resize, pointer, and clipboard features.
-
-- **Display resize:** The guest desktop can follow the VM window size when the display service is active.
-- **Pointer integration:** The host and guest can share pointer movement without manual mouse capture.
-- **Shared clipboard:** Clipboard exchange works only when VirtualBox settings permit it.
-
-## Reinstall on a Debian-Based Guest
-
-**Key takeaway:** Refresh package metadata, reinstall the X11 guest package, then reboot the guest.
-
-Use the distribution package when the guest is Debian-based and its repositories are available.
-
-**Reinstall guest integration**
+**Install build dependencies**
 
 ```bash
 $ sudo apt update
-$ sudo apt install --reinstall virtualbox-guest-x11 -y
-$ sudo reboot
+$ sudo apt install build-essential dkms linux-headers-$(uname -r)
 ```
 
-*Run all three commands inside the Linux guest.*
+In the VirtualBox window, choose Devices → Insert Guest Additions CD Image. In Debian’s file manager, open the mounted CD and open a terminal in that folder. Run the installer there.
 
-#### Package availability
+**Install VirtualBox Guest Additions**
 
-apt can reinstall the package only when the configured repositories provide it.
+```bash
+$ sudo sh ./VBoxLinuxAdditions.run
+```
 
-- Run apt update first and read any repository or package error before retrying.
+Once the installer finishes successfully, restart Debian. In VirtualBox, enable View → Auto-resize Guest Display and resize the VM window. The Debian desktop should follow.
 
-## Reboot and Verify
+## VMware tools on Debian
 
-**Key takeaway:** Verify integration after reboot by resizing the window and testing only the features enabled in the VM settings.
+Debian provides VMware’s tools through APT. For a graphical guest, install the desktop package inside the VM. It also installs the core services.
 
-A successful package command is not the final check; the guest must load the services after reboot.
+**Install VMware desktop tools**
 
-- **Resize:** Resize the VirtualBox window and confirm that the Linux desktop follows it.
-- **Pointer:** Move the pointer between host and guest without repeated capture and release.
-- **Clipboard:** Enable the intended clipboard mode in VirtualBox, then test a harmless text value.
+```bash
+$ sudo apt update
+$ sudo apt install open-vm-tools-desktop
+```
 
-> **Settings still matter**
-> Installing the package does not override a disabled Shared Clipboard or Drag and Drop setting.
+For a server without a desktop, install `open-vm-tools` instead. Restart Debian, then check the service in the guest.
 
-## Troubleshooting Checklist
+**Check the VMware service**
 
-**Key takeaway:** Confirm the guest distribution, repositories, package state, reboot, and VM feature settings before changing anything else.
+```bash
+$ systemctl is-active open-vm-tools
+```
 
-Use a short evidence-first checklist when integration still does not work.
-
-- Confirm that the commands ran inside a Debian-based Linux guest.
-- Confirm that apt repositories are reachable and the package exists for the guest release.
-- Reboot after the reinstall so the guest services can load.
-- Check VirtualBox Shared Clipboard and Drag and Drop settings separately.
-- Verify display resize, pointer integration, and clipboard behavior one feature at a time.
-
-## Additional Extended Reference
-
-### Host vs guest context
-
-The host runs VirtualBox; the guest is the Linux system inside the VM.
-
-- Run apt and reboot commands in the guest terminal.
-
-### Automatic resize
-
-The guest display follows changes to the VirtualBox window size.
-
-- Test it after reboot by changing the VM window dimensions.
-
-### Pointer integration
-
-The host and guest coordinate pointer movement without repeated capture.
-
-- A working desktop service should let the pointer cross the VM boundary cleanly.
-
-### Shared clipboard
-
-VirtualBox can exchange clipboard text between host and guest.
-
-- The VM setting must enable the intended one-way or bidirectional mode.
-
-**Security Note:** Copy only non-sensitive test text while verifying the feature.
-
-### Reboot verification
-
-The reboot loads the installed guest services into the new desktop session.
-
-- Verify resize, pointer, and clipboard separately after the guest returns.
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/
-- Security section index: https://eng-asl.com/notes/security/
-- The commands describe a Debian-based Linux guest running in an isolated VirtualBox lab.
-- [VirtualBox User Manual: Guest Additions](https://www.virtualbox.org/manual/ch04.html): Guest integration concepts and configuration.
+An `active` result confirms that the VMware guest service is running.

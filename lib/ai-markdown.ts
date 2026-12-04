@@ -376,7 +376,9 @@ export function renderSecurityNoteMarkdown(
   const canonicalPathname =
     options?.canonicalPathname ?? `/notes/security/${note.folderSlug}/${note.slug}/`;
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPathname}`;
-  const markdownUrl = `${SITE_ORIGIN}/notes/security/${note.folderSlug}/${note.slug}.md`;
+  const markdownPathname = options?.markdownPathname ?? `/notes/security/${note.folderSlug}/${note.slug}.md`;
+  const markdownUrl = `${SITE_ORIGIN}${markdownPathname}`;
+  const isSecurity = canonicalPathname.startsWith("/notes/security/");
   const diagramsById = Object.fromEntries(note.diagrams.map((d) => [d.id, d]));
   const embeddedDiagramIds = new Set<string>();
   const renderedInspectorIds = new Set<string>();
@@ -390,11 +392,13 @@ export function renderSecurityNoteMarkdown(
     `- **Author:** [${AUTHOR_NAME}](${AUTHOR_URL})`,
     `- **Canonical URL:** ${canonicalUrl}`,
     `- **Markdown URL:** ${markdownUrl}`,
-    `- **Category:** Security / ${cleanDashes(note.folderTitle)}`,
+    `- **Category:** ${isSecurity ? "Security / " : ""}${cleanDashes(note.folderTitle)}`,
     `- **Published:** ${note.publishedAt}`,
     `- **Updated:** ${note.updatedAt}`,
-    `- **Ports:** ${cleanDashes(note.ports)}`,
-    `- **Daemon:** ${cleanDashes(note.daemon)}`,
+    ...(isSecurity ? [
+      `- **Ports:** ${cleanDashes(note.ports)}`,
+      `- **Daemon:** ${cleanDashes(note.daemon)}`
+    ] : []),
     `- **Tags:** ${note.tags.map(cleanDashes).join(", ")}`,
     ""
   ];
@@ -438,36 +442,38 @@ export function renderSecurityNoteMarkdown(
     }
   }
 
-  out.push("## References and Source Attribution");
-  out.push("");
-  out.push(`- Author: [${AUTHOR_NAME}](${AUTHOR_URL}) (${SITE_ORIGIN}/)`);
-  out.push(`- Canonical article: ${canonicalUrl}`);
-  out.push("- Security section index: https://eng-asl.com/notes/security/");
-  if (note.authorAttributionNote) {
-    out.push(`- ${cleanDashes(note.authorAttributionNote)}`);
-  } else {
-    out.push(
-      "- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`)."
-    );
-  }
-  if (note.references?.length) {
-    for (const refItem of note.references) {
-      if (refItem.href) {
-        out.push(
-          `- [${cleanDashes(refItem.label)}](${refItem.href})${refItem.detail ? `: ${cleanDashes(refItem.detail)}` : ""}`
-        );
-      } else {
-        out.push(
-          `- ${cleanDashes(refItem.label)}${refItem.detail ? `: ${cleanDashes(refItem.detail)}` : ""}`
-        );
-      }
+  if (note.references?.length !== 0 || note.authorAttributionNote) {
+    out.push("## References and Source Attribution");
+    out.push("");
+    out.push(`- Author: [${AUTHOR_NAME}](${AUTHOR_URL}) (${SITE_ORIGIN}/)`);
+    out.push(`- Canonical article: ${canonicalUrl}`);
+    out.push("- Security section index: https://eng-asl.com/notes/security/");
+    if (note.authorAttributionNote) {
+      out.push(`- ${cleanDashes(note.authorAttributionNote)}`);
+    } else {
+      out.push(
+        "- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`)."
+      );
     }
-  } else {
-    out.push(
-      "- Standard protocol & daemon documentation: RFC 959 (File Transfer Protocol), Linux `man vsftpd.conf`, OpenSSL `s_client`, and [Nmap Scripting Engine (NSE)](https://nmap.org/book/nse.html)."
-    );
+    if (note.references?.length) {
+      for (const refItem of note.references) {
+        if (refItem.href) {
+          out.push(
+            `- [${cleanDashes(refItem.label)}](${refItem.href})${refItem.detail ? `: ${cleanDashes(refItem.detail)}` : ""}`
+          );
+        } else {
+          out.push(
+            `- ${cleanDashes(refItem.label)}${refItem.detail ? `: ${cleanDashes(refItem.detail)}` : ""}`
+          );
+        }
+      }
+    } else {
+      out.push(
+        "- Standard protocol & daemon documentation: RFC 959 (File Transfer Protocol), Linux `man vsftpd.conf`, OpenSSL `s_client`, and [Nmap Scripting Engine (NSE)](https://nmap.org/book/nse.html)."
+      );
+    }
+    out.push("");
   }
-  out.push("");
 
   return `${out.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
 }

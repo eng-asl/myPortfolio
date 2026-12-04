@@ -4,251 +4,124 @@ export const virtualboxGuestToolsNote: SecurityNoteEntry = {
   slug: "virtualbox-guest-tools",
   folderSlug: "virtualization",
   folderTitle: "Virtualization",
-  title: "VirtualBox Guest Tools on Linux",
-  summary:
-    "A compact guide to reinstalling VirtualBox guest integration on Debian-based Linux guests and verifying display, pointer, and clipboard behavior.",
+  title: "Linux Guest Tools for VirtualBox and VMware",
+  summary: "Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.",
   publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  updatedAt: "2026-12-04",
   difficulty: "Beginner",
-  readingTime: 5,
-  tags: ["virtualbox", "virtualization", "linux", "guest-additions", "lab-setup"],
+  readingTime: 2,
+  tags: ["virtualbox", "vmware", "virtualization", "linux", "guest-additions", "open-vm-tools", "debian", "lab-setup"],
   protocolBadge: "LAB SETUP",
   ports: "N/A",
-  daemon: "VirtualBox guest services",
-  quickFacts: [
-    { label: "Run commands in", value: "Linux guest" },
-    { label: "Package", value: "virtualbox-guest-x11" },
-    { label: "Finish with", value: "Reboot" }
-  ],
-  diagrams: [
-    {
-      id: "virtualbox-guest-integration",
-      figLabel: "Integration path",
-      partId: "guest-tools",
-      title: "How VirtualBox guest integration fits together",
-      summary:
-        "The host runs VirtualBox, the Linux guest loads guest services, and the VM settings decide which integration features are available.",
-      keyPoints: [],
-      imageSrc: "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp",
-      panoramic: true,
-      swapPath: "public/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp",
-      alt: "VirtualBox integration path from the host operating system through VirtualBox and the Linux guest to display resize, pointer, and clipboard features."
-    }
-  ],
+  daemon: "VBoxService or vmtoolsd",
+  quickFacts: [],
+  diagrams: [],
+  inspectors: {},
+  references: [],
   parts: [
     {
       id: "guest-tools",
-      shortTitle: "Guest Tools",
-      title: "What Guest Tools Provide",
-      takeaway:
-        "Guest services connect the Linux desktop to VirtualBox features while the VM settings still control whether each feature is enabled.",
-      intro:
-        "VirtualBox guest packages improve interaction between the host and a Linux virtual machine.",
-      diagramIds: ["virtualbox-guest-integration"],
+      shortTitle: "Guest tools",
+      title: "What are guest tools?",
+      intro: "The host is the computer running the VM. The guest is the operating system inside it.",
+      diagramIds: [],
       blocks: [
         {
-          type: "callout",
-          tone: "info",
-          title: "Guest context",
-          body: [
-            "Run package and reboot commands inside the Linux guest, not on the host operating system."
-          ],
-          inspectorIds: ["guest-context"]
+          type: "paragraph",
+          text: "Guest tools are drivers and services installed inside the guest so it can use features the host provides, such as display resizing and clipboard sharing."
         },
         {
-          type: "diagram-embed",
-          diagramIds: ["virtualbox-guest-integration"],
-          layout: "single"
-        },
-        {
-          type: "steps-grid",
-          cards: [
-            {
-              code: "01",
-              title: "Display resize",
-              body: "The guest desktop can follow the VM window size when the display service is active.",
-              inspectorId: "automatic-resize"
-            },
-            {
-              code: "02",
-              title: "Pointer integration",
-              body: "The host and guest can share pointer movement without manual mouse capture.",
-              inspectorId: "pointer-integration"
-            },
-            {
-              code: "03",
-              title: "Shared clipboard",
-              body: "Clipboard exchange works only when VirtualBox settings permit it.",
-              inspectorId: "shared-clipboard"
-            }
+          type: "bullets",
+          items: [
+            "If you run your VM in VirtualBox, use Guest Additions.",
+            "If you run your Linux VM in VMware, use your distribution’s `open-vm-tools` package."
           ]
+        },
+        {
+          type: "paragraph",
+          text: "Follow the Debian instructions below for VirtualBox or VMware."
         }
       ]
     },
     {
-      id: "reinstall",
-      shortTitle: "Reinstall",
-      title: "Reinstall on a Debian-Based Guest",
-      takeaway:
-        "Refresh package metadata, reinstall the X11 guest package, then reboot the guest.",
-      intro:
-        "Use the distribution package when the guest is Debian-based and its repositories are available.",
+      id: "virtualbox",
+      shortTitle: "VirtualBox",
+      title: "VirtualBox Guest Additions on Debian",
+      intro: "In a terminal inside the Debian VM, install the compiler and headers for its running kernel. The Guest Additions installer uses them to build its drivers.",
       diagramIds: [],
       blocks: [
         {
           type: "terminal",
           terminal: {
-            id: "term-virtualbox-guest-tools-reinstall",
-            title: "Reinstall guest integration",
+            id: "debian-build-tools",
+            title: "Install build dependencies",
             environment: "LINUX",
-            caption: "Run all three commands inside the Linux guest.",
-            copyCommand:
-              "sudo apt update\nsudo apt install --reinstall virtualbox-guest-x11 -y\nsudo reboot",
             lines: [
-              { kind: "command", prompt: "$", text: "sudo apt update", copyable: true },
-              {
-                kind: "command",
-                prompt: "$",
-                text: "sudo apt install --reinstall virtualbox-guest-x11 -y",
-                copyable: true
-              },
-              { kind: "command", prompt: "$", text: "sudo reboot", copyable: true }
+              { kind: "command", text: "sudo apt update" },
+              { kind: "command", text: "sudo apt install build-essential dkms linux-headers-$(uname -r)" }
             ]
           }
         },
         {
-          type: "context-links",
-          links: [
-            {
-              label: "Check package availability",
-              actionKind: "inspect",
-              inspectorId: "package-availability"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "verify",
-      shortTitle: "Verify",
-      title: "Reboot and Verify",
-      takeaway:
-        "Verify integration after reboot by resizing the window and testing only the features enabled in the VM settings.",
-      intro:
-        "A successful package command is not the final check; the guest must load the services after reboot.",
-      diagramIds: [],
-      blocks: [
-        {
-          type: "steps-grid",
-          cards: [
-            {
-              code: "01",
-              title: "Resize",
-              body: "Resize the VirtualBox window and confirm that the Linux desktop follows it."
-            },
-            {
-              code: "02",
-              title: "Pointer",
-              body: "Move the pointer between host and guest without repeated capture and release."
-            },
-            {
-              code: "03",
-              title: "Clipboard",
-              body: "Enable the intended clipboard mode in VirtualBox, then test a harmless text value."
-            }
-          ]
+          type: "paragraph",
+          text: "In the VirtualBox window, choose Devices → Insert Guest Additions CD Image. In Debian’s file manager, open the mounted CD and open a terminal in that folder. Run the installer there."
         },
         {
-          type: "callout",
-          tone: "warn",
-          title: "Settings still matter",
-          body: [
-            "Installing the package does not override a disabled Shared Clipboard or Drag and Drop setting."
-          ],
-          inspectorIds: ["reboot-verification"]
+          type: "terminal",
+          terminal: {
+            id: "virtualbox-additions",
+            title: "Install VirtualBox Guest Additions",
+            environment: "LINUX",
+            lines: [
+              { kind: "command", text: "sudo sh ./VBoxLinuxAdditions.run" }
+            ]
+          }
+        },
+        {
+          type: "paragraph",
+          text: "Once the installer finishes successfully, restart Debian. In VirtualBox, enable View → Auto-resize Guest Display and resize the VM window. The Debian desktop should follow."
         }
       ]
     },
     {
-      id: "troubleshooting",
-      shortTitle: "Troubleshoot",
-      title: "Troubleshooting Checklist",
-      takeaway:
-        "Confirm the guest distribution, repositories, package state, reboot, and VM feature settings before changing anything else.",
-      intro: "Use a short evidence-first checklist when integration still does not work.",
+      id: "vmware",
+      shortTitle: "VMware",
+      title: "VMware tools on Debian",
+      intro: "Debian provides VMware’s tools through APT. For a graphical guest, install the desktop package inside the VM. It also installs the core services.",
       diagramIds: [],
       blocks: [
         {
-          type: "bullets",
-          items: [
-            "Confirm that the commands ran inside a Debian-based Linux guest.",
-            "Confirm that apt repositories are reachable and the package exists for the guest release.",
-            "Reboot after the reinstall so the guest services can load.",
-            "Check VirtualBox Shared Clipboard and Drag and Drop settings separately.",
-            "Verify display resize, pointer integration, and clipboard behavior one feature at a time."
-          ]
+          type: "terminal",
+          terminal: {
+            id: "vmware-desktop",
+            title: "Install VMware desktop tools",
+            environment: "LINUX",
+            lines: [
+              { kind: "command", text: "sudo apt update" },
+              { kind: "command", text: "sudo apt install open-vm-tools-desktop" }
+            ]
+          }
+        },
+        {
+          type: "paragraph",
+          text: "For a server without a desktop, install `open-vm-tools` instead. Restart Debian, then check the service in the guest."
+        },
+        {
+          type: "terminal",
+          terminal: {
+            id: "vmware-service",
+            title: "Check the VMware service",
+            environment: "LINUX",
+            lines: [
+              { kind: "command", text: "systemctl is-active open-vm-tools" }
+            ]
+          }
+        },
+        {
+          type: "paragraph",
+          text: "An `active` result confirms that the VMware guest service is running."
         }
       ]
     }
-  ],
-  inspectors: {
-    "guest-context": {
-      id: "guest-context",
-      label: "Host vs guest context",
-      category: "Concept",
-      shortDefinition: "The host runs VirtualBox; the guest is the Linux system inside the VM.",
-      details: ["Run apt and reboot commands in the guest terminal."],
-      anchorSectionId: "guest-tools"
-    },
-    "automatic-resize": {
-      id: "automatic-resize",
-      label: "Automatic resize",
-      category: "Concept",
-      shortDefinition: "The guest display follows changes to the VirtualBox window size.",
-      details: ["Test it after reboot by changing the VM window dimensions."],
-      anchorSectionId: "guest-tools"
-    },
-    "pointer-integration": {
-      id: "pointer-integration",
-      label: "Pointer integration",
-      category: "Concept",
-      shortDefinition: "The host and guest coordinate pointer movement without repeated capture.",
-      details: ["A working desktop service should let the pointer cross the VM boundary cleanly."],
-      anchorSectionId: "guest-tools"
-    },
-    "shared-clipboard": {
-      id: "shared-clipboard",
-      label: "Shared clipboard",
-      category: "Concept",
-      shortDefinition: "VirtualBox can exchange clipboard text between host and guest.",
-      details: ["The VM setting must enable the intended one-way or bidirectional mode."],
-      securityNote: "Copy only non-sensitive test text while verifying the feature.",
-      anchorSectionId: "guest-tools"
-    },
-    "package-availability": {
-      id: "package-availability",
-      label: "Package availability",
-      category: "Command",
-      shortDefinition: "apt can reinstall the package only when the configured repositories provide it.",
-      details: ["Run apt update first and read any repository or package error before retrying."],
-      anchorSectionId: "reinstall"
-    },
-    "reboot-verification": {
-      id: "reboot-verification",
-      label: "Reboot verification",
-      category: "Concept",
-      shortDefinition: "The reboot loads the installed guest services into the new desktop session.",
-      details: ["Verify resize, pointer, and clipboard separately after the guest returns."],
-      anchorSectionId: "verify"
-    }
-  },
-  references: [
-    {
-      label: "VirtualBox User Manual: Guest Additions",
-      href: "https://www.virtualbox.org/manual/ch04.html",
-      detail: "Guest integration concepts and configuration."
-    }
-  ],
-  authorAttributionNote:
-    "The commands describe a Debian-based Linux guest running in an isolated VirtualBox lab."
+  ]
 };
