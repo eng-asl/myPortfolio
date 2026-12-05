@@ -208,6 +208,10 @@ function serializeBlocks(
         lines.push("");
         break;
 
+      case "payload-figure":
+        lines.push(block.description, "");
+        break;
+
       case "diagram-embed":
         for (const id of block.diagramIds) {
           const diagram = diagramsById[id];
@@ -230,7 +234,9 @@ function serializeBlocks(
           const diagram = diagramsById[id];
           if (!diagram) continue;
           embeddedDiagramIds.add(diagram.id);
-          lines.push(`#### ${label}`, "", ...renderDiagramMarkdown(diagram, "#####"));
+          if (diagram.imageSrc) {
+            lines.push(`[${label}](${SITE_ORIGIN}${diagram.imageSrc})`, "");
+          }
         }
         if (block.caption) lines.push(`*${cleanDashes(block.caption)}*`, "");
         break;
@@ -239,7 +245,11 @@ function serializeBlocks(
       case "context-links":
         for (const link of block.links) {
           if (link.href) {
-            lines.push(`- Reference: [${cleanDashes(link.label)}](${link.href})`, "");
+            const part = link.href.startsWith("#part-")
+              ? note.parts.find(({ id }) => link.href === `#part-${id}`)
+              : undefined;
+            const href = part ? `#${slugifyHeading(part.title)}` : link.href;
+            lines.push(`- Reference: [${cleanDashes(link.label)}](${href})`, "");
           } else if (link.overviewSheet && note.overviewSheetImage) {
             overviewState.rendered = true;
             lines.push(
@@ -299,7 +309,7 @@ function serializeBlocks(
           lines.push(`**${cleanDashes(block.title)}**`);
           lines.push("");
         }
-        lines.push("| Setting | Description |");
+        lines.push(`| ${block.settingLabel || "Setting"} | Description |`);
         lines.push("|---|---|");
         for (const row of block.rows) {
           lines.push(`| \`${escapeTableCell(row.setting)}\` | ${escapeTableCell(row.summary)} |`);
@@ -450,7 +460,7 @@ export function renderSecurityNoteMarkdown(
     out.push("- Security section index: https://eng-asl.com/notes/security/");
     if (note.authorAttributionNote) {
       out.push(`- ${cleanDashes(note.authorAttributionNote)}`);
-    } else {
+    } else if (note.references === undefined) {
       out.push(
         "- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`)."
       );

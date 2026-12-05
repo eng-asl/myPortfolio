@@ -5,7 +5,7 @@
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/basics/
 - **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/basics.md
-- **Category:** Security / Meterpreter
+- **Category:** Security / Metasploit & Meterpreter
 - **Published:** 2026-12-02
 - **Updated:** 2026-12-02
 - **Ports:** Lab-specific
@@ -31,7 +31,23 @@ Diagram description: A blue console selects a gold Meterpreter session, which ca
 
 A Meterpreter channel uses its own protocol and features. A plain command shell exchanges command input and output. Netcat is not a Meterpreter protocol handler.
 
-- Reference: [Callbacks & Handlers](/notes/security/meterpreter/callbacks-handlers/)
+## What is a handler?
+
+A handler is the framework component that manages the connection used by a payload. With a reverse connection, the remote process initiates contact with the handler.
+
+#### Diagram: Bind and reverse TCP: fixed hosts and explicit directions
+
+The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
+
+Diagram description: The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
+
+| What the console reports | What it means |
+| --- | --- |
+| Handler listening | The framework is waiting for a connection. |
+| Session opened | The framework established a channel and assigned it a session ID. |
+| Session backgrounded | The operator returned to the framework prompt. The session can remain open. |
+
+A handler job and a session have separate lifetimes. A listening job alone is insufficient evidence of an established session.
 
 ## List, Enter, Inspect, and Background
 
@@ -82,7 +98,7 @@ Load a supported extension inside Meterpreter, then inspect its help. Kiwi is ba
 - SAM concerns local accounts and password hashes. Active Directory domain account storage is a different topic involving NTDS.dit on a domain controller.
 - A successful API call, loaded extension, or open session does not prove that every operation is permitted.
 
-- Reference: [Framework: extensions and Windows stores](/notes/security/metasploit/framework/#part-post-exploitation-extensions)
+- Reference: [Post-Exploitation with Metasploit](/notes/security/post-exploitation/metasploit/)
 
 - Reference: [Pivoting & Lateral Movement](/notes/security/post-exploitation/pivoting-lateral-movement/)
 

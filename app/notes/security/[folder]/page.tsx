@@ -12,7 +12,7 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return getAllSecurityFolders().map((folder) => ({ folder: folder.slug }));
+  return [...getAllSecurityFolders().map(({ slug }) => ({ folder: slug })), { folder: "meterpreter" }];
 }
 
 export const dynamicParams = false;

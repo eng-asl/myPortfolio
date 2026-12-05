@@ -20,23 +20,25 @@
 ## Notes and technical articles
 
 - [Security Field Notes](https://eng-asl.com/notes/security/): Structured cybersecurity reconnaissance, hardening, and protocol notes.
-- [Meterpreter folder](https://eng-asl.com/notes/security/meterpreter/): Session basics, callbacks and handlers, and static studies of callback execution and loader concepts.
-  - [Meterpreter Basics](https://eng-asl.com/notes/security/meterpreter/basics/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/basics.md)): Sessions, command context, architecture, extensions, and the privileges you actually have.
-  - [Callbacks & Handlers](https://eng-asl.com/notes/security/meterpreter/callbacks-handlers/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/callbacks-handlers.md)): Bind versus reverse TCP, inbound and outbound, matching receivers, and a handler that survives its first session.
-  - [Callback Execution: A Static Study](https://eng-asl.com/notes/security/meterpreter/callback-execution/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/callback-execution.md)): Distinguish a Windows function callback from a network callback and read the supplied project as evidence, not as a promise of invisibility.
-  - [Loader Concepts: A Static Study](https://eng-asl.com/notes/security/meterpreter/loader-analysis/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/loader-analysis.md)): Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
-- [MSFVenom folder](https://eng-asl.com/notes/security/msfvenom/): Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.
-  - [MSFVenom: Payloads, Formats & Encoding](https://eng-asl.com/notes/security/msfvenom/basics/) ([Markdown version](https://eng-asl.com/notes/security/msfvenom/basics.md)): Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.
 - [Footprinting folder](https://eng-asl.com/notes/security/footprinting/): Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.
+  - [Nmap: Host Discovery and Port Scanning](https://eng-asl.com/notes/security/footprinting/nmap/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/nmap.md)): Read host discovery responses, follow the TCP handshake and interpret the port states in an Nmap report.
   - [FTP Footprinting](https://eng-asl.com/notes/security/footprinting/ftp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/ftp.md)): Essential FTP fundamentals, Linux server configuration with vsFTPd, and practical footprinting and enumeration techniques.
   - [SMTP (Simple Mail Transfer Protocol)](https://eng-asl.com/notes/security/footprinting/smtp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/smtp.md)): A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
   - [IMAP & POP3 (Mail Access Protocols)](https://eng-asl.com/notes/security/footprinting/imap-pop3/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/imap-pop3.md)): Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
-- [Metasploit folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
-  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
-- [Post-Exploitation folder](https://eng-asl.com/notes/security/post-exploitation/): Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.
-  - [Pivoting & Lateral Movement](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md)): A lab-focused guide to pivot hosts, tunnels, SOCKS proxies, port forwarding, internal routing, and the boundary between pivoting and lateral movement.
 - [Vulnerability Management folder](https://eng-asl.com/notes/security/vulnerability-management/): Vulnerability identifiers, affected products, weakness classes, attack patterns, severity, evidence, and remediation research.
-  - [Understanding CVE: IDs, Severity, Weaknesses, and Exploits](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/) ([Markdown version](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md)): A compact guide to CVE, CVSS, CWE, CPE, CAPEC, zero-days, N-days, exploit availability, and a practical vulnerability-record reading workflow.
+  - [CVSS, CWE, CPE, CAPEC, CVE: What Do They Mean?](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/) ([Markdown version](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md)): How to read the acronyms in a vulnerability report and understand what a SearchSploit result tells you.
+- [Metasploit & Meterpreter folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
+  - [Metasploit Framework Quick Reference](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): Metasploit Framework is an open-source, modular penetration-testing toolkit.
+  - [Meterpreter Basics](https://eng-asl.com/notes/security/meterpreter/basics/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/basics.md)): Sessions, command context, architecture, extensions, and the privileges you actually have.
+- [MSFVenom folder](https://eng-asl.com/notes/security/msfvenom/): Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.
+  - [MSFVenom: Payloads, Formats & Encoding](https://eng-asl.com/notes/security/msfvenom/basics/) ([Markdown version](https://eng-asl.com/notes/security/msfvenom/basics.md)): Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.
+  - [Callback Execution: A Static Study](https://eng-asl.com/notes/security/meterpreter/callback-execution/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/callback-execution.md)): Read a Windows function callback in source code and distinguish event-driven execution from claims about antivirus detection.
+  - [Loader Concepts: A Static Study](https://eng-asl.com/notes/security/meterpreter/loader-analysis/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/loader-analysis.md)): Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
+- [Post-Exploitation folder](https://eng-asl.com/notes/security/post-exploitation/): Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.
+  - [Post-Exploitation with Metasploit](https://eng-asl.com/notes/security/post-exploitation/metasploit/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/metasploit.md)): Read a Meterpreter session transcript and distinguish session capabilities, permissions and observed activity.
+  - [Pivoting & Lateral Movement](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md)): A lab-focused guide to pivot hosts, tunnels, SOCKS proxies, port forwarding, internal routing, and the boundary between pivoting and lateral movement.
+- [Wireless Security folder](https://eng-asl.com/notes/security/wireless/): Wi-Fi network identity, authentication and the evidence behind a wireless assessment.
+  - [Introduction to Wi-Fi Penetration Testing with Wifit3](https://eng-asl.com/notes/security/wireless/wifi-fundamentals/) ([Markdown version](https://eng-asl.com/notes/security/wireless/wifi-fundamentals.md)): Use a wireless lab example to read a network advertisement, interpret a client connection and write a finding you can support.
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
   - [Linux Guest Tools for VirtualBox and VMware](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
 
@@ -123,521 +125,105 @@
 
 ---
 
-# Meterpreter Basics
+# Nmap: Host Discovery and Port Scanning
 
-> Sessions, command context, architecture, extensions, and the privileges you actually have.
+> Read host discovery responses, follow the TCP handshake and interpret the port states in an Nmap report.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/basics/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/basics.md
-- **Category:** Security / Meterpreter
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
+- **Canonical URL:** https://eng-asl.com/notes/security/footprinting/nmap/
+- **Markdown URL:** https://eng-asl.com/notes/security/footprinting/nmap.md
+- **Category:** Security / Footprinting
+- **Published:** 2026-12-05
+- **Updated:** 2026-12-05
+- **Ports:** TCP and UDP
+- **Daemon:** Not applicable
+- **Tags:** Security, Nmap, TCP, Footprinting
 
-## What a Meterpreter Session Represents
+## Host discovery
 
-**Key takeaway:** A session is an established control channel; a job is work running in the framework.
+Ping checks whether a host responds to an ICMP echo request. A host can be online even when echo requests are blocked.
 
-#### Diagram: Console, session, and operating-system shell
+Host discovery asks which machines respond. Port scanning asks which services are reachable on each machine. A closed port can still be evidence that the machine is up.
 
-A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.
-
-Diagram description: A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.
-
-| Context | Where commands run | Evidence |
-| --- | --- | --- |
-| Kali terminal | Local operating system | Local processes and files |
-| msfconsole | Metasploit framework | Selected modules, jobs, and session list |
-| Meterpreter | An established session on the lab VM | Session identity and supported commands |
-| Windows shell | The current Windows process context | Windows commands with inherited rights |
-
-A Meterpreter channel uses its own protocol and features. A plain command shell exchanges command input and output. Netcat is not a Meterpreter protocol handler.
-
-- Reference: [Callbacks & Handlers](/notes/security/meterpreter/callbacks-handlers/)
-
-## List, Enter, Inspect, and Background
-
-**Key takeaway:** Check which prompt you are using before entering a command.
-
-**Find and enter an existing session**
-
-```text
-$ sessions
-$ sessions -i 1
-```
-
-```text
-help
-sysinfo
-getuid
-shell
-background
-```
-
-*Inside an existing Meterpreter session*
-
-- Use the actual Session ID from your session list; 1 is only an example.
-- sysinfo describes the system; getuid reports the security context of the session. Neither command grants privileges.
-- shell enters the operating-system command shell. Use its exit command to return when supported; background at the Meterpreter prompt returns to msfconsole without terminating the session.
-- Backgrounding is different from ending the session. Confirm the session list after either action.
-
-## Architecture and Payload Compatibility
-
-**Key takeaway:** Match the execution process, payload, transport, and handler.
-
-An x64 operating system can host some x86 processes, but this does not make every x86 or x64 payload interchangeable. Confirm both the OS and process architecture and the selected payload requirements. Legacy XP examples often use x86; verify the actual VM.
-
-| Term | Meaning |
+| Probe | What a reply tells you |
 | --- | --- |
-| Staged | A small stager establishes the path and retrieves a stage. |
-| Stageless | The payload arrives as one delivery unit. |
-| Command shell | OS command stream; use a compatible shell receiver. |
-| Meterpreter | Structured session protocol; use a matching Metasploit handler. |
+| ICMP echo | An echo reply confirms that the host responded. |
+| ARP | An IPv4 host can answer on the same Ethernet network. Routers do not forward ARP requests. |
+| TCP | A SYN-ACK or reset can establish that the host responded, even when the port is closed. |
+| UDP | A UDP reply or ICMP port-unreachable message is evidence of a response. Silence is inconclusive. |
 
-## Extensions and Privilege Context
+With `-sn`, Nmap performs host discovery only. With `-Pn`, it skips discovery and treats the specified hosts as online.
 
-**Key takeaway:** An extension adds capabilities to a session; it does not create authority.
+## TCP connect and SYN scans
 
-Load a supported extension inside Meterpreter, then inspect its help. Kiwi is based on Mimikatz and concerns credential material; Stdapi supplies ordinary system interaction. Espia is a legacy screen-capture extension; modern Meterpreter commonly supplies screenshot through Stdapi.
+A TCP connect scan (`-sT`) uses the operating system's connection function. When a port accepts the connection, the client and server complete the three-way handshake.
 
-- Privilege escalation means obtaining higher rights. Creating a user with existing administrative rights is not, by itself, privilege escalation.
-- SAM concerns local accounts and password hashes. Active Directory domain account storage is a different topic involving NTDS.dit on a domain controller.
-- A successful API call, loaded extension, or open session does not prove that every operation is permitted.
+#### Diagram: The TCP three-way handshake
 
-- Reference: [Framework: extensions and Windows stores](/notes/security/metasploit/framework/#part-post-exploitation-extensions)
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/tcp-handshake.svg
 
-- Reference: [Pivoting & Lateral Movement](/notes/security/post-exploitation/pivoting-lateral-movement/)
+Diagram description: The client sends SYN, the server replies with SYN-ACK, and the client sends ACK to complete the connection.
 
-## References and Source Attribution
+### How a SYN scan reads the reply
 
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/basics/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Metasploit documentation](https://docs.metasploit.com/)
+A SYN scan (`-sS`) sends the first packet and classifies the response. On an open port, the scanner receives SYN-ACK and ends the attempt with a reset before completing the handshake. This is why it is called half-open. Sending raw TCP packets normally requires elevated privileges.
 
----
+#### Diagram: Port states in a SYN scan
 
-# Callbacks & Handlers
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/syn-responses.svg
 
-> Bind versus reverse TCP, inbound and outbound, matching receivers, and a handler that survives its first session.
+Diagram description: After a SYN probe, SYN-ACK indicates open and RST indicates closed. Silence after retries or certain ICMP errors are classified as filtered.
 
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/callbacks-handlers/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/callbacks-handlers.md
-- **Category:** Security / Meterpreter
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
+## UDP and ACK scan results
 
-## Who Listens and Who Connects?
-
-**Key takeaway:** Inbound and outbound describe traffic relative to a specific endpoint.
-
-#### Diagram: Bind and reverse TCP: fixed hosts and explicit directions
-
-The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
-
-Diagram description: The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
-
-| Model | Tester / Kali (left) | Target / Windows (right) | Connection initiator |
-| --- | --- | --- | --- |
-| Bind | Connects outbound | Listens; receives inbound | Tester → target |
-| Reverse | Listens; receives inbound | Connects outbound | Target → tester |
-
-Keep the tester left and the target right in both drawings. Once TCP is established, data can flow both ways. Reverse connections still depend on routing, egress filtering, and listener reachability; the direction alone does not bypass a firewall.
-
-- Reference: [Shell direction diagram](/notes/security/metasploit/framework/#part-bind-reverse-shells)
-
-## Match the Callback to the Receiver
-
-**Key takeaway:** The transport and payload protocol must agree on both sides.
-
-| Field | Meaning in this reverse TCP example | Check |
-| --- | --- | --- |
-| PAYLOAD | The session protocol and packaging | Meterpreter versus shell; staged versus stageless |
-| LHOST | Callback address reachable from the lab target | A lab interface address, not an unrelated interface or target-side loopback |
-| LPORT | Callback destination / handler listening port | The same port and an available local binding |
-
-A plain shell receiver such as Netcat cannot perform the stage exchange and Meterpreter protocol handling just because the TCP port matches. A file named .exe does not tell you which protocol it contains.
-
-## Configure a Lab Handler
-
-**Key takeaway:** The handler receives a compatible payload connection; it does not exploit the target by itself.
-
-**Reverse TCP handler for an isolated Windows VM**
-
-```text
-$ use exploit/multi/handler
-$ set PAYLOAD windows/meterpreter/reverse_tcp
-$ set LHOST 192.168.56.10
-$ set LPORT 4242
-$ set ExitOnSession false
-$ show options
-$ exploit -j
-$ jobs
-$ sessions
-```
-
-192.168.56.10 and 4242 are illustrative lab endpoint values. Confirm reachability and the exact payload used by your VM. The receiver alone creates no session: the corresponding lab payload must run and successfully initialize its connection.
-
-## ExitOnSession, Jobs, and Sessions
-
-**Key takeaway:** Continuing to listen and running in the background are separate settings.
-
-| Setting / action | Effect | Does not imply |
-| --- | --- | --- |
-| ExitOnSession false | Keep the handler available after creating a session | Persistence, guaranteed reconnection, or infinite session lifetime |
-| exploit -j | Run the module as a background job | A session already exists |
-| background | Leave an active session interactive view | The session was terminated |
-| Close a session | End that session | The handler job has stopped |
-
-Test a second independent connection, then check both jobs and sessions. A surviving listener does not guarantee another session if a process stops, cannot reach it, or uses a different protocol. End the handler job separately when finished.
-
-## Ports Are Endpoints, Not Stealth Settings
-
-**Key takeaway:** Changing 4444 is not evidence that a connection will evade detection.
-
-Choose an unused port that fits the lab network policy. Ports such as 1080, 1090, 2000, or 4242 have no universal concealment property. Detection may use protocol bytes, traffic behavior, process context, and reputation; port-independent protocol inspection exists.
-
-Distinguish firewall policy (whether the connection is allowed) from IDS/IPS or endpoint classification (what behavior the system observes). A permitted connection can still be recorded or detected.
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/callbacks-handlers/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Rapid7 handler example (legacy generator section)](https://docs.rapid7.com/metasploit/use-meterpreter-locally-without-an-exploit/): Handler lifecycle example; its msfpayload generation instructions are historical.
-- [Zeek protocol detection independent of ports](https://docs.zeek.org/en/v6.2.1/logs/dpd.html)
-
----
-
-# Callback Execution: A Static Study
-
-> Distinguish a Windows function callback from a network callback and read the supplied project as evidence, not as a promise of invisibility.
-
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution.md
-- **Category:** Security / Meterpreter
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
-
-## Two Meanings of Callback
-
-**Key takeaway:** A function callback and a reverse network connection are different mechanisms.
-
-#### Diagram: A function callback is an API contract
-
-An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
-
-Diagram description: An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
-
-| Term | Meaning | Question to ask |
-| --- | --- | --- |
-| Function callback | A function address supplied to an API for later invocation. | Which API calls which function, with which signature? |
-| Network callback | A connection initiated back to a listener. | Which process connects to which endpoint? |
-
-A program can use a function callback without any network connection. A callback name alone does not identify a reverse shell, Meterpreter, or malicious behavior.
-
-## What the Supplied Source Shows
-
-**Key takeaway:** These are static source observations, not a binary execution report.
-
-The supplied Callback.cpp contains payload transformation, memory-permission changes, and multiple callback-oriented execution paths. Enumeration APIs, timer-related behavior, and a verifier-related path appear in the text. Source comments also describe timing checks.
-
-A comment claims no RWX, yet the decryption routine visibly requests PAGE_EXECUTE_READWRITE through VirtualProtect before restoring protection. This contradicts an absolute no-RWX interpretation of that comment. It does not prove which path a separately built executable actually takes.
-
-- Separate declarations, comments, call sites, return values, and verified runtime events.
-- A callback signature must match the API contract; a cast alone does not prove compatibility or correctness.
-- API success or a printed success message does not establish that the intended payload completed.
-- Encoded bytes can become readable in memory after transformation; file-only observations are incomplete.
-
-## Read the Control Flow
-
-**Key takeaway:** Follow data, permissions, and invocation as separate evidence trails.
-
-- **Identify input:** Locate the embedded data and how its size is derived.
-- **Describe transformation:** Explain the transformation conceptually and note when data changes.
-- **Track permissions:** Record the requested memory protections and restoration paths.
-- **Identify invocation:** Distinguish registering a callback from evidence that it ran.
-
-This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested.
-
-- Reference: [Network callbacks and handlers](/notes/security/meterpreter/callbacks-handlers/)
-
-- Reference: [Static versus dynamic analysis](/notes/security/msfvenom/basics/#part-analysis)
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/callback-execution/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Metasploit documentation](https://docs.metasploit.com/)
-
----
-
-# Loader Concepts: A Static Study
-
-> Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
-
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis.md
-- **Category:** Security / Meterpreter
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
-
-## What a Loader Does
-
-**Key takeaway:** A loader prepares content and transfers control; the details determine its behavior.
-
-#### Diagram: Read the artifact, code paths, and claims separately
-
-Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
-
-Diagram description: Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
-
-Loader is a broad term. Legitimate applications also load code dynamically. For this supplied project, distinguish the wrapper, embedded data, transformations, operating-system interactions, and execution trigger. The wrapper name is not evidence that the artifact contains Meterpreter.
-
-| Area | Observed source features | What remains unverified |
-| --- | --- | --- |
-| API resolution | Function pointers, GetProcAddress, and dynamically resolved APIs | The exact runtime-resolved addresses and calls |
-| Data preparation | Embedded data and transformation/decryption logic | The behavior of the resulting bytes |
-| Memory | Allocation, mapping, and protection-related paths | Which path executes and what protection history results |
-| Invocation | Callback-oriented branches and a thread-based fallback | Successful execution and session creation |
-| Environment checks | Debugger, timing, and parent-process checks | Reliability and effect in any particular environment |
-
-## Read Claims Against Evidence
-
-**Key takeaway:** API hiding or encryption does not remove the eventual behavior.
-
-The source contains interaction with AMSI-related code and environment checks. These are relevant to defensive analysis because they may affect inspection and which paths run. This note identifies their presence; it does not reproduce patch bytes or provide a bypass implementation.
-
-Dynamic API lookup may reduce the completeness of a simple import listing. Other static evidence and runtime events can remain. Mapping the same memory through different views also does not, by itself, establish invisibility or success.
-
-A timing difference may reflect many conditions. A comment or printed label saying sandbox detected is not independent proof that a sandbox was present. The thread fallback is described as guaranteed in a comment, but no source comment can guarantee execution across all architectures, permissions, or protection settings.
-
-## Build a Static Reading Report
-
-**Key takeaway:** Write observed, inferred, and unknown as separate categories.
-
-- Observed: cite a source function or call and describe what its arguments request.
-- Inferred: state the likely purpose and explain which observation supports it.
-- Unknown: state what would require runtime evidence or a verified build match.
-- Record artifact hashes separately from source review. Source and a shipped binary are not automatically identical.
-
-The archive contains source and build artifacts. These notes are based on source inspection only; there is no executed sample, measured detection rate, or proof that the built artifact matches the reviewed source.
-
-- Reference: [Callback execution](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Encoding and analysis basics](/notes/security/msfvenom/basics/)
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/loader-analysis/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Metasploit documentation](https://docs.metasploit.com/)
-
----
-
-# MSFVenom: Payloads, Formats & Encoding
-
-> Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.
-
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/msfvenom/basics/
-- **Markdown URL:** https://eng-asl.com/notes/security/msfvenom/basics.md
-- **Category:** Security / MSFVenom
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
-
-## Read the Options by Their Actual Purpose
-
-**Key takeaway:** Payload selection, encoding, and output formatting solve different problems.
-
-#### Diagram: Selection, byte constraints, and output format
-
-Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.
-
-Diagram description: Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.
-
-| Option | Purpose |
+| Scan | How to read the result |
 | --- | --- |
-| -p | Select the payload; it is not always a reverse shell. |
-| -a / --platform | Select compatible architecture and platform. |
-| -f / -o | Choose output format and destination file. |
-| -e | Select an encoder. |
-| -b | Specify byte constraints for the payload. |
-| -i | Number of encoder iterations. |
-| -n | Prepend a NOP sled of the specified byte length. |
-| --pad-nops | Treat the NOP setting as a total payload size and compute the prepended amount. |
-| -s / --encoder-space | Limit payload or encoded payload size. |
-| -v / --var-name | Choose an identifier for supported source output formats. |
-| -c | Include additional win32 shellcode; compatibility still matters. |
+| UDP | A UDP reply indicates an open port. An ICMP port-unreachable reply indicates a closed port. After retries, silence is reported as `open\|filtered` because both an open service and a filter can drop the probe. |
+| TCP ACK | A reset indicates `unfiltered`. Silence or certain ICMP errors indicate `filtered`. This scan cannot distinguish open ports from closed ones. |
 
-**Inspect the installed catalog**
+## Which ports were checked?
 
-```bash
-$ msfvenom --help
-$ msfvenom --list payloads
-$ msfvenom --list formats
-$ msfvenom --list archs
-$ msfvenom --list encoders
-```
+Read the port selection before interpreting a report. A port outside that selection has no result.
 
-## Payload Bytes and File Format
-
-**Key takeaway:** Source representation is not a complete execution harness.
-
-| Output | What it represents |
+| Option | Selection |
 | --- | --- |
-| exe | Windows executable container |
-| elf | Linux executable container |
-| macho | Mach-O container; platform and architecture support must be checked |
-| raw | Payload bytes without a source-language wrapper |
-| python | Source-language representation of bytes; a byte variable alone does not execute itself |
+| -p | A single port (`80`), a comma-separated list (`22,80,443`) or a range (`1-1000`). |
+| -r | Visit the selected ports in consecutive order. |
+| --top-ports | Select the requested number of most frequently seen ports. |
+| -F | Fast scan. With the standard service database, check the 100 most common ports per scanned protocol. |
 
-OS, process architecture, payload protocol, packaging, and output container must all fit. Historical x86 macOS examples do not establish compatibility with modern Macs. A .php or .py filename alone does not identify the actual payload or guarantee that it will run.
+## Read the scan settings
 
-**A simple non-network format study**
+The command at the top of a saved report records the discovery mode, scan type, ports, timing, packet options, output and target. Read those settings alongside the results.
 
-```bash
-$ msfvenom -p windows/messagebox --list-options
-$ msfvenom -p windows/messagebox TEXT=Study TITLE=Demo -f exe -o study-message.exe
-```
+### Timing and packets
 
-Inspect the selected module's available options before generation. This example produces a message-box artifact for a disposable compatible Windows VM; it is not a network shell. Compare the reported payload byte count with the saved container size.
+The timing template controls how quickly Nmap sends probes and how long it waits for replies. T3 is the normal default. A busy link can lose probes or replies, so consider network load when comparing two reports.
 
-## Bad Characters Are Transport Constraints
+Packet settings can change fragmentation or the amount of data in a probe. A packet capture can therefore contain several IP fragments belonging to one probe.
 
-**Key takeaway:** A bad byte is defined by the input path, not by an antivirus blacklist.
+### Other scan types
 
-A byte can terminate, truncate, escape, or otherwise change input before it reaches the intended buffer. The list must come from analysis of that specific application and delivery path.
+FIN, NULL and Xmas scans use different combinations of TCP flags. A silent port can be open or filtered. With idle or decoy scans, the source addresses seen in the capture are insufficient on their own to identify the originating scanner.
 
-| Notation | Value | Why it may matter |
-| --- | --- | --- |
-| \x00 | 0 (null byte) | May terminate a C string. |
-| \xff | 255 | An example byte, not universally forbidden. |
-| \x0a / \x0d | Line feed / carriage return | May delimit records in a text protocol. |
+### Nmap Scripting Engine
 
-Do not copy a bad-character list just because a slide uses it. An encoder tries to satisfy the constraints while retaining decodability in the intended execution context.
+NSE adds script results to a scan report. Categories describe the purpose of a script, such as authentication checks or vulnerability checks. Read the individual script output to see what it actually observed.
 
-## NOP Sleds and Size Limits
+## Save the results
 
-**Key takeaway:** NOPs are executable instructions, not fake PE header text.
+| Option | Output |
+| --- | --- |
+| -oN | Normal text report for reading. |
+| -oX | XML for importing into other tools. |
+| -oG | Grepable text with a compact host record. |
+| -oA | Save normal, XML and grepable reports with the same filename prefix. |
 
-NOP means no operation. A sled historically gives some memory exploits a larger landing area before control reaches the useful instructions. The exact encoding and suitability depend on the architecture and exploit context.
+Prefer the handwritten version? Download the six-page PDF, or choose Word for an editable copy of this article.
 
-There is no universal recommended NOP count. Available buffer space, control-flow layout, and maximum payload size determine whether any sled is useful. Large padding can break the artifact or exceed the allowed space. Payload size and final executable or source-file size are different measurements.
+- Reference: [Handwritten notes (PDF)](/media/notes/security/footprinting/nmap/handwritten-notes.pdf)
 
-Growing a file to 100-200 MB does not establish that an antivirus will skip it. A size limit, timeout, parser failure, and a completed clean scan are distinct outcomes. File size alone cannot demonstrate safety or successful evasion.
-
-## Encoding, Iterations, and Variable Names
-
-**Key takeaway:** An encoder is not a guarantee of detection bypass.
-
-Encoding transforms bytes and commonly introduces a decoder stub. Encryption uses a cryptographic design and key; a built-in decoder or decryptor does not make behavior invisible. Shikata Ga Nai is a well-known historical x86 encoder, not proof of present-day invisibility.
-
-Repeated iterations may add decoder overhead and increase size or execution complexity. More iterations do not imply fewer detections. The supported limit and output size depend on the encoder and configured space, not a universal magic number.
-
---var-name changes an identifier such as buf in supported source output. It can change the text and hash without changing the eventual payload behavior. A firewall does not universally block a program because its variable is named buf.
-
-## Downloads, PowerShell, and HID
-
-**Key takeaway:** Serving a file, downloading it, and executing it are separate events.
-
-A local HTTP server serves files to a client. It does not upload a file to Windows by itself. The Windows client must request the correct address, port, and filename; a download alone does not execute the file.
-
-**Serve a dedicated directory containing only study.txt**
-
-```bash
-$ python3 -m http.server 8000 --bind 192.168.56.10
-```
-
-```text
-Invoke-WebRequest -Uri 'http://192.168.56.10:8000/study.txt' -OutFile '.\study.txt'
-```
-
-*On the lab Windows VM: download a harmless text file*
-
-The example uses Windows PowerShell on a compatible modern Windows VM; it is not an XP command. Match the URL port to the server. If a tutorial starts its server on one port and omits that port in the URL, it is addressing a different endpoint. Stop the server when done.
-
-A microcontroller can emulate a Human Interface Device such as a keyboard. That describes how input reaches the host, not whether the resulting script or process is inspected. Removable-storage policies and HID installation policies cover different device categories. PowerShell content and resulting activity can still be inspected by AMSI, antivirus, and endpoint monitoring.
-
-- Reference: [Microsoft: AMSI and script inspection](https://learn.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
-
-## Static Analysis, Dynamic Analysis, and Privacy
-
-**Key takeaway:** A result describes one test under specific conditions.
-
-#### Diagram: Static and dynamic analysis
-
-An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.
-
-Diagram description: An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.
-
-| Method | Definition | Evidence |
-| --- | --- | --- |
-| Static | Inspect an artifact without executing it. | Hashes, strings, headers, imports, source, disassembly, rules. |
-| Dynamic | Observe execution inside a controlled environment. | Process, memory, files, registry, network, and security events. |
-
-A static non-detection says nothing conclusive about later behavioral detection. Record the file hash, tool and engine version, signature version, scan type, settings, time, and whether the scan completed. A Linux scanner is useful for its own engine; it does not reproduce every Windows Defender runtime sensor.
-
-Standard VirusTotal uploads may be shared with security vendors and customers. Keep private study artifacts local unless you intend that sharing. Private Scanning is a separate service and does not provide the usual multi-antivirus verdicts. No scanner result guarantees future undetectability.
-
-- Reference: [Callback execution: static reading](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Loader: static reading](/notes/security/meterpreter/loader-analysis/)
-
-## Additional Extended Reference
-
-### Static analysis
-
-Examine an artifact without running it.
-
-- Source, imports, bytes, metadata, strings, and disassembly describe possible behavior, not a recorded execution.
-
-### Dynamic analysis
-
-Observe the artifact while it executes in a controlled environment.
-
-- The exercised path depends on environment, inputs, timing, and permissions.
-
-### Detection result
-
-A verdict for a particular artifact, test, engine, and time.
-
-- Not detected, not scanned, failed scan, and detected are different results.
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/msfvenom/basics/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [MSFVenom options (Rapid7 source)](https://github.com/rapid7/metasploit-framework/blob/master/msfvenom)
-- [Payload generator (Rapid7 source)](https://github.com/rapid7/metasploit-framework/blob/master/lib/msf/core/payload_generator.rb)
-- [Encoded payloads and antivirus](https://docs.rapid7.com/metasploit/encoded-payloads-bypassing-anti-virus/)
-- [VirusTotal Private Scanning](https://docs.virustotal.com/docs/private-scanning)
+- Reference: [Typed notes (Word)](/media/notes/security/footprinting/nmap/nmap-notes.docx)
 
 ---
 
@@ -2150,56 +1736,93 @@ These are Dovecot 2.3-era setting names; check the documentation for the install
 
 ---
 
+# CVSS, CWE, CPE, CAPEC, CVE: What Do They Mean?
+
+> How to read the acronyms in a vulnerability report and understand what a SearchSploit result tells you.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/
+- **Markdown URL:** https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md
+- **Category:** Security / Vulnerability Management
+- **Published:** 2026-12-01
+- **Updated:** 2026-12-05
+- **Ports:** Not applicable
+- **Daemon:** CVE and vulnerability databases
+- **Tags:** Security, CVE, CVSS, CWE, CPE, CAPEC, Vulnerability Management
+
+## Must Memorize: Five Systems, Five Questions
+
+[Arabic (default)](https://eng-asl.com/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp)
+
+[English](https://eng-asl.com/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp)
+
+| System | Question it answers |
+| --- | --- |
+| CVSS (Common Vulnerability Scoring System) | How severe is the vulnerability on a scale from 0 to 10? |
+| CWE (Common Weakness Enumeration) | What kind of mistake caused it, such as missing input validation? |
+| CPE (Common Platform Enumeration) | Which product and version does this entry describe? |
+| CAPEC (Common Attack Pattern Enumeration and Classification) | What recurring attack pattern could take advantage of this kind of weakness? |
+| CVE (Common Vulnerabilities and Exposures) | Which specific vulnerability are we talking about? |
+
+## How do I read a CVE ID?
+
+A CVE ID has a year and a sequence number.
+
+In `CVE-2024-12345`,
+
+- The year is `2024`.
+- The sequence number is `12345`.
+
+The number itself tells you nothing about severity. Use the ID to find the vendor advisory. Compare its affected versions with the one you run, then check which release contains the fix.
+
+## What does a SearchSploit result tell me?
+
+SearchSploit searches a local copy of Exploit-DB, an archive of published exploit reports and examples. Use the CVE ID to check whether an entry describes the vulnerability you are reviewing.
+
+- Found a match? Compare the product, version and CVE in the entry with the vendor advisory. Similar product names can refer to different vulnerabilities.
+- Found nothing? Your local archive may be out of date or may have no entry. The advisory still applies to affected versions.
+
+Suppose an archive entry names version 2.3 and you run 2.4. If the vendor identifies 2.4 as the first fixed release, record your installed version and the advisory as evidence of the fix. For evidence of exploitation in the wild, check CISA's Known Exploited Vulnerabilities catalog.
+
+- Reference: [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+---
+
 # Metasploit Framework Quick Reference
 
-> A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
+> Metasploit Framework is an open-source, modular penetration-testing toolkit.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/metasploit/framework/
 - **Markdown URL:** https://eng-asl.com/notes/security/metasploit/framework.md
-- **Category:** Security / Metasploit
+- **Category:** Security / Metasploit & Meterpreter
 - **Published:** 2026-12-01
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-05
 - **Ports:** Module-specific ports
 - **Daemon:** PostgreSQL (optional database)
 - **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration, Meterpreter, Sessions
 
-## Metasploit Fundamentals
+## Module Types
 
-**Key takeaway:** Start in `msfconsole` and choose a module by the job it performs.
-
-Metasploit Framework is an open-source, modular penetration-testing toolkit. Its primary interface is `msfconsole`.
-
-> **Authorized labs and CTFs only**
-> `192.168.56.101` and `192.168.56.0/24` are isolated practice-network examples. Use only targets within your assigned lab scope.
-
-#### Diagram: Metasploit study and lab workflow
-
-Organize findings, discover services, select and validate a module, execute it in scope, then document the result.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/metasploit-workflow.webp
-
-Diagram description: Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation.
+Run `msfconsole` in the terminal to open the framework. Choose a module by the task it performs.
 
 | Module type | Purpose |
 | --- | --- |
-| Auxiliary | Scan, enumerate, or perform other supporting tests. |
-| Payload | Perform an action when executed. |
-| Encoder | Transform payload bytes to meet byte constraints. |
+| Auxiliary | Perform supporting tasks such as service identification. |
 | Exploit | Exercise a vulnerability. |
-| Post | Work through an existing session. |
-| Evasion | Test security detection controls. |
+| Payload | Define the action performed on execution. |
+| Post | Work within an existing session. |
+| Encoder | Change how payload bytes are represented. |
 | NOP | Generate no-operation instructions. |
+| Evasion | Evaluate detection controls. |
 
 ## Follow the Topic You Are Studying
 
-**Key takeaway:** Use the dedicated notes for session basics, receivers, generation options, and source-analysis concepts.
-
-Keep framework navigation here and open the detailed subject when you need it.
+New to these topics? Each has its own note. For now, focus on understanding the Metasploit Framework itself.
 
 - Reference: [Meterpreter Basics](/notes/security/meterpreter/basics/)
 
-- Reference: [Callbacks & Handlers](/notes/security/meterpreter/callbacks-handlers/)
+- Reference: [Handlers in Meterpreter Basics](/notes/security/meterpreter/basics/#part-handler)
 
 - Reference: [MSFVenom Basics](/notes/security/msfvenom/basics/)
 
@@ -2209,96 +1832,86 @@ Keep framework navigation here and open the detailed subject when you need it.
 
 - Reference: [Session routing in Pivoting](/notes/security/post-exploitation/pivoting-lateral-movement/#part-session-routing)
 
-## Private Modules and Historical Examples
-
-**Key takeaway:** Load trusted modules with the expected directory structure; verify the exact target environment.
-
-A module from an external source runs with your console user's access. Read it before loading it.
-
-**Load a reviewed local module directory**
-
-```text
-$ loadpath /home/kali/study/modules
-$ reload_all
-```
-
-The directory should contain module-type subdirectories such as exploits or auxiliary with the required categories beneath them. Loading an arbitrary exploit file does not turn it into a valid Framework module or prove it is a zero-day.
-
-> **Aurora is a historical compatibility example**
-> exploit/windows/browser/ms10_002_aurora belongs to an old Internet Explorer vulnerability context. A Windows XP course demonstration is not a claim that a clicked link creates a session on current Windows or browser versions. Check the module's targets, service packs, browser version, and prerequisites.
-
-- Reference: [Rapid7: private modules](https://docs.metasploit.com/docs/using-metasploit/intermediate/running-private-modules.html)
-
-- Reference: [SearchSploit and Metasploit search](/notes/security/vulnerability-management/understanding-cve/#part-research-sources)
-
 ## Database Initialization
 
-**Key takeaway:** Initialize PostgreSQL storage on first use and check the connection with `db_status` in each lab session.
+Metasploit uses PostgreSQL to organize hosts, services and vulnerabilities. On Kali Linux, check the service first, initialize the database on first use, then verify the connection from the console.
 
-Metasploit can store hosts, services, and vulnerability records in PostgreSQL. Many standalone modules can run without a database.
-
-**Check database status on Kali**
+**1. Check the database status**
 
 ```bash
 $ sudo systemctl status postgresql
 $ sudo msfdb status
 ```
 
-| Command | When to use it |
+**2. Manage the database**
+
+| Command | Purpose |
 | --- | --- |
 | sudo systemctl start postgresql | Start a stopped service. |
 | sudo systemctl enable --now postgresql | Start now and at boot. |
 | sudo msfdb init | Set up the database on first use. |
 | msfconsole | Launch the console as your regular user. |
 
-**Confirm the PostgreSQL connection**
+**3. Verify the connection**
 
 ```text
 msf6 > db_status
+[*] Connected to msf. Connection type: postgresql.
 ```
 
-*Look for an active PostgreSQL connection.*
+If the console reports no connection, check the PostgreSQL service and the database connection settings. The `msfdb reinit` command resets the database and can delete existing records.
+
+### What works without a database?
+
+Many modules still run. To save discovered hosts, services and vulnerabilities across sessions, or to organize records into workspaces, connect the database.
 
 ## Workspace Management
 
-**Key takeaway:** Confirm the active workspace before importing records or running a database-backed scan.
-
-A workspace groups database findings by lab or engagement.
-
-**Create, select, and list workspaces**
-
-```text
-msf6 > workspace -a lab01
-msf6 > workspace lab01
-msf6 > workspace
-```
-
-## Nmap Integration
-
-**Key takeaway:** Use `db_nmap` or `db_import` to put Nmap findings in the active workspace.
-
-`db_nmap` accepts Nmap flags and imports supported results for later queries.
-
-**Scan the lab host and query saved results**
-
-```text
-msf6 > db_nmap -sV 192.168.56.101
-msf6 > hosts
-msf6 > services
-```
+A workspace is a named collection of database records. Use a separate workspace for each engagement to keep its hosts, services and findings together.
 
 | Command | Purpose |
 | --- | --- |
-| services -p 445 | Filter service records by port. |
-| services -S http | Search stored service records. |
-| vulns | List recorded vulnerabilities, if any. |
-| db_import scan.xml | Import an existing Nmap XML report. |
+| workspace | List the workspaces. |
+| workspace lab01 | Switch to lab01. |
+| workspace -a lab01 | Create lab01 and make it active. |
+| workspace -d lab01 | Delete lab01 and its associated records. |
+
+**List available workspaces**
+
+```text
+msf6 > workspace
+  default
+* lab01
+  lab02
+```
+
+The asterisk marks the active workspace. New records go into `lab01` in this example.
+
+## Nmap Integration
+
+Nmap results saved in the active workspace can be filtered and reused without repeating a scan.
+
+**Import an existing Nmap XML report**
+
+```text
+msf6 > db_import scan.xml
+```
+
+For scans started inside the console, `db_nmap` saves supported results directly to the active workspace. Both methods populate the same records.
+
+**Read the stored results**
+
+| Command | Purpose |
+| --- | --- |
+| hosts | List discovered hosts. |
+| services | List recorded ports and services. |
+| services -p 445 | Show service records for port 445. |
+| services -S http | Search service records for HTTP. |
+| vulns | List recorded vulnerabilities. |
 
 ## Essential Console Commands
 
-**Key takeaway:** Read `info`, confirm the target and defaults in `show options`, and check required fields with `show missing`.
-
-Use `search -h` to check supported filters and record the full module path in your notes because result indices can change.
+These commands let you navigate the console, search for modules, configure their options and execute them.
 
 | Command | Purpose |
 | --- | --- |
@@ -2317,34 +1930,190 @@ Use `search -h` to check supported filters and record the full module path in yo
 
 ## Common Module Options
 
-**Key takeaway:** Use the exact option names shown by the selected module.
+Each module defines its own required and optional fields. Use `show options` to see which fields the selected module supports.
 
-Each module exposes its own set of required and optional fields.
-
-| Setting | Description |
+| Option | Description |
 |---|---|
-| `LHOST` | Local or callback address. |
+| `LHOST` | Local-side IP address. |
 | `LPORT` | Local callback or listener port. |
-| `RHOST` | Remote host for modules that expose it. |
+| `RHOST` | IP address or hostname of a single remote host. |
 | `RHOSTS` | Remote address, list, or range accepted by a scanner. |
 | `RPORT` | Remote service port. |
 | `PORTS` | Port list or range for a scanner. |
-| `THREADS` | Scanner concurrency. |
+| `THREADS` | Number of scanning tasks that can run concurrently. |
 
 ## Staged and Stageless Payloads
 
-**Key takeaway:** A staged payload uses a stager and a stage, while a stageless payload arrives in one piece.
+Staged and stageless describe how a payload is delivered.
 
-Staged and stageless describe how Metasploit packages the payload.
+### 1. Staged payload
 
-| Type | Delivery |
+A small first component, the stager, loads the stage. The stage contains the main functionality. This keeps the initial delivery small, but an interrupted second transfer can prevent the stage from loading.
+
+Source to target, in two transfers: first the stager, then the stage.
+
+### 2. Stageless payload
+
+The complete payload arrives in one unit. The first delivery is usually larger, and initialization needs no second transfer.
+
+Source to target, in a single transfer containing the complete payload.
+
+### 3. Read the name
+
+In many Metasploit names, a slash separates the stage and stager. A related stageless name often joins the function and transport with an underscore. Read the components from left to right.
+
+Common naming patterns: staged, platform/stage/stager. Stageless, platform/function_transport.
+
+| Component | What it identifies | Examples |
+| --- | --- | --- |
+| Platform | Operating system | Windows, Linux |
+| Architecture | Processor family, when specified | x86, x64, ARM |
+| Stage | Main functionality | Shell, Meterpreter |
+| Stager | Component that loads the stage | Reverse TCP stager |
+| Transport | Communication mechanism | TCP, HTTP, HTTPS |
+
+### Shell or Meterpreter?
+
+A shell provides the operating system's command line. Meterpreter provides its own commands and communication protocol.
+
+### Bind and reverse shells
+
+#### Diagram: Bind shell and reverse shell connection direction
+
+The attacker stays left in blue and the target stays right in gold; only the listener and connection direction change.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
+
+Diagram description: Side-by-side shell paths with the blue attacker fixed on the left and the gold target fixed on the right: bind connects attacker to target, while reverse connects target back to attacker.
+
+| Terms | Question they answer |
 | --- | --- |
-| Staged | A small stager loads a larger stage. |
-| Stageless | A single unit contains the payload. |
+| Reverse / Bind | Which side initiates the connection? |
+| TCP / HTTP / HTTPS | Which communication protocol is used? |
+| Shell / Meterpreter | What interface is provided? |
+| Staged / Stageless | How is the payload delivered? |
 
-## Kali Linux Directory Structure
+## Port Scanning
 
-**Key takeaway:** Look under `/usr/share/metasploit-framework/` for the Kali system package and `~/.msf4/` for user data.
+Port scanning identifies open, closed and filtered ports. An open port indicates that a service is listening.
+
+### Example: TCP SYN port scanning
+
+Metasploit's auxiliary SYN scanner uses the same half-open technique as Nmap. It reads the response to a SYN probe without completing the TCP three-way handshake.
+
+**Check the local web service from msfconsole**
+
+```text
+msf6 > db_nmap -sT -p 80,443 127.0.0.1
+msf6 > services 127.0.0.1
+```
+
+This example uses a TCP connect scan of two ports on the console machine. With the database connected, `services` displays its stored service records.
+
+- Reference: [Nmap: the handshake and SYN scan results](/notes/security/footprinting/nmap/#part-tcp-scans)
+
+## Service Enumeration
+
+Auxiliary modules can also identify services running on open ports. A version scanner queries a service for its software version, banner or protocol details.
+
+**Common Service Version Scanners**
+
+| Protocol | Auxiliary module |
+| --- | --- |
+| SMB | `auxiliary/scanner/smb/smb_version` |
+| SSH | `auxiliary/scanner/ssh/ssh_version` |
+| FTP | `auxiliary/scanner/ftp/ftp_version` |
+| SMTP | `auxiliary/scanner/smtp/smtp_version` |
+| IMAP | `auxiliary/scanner/imap/imap_version` |
+| POP3 | `auxiliary/scanner/pop3/pop3_version` |
+| HTTP | `auxiliary/scanner/http/http_version` |
+
+## Exploitation, Jobs and Sessions
+
+A module can run in the foreground or as a background job. A session is a separate interaction channel, such as a shell or Meterpreter.
+
+| Console term | Meaning |
+| --- | --- |
+| exploit | Foreground execution. The console waits for the module to finish. |
+| exploit -j | A background job. The console can accept other commands while the job runs. |
+| Session | The framework has an established connection to a remote system. |
+
+### Jobs and sessions management
+
+| Command | Purpose |
+| --- | --- |
+| jobs | List background jobs. |
+| sessions | List established sessions. |
+| sessions -i <ID> | Select an established session by its session ID. |
+| background | Leave the Meterpreter prompt and keep the session open. |
+
+Job IDs and session IDs are independent. A job can be running even when the sessions list is empty.
+
+## Meterpreter Session Basics
+
+An established Meterpreter session has its own prompt and command set.
+
+| Command | Purpose |
+| --- | --- |
+| sysinfo | Display system information. |
+| shell | Open the operating system's command shell. |
+| help or ? | List the available Meterpreter commands. |
+| background | Return to the framework console while the session stays open. |
+
+- Reference: [Read Meterpreter Basics](/notes/security/meterpreter/basics/)
+
+## Payload Architecture and Privileges
+
+### Payload architecture
+
+| Architecture | Description |
+| --- | --- |
+| x86 | 32-bit architecture. |
+| x64 | 64-bit architecture. |
+
+A 64-bit operating system may also support 32-bit processes. The operating system and the process can therefore have different architectures.
+
+### Payload functionality
+
+Some payloads establish an interactive session. Others perform a single action and finish.
+
+| Payload | Functionality |
+| --- | --- |
+| windows/meterpreter/reverse_tcp | Interactive Meterpreter session over a reverse TCP connection. |
+| windows/exec | A predefined command in an x86 process. |
+| windows/x64/exec | A predefined command in an x64 process. |
+| windows/adduser | Account creation, subject to the permissions of the process. |
+
+### Payload privileges
+
+A payload runs with the permissions of its user or process. Successful execution alone does not grant administrative privileges.
+
+#### Diagram: Account creation under two privilege levels
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/process-privileges.svg
+
+Diagram description: The same request to create a local account is denied to a standard user without account-management rights. An elevated administrator can create it if policy permits.
+
+## Post-Exploitation with Metasploit
+
+- Reference: [Read Post-Exploitation with Metasploit](/notes/security/post-exploitation/metasploit/)
+
+## Exploit Completed but No Session
+
+A completion message does not prove that payload execution or session creation succeeded.
+
+Read the saved Wireshark capture in timestamp order alongside the console output. Record the last exchange the capture actually shows. If the transcript ends without a session, record that outcome as unconfirmed access.
+
+A local Kali firewall can affect the traffic you see. A matching firewall log entry is evidence of a block. Silence in the capture alone does not identify the cause.
+
+## Must Memorize: Choose the Exploit
+
+Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.
+
+> **A version match is not proof**
+> A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created.
+
+## Metasploit Directory Structure
 
 Installation paths vary by distribution and installer.
 
@@ -2371,209 +2140,57 @@ Installation paths vary by distribution and installer.
 └── tools/
 ```
 
-## TCP SYN Port Scanning
+## External Modules
 
-**Key takeaway:** A SYN scan infers a TCP port's state from its response to an initial connection request.
+An external module extends the framework with functionality outside its built-in library. It might be a module your team maintains or one published by a third party.
 
-Nmap and Metasploit both support half-open SYN probes. Raw-packet scans commonly need elevated privileges.
+External modules run with the privileges of the console user. Before trusting one, review its source, confirm who maintains it and check which framework versions it supports.
 
-**Nmap SYN scan of selected lab ports**
-
-```bash
-$ sudo nmap -sS -p 21,22,25,80,445 192.168.56.101
-```
-
-**Metasploit SYN scan of the same lab ports**
-
-```text
-msf6 > use auxiliary/scanner/portscan/syn
-msf6 auxiliary(scanner/portscan/syn) > set RHOSTS 192.168.56.101
-msf6 auxiliary(scanner/portscan/syn) > set PORTS 21,22,25,80,445
-msf6 auxiliary(scanner/portscan/syn) > show missing
-msf6 auxiliary(scanner/portscan/syn) > run
-```
-
-## Service Enumeration
-
-**Key takeaway:** Record scanner output as a service observation and verify vulnerability claims separately.
-
-A version scanner can report the service banner or protocol details. SMB may also report a dialect, operating system, or domain.
-
-**Identify SMB on the lab host**
-
-```text
-msf6 > use auxiliary/scanner/smb/smb_version
-msf6 auxiliary(scanner/smb/smb_version) > set RHOSTS 192.168.56.101
-msf6 auxiliary(scanner/smb/smb_version) > show options
-msf6 auxiliary(scanner/smb/smb_version) > show missing
-msf6 auxiliary(scanner/smb/smb_version) > run
-msf6 auxiliary(scanner/smb/smb_version) > back
-```
-
-| Protocol | Version scanner |
-| --- | --- |
-| SMB | `auxiliary/scanner/smb/smb_version` |
-| SSH | `auxiliary/scanner/ssh/ssh_version` |
-| FTP | `auxiliary/scanner/ftp/ftp_version` |
-| SMTP | `auxiliary/scanner/smtp/smtp_version` |
-| IMAP | `auxiliary/scanner/imap/imap_version` |
-| POP3 | `auxiliary/scanner/pop3/pop3_version` |
-| HTTP | `auxiliary/scanner/http/http_version` |
-
-## Quick Recall
-
-**Key takeaway:** Review the workspace, selected scanner, and target options before `run`.
-
-Database-backed discovery and scanner selection in console order.
-
-```text
-db_status → workspace → db_nmap → hosts/services
-→ search → use → info → show options → set → show missing → run
-```
-
-## Exploitation Jobs and Sessions
-
-**Key takeaway:** A background exploit is a job; only a completed connection appears in the sessions list.
-
-Separate framework execution state from target access when reading console output.
-
-> **SMB checkpoint**
-> TCP 445 usually carries SMB directly, while TCP 139 carries SMB through the NetBIOS Session Service. An open port proves service reachability, not vulnerability.
-
-| Command | Console behavior |
-| --- | --- |
-| `exploit` | Runs the selected module in the foreground. |
-| `exploit -j` | Starts the selected module as a background job and returns the console prompt. |
-
-**Inspect and enter a Meterpreter session**
-
-```text
-msf6 > sessions
-msf6 > sessions -i 1
-meterpreter > sysinfo
-meterpreter > shell
-meterpreter > ?
-```
-
-*These commands require an established session for the session-specific steps.*
-
-## Bind and Reverse Shells
-
-**Key takeaway:** The shell type decides which side listens and which side initiates the TCP connection.
-
-Connection direction changes the routing, firewall, and NAT conditions that must be satisfied.
-
-#### Diagram: Bind shell and reverse shell connection direction
-
-The attacker stays left in blue and the target stays right in gold; only the listener and connection direction change.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
-
-Diagram description: Side-by-side shell paths with the blue attacker fixed on the left and the gold target fixed on the right: bind connects attacker to target, while reverse connects target back to attacker.
-
-| Shell | Listener | Connection | Common constraint |
-| --- | --- | --- | --- |
-| Bind | Target | Tester connects to target | Inbound firewall or NAT rules can block access. |
-| Reverse | Tester | Target connects back | Routing and egress filtering can block the callback. |
-
-> **Why reverse connections are common**
-> An authorized tester may choose a reverse connection when the lab target can make an outbound connection but cannot accept a new inbound connection. Success still depends on routing, filtering, listener settings, and payload compatibility.
-
-## Meterpreter and Payload Notes
-
-**Key takeaway:** Match payload architecture and connection direction to the lab without treating payload selection as proof of access.
-
-Payload names describe architecture and behavior, but the current process privileges control what an established session can do.
-
-| Payload | Study meaning |
-| --- | --- |
-| `windows/meterpreter/reverse_tcp` | Windows Meterpreter reverse TCP payload. |
-| `windows/exec` | Runs a predefined command with an x86 payload. |
-| `windows/x64/exec` | Runs a predefined command with an x64 payload. |
-| `payload/windows/adduser` | Creates a user only when the current privileges and settings permit it. |
-
-> **No automatic privilege escalation**
-> An add-user payload runs with the privileges of the current process. Administrative membership depends on the payload settings and the access already available; the payload does not create higher privileges by itself.
-
-## Post-Exploitation Extensions and Windows Credential Stores
-
-**Key takeaway:** Load extensions only inside an authorized Meterpreter session and treat credential material as sensitive data.
-
-Meterpreter extensions add commands to an existing session; they do not create the session.
-
-**Load Kiwi and inspect its command list**
-
-```text
-meterpreter > load kiwi
-meterpreter > ?
-Reference commands: creds_all and lsa_dump_sam
-```
-
-*Credential commands require explicit authorization and sufficient session privileges.*
-
-| Item | Purpose |
-| --- | --- |
-| Kiwi | Meterpreter extension based on Mimikatz for authorized Windows credential inspection. |
-| `creds_all` | Requests credential material exposed by supported Windows authentication packages. |
-| `lsa_dump_sam` | Requests local account records and password hashes from SAM when privileges permit it. |
-| Espia | Legacy screen-capture extension. |
-| Stdapi `screenshot` | Modern standard Meterpreter screenshot command. |
-
-> **Sensitive lab data**
-> Run credential-related commands only with explicit authorization. Do not store, reuse, or publish extracted credentials or hashes.
-
-## Exploit Completed but No Session
-
-**Key takeaway:** Exploit completed means the framework finished the attempt; it does not prove that payload execution or session creation succeeded.
-
-Read the output stage by stage and mark only directly observed events as successful.
-
-#### Diagram: Exploit attempt and session result
-
-A handler and service connection can succeed even when the trigger, payload, callback, or session remains unconfirmed.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-session-outcome.webp
-
-Diagram description: Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result.
-
-| Stage | Observed result |
-| --- | --- |
-| Reverse TCP handler on TCP 4444 | Successful |
-| Connection to target SMB port 445 | Successful |
-| Windows XP SP3 fingerprint | Successful |
-| Vulnerability trigger | Unconfirmed |
-| Payload execution | Unconfirmed |
-| Reverse TCP callback | Unconfirmed |
-| Meterpreter session | Failed |
-
-**High-level failure categories**
-
-- The vulnerability trigger did not succeed.
-- The payload did not match the target architecture or environment.
-- Routing, egress filtering, or listener settings blocked the callback.
-- The target service or payload process crashed.
-- The callback occurred but session initialization failed.
-
-Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise.
-
-## Must Memorize: Choose the Exploit
-
-**Key takeaway:** Compatibility is a chain: platform, version, preconditions, and reliability all need evidence.
-
-Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.
-
-> **A version match is not proof**
-> A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created.
-
-#### Diagram: Must memorize: exploit selection checklist
-
-Check platform and architecture, service and exact version, required access and configuration, then module rank and side effects.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-selection-checklist.webp
-
-Diagram description: Four-card Metasploit exploit-selection checklist covering platform and architecture, target service and exact version, required access and configuration, and module rank, side effects, and recovery.
+- Reference: [How to interpret a SearchSploit result](/notes/security/vulnerability-management/understanding-cve/#part-research-sources)
 
 ## Additional Extended Reference
+
+### SMB
+
+Dialect, operating system and domain.
+
+- An SMB response may identify supported dialects and disclose an OS or domain. Compare the reported dialects with your approved protocol versions.
+
+### SSH
+
+Protocol version and cryptography.
+
+- The identification string gives the SSH version. Key exchange and authentication negotiation can separately reveal algorithms and methods such as public key or password.
+
+### FTP
+
+Anonymous access and TLS.
+
+- A greeting may identify the server. Anonymous login and TLS support require separate checks. Use their results to assess file exposure and cleartext transfers.
+
+### SMTP
+
+Authentication and STARTTLS.
+
+- Advertised SMTP capabilities can include STARTTLS and authentication mechanisms such as LOGIN or PLAIN. A banner alone cannot confirm whether TLS is required.
+
+### IMAP
+
+Mailbox capabilities and authentication.
+
+- Capability responses can describe mailbox features, TLS and authentication mechanisms, including OAuth. These settings help assess how mailbox access is protected.
+
+### POP3
+
+Authentication and transport security.
+
+- Server responses can report authentication methods such as USER/PASS or APOP. Check TLS separately when assessing protection for credentials and retrieved mail.
+
+### HTTP
+
+Server headers and methods.
+
+- Headers may name Apache or Nginx. Advertised methods can include GET, POST, PUT or DELETE. Whether a user can perform a particular action depends on access controls.
 
 ### Module types
 
@@ -2585,22 +2202,13 @@ A module packages one kind of task in the framework.
 
 ### Database initialization
 
-`msfdb init` prepares the database and its connection configuration.
+`msfdb init` creates the PostgreSQL user, database schema and connection configuration.
 
 - On the Kali package, check the PostgreSQL service and `sudo msfdb status`. Start the service if it is stopped and initialize only if the database has never been configured.
 - `sudo systemctl enable postgresql` schedules the service for startup at boot. The `--now` flag starts it immediately as well.
 - If `db_status` shows no connection, inspect the running service and the connection configuration for your console user.
 
 **Security Note:** `msfdb reinit` can remove existing database records. Back up records you need before resetting the database.
-
-### Workspace management
-
-A workspace is a named collection of Metasploit database records.
-
-- `workspace` marks the active workspace with `*`. Imported hosts and services go to the current workspace.
-- Use network controls such as a host-only virtual network to isolate the lab.
-
-**Security Note:** `workspace -d lab01` deletes the workspace and its associated records. Switch away first and confirm you have saved any findings you need.
 
 ### LHOST
 
@@ -2624,19 +2232,19 @@ The remote host when the module exposes a singular host field.
 
 The remote target or set of targets accepted by the selected module.
 
-- A value such as `192.168.56.101` limits the example to one host. A range expands the scope to multiple addresses.
+- Depending on the module, this field can represent one address, several addresses or a range.
 
 ### RPORT
 
 The port on the remote host where the module expects a service.
 
-- Compare the module default with the observed lab service port and check whether the module accepts a different port.
+- A service can use a different port from its registered default.
 
 ### PORTS
 
 The set of ports probed by a port scanner.
 
-- The SYN scanner accepts a comma-separated selection like `21,22,25,80,445`. Consult `info` for its range syntax.
+- A port list contains individual numbers. A range includes the ports between its two endpoints.
 
 ### THREADS
 
@@ -2644,116 +2252,487 @@ The number of scanner jobs the module can handle concurrently.
 
 - Higher concurrency can increase traffic and load. Use the module default when checking behavior on one lab host.
 
-### Staged payload
-
-A staged payload consists of an initial stager and a separate stage.
-
-- The stager establishes communication and loads the stage. Metasploit commonly separates the stage and stager names with `/`.
-
-### Stageless payload
-
-A stageless payload contains its code in a single delivery unit.
-
-- Some names use `_` where related staged names use `/`. Confirm the type in the payload information.
-
-### SYN scan
-
-A half-open TCP probe sends a SYN and reads the response before completing a handshake.
-
-- SYN-ACK indicates an open port. RST indicates a closed port. Filtering can prevent a response.
-- Host discovery, retries, and packet filtering can lead to different results across scanners. TCP SYN probes remain visible to network monitors.
-
-### Service version modules
-
-An auxiliary version scanner queries a service for identifiable responses.
-
-- Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.
-- Record the service, port, observed response, and scan date. Verify observations again if the service has changed.
-
-### Exploit job
-
-A background job is framework work that continues while the console remains available.
-
-- A job can run without producing a target session. Use `jobs` for jobs and `sessions` for established sessions.
-
-### Meterpreter session
-
-A Meterpreter session is an established interaction channel, not a background job.
-
-- Use `sessions -i 1` to enter session 1 after it appears in the sessions list.
-
-### Bind shell
-
-The target listens and the tester initiates the connection to it.
-
-- The listening target port must be reachable through the lab firewall and network path.
-
-### Reverse shell
-
-The tester listens and the target initiates the callback.
-
-- The target needs a route to the listener and permission to make the outbound connection.
-
-### Payload architecture
-
-The payload architecture must match the execution environment.
-
-- A legacy 32-bit Windows XP lab commonly needs an x86 payload; verify the actual target before selection.
-
-### Add-user privilege context
-
-User creation inherits the privileges already available to the current process.
-
-- Creating an account does not elevate the session by itself.
-
-**Security Note:** Account changes alter the target. Use only a disposable authorized VM and remove test accounts after the exercise.
-
-### Kiwi
-
-Kiwi is a Meterpreter extension based on Mimikatz for Windows credential inspection.
-
-- Load it only from an established Meterpreter session and use `?` to view available commands.
-
-**Security Note:** Credential material is sensitive. Use only explicit lab authorization and do not retain extracted values.
-
-### Windows SAM
-
-SAM stores local Windows account records and password hashes, not plaintext passwords.
-
-- The protected file is commonly located at `C:\Windows\System32\config\SAM`.
-- Active Directory domain account data is stored primarily in `NTDS.dit` on a domain controller.
-
-**Security Note:** Do not publish, reuse, or retain hashes obtained during an authorized exercise.
-
-### Espia
-
-Espia is a legacy Meterpreter screen-capture extension.
-
-- Its historical command is `screengrab`; modern sessions normally use Stdapi instead.
-
-### Stdapi screenshot
-
-Stdapi supplies the standard Meterpreter `screenshot` command.
-
-- Loading Espia is usually unnecessary for modern Meterpreter screen capture.
-
-### No-session diagnosis
-
-A completed attempt can stop before payload execution, callback, or session initialization.
-
-- Separate observed successes from unconfirmed stages before changing the lab configuration.
-
 ## References and Source Attribution
 
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
 - Canonical article: https://eng-asl.com/notes/security/metasploit/framework/
 - Security section index: https://eng-asl.com/notes/security/
-- The examples use host 192.168.56.101 on the private 192.168.56.0/24 subnet to illustrate an isolated lab.
 - [Kali Linux Metasploit setup](https://www.kali.org/docs/tools/starting-metasploit-framework-in-kali/): PostgreSQL and msfdb commands for the Kali package.
 - [Metasploit database support](https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html): Database setup, connection checks, and reset behavior.
 - [Metasploit console and modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html): Module search, selection, and options.
 - [Metasploit payload types](https://docs.metasploit.com/api/Msf/Payload/Type.html): Framework definitions for singles, stages, and stagers.
 - [Nmap TCP SYN scan](https://nmap.org/book/synscan.html): TCP response patterns and port states.
+
+---
+
+# Meterpreter Basics
+
+> Sessions, command context, architecture, extensions, and the privileges you actually have.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/basics/
+- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/basics.md
+- **Category:** Security / Metasploit & Meterpreter
+- **Published:** 2026-12-02
+- **Updated:** 2026-12-02
+- **Ports:** Lab-specific
+- **Daemon:** Metasploit Framework
+- **Tags:** Security, Meterpreter, Metasploit, Study
+
+## What a Meterpreter Session Represents
+
+**Key takeaway:** A session is an established control channel; a job is work running in the framework.
+
+#### Diagram: Console, session, and operating-system shell
+
+A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.
+
+Diagram description: A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.
+
+| Context | Where commands run | Evidence |
+| --- | --- | --- |
+| Kali terminal | Local operating system | Local processes and files |
+| msfconsole | Metasploit framework | Selected modules, jobs, and session list |
+| Meterpreter | An established session on the lab VM | Session identity and supported commands |
+| Windows shell | The current Windows process context | Windows commands with inherited rights |
+
+A Meterpreter channel uses its own protocol and features. A plain command shell exchanges command input and output. Netcat is not a Meterpreter protocol handler.
+
+## What is a handler?
+
+A handler is the framework component that manages the connection used by a payload. With a reverse connection, the remote process initiates contact with the handler.
+
+#### Diagram: Bind and reverse TCP: fixed hosts and explicit directions
+
+The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
+
+Diagram description: The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.
+
+| What the console reports | What it means |
+| --- | --- |
+| Handler listening | The framework is waiting for a connection. |
+| Session opened | The framework established a channel and assigned it a session ID. |
+| Session backgrounded | The operator returned to the framework prompt. The session can remain open. |
+
+A handler job and a session have separate lifetimes. A listening job alone is insufficient evidence of an established session.
+
+## List, Enter, Inspect, and Background
+
+**Key takeaway:** Check which prompt you are using before entering a command.
+
+**Find and enter an existing session**
+
+```text
+$ sessions
+$ sessions -i 1
+```
+
+```text
+help
+sysinfo
+getuid
+shell
+background
+```
+
+*Inside an existing Meterpreter session*
+
+- Use the actual Session ID from your session list; 1 is only an example.
+- sysinfo describes the system; getuid reports the security context of the session. Neither command grants privileges.
+- shell enters the operating-system command shell. Use its exit command to return when supported; background at the Meterpreter prompt returns to msfconsole without terminating the session.
+- Backgrounding is different from ending the session. Confirm the session list after either action.
+
+## Architecture and Payload Compatibility
+
+**Key takeaway:** Match the execution process, payload, transport, and handler.
+
+An x64 operating system can host some x86 processes, but this does not make every x86 or x64 payload interchangeable. Confirm both the OS and process architecture and the selected payload requirements. Legacy XP examples often use x86; verify the actual VM.
+
+| Term | Meaning |
+| --- | --- |
+| Staged | A small stager establishes the path and retrieves a stage. |
+| Stageless | The payload arrives as one delivery unit. |
+| Command shell | OS command stream; use a compatible shell receiver. |
+| Meterpreter | Structured session protocol; use a matching Metasploit handler. |
+
+## Extensions and Privilege Context
+
+**Key takeaway:** An extension adds capabilities to a session; it does not create authority.
+
+Load a supported extension inside Meterpreter, then inspect its help. Kiwi is based on Mimikatz and concerns credential material; Stdapi supplies ordinary system interaction. Espia is a legacy screen-capture extension; modern Meterpreter commonly supplies screenshot through Stdapi.
+
+- Privilege escalation means obtaining higher rights. Creating a user with existing administrative rights is not, by itself, privilege escalation.
+- SAM concerns local accounts and password hashes. Active Directory domain account storage is a different topic involving NTDS.dit on a domain controller.
+- A successful API call, loaded extension, or open session does not prove that every operation is permitted.
+
+- Reference: [Post-Exploitation with Metasploit](/notes/security/post-exploitation/metasploit/)
+
+- Reference: [Pivoting & Lateral Movement](/notes/security/post-exploitation/pivoting-lateral-movement/)
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/meterpreter/basics/
+- Security section index: https://eng-asl.com/notes/security/
+- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
+- [Metasploit documentation](https://docs.metasploit.com/)
+
+---
+
+# MSFVenom: Payloads, Formats & Encoding
+
+> Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/msfvenom/basics/
+- **Markdown URL:** https://eng-asl.com/notes/security/msfvenom/basics.md
+- **Category:** Security / MSFVenom
+- **Published:** 2026-12-02
+- **Updated:** 2026-12-02
+- **Ports:** Lab-specific
+- **Daemon:** Metasploit Framework
+- **Tags:** Security, Meterpreter, Metasploit, Study
+
+## Read the Options by Their Actual Purpose
+
+**Key takeaway:** Payload selection, encoding, and output formatting solve different problems.
+
+#### Diagram: Selection, byte constraints, and output format
+
+Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.
+
+Diagram description: Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.
+
+| Option | Purpose |
+| --- | --- |
+| -p | Select the payload; it is not always a reverse shell. |
+| -a / --platform | Select compatible architecture and platform. |
+| -f / -o | Choose output format and destination file. |
+| -e | Select an encoder. |
+| -b | Specify byte constraints for the payload. |
+| -i | Number of encoder iterations. |
+| -n | Prepend a NOP sled of the specified byte length. |
+| --pad-nops | Treat the NOP setting as a total payload size and compute the prepended amount. |
+| -s / --encoder-space | Limit payload or encoded payload size. |
+| -v / --var-name | Choose an identifier for supported source output formats. |
+| -c | Include additional win32 shellcode; compatibility still matters. |
+
+**Inspect the installed catalog**
+
+```bash
+$ msfvenom --help
+$ msfvenom --list payloads
+$ msfvenom --list formats
+$ msfvenom --list archs
+$ msfvenom --list encoders
+```
+
+## Payload Bytes and File Format
+
+**Key takeaway:** Source representation is not a complete execution harness.
+
+| Output | What it represents |
+| --- | --- |
+| exe | Windows executable container |
+| elf | Linux executable container |
+| macho | Mach-O container; platform and architecture support must be checked |
+| raw | Payload bytes without a source-language wrapper |
+| python | Source-language representation of bytes; a byte variable alone does not execute itself |
+
+OS, process architecture, payload protocol, packaging, and output container must all fit. Historical x86 macOS examples do not establish compatibility with modern Macs. A .php or .py filename alone does not identify the actual payload or guarantee that it will run.
+
+**A simple non-network format study**
+
+```bash
+$ msfvenom -p windows/messagebox --list-options
+$ msfvenom -p windows/messagebox TEXT=Study TITLE=Demo -f exe -o study-message.exe
+```
+
+Inspect the selected module's available options before generation. This example produces a message-box artifact for a disposable compatible Windows VM; it is not a network shell. Compare the reported payload byte count with the saved container size.
+
+## Bad Characters Are Transport Constraints
+
+**Key takeaway:** A bad byte is defined by the input path, not by an antivirus blacklist.
+
+A byte can terminate, truncate, escape, or otherwise change input before it reaches the intended buffer. The list must come from analysis of that specific application and delivery path.
+
+| Notation | Value | Why it may matter |
+| --- | --- | --- |
+| \x00 | 0 (null byte) | May terminate a C string. |
+| \xff | 255 | An example byte, not universally forbidden. |
+| \x0a / \x0d | Line feed / carriage return | May delimit records in a text protocol. |
+
+Do not copy a bad-character list just because a slide uses it. An encoder tries to satisfy the constraints while retaining decodability in the intended execution context.
+
+## NOP Sleds and Size Limits
+
+**Key takeaway:** NOPs are executable instructions, not fake PE header text.
+
+NOP means no operation. A sled historically gives some memory exploits a larger landing area before control reaches the useful instructions. The exact encoding and suitability depend on the architecture and exploit context.
+
+There is no universal recommended NOP count. Available buffer space, control-flow layout, and maximum payload size determine whether any sled is useful. Large padding can break the artifact or exceed the allowed space. Payload size and final executable or source-file size are different measurements.
+
+Growing a file to 100-200 MB does not establish that an antivirus will skip it. A size limit, timeout, parser failure, and a completed clean scan are distinct outcomes. File size alone cannot demonstrate safety or successful evasion.
+
+## Encoding, Iterations, and Variable Names
+
+**Key takeaway:** An encoder is not a guarantee of detection bypass.
+
+Encoding transforms bytes and commonly introduces a decoder stub. Encryption uses a cryptographic design and key; a built-in decoder or decryptor does not make behavior invisible. Shikata Ga Nai is a well-known historical x86 encoder, not proof of present-day invisibility.
+
+Repeated iterations may add decoder overhead and increase size or execution complexity. More iterations do not imply fewer detections. The supported limit and output size depend on the encoder and configured space, not a universal magic number.
+
+--var-name changes an identifier such as buf in supported source output. It can change the text and hash without changing the eventual payload behavior. A firewall does not universally block a program because its variable is named buf.
+
+## Downloads, PowerShell, and HID
+
+**Key takeaway:** Serving a file, downloading it, and executing it are separate events.
+
+A local HTTP server serves files to a client. It does not upload a file to Windows by itself. The Windows client must request the correct address, port, and filename; a download alone does not execute the file.
+
+**Serve a dedicated directory containing only study.txt**
+
+```bash
+$ python3 -m http.server 8000 --bind 192.168.56.10
+```
+
+```text
+Invoke-WebRequest -Uri 'http://192.168.56.10:8000/study.txt' -OutFile '.\study.txt'
+```
+
+*On the lab Windows VM: download a harmless text file*
+
+The example uses Windows PowerShell on a compatible modern Windows VM; it is not an XP command. Match the URL port to the server. If a tutorial starts its server on one port and omits that port in the URL, it is addressing a different endpoint. Stop the server when done.
+
+A microcontroller can emulate a Human Interface Device such as a keyboard. That describes how input reaches the host, not whether the resulting script or process is inspected. Removable-storage policies and HID installation policies cover different device categories. PowerShell content and resulting activity can still be inspected by AMSI, antivirus, and endpoint monitoring.
+
+- Reference: [Microsoft: AMSI and script inspection](https://learn.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps)
+
+## Static Analysis, Dynamic Analysis, and Privacy
+
+**Key takeaway:** A result describes one test under specific conditions.
+
+#### Diagram: Static and dynamic analysis
+
+An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.
+
+Diagram description: An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.
+
+| Method | Definition | Evidence |
+| --- | --- | --- |
+| Static | Inspect an artifact without executing it. | Hashes, strings, headers, imports, source, disassembly, rules. |
+| Dynamic | Observe execution inside a controlled environment. | Process, memory, files, registry, network, and security events. |
+
+A static non-detection says nothing conclusive about later behavioral detection. Record the file hash, tool and engine version, signature version, scan type, settings, time, and whether the scan completed. A Linux scanner is useful for its own engine; it does not reproduce every Windows Defender runtime sensor.
+
+Standard VirusTotal uploads may be shared with security vendors and customers. Keep private study artifacts local unless you intend that sharing. Private Scanning is a separate service and does not provide the usual multi-antivirus verdicts. No scanner result guarantees future undetectability.
+
+- Reference: [Callback execution: static reading](/notes/security/meterpreter/callback-execution/)
+
+- Reference: [Loader: static reading](/notes/security/meterpreter/loader-analysis/)
+
+## Additional Extended Reference
+
+### Static analysis
+
+Examine an artifact without running it.
+
+- Source, imports, bytes, metadata, strings, and disassembly describe possible behavior, not a recorded execution.
+
+### Dynamic analysis
+
+Observe the artifact while it executes in a controlled environment.
+
+- The exercised path depends on environment, inputs, timing, and permissions.
+
+### Detection result
+
+A verdict for a particular artifact, test, engine, and time.
+
+- Not detected, not scanned, failed scan, and detected are different results.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/msfvenom/basics/
+- Security section index: https://eng-asl.com/notes/security/
+- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
+- [MSFVenom options (Rapid7 source)](https://github.com/rapid7/metasploit-framework/blob/master/msfvenom)
+- [Payload generator (Rapid7 source)](https://github.com/rapid7/metasploit-framework/blob/master/lib/msf/core/payload_generator.rb)
+- [Encoded payloads and antivirus](https://docs.rapid7.com/metasploit/encoded-payloads-bypassing-anti-virus/)
+- [VirusTotal Private Scanning](https://docs.virustotal.com/docs/private-scanning)
+
+---
+
+# Callback Execution: A Static Study
+
+> Read a Windows function callback in source code and distinguish event-driven execution from claims about antivirus detection.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution/
+- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution.md
+- **Category:** Security / MSFVenom
+- **Published:** 2026-12-02
+- **Updated:** 2026-12-02
+- **Ports:** Lab-specific
+- **Daemon:** Metasploit Framework
+- **Tags:** Security, Meterpreter, Metasploit, Study
+
+## Two Meanings of Callback
+
+**Key takeaway:** A function callback and a reverse network connection are different mechanisms.
+
+#### Diagram: A function callback is an API contract
+
+An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
+
+Diagram description: An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
+
+| Term | Meaning | Question to ask |
+| --- | --- | --- |
+| Function callback | A function address supplied to an API for later invocation. | Which API calls which function, with which signature? |
+| Network callback | A connection initiated back to a listener. | Which process connects to which endpoint? |
+
+A program can use a function callback without any network connection. A callback name alone does not identify a reverse shell, Meterpreter, or malicious behavior.
+
+## What the Supplied Source Shows
+
+**Key takeaway:** These are static source observations, not a binary execution report.
+
+The supplied Callback.cpp contains payload transformation, memory-permission changes, and multiple callback-oriented execution paths. Enumeration APIs, timer-related behavior, and a verifier-related path appear in the text. Source comments also describe timing checks.
+
+A comment claims no RWX, yet the decryption routine visibly requests PAGE_EXECUTE_READWRITE through VirtualProtect before restoring protection. This contradicts an absolute no-RWX interpretation of that comment. It does not prove which path a separately built executable actually takes.
+
+- Separate declarations, comments, call sites, return values, and verified runtime events.
+- A callback signature must match the API contract; a cast alone does not prove compatibility or correctness.
+- API success or a printed success message does not establish that the intended payload completed.
+- Encoded bytes can become readable in memory after transformation; file-only observations are incomplete.
+
+## Read the Control Flow
+
+**Key takeaway:** Follow data, permissions, and invocation as separate evidence trails.
+
+- **Identify input:** Locate the embedded data and how its size is derived.
+- **Describe transformation:** Explain the transformation conceptually and note when data changes.
+- **Track permissions:** Record the requested memory protections and restoration paths.
+- **Identify invocation:** Distinguish registering a callback from evidence that it ran.
+
+This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested.
+
+- Reference: [Network handlers in Meterpreter Basics](/notes/security/meterpreter/basics/#part-handler)
+
+- Reference: [Static versus dynamic analysis](/notes/security/msfvenom/basics/#part-analysis)
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/meterpreter/callback-execution/
+- Security section index: https://eng-asl.com/notes/security/
+- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
+- [Metasploit documentation](https://docs.metasploit.com/)
+
+---
+
+# Loader Concepts: A Static Study
+
+> Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis/
+- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis.md
+- **Category:** Security / MSFVenom
+- **Published:** 2026-12-02
+- **Updated:** 2026-12-02
+- **Ports:** Lab-specific
+- **Daemon:** Metasploit Framework
+- **Tags:** Security, Meterpreter, Metasploit, Study
+
+## What a Loader Does
+
+**Key takeaway:** A loader prepares content and transfers control; the details determine its behavior.
+
+#### Diagram: Read the artifact, code paths, and claims separately
+
+Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
+
+Diagram description: Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
+
+Loader is a broad term. Legitimate applications also load code dynamically. For this supplied project, distinguish the wrapper, embedded data, transformations, operating-system interactions, and execution trigger. The wrapper name is not evidence that the artifact contains Meterpreter.
+
+| Area | Observed source features | What remains unverified |
+| --- | --- | --- |
+| API resolution | Function pointers, GetProcAddress, and dynamically resolved APIs | The exact runtime-resolved addresses and calls |
+| Data preparation | Embedded data and transformation/decryption logic | The behavior of the resulting bytes |
+| Memory | Allocation, mapping, and protection-related paths | Which path executes and what protection history results |
+| Invocation | Callback-oriented branches and a thread-based fallback | Successful execution and session creation |
+| Environment checks | Debugger, timing, and parent-process checks | Reliability and effect in any particular environment |
+
+## Read Claims Against Evidence
+
+**Key takeaway:** API hiding or encryption does not remove the eventual behavior.
+
+The source contains interaction with AMSI-related code and environment checks. These are relevant to defensive analysis because they may affect inspection and which paths run. This note identifies their presence; it does not reproduce patch bytes or provide a bypass implementation.
+
+Dynamic API lookup may reduce the completeness of a simple import listing. Other static evidence and runtime events can remain. Mapping the same memory through different views also does not, by itself, establish invisibility or success.
+
+A timing difference may reflect many conditions. A comment or printed label saying sandbox detected is not independent proof that a sandbox was present. The thread fallback is described as guaranteed in a comment, but no source comment can guarantee execution across all architectures, permissions, or protection settings.
+
+## Build a Static Reading Report
+
+**Key takeaway:** Write observed, inferred, and unknown as separate categories.
+
+- Observed: cite a source function or call and describe what its arguments request.
+- Inferred: state the likely purpose and explain which observation supports it.
+- Unknown: state what would require runtime evidence or a verified build match.
+- Record artifact hashes separately from source review. Source and a shipped binary are not automatically identical.
+
+The archive contains source and build artifacts. These notes are based on source inspection only; there is no executed sample, measured detection rate, or proof that the built artifact matches the reviewed source.
+
+- Reference: [Callback execution](/notes/security/meterpreter/callback-execution/)
+
+- Reference: [Encoding and analysis basics](/notes/security/msfvenom/basics/)
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/meterpreter/loader-analysis/
+- Security section index: https://eng-asl.com/notes/security/
+- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
+- [Metasploit documentation](https://docs.metasploit.com/)
+
+---
+
+# Post-Exploitation with Metasploit
+
+> Read a Meterpreter session transcript and distinguish session capabilities, permissions and observed activity.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/post-exploitation/metasploit/
+- **Markdown URL:** https://eng-asl.com/notes/security/post-exploitation/metasploit.md
+- **Category:** Security / Post-Exploitation
+- **Published:** 2026-12-05
+- **Updated:** 2026-12-05
+- **Ports:** Session-specific
+- **Daemon:** Metasploit Framework
+- **Tags:** Security, Metasploit, Meterpreter
+
+## Read the session context
+
+Start with the session ID, host, account and process recorded in the transcript. A session can remain open after the operator returns to the framework console.
+
+| Observation | What it establishes |
+| --- | --- |
+| Session established | A channel existed at that time. The event alone does not establish administrator access. |
+| Extension loaded | Additional commands became available. The load event does not establish that any command was used. |
+| Access denied | The recorded operation failed in that context. Keep the error with the session timestamp. |
+
+## Record the observed effects
+
+For each reported change, match the transcript timestamp to a host event or another record. For example, support an account-creation finding with the account-management event on the affected host. Redact credentials from the report.
+
+- Reference: [Meterpreter Basics](/notes/security/meterpreter/basics/)
+
+- Reference: [Metasploit Framework Quick Reference](/notes/security/metasploit/framework/#part-post-exploitation-extensions)
 
 ---
 
@@ -3007,235 +2986,84 @@ Gaining a higher permission level within the current system or identity boundary
 
 ---
 
-# Understanding CVE: IDs, Severity, Weaknesses, and Exploits
+# Introduction to Wi-Fi Penetration Testing with Wifit3
 
-> A compact guide to CVE, CVSS, CWE, CPE, CAPEC, zero-days, N-days, exploit availability, and a practical vulnerability-record reading workflow.
+> Use a wireless lab example to read a network advertisement, interpret a client connection and write a finding you can support.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/
-- **Markdown URL:** https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md
-- **Category:** Security / Vulnerability Management
-- **Published:** 2026-12-01
-- **Updated:** 2026-12-01
+- **Canonical URL:** https://eng-asl.com/notes/security/wireless/wifi-fundamentals/
+- **Markdown URL:** https://eng-asl.com/notes/security/wireless/wifi-fundamentals.md
+- **Category:** Security / Wireless Security
+- **Published:** 2026-12-05
+- **Updated:** 2026-12-05
 - **Ports:** Not applicable
-- **Daemon:** CVE and vulnerability databases
-- **Tags:** Security, CVE, CVSS, CWE, CPE, CAPEC, Vulnerability Management
+- **Daemon:** Not applicable
+- **Tags:** Wi-Fi, Wireless Security, Wifit3
 
-## CVE Identifies the Vulnerability
+## Does my phone use the security mode I configured?
 
-**Key takeaway:** A CVE ID is a shared identifier for a publicly disclosed vulnerability. It is not exploit code.
+Suppose your lab router advertises WPA3, but it also accepts older devices. What evidence would tell you which protection your phone actually used?
 
-CVE means Common Vulnerabilities and Exposures. The identifier follows `CVE-YEAR-SEQUENCE` and lets vendors, researchers, scanners, and defenders refer to the same vulnerability without relying on product-specific names.
+Use three records from the same test window: the router configuration, the network advertisement seen by Wifit3 and the connection details for your own phone. The first records your intention, the second shows what the router offers, and the third identifies what one client negotiated.
 
-#### Diagram: Five questions around a vulnerability record
+Wifit3 is a terminal application that observes Wi-Fi through a supported USB radio adapter. In this example it supplies the over-the-air view. The names and settings below illustrate how to interpret a result.
 
-Use CVE for identity, CPE for the affected product, CWE for weakness type, CAPEC for attack pattern, and CVSS for severity characteristics.
+## Which access point did the adapter see?
 
-Illustration URL: https://eng-asl.com/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp
+An access point (AP) provides wireless access. Your phone is a station (STA). The AP periodically sends a management frame called a beacon to advertise the network and its capabilities.
 
-Diagram description: Five-card vulnerability record diagram mapping CVE to identity, CPE to affected product, CWE to weakness type, CAPEC to attack pattern, and CVSS to severity.
-
-| Component | Example | Meaning |
+| Field | Example | How to read it |
 | --- | --- | --- |
-| Prefix | CVE | The CVE identifier namespace. |
-| Year | 2024 | The year component assigned under CVE rules; do not treat it as a full disclosure timeline. |
-| Sequence | 12345 | The unique sequence within that year component. |
+| Service set identifier (SSID) | Lab-WiFi | The network name displayed to users. Multiple access points can share it. |
+| Basic service set identifier (BSSID) | 02:00:00:00:00:01 | The identifier for this particular wireless service set. Match it to the router inventory. |
+| Channel | 36 | The radio channel on which this advertisement was observed. |
 
-> **Read the record, not only the number**
-> A useful record identifies the affected product and versions, describes the vulnerability, and links to vendor or researcher references.
+Two radios on the same router can advertise the same SSID on different channels. An unfamiliar BSSID deserves an inventory check. A duplicate name alone is insufficient evidence of an impersonating access point, sometimes called an evil twin.
 
-## CVE, CPE, CWE, CAPEC, and CVSS
+## What protection does the network offer?
 
-**Key takeaway:** Each acronym answers a different question about the same security problem.
+Wi-Fi Protected Access (WPA) identifies a family of security protocols. Read the generation and the authentication mode together.
 
-Treat the five systems as linked fields, not alternative names for a vulnerability.
+| Advertised mode | What it means for a personal network |
+| --- | --- |
+| WPA2-Personal | The access point and clients use a pre-shared key (PSK). A weak shared passphrase puts all devices using it at risk. |
+| WPA3-Personal | Simultaneous Authentication of Equals (SAE) is a password-authenticated exchange designed to resist passive offline password guessing. |
+| WPA2/WPA3 transition | Both modes are offered. A compatible phone can use WPA3 while another client uses WPA2. |
+| Wired Equivalent Privacy (WEP) | An obsolete design with weaknesses in how encryption keys are used. A network still offering WEP needs a configuration change. |
 
-| System | Full name | Question |
-| --- | --- | --- |
-| CVE | Common Vulnerabilities and Exposures | Which publicly disclosed vulnerability? |
-| CPE | Common Platform Enumeration | Which product or platform is affected? |
-| CWE | Common Weakness Enumeration | Which weakness type led to the vulnerability? |
-| CAPEC | Common Attack Pattern Enumeration and Classification | Which attack pattern describes how a weakness may be abused? |
-| CVSS | Common Vulnerability Scoring System | How severe are the technical characteristics? |
+Wi-Fi Protected Setup (WPS) is a separate enrollment feature. A router can advertise WPA2 and also offer WPS. Check the configured enrollment method: a PIN and a physical push-button window have different security properties.
 
-> **CVSS severity is not your complete risk decision**
-> Asset exposure, business impact, active exploitation, compensating controls, and affected deployment details can change remediation priority.
+## What happens when the phone joins?
 
-## Zero-Day, N-Day, Vulnerability, and Exploit
+On WPA2-Personal, the access point and the phone already share key material before the four-way handshake begins. The exchange confirms possession of that material and establishes keys for this connection.
 
-**Key takeaway:** A vulnerability may exist before an exploit appears, and a public CVE does not guarantee public exploit code.
+- The access point and client each contribute a fresh value, called a nonce. Both sides use the shared Pairwise Master Key (PMK), the nonces and their addresses to derive a Pairwise Transient Key (PTK).
+- The key exchange uses Extensible Authentication Protocol over LAN (EAPOL) frames. Integrity checks help each side validate the exchange. The wireless passphrase itself is never sent in those frames.
+- A PMK identifier (PMKID) identifies master-key material. Seeing an identifier or handshake record establishes what the adapter observed. Recovering a password would require separate evidence.
 
-A zero-day situation gives defenders no advance remediation window when the vulnerability becomes known or exploited. An N-day vulnerability is already known publicly and may have guidance or a fix, although exposure can continue.
+Protected Management Frames (PMF) protect certain management messages, including disconnection messages after protection is established. Distinguish an AP advertising PMF capability from a client connection that actually uses it.
 
-| Term | Meaning | Exploit required? |
-| --- | --- | --- |
-| Vulnerability | A weakness instance that can cause a security impact. | No. The condition exists independently of public exploit code. |
-| Zero-day | The issue is unknown to defenders or lacks an available remediation window when it becomes known or exploited. | No. Researchers may know the flaw before a working exploit is public. |
-| N-day | The issue has been publicly known for one or more days and can be assessed against available advisories or fixes. | No. Exploit availability remains a separate fact. |
-| Exploit | Code or a technique that exercises a vulnerability to produce an effect. | This is the exploit itself. |
+## What can you conclude from this example?
 
-> **Not every vulnerability has a public exploit**
-> A scanner finding, CVE record, or CVSS score does not prove that reliable exploit code exists. Check exploit evidence separately and validate it only in an authorized lab.
+Suppose Wifit3 shows that Lab-WiFi advertises both WPA2 and WPA3. The router lists the same BSSID, and its client log identifies SAE for the phone at the time it joined.
 
-## How to Read a CVE Record
+Finding: the AP offered transition mode, and this phone used WPA3 for the observed connection. If your requirement is WPA3 for every device, the advertised WPA2 option is the configuration gap. The example provides no evidence that anyone forced a downgrade.
 
-**Key takeaway:** Confirm product scope before treating severity or exploit claims as relevant to your environment.
+If the client log is missing and the adapter saw only a beacon, report the advertised modes and leave the phone's negotiated mode unknown. Record the BSSID, timestamp and channel so another reader can check the same observation.
 
-Move from identity to applicability, then severity, evidence, and remediation.
+## Why might a connection be missing from the view?
 
-- **Confirm the ID:** Open the CVE record and vendor advisory.
-- **Match the product:** Compare vendor, product, version, component, and configuration with your asset.
-- **Read the vector:** Use the CVSS vector to understand attack path, complexity, privileges, interaction, and impact.
-- **Check evidence:** Separate proof-of-concept, reliable exploit, and active exploitation claims.
-- **Choose treatment:** Patch, mitigate, isolate, monitor, or document accepted risk according to policy.
+Monitor mode lets a compatible adapter receive nearby wireless frames without joining the network. A radio listening on one channel can miss an exchange on another. A short observation can also miss a phone that connected earlier.
 
-Fast applicability checks
-
-- Does the affected version range include the installed version?
-- Does exploitation require a feature or configuration that is enabled?
-- Is the vulnerable service reachable from the attack position described by the vector?
-- Does the vendor advisory list a fixed version, mitigation, or detection guidance?
-- Do exploit claims cite reproducible evidence, and are they relevant to the same product version?
-
-## Where to Research a CVE
-
-**Key takeaway:** Start with primary records and vendor advisories; use aggregators and exploit indexes as supporting evidence.
-
-No single page answers identity, applicability, severity, exploitation, and remediation with equal authority.
-
-| Source | Best use | Caution |
-| --- | --- | --- |
-| CVE.org | Canonical CVE identity and record references. | The record may be intentionally concise. |
-| Vendor advisory | Affected versions, fixes, mitigations, and product context. | Check updates and revision dates. |
-| NVD | Enrichment, CPE matches, CVSS data, and linked references. | Enrichment can lag or change. |
-| CVE Details | Fast secondary browsing and product-oriented views. | Confirm important facts against primary sources. |
-| Exploit-DB | Search for public exploit or proof-of-concept entries. | Presence does not prove reliability; absence does not prove safety. |
-
-**SearchSploit and Metasploit search**
-
-| Question | Metasploit search | SearchSploit |
-| --- | --- | --- |
-| Data source | Installed Metasploit modules | Local Exploit-DB mirror |
-| Works offline | Yes, for installed module metadata | Yes, after the local archive is installed |
-| Search by CVE | `search cve:YYYY-NNNN` | `searchsploit --cve YYYY-NNNN` |
-| Result scope | Only matching Metasploit modules | Exploit-DB entries and local paths |
-| Update command | Update the Metasploit installation | `searchsploit -u` |
-
-**Update and search the local Exploit-DB archive**
-
-```bash
-$ searchsploit -u
-$ searchsploit "windows xp"
-$ searchsploit --cve YYYY-NNNN
-```
-
-*SearchSploit queries the local Exploit-DB mirror; update it before relying on offline results.*
-
-**Search installed Metasploit modules by CVE**
-
-```text
-msf6 > search cve:YYYY-NNNN
-```
-
-*Metasploit search returns modules known to the installed framework; it is not a complete exploit database.*
-
-- Reference: [Open the supplied CVE terminology reference](https://lnkd.in/p/eFyErKJx)
-
-## Must Memorize: Five Systems, Five Questions
-
-**Key takeaway:** Remember the question each system answers; do not treat the acronyms as interchangeable.
-
-The Arabic visual opens by default. Switch to English without leaving the article, and open either version at full size when revising.
-
-#### Arabic (default)
-
-##### Diagram: Vulnerability taxonomy memory map  -  Arabic
-
-The Arabic-first visual maps severity, weakness, product, attack pattern, and vulnerability identity to five distinct systems.
-
-Illustration URL: https://eng-asl.com/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp
-
-Diagram description: Arabic theatrical memory infographic with Ali Rabee representing CVSS and CWE, Mostafa Ghareeb representing CPE, Hamdy El-Merghany representing CAPEC, and Adel Emam representing CVE.
-
-#### English
-
-##### Diagram: Vulnerability taxonomy memory map  -  English
-
-The English visual maps CVSS to severity, CWE to weakness, CPE to product, CAPEC to attack pattern, and CVE to identity.
-
-Illustration URL: https://eng-asl.com/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en.webp
-
-Diagram description: English theatrical memory infographic with five color-coded cards for CVSS severity, CWE weakness, CPE product, CAPEC attack pattern, and CVE identity.
-
-*CVE is identity; CAPEC is attack pattern; CPE is product; CWE is weakness; CVSS is severity.*
-
-## Additional Extended Reference
-
-### CVE
-
-Common Vulnerabilities and Exposures: the shared identifier and record system for publicly disclosed vulnerabilities.
-
-- A CVE ID identifies the vulnerability. It does not contain or promise exploit code.
-
-### CVSS
-
-Common Vulnerability Scoring System: an open framework for communicating vulnerability characteristics and severity.
-
-- CVSS v4.0 uses Base, Threat, Environmental, and Supplemental metric groups. A score does not replace local risk analysis.
-
-### CWE
-
-Common Weakness Enumeration: identifiers for weakness types in design, architecture, code, or implementation.
-
-- A CWE can describe the class of mistake behind many separate vulnerabilities.
-
-### CPE
-
-Common Platform Enumeration: a structured naming scheme for products, operating systems, and platforms.
-
-- CPE applicability data helps match a record to affected products and versions.
-
-### CAPEC
-
-Common Attack Pattern Enumeration and Classification: a catalog of recurring attack patterns.
-
-- CAPEC describes attacker behavior patterns; it is not a catalog of individual vulnerable products.
-
-### Zero-day
-
-A vulnerability situation in which defenders have no advance remediation window when the issue becomes known or exploited.
-
-- Usage varies by context: people may refer to the vulnerability, an exploit, or an active campaign as zero-day.
-
-### N-day
-
-A publicly known vulnerability that defenders have had one or more days to assess and address.
-
-- An N-day can remain dangerous when systems are unpatched or mitigations are incomplete.
-
-### Exploit Availability
-
-Evidence that code or a repeatable technique can exercise the vulnerability under stated conditions.
-
-- A CVE assignment and a CVSS score do not prove exploit availability, reliability, or active exploitation.
-
-**Security Note:** Test proof-of-concept code only in an isolated, authorized environment.
+Wifit3's project lists supported adapter chipsets and radio bands. Check the hardware revision as well as the product name. In a virtual machine, the guest also needs access to the physical USB adapter. An empty view alone says little about whether the router is online.
 
 ## References and Source Attribution
 
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/
+- Canonical article: https://eng-asl.com/notes/security/wireless/wifi-fundamentals/
 - Security section index: https://eng-asl.com/notes/security/
-- Practical command examples reference an authorized Hack The Box (HTB Academy) lab host (`10.129.14.136`).
-- [CVE Program glossary](https://www.cve.org/ResourcesSupport/Glossary): Official CVE terminology for identifiers, records, and the CVE List.
-- [NVD vulnerability search](https://nvd.nist.gov/vuln/search): NIST enrichment, affected configurations, references, and scoring data.
-- [FIRST CVSS v4.0 specification](https://www.first.org/cvss/specification-document): Official scoring model, metric groups, vectors, and severity guidance.
-- [MITRE CWE](https://cwe.mitre.org/): Weakness types that can lead to vulnerabilities.
-- [NIST CPE](https://nvd.nist.gov/products/cpe): Structured names for affected platforms and products.
-- [MITRE CAPEC](https://capec.mitre.org/): Catalog of attack patterns.
-- [CVE Details](https://www.cvedetails.com/): Secondary browsing and aggregation interface; confirm critical facts against primary advisories.
-- [Exploit Database](https://www.exploit-db.com/): Public exploit and proof-of-concept index; availability and quality vary.
-- [CVSS, CWE, CPE, CAPEC, and CVE memory aid](https://lnkd.in/p/eFyErKJx): The user-supplied LinkedIn reference that summarizes the five terms in plain language.
+- [Wifit3 project documentation](https://github.com/derv82/wifit3#supported-hardware): Supported USB adapters and radio bands.
+- [Apple Platform Security](https://support.apple.com/en-ie/guide/security-pdf/sec8a67fa93d/1/web/1): Wireless security modes and management frame protection.
 
 ---
 

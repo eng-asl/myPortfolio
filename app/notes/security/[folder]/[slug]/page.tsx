@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { getAllSecurityNotes, getSecurityNote } from "@/data/notes/security";
+import { getAllSecurityFolders, getAllSecurityNotes, getSecurityNote } from "@/data/notes/security";
 import { SecurityNoteWorkspace } from "@/components/notes/SecurityNoteWorkspace";
 import {
   createBreadcrumbJsonLd,
@@ -61,11 +61,14 @@ export default async function SecurityNoteDetailPage({ params }: PageProps) {
   const note = getSecurityNote(folder, slug);
   if (!note) notFound();
 
+  const collection = getAllSecurityFolders().find((item) => item.notes.includes(note))!;
+  const folderHref = `/notes/security/${collection.slug}/`;
+  const articleHref = `/notes/security/${note.folderSlug}/${note.slug}`;
   const breadcrumb = createBreadcrumbJsonLd([
     { name: "Home", pathname: "/" },
     { name: "Notes", pathname: "/notes/" },
     { name: "Security", pathname: "/notes/security/" },
-    { name: note.folderTitle, pathname: `/notes/security/${note.folderSlug}/` },
+    { name: collection.title, pathname: folderHref },
     { name: note.title, pathname: `/notes/security/${note.folderSlug}/${note.slug}/` }
   ]);
 
@@ -73,7 +76,11 @@ export default async function SecurityNoteDetailPage({ params }: PageProps) {
     <div className="asl-page">
       <JsonLd data={createTechArticleJsonLd(note)} />
       <JsonLd data={breadcrumb} />
-      <SecurityNoteWorkspace note={note} />
+      <SecurityNoteWorkspace note={note} navigation={{
+        root: { label: "Security", href: "/notes/security/" },
+        folder: { label: collection.title, href: folderHref },
+        articleHref: articleHref + "/", markdownHref: articleHref + ".md"
+      }} />
     </div>
   );
 }

@@ -62,7 +62,7 @@ test("Metasploit owns the Framework note as a top-level Security folder", () => 
   const folders = getAllSecurityFolders();
   assert.ok(folders.some((folder) => folder.slug === "footprinting"));
   const owners = folders.filter((folder) => folder.notes.includes(metasploitNote));
-  assert.deepEqual(owners.map((folder) => [folder.slug, folder.title]), [["metasploit", "Metasploit"]]);
+  assert.deepEqual(owners.map((folder) => [folder.slug, folder.title]), [["metasploit", "Metasploit & Meterpreter"]]);
   assert.equal(getSecurityNote("metasploit", "framework"), metasploitNote);
   assert.equal(getSecurityNote("footprinting", "framework"), null);
 });
@@ -70,11 +70,11 @@ test("Metasploit owns the Framework note as a top-level Security folder", () => 
 test("Metasploit has the complete quick-reference inventory", () => {
   assert.equal(metasploitNote.title, "Metasploit Framework Quick Reference");
   assert.deepEqual(metasploitNote.parts.map((part) => part.id), [
-    "fundamentals", "study-navigation", "private-modules", "database", "workspaces", "nmap-integration",
-    "console-commands", "module-options", "payload-types", "directories",
-    "port-scanning", "service-enumeration", "quick-recall",
-    "exploitation-jobs-sessions", "bind-reverse-shells", "meterpreter-payloads",
-    "post-exploitation-extensions", "exploit-no-session", "exploit-selection-checklist"
+    "fundamentals", "study-navigation", "database", "workspaces", "nmap-integration",
+    "console-commands", "module-options", "payload-types",
+    "port-scanning", "service-enumeration",
+    "exploitation-jobs-sessions", "meterpreter-payloads", "payload-architecture",
+    "post-exploitation-extensions", "exploit-no-session", "exploit-selection-checklist", "directories", "private-modules"
   ]);
   const servicePart = metasploitNote.parts.find((part) => part.id === "service-enumeration");
   const scannerTable = servicePart.blocks.find((block) => block.id === "msf-service-scanners");
@@ -90,20 +90,19 @@ test("Metasploit has the complete quick-reference inventory", () => {
 test("Metasploit expansion distinguishes jobs, sessions, payload context, and failed outcomes", () => {
   const content = JSON.stringify(metasploitNote);
   for (const value of [
-    "exploit -j", "sessions -i 1", "sysinfo", "shell",
-    "windows/meterpreter/reverse_tcp", "windows/exec", "windows/x64/exec",
-    "load kiwi", "creds_all", "lsa_dump_sam", "screenshot", "NTDS.dit"
+    "exploit -j", "sessions -i <ID>", "sysinfo", "shell",
+    "windows/meterpreter/reverse_tcp", "windows/exec", "windows/x64/exec"
   ]) assert.ok(content.includes(value), `Missing ${value}`);
-  assert.ok(content.includes("C:\\\\Windows\\\\System32\\\\config\\\\SAM"));
-  assert.match(content, /does not create higher privileges by itself/i);
+  const link = metasploitNote.parts.find((part) => part.id === "post-exploitation-extensions").blocks[0].links[0];
+  assert.equal(link.href, "/notes/security/post-exploitation/metasploit/");
+  assert.ok(getSecurityNote("post-exploitation", "metasploit"));
+  assert.match(content, /does not grant administrative privileges/i);
   assert.match(content, /does not prove that payload execution or session creation succeeded/i);
-  assert.match(content, /routing, filtering, listener settings, and payload compatibility/i);
+  assert.match(content, /Job IDs and session IDs are independent/);
 });
 
 for (const [id, partId, src] of [
-  ["bind-vs-reverse-shell", "bind-reverse-shells", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"],
-  ["exploit-session-outcome", "exploit-no-session", "/media/notes/security/metasploit/framework/exploit-session-outcome.webp"],
-  ["exploit-selection-checklist", "exploit-selection-checklist", "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp"]
+  ["bind-vs-reverse-shell", "payload-types", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"]
 ]) {
   test(`${id} is a project-owned accessible diagram`, () => {
     const diagram = metasploitNote.diagrams.find((item) => item.id === id);
@@ -121,15 +120,17 @@ for (const [id, partId, src] of [
   });
 }
 
-test("the final Metasploit section shows the exploit-selection memory card directly", () => {
-  const part = metasploitNote.parts.at(-1);
-  assert.equal(part.id, "exploit-selection-checklist");
-  assert.equal(part.blocks.at(-1).type, "diagram-embed");
-  assert.deepEqual(part.blocks.at(-1).diagramIds, ["exploit-selection-checklist"]);
-  const content = JSON.stringify(part);
-  for (const phrase of ["platform and architecture", "service and exact version", "required access", "module rank"])
-    assert.match(content, new RegExp(phrase, "i"));
-  assert.doesNotMatch(content, /every exploit can work only/i);
+test("payload figures have accessible descriptions and precede the connection diagram", () => {
+  const part = metasploitNote.parts.find(({ id }) => id === "payload-types");
+  const figures = part.blocks.filter(({ type }) => type === "payload-figure");
+  assert.deepEqual(figures.map(({ variant }) => variant), ["staged", "stageless", "names"]);
+  assert.ok(figures.every(({ description }) => description.length > 30));
+  const heading = part.blocks.findIndex((block) => block.id === "part-bind-reverse-shells");
+  assert.ok(heading > 0);
+  assert.deepEqual(part.blocks[heading + 1].diagramIds, ["bind-vs-reverse-shell"]);
+  const embeds = metasploitNote.parts.flatMap(({ blocks }) => blocks.filter(({ type }) => type === "diagram-embed"));
+  assert.equal(embeds.length, 2);
+  assert.ok(embeds.every((block) => block.disableZoom));
 });
 
 test("the module-type inspector explains both limits of encoding", () => {
@@ -146,44 +147,27 @@ test("the show missing reference distinguishes option presence from target and p
   assert.match(row.cells[1], /empty (result|list).*does not (confirm|verify).*target or port.*correct/i);
 });
 
-test("the Metasploit article and both Markdown exports attribute its private lab examples", () => {
-  const attribution = metasploitNote.authorAttributionNote;
-  assert.match(attribution ?? "", /isolated lab/);
-  assert.ok(attribution.includes("192.168.56.101"));
-  assert.ok(attribution.includes("192.168.56.0/24"));
+test("the Metasploit exports omit the retired lab attribution", () => {
   const article = read("public/notes/security/metasploit/framework.md");
   const full = read("public/llms-full.txt");
-  assert.ok(article.includes(attribution));
+  assert.doesNotMatch(article, /The examples use host 192\.168\.56\.101/);
   assert.doesNotMatch(article, /Hack The Box|HTB Academy|10\.129\.14\.136/);
   assert.ok(full.includes(article.trim()));
 });
 
-test("Metasploit Fundamentals embeds its accessible workflow diagram with zoom enabled", () => {
-  const diagramId = "metasploit-workflow";
-  const imageSrc = "/media/notes/security/metasploit/framework/metasploit-workflow.webp";
-  const fundamentals = metasploitNote.parts.find((part) => part.id === "fundamentals");
-  const diagram = metasploitNote.diagrams.find((item) => item.id === diagramId);
+test("the overview introduces the seven module families in study order", () => {
+  const [overview] = metasploitNote.parts;
+  assert.deepEqual(overview.blocks.map(({ type }) => type), ["comparison-table"]);
+  assert.deepEqual(overview.blocks[0].rows.map(({ cells }) => cells[0]), [
+    "Auxiliary", "Exploit", "Payload", "Post", "Encoder", "NOP", "Evasion"
+  ]);
+});
 
-  assert.ok(diagram, "The workflow must resolve by its diagram ID");
-  assert.equal(diagram.partId, fundamentals.id);
-  assert.equal(diagram.panoramic, true);
-  assert.equal(diagram.imageSrc, imageSrc);
-  assert.equal(diagram.swapPath, `public${imageSrc}`);
-  assert.equal(
-    diagram.alt,
-    "Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation."
-  );
-  assert.ok(fundamentals.diagramIds.includes(diagramId));
-
-  const embed = fundamentals.blocks.find(
-    (block) => block.type === "diagram-embed" && block.diagramIds.includes(diagramId)
-  );
-  assert.ok(embed, "Fundamentals must render the workflow inline");
-  assert.equal(embed.layout, "single");
-  assert.ok(!embed.disableZoom);
-
-  const image = readFileSync(diagram.swapPath);
-  assert.equal(image.toString("ascii", 0, 4), "RIFF");
-  assert.equal(image.toString("ascii", 8, 12), "WEBP");
-  assert.ok(publicImageManifest[imageSrc]?.webp.length, "The workflow must have responsive variants");
+test("the file map keeps handlers in Basics and callback execution in the MSFVenom sequence", () => {
+  const folders = getAllSecurityFolders();
+  const framework = folders.find(({ slug }) => slug === "metasploit");
+  const payloads = folders.find(({ slug }) => slug === "msfvenom");
+  assert.deepEqual(framework.notes.map(({ slug }) => slug), ["framework", "basics"]);
+  assert.ok(framework.notes[1].parts.some(({ id }) => id === "handler"));
+  assert.deepEqual(payloads.notes.map(({ slug }) => slug), ["basics", "callback-execution", "loader-analysis"]);
 });

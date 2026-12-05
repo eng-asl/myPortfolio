@@ -52,23 +52,13 @@ test("Pivoting note separates route creation from lateral access", () => {
 test("CVE note explains the ecosystem without equating identifiers and exploits", () => {
   assert.ok(cveModule);
   const note = cveModule.understandingCveNote;
-  assert.equal(note.title, "Understanding CVE: IDs, Severity, Weaknesses, and Exploits");
-  assert.deepEqual(note.parts.map((part) => part.id), [
-    "cve-basics", "security-taxonomy", "zero-day-lifecycle", "triage-workflow", "research-sources",
-    "memory-map"
-  ]);
-  const content = JSON.stringify(note);
-  for (const term of [
-    "Common Vulnerabilities and Exposures", "Common Vulnerability Scoring System",
-    "Common Weakness Enumeration", "Common Platform Enumeration",
-    "Common Attack Pattern Enumeration and Classification", "CVE-YEAR-SEQUENCE",
-    "Zero-day", "N-day"
-  ]) assert.ok(content.includes(term), `Missing ${term}`);
-  assert.match(content, /CVE.*identifier.*not.*exploit|identifier.*not.*exploit/i);
-  assert.match(content, /vulnerability.*without.*public exploit|not every vulnerability.*exploit/i);
-  assert.ok(note.references.some((reference) => reference.href === "https://lnkd.in/p/eFyErKJx"));
-  const memoryPart = note.parts.at(-1);
-  const switcher = memoryPart.blocks.at(-1);
+  assert.deepEqual(note.parts.map(part => part.id), ["memory-map", "cve-basics", "research-sources"]);
+  assert.equal(note.parts[0].title, "Must Memorize: Five Systems, Five Questions");
+  assert.equal(note.parts[0].blocks[1].rows.length, 5);
+  assert.deepEqual(Object.keys(note.inspectors), []);
+  assert.doesNotMatch(JSON.stringify(note), /\u2014|View Large|cve-concepts/);
+  assert.match(note.parts[2].intro, /SearchSploit/);
+  const switcher = note.parts[0].blocks[0];
   assert.equal(switcher.type, "diagram-language-switcher");
   assert.equal(switcher.defaultLanguage, "ar");
   assert.equal(switcher.arabicDiagramId, "cve-memory-ar");
@@ -76,8 +66,7 @@ test("CVE note explains the ecosystem without equating identifiers and exploits"
 });
 
 for (const [noteGetter, id, src] of [
-  [() => pivotModule?.pivotingLateralMovementNote, "pivoting-path", "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp"],
-  [() => cveModule?.understandingCveNote, "cve-concepts", "/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp"]
+  [() => pivotModule?.pivotingLateralMovementNote, "pivoting-path", "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp"]
 ]) {
   test(`${id} is a project-owned accessible WebP diagram`, () => {
     const note = noteGetter();

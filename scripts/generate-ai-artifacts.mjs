@@ -52,6 +52,10 @@ for (const note of securityNotes) {
   writeUtf8Lf(outPath, md);
 }
 
+// Keep the previous Markdown URL useful for readers who bookmarked the separate note.
+writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "callbacks-handlers.md"),
+  "# Handlers\n\n[Read the handler section in Meterpreter Basics](https://eng-asl.com/notes/security/meterpreter/basics/#part-handler).\n");
+
 const virtualizationDocs = [];
 for (const note of virtualizationNotes) {
   const md = renderSecurityNoteMarkdown(note, {

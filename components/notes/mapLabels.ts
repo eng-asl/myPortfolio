@@ -4,6 +4,7 @@ const arabicFolders: Record<string, string> = {
   All: "الكل",
   Cybersecurity: "الأمن السيبراني",
   Virtualization: "المحاكاة الافتراضية",
+  "Wireless Security": "\u0623\u0645\u0646 \u0627\u0644\u0634\u0628\u0643\u0627\u062a \u0627\u0644\u0644\u0627\u0633\u0644\u0643\u064a\u0629",
   Footprinting: "جمع المعلومات",
   "Vulnerability Management": "إدارة الثغرات",
   "Post-Exploitation": "ما بعد الاستغلال"

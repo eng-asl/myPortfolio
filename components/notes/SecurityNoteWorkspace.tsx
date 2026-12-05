@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   BookOpen,
   ExternalLink,
+  Download,
   FileText,
   Maximize2,
   ShieldAlert,
@@ -22,6 +23,7 @@ import type {
 import { slugifyHeading } from "@/lib/ai-markdown";
 import type { NoteWindowPosition } from "./useNoteDraggable";
 import { NoteTerminal } from "./NoteTerminal";
+import { PayloadFigure } from "./PayloadFigure";
 import { DiagramPlate } from "./DiagramPlate";
 import { DiagramLanguageSwitcher } from "./DiagramLanguageSwitcher";
 import { FloatingNoteWindow } from "./FloatingNoteWindow";
@@ -226,7 +228,7 @@ function buildNoteSearchIndex(note: SecurityNoteEntry): NoteSearchItem[] {
 
   for (const entry of Object.values(note.inspectors)) {
     const parent = inspectorParentMap[entry.id];
-    const targetDomId = parent?.targetDomId || "extended-reference";
+    const targetDomId = parent?.targetDomId || (note.inlineInspectorsOnly ? `part-${entry.anchorSectionId}` : "extended-reference");
     const sectionTitle = parent?.sectionTitle || "Reference Pop-up";
     const terminals = [
       ...(entry.terminal ? [entry.terminal] : []),
@@ -541,6 +543,9 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           </figure>
         );
 
+      case "payload-figure":
+        return <PayloadFigure key={key} {...block} />;
+
       case "diagram-embed": {
         const items = block.diagramIds.map((id) => diagramsById[id]).filter(Boolean);
         if (!items.length) return null;
@@ -581,7 +586,6 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
             englishDiagram={englishDiagram}
             defaultLanguage={block.defaultLanguage ?? "ar"}
             caption={block.caption}
-            onZoomDiagram={(item, event) => openDiagramPreview(item, event)}
           />
         );
       }
@@ -595,12 +599,13 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                   <a
                     key={`${key}-${idx}`}
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download={link.download || undefined}
+                    target={link.download || link.href.startsWith("#") ? undefined : "_blank"}
+                    rel={link.href.startsWith("#") ? undefined : "noopener noreferrer"}
                     className={styles.contextExternalLink}
                   >
                     <span>{link.label}</span>
-                    <ExternalLink size={12} aria-hidden="true" />
+                    {link.download ? <Download size={12} aria-hidden="true" /> : <ExternalLink size={12} aria-hidden="true" />}
                   </a>
                 );
               }
@@ -707,9 +712,9 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
               <table className={styles.docTable}>
                 <thead>
                   <tr>
-                    <th>Setting</th>
+                    <th>{block.settingLabel || "Setting"}</th>
                     <th>Description</th>
-                    {hasActions ? <th className={styles.tableActionCol}>Reference</th> : null}
+                    {hasActions ? <th className={styles.tableActionCol}>{block.actionLabel || "Reference"}</th> : null}
                   </tr>
                 </thead>
                 <tbody>
@@ -750,13 +755,13 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           <div key={key} className={styles.tableWrap}>
             {block.title ? <p className={styles.tableCaption}>{block.title}</p> : null}
             <div className={styles.tableScroll}>
-              <table className={styles.docTable}>
+              <table className={styles.docTable} data-compact-first={block.compactFirstColumn || undefined}>
                 <thead>
                   <tr>
                     {block.columns.map((col) => (
                       <th key={col}>{col}</th>
                     ))}
-                    {hasActions ? <th className={styles.tableActionCol}>Reference</th> : null}
+                    {hasActions ? <th className={styles.tableActionCol}>{block.actionLabel || "Reference"}</th> : null}
                   </tr>
                 </thead>
                 <tbody>
@@ -912,7 +917,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           <strong>Key takeaway:</strong> {renderInlineCode(part.takeaway)}
         </p>
       ) : null}
-      <p className={styles.docSectionIntro}>{renderInlineCode(part.intro)}</p>
+      {part.intro && <p className={styles.docSectionIntro}>{renderInlineCode(part.intro)}</p>}
       <div className={styles.blocksStack}>
         {part.blocks.map((block, idx) => renderBlock(block, `${part.id}-${idx}`))}
       </div>
@@ -990,7 +995,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           <article className={styles.docBody} data-testid="vertical-note-article">
             {note.parts.map((part) => renderPartBody(part))}
 
-            {Object.keys(note.inspectors).length > 0 ? <details
+            {!note.inlineInspectorsOnly && Object.keys(note.inspectors).length > 0 ? <details
               id="extended-reference"
               className={styles.extendedRefDetails}
               data-testid="extended-reference-details"
@@ -1095,7 +1100,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                   Written by <Link href="/about">Ahmed Ibrahim Asl (ASL)</Link>.{" "}
                   {note.authorAttributionNote
                     ? `${note.authorAttributionNote} `
-                    : "Authorized lab examples reference Hack The Box Academy host 10.129.14.136. "}
+                    : note.references === undefined ? "Authorized lab examples reference Hack The Box Academy host 10.129.14.136. " : ""}
                   Plain{" "}
                   <a
                     href={noteNavigation.markdownHref}
@@ -1106,6 +1111,8 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                   .
                 </p>
                 {note.references?.length ? (
+                  <>
+                  <h3>Source documentation</h3>
                   <ul className={styles.docList}>
                     {note.references.map((refItem) => (
                       <li key={refItem.label}>
@@ -1124,6 +1131,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                       </li>
                     ))}
                   </ul>
+                  </>
                 ) : null}
               </footer>
             )}

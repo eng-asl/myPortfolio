@@ -153,6 +153,7 @@ export interface NoteContextLink {
   diagramId?: string;
   overviewSheet?: boolean;
   href?: string;
+  download?: boolean;
 }
 
 export type NoteContentBlock =
@@ -177,6 +178,11 @@ export type NoteContentBlock =
       type: "code-sample";
       lines: string[];
       caption?: string;
+    }
+  | {
+      type: "payload-figure";
+      variant: "staged" | "stageless" | "names";
+      description: string;
     }
   | {
       type: "diagram-embed";
@@ -211,12 +217,16 @@ export type NoteContentBlock =
     }
   | {
       type: "settings-table";
+      settingLabel?: string;
+      actionLabel?: string;
       id: string;
       title?: string;
       rows: SettingRow[];
     }
   | {
       type: "comparison-table";
+      compactFirstColumn?: boolean;
+      actionLabel?: string;
       id: string;
       title?: string;
       columns: string[];
@@ -293,6 +303,7 @@ export interface SecurityNoteEntry {
   inspectors: Record<string, InspectorEntry>;
   references?: NoteReferenceLink[];
   authorAttributionNote?: string;
+  inlineInspectorsOnly?: boolean;
 }
 
 export interface SecurityFolderEntry {

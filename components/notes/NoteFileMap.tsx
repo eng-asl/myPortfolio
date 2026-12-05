@@ -18,14 +18,6 @@ function branch(title: string): Branch {
   return { title, folders: new Map(), files: [] };
 }
 
-const payloadFolder = "MSFvenom & Meterpreter";
-function mapFolder(post: Post) {
-  if (post.category === "Cybersecurity" && ["msfvenom", "meterpreter"].includes(post.folderTitle?.toLowerCase() ?? "")) {
-    return payloadFolder;
-  }
-  return post.folderTitle;
-}
-
 export interface MapScope {
   kind: "category" | "folder";
   title: string;
@@ -35,7 +27,7 @@ function groupNotes(posts: Post[], rootTitle: string, scope?: MapScope) {
   const root = branch(rootTitle);
   for (const post of posts) {
     let parent = root;
-    const path = new Set([post.category, mapFolder(post)]);
+    const path = new Set([post.category, post.folderTitle]);
     if (scope) path.delete(post.category);
     if (scope?.kind === "folder") path.clear();
     for (const name of path) {

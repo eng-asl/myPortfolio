@@ -290,7 +290,7 @@ export function NoteTableOfContents({
               handleHitClick(searchHits[0]);
             }
           }}
-          placeholder="Find command, setting, code..."
+          placeholder="Search this note"
           aria-label="Find inside article"
           data-testid={`note-search-input-${scopeId}`}
           className={styles.tocSearchInput}

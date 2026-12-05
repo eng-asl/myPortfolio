@@ -9,7 +9,7 @@ const terminal = (id: string, title: string, environment: TerminalBlockData["env
 });
 const part = (id: string, title: string, takeaway: string, blocks: NoteContentBlock[]): NotePart => ({ id, shortTitle: title, title, takeaway, intro: "", diagramIds: [], blocks });
 const makeNote = (slug: string, title: string, summary: string, parts: NotePart[]): SecurityNoteEntry => ({
-  slug, folderSlug: "meterpreter", folderTitle: "Meterpreter", title, summary,
+  slug, folderSlug: "meterpreter", folderTitle: "Metasploit & Meterpreter", title, summary,
   publishedAt: "2026-12-02", updatedAt: "2026-12-02", difficulty: "Study Reference", readingTime: 8,
   tags: ["Security", "Meterpreter", "Metasploit", "Study"], protocolBadge: "Study Notes", ports: "Lab-specific", daemon: "Metasploit Framework",
   authorAttributionNote: "Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.",
@@ -26,8 +26,20 @@ export const meterpreterBasicsNote = makeNote("basics", "Meterpreter Basics", "S
       ["Windows shell", "The current Windows process context", "Windows commands with inherited rights"]
     ]),
     paragraph("A Meterpreter channel uses its own protocol and features. A plain command shell exchanges command input and output. Netcat is not a Meterpreter protocol handler."),
-    { type: "context-links", links: [{ label: "Callbacks & Handlers", href: "/notes/security/meterpreter/callbacks-handlers/" }] }
   ]),
+  {
+    id: "handler", shortTitle: "Handlers", title: "What is a handler?",
+    intro: "A handler is the framework component that manages the connection used by a payload. With a reverse connection, the remote process initiates contact with the handler.",
+    diagramIds: [],
+    blocks: [
+      table("handler-evidence", ["What the console reports", "What it means"], [
+        ["Handler listening", "The framework is waiting for a connection."],
+        ["Session opened", "The framework established a channel and assigned it a session ID."],
+        ["Session backgrounded", "The operator returned to the framework prompt. The session can remain open."]
+      ]),
+      paragraph("A handler job and a session have separate lifetimes. A listening job alone is insufficient evidence of an established session.")
+    ]
+  },
   part("session-basics", "List, Enter, Inspect, and Background", "Check which prompt you are using before entering a command.", [
     terminal("meterpreter-console", "Find and enter an existing session", "MSFCONSOLE", ["sessions", "sessions -i 1"]),
     { type: "code-sample", caption: "Inside an existing Meterpreter session", lines: ["help", "sysinfo", "getuid", "shell", "background"] },
@@ -40,51 +52,9 @@ export const meterpreterBasicsNote = makeNote("basics", "Meterpreter Basics", "S
   part("extensions", "Extensions and Privilege Context", "An extension adds capabilities to a session; it does not create authority.", [
     paragraph("Load a supported extension inside Meterpreter, then inspect its help. Kiwi is based on Mimikatz and concerns credential material; Stdapi supplies ordinary system interaction. Espia is a legacy screen-capture extension; modern Meterpreter commonly supplies screenshot through Stdapi."),
     bullets("Privilege escalation means obtaining higher rights. Creating a user with existing administrative rights is not, by itself, privilege escalation.", "SAM concerns local accounts and password hashes. Active Directory domain account storage is a different topic involving NTDS.dit on a domain controller.", "A successful API call, loaded extension, or open session does not prove that every operation is permitted."),
-    { type: "context-links", links: [{ label: "Framework: extensions and Windows stores", href: "/notes/security/metasploit/framework/#part-post-exploitation-extensions" }, { label: "Pivoting & Lateral Movement", href: "/notes/security/post-exploitation/pivoting-lateral-movement/" }] }
+    { type: "context-links", links: [{ label: "Post-Exploitation with Metasploit", href: "/notes/security/post-exploitation/metasploit/" }, { label: "Pivoting & Lateral Movement", href: "/notes/security/post-exploitation/pivoting-lateral-movement/" }] }
   ])
 ]);
-
-export const callbacksHandlersNote = makeNote("callbacks-handlers", "Callbacks & Handlers", "Bind versus reverse TCP, inbound and outbound, matching receivers, and a handler that survives its first session.", [
-  part("directions", "Who Listens and Who Connects?", "Inbound and outbound describe traffic relative to a specific endpoint.", [
-    table("direction-matrix", ["Model", "Tester / Kali (left)", "Target / Windows (right)", "Connection initiator"], [
-      ["Bind", "Connects outbound", "Listens; receives inbound", "Tester → target"],
-      ["Reverse", "Listens; receives inbound", "Connects outbound", "Target → tester"]
-    ]),
-    paragraph("Keep the tester left and the target right in both drawings. Once TCP is established, data can flow both ways. Reverse connections still depend on routing, egress filtering, and listener reachability; the direction alone does not bypass a firewall."),
-    { type: "context-links", links: [{ label: "Shell direction diagram", href: "/notes/security/metasploit/framework/#part-bind-reverse-shells" }] }
-  ]),
-  part("matching", "Match the Callback to the Receiver", "The transport and payload protocol must agree on both sides.", [
-    table("endpoint-fields", ["Field", "Meaning in this reverse TCP example", "Check"], [
-      ["PAYLOAD", "The session protocol and packaging", "Meterpreter versus shell; staged versus stageless"],
-      ["LHOST", "Callback address reachable from the lab target", "A lab interface address, not an unrelated interface or target-side loopback"],
-      ["LPORT", "Callback destination / handler listening port", "The same port and an available local binding"]
-    ]),
-    paragraph("A plain shell receiver such as Netcat cannot perform the stage exchange and Meterpreter protocol handling just because the TCP port matches. A file named .exe does not tell you which protocol it contains.")
-  ]),
-  part("handler", "Configure a Lab Handler", "The handler receives a compatible payload connection; it does not exploit the target by itself.", [
-    terminal("handler-lab", "Reverse TCP handler for an isolated Windows VM", "MSFCONSOLE", [
-      "use exploit/multi/handler", "set PAYLOAD windows/meterpreter/reverse_tcp", "set LHOST 192.168.56.10", "set LPORT 4242", "set ExitOnSession false", "show options", "exploit -j", "jobs", "sessions"
-    ]),
-    paragraph("192.168.56.10 and 4242 are illustrative lab endpoint values. Confirm reachability and the exact payload used by your VM. The receiver alone creates no session: the corresponding lab payload must run and successfully initialize its connection.")
-  ]),
-  part("exit-on-session", "ExitOnSession, Jobs, and Sessions", "Continuing to listen and running in the background are separate settings.", [
-    table("handler-lifecycle", ["Setting / action", "Effect", "Does not imply"], [
-      ["ExitOnSession false", "Keep the handler available after creating a session", "Persistence, guaranteed reconnection, or infinite session lifetime"],
-      ["exploit -j", "Run the module as a background job", "A session already exists"],
-      ["background", "Leave an active session interactive view", "The session was terminated"],
-      ["Close a session", "End that session", "The handler job has stopped"]
-    ]),
-    paragraph("Test a second independent connection, then check both jobs and sessions. A surviving listener does not guarantee another session if a process stops, cannot reach it, or uses a different protocol. End the handler job separately when finished.")
-  ]),
-  part("ports-detection", "Ports Are Endpoints, Not Stealth Settings", "Changing 4444 is not evidence that a connection will evade detection.", [
-    paragraph("Choose an unused port that fits the lab network policy. Ports such as 1080, 1090, 2000, or 4242 have no universal concealment property. Detection may use protocol bytes, traffic behavior, process context, and reputation; port-independent protocol inspection exists."),
-    paragraph("Distinguish firewall policy (whether the connection is allowed) from IDS/IPS or endpoint classification (what behavior the system observes). A permitted connection can still be recorded or detected.")
-  ])
-]);
-callbacksHandlersNote.references = [
-  { label: "Rapid7 handler example (legacy generator section)", href: "https://docs.rapid7.com/metasploit/use-meterpreter-locally-without-an-exploit/", detail: "Handler lifecycle example; its msfpayload generation instructions are historical." },
-  { label: "Zeek protocol detection independent of ports", href: "https://docs.zeek.org/en/v6.2.1/logs/dpd.html" }
-];
 
 export const msfvenomBasicsNote = makeNote("basics", "MSFVenom: Payloads, Formats & Encoding", "Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.", [
   part("options", "Read the Options by Their Actual Purpose", "Payload selection, encoding, and output formatting solve different problems.", [
@@ -147,7 +117,7 @@ msfvenomBasicsNote.references = [
   { label: "VirusTotal Private Scanning", href: "https://docs.virustotal.com/docs/private-scanning" }
 ];
 
-export const callbackExecutionNote = makeNote("callback-execution", "Callback Execution: A Static Study", "Distinguish a Windows function callback from a network callback and read the supplied project as evidence, not as a promise of invisibility.", [
+export const callbackExecutionNote = makeNote("callback-execution", "Callback Execution: A Static Study", "Read a Windows function callback in source code and distinguish event-driven execution from claims about antivirus detection.", [
   part("callback-meaning", "Two Meanings of Callback", "A function callback and a reverse network connection are different mechanisms.", [
     table("callback-meanings", ["Term", "Meaning", "Question to ask"], [["Function callback", "A function address supplied to an API for later invocation.", "Which API calls which function, with which signature?"], ["Network callback", "A connection initiated back to a listener.", "Which process connects to which endpoint?"]]),
     paragraph("A program can use a function callback without any network connection. A callback name alone does not identify a reverse shell, Meterpreter, or malicious behavior.")
@@ -160,7 +130,7 @@ export const callbackExecutionNote = makeNote("callback-execution", "Callback Ex
   part("reading-method", "Read the Control Flow", "Follow data, permissions, and invocation as separate evidence trails.", [
     { type: "steps-grid", cards: [{ code: "01", title: "Identify input", body: "Locate the embedded data and how its size is derived." }, { code: "02", title: "Describe transformation", body: "Explain the transformation conceptually and note when data changes." }, { code: "03", title: "Track permissions", body: "Record the requested memory protections and restoration paths." }, { code: "04", title: "Identify invocation", body: "Distinguish registering a callback from evidence that it ran." }] },
     paragraph("This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested."),
-    { type: "context-links", links: [{ label: "Network callbacks and handlers", href: "/notes/security/meterpreter/callbacks-handlers/" }, { label: "Static versus dynamic analysis", href: "/notes/security/msfvenom/basics/#part-analysis" }] }
+    { type: "context-links", links: [{ label: "Network handlers in Meterpreter Basics", href: "/notes/security/meterpreter/basics/#part-handler" }, { label: "Static versus dynamic analysis", href: "/notes/security/msfvenom/basics/#part-analysis" }] }
   ])
 ]);
 
@@ -188,8 +158,11 @@ export const loaderAnalysisNote = makeNote("loader-analysis", "Loader Concepts: 
 ]);
 
 attachStudyDiagram(meterpreterBasicsNote, "mental-model", "study-session", "Console, session, and operating-system shell", "A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.");
-attachStudyDiagram(callbacksHandlersNote, "directions", "study-handler", "Bind and reverse TCP: fixed hosts and explicit directions", "The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.");
+attachStudyDiagram(meterpreterBasicsNote, "handler", "study-handler", "Bind and reverse TCP: fixed hosts and explicit directions", "The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.", true);
 attachStudyDiagram(msfvenomBasicsNote, "options", "study-payload", "Selection, byte constraints, and output format", "Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.");
 attachStudyDiagram(msfvenomBasicsNote, "analysis", "study-analysis", "Static and dynamic analysis", "An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.");
 attachStudyDiagram(callbackExecutionNote, "callback-meaning", "study-callback", "A function callback is an API contract", "An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.");
 attachStudyDiagram(loaderAnalysisNote, "loader-model", "study-loader", "Read the artifact, code paths, and claims separately", "Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.");
+
+callbackExecutionNote.folderTitle = "MSFVenom";
+loaderAnalysisNote.folderTitle = "MSFVenom";

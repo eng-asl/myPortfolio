@@ -5,7 +5,7 @@
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis/
 - **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis.md
-- **Category:** Security / Meterpreter
+- **Category:** Security / MSFVenom
 - **Published:** 2026-12-02
 - **Updated:** 2026-12-02
 - **Ports:** Lab-specific
