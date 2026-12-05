@@ -1,53 +1,38 @@
 # Metasploit Framework Quick Reference
 
-> A quick reference for msfconsole, workspaces, enumeration, jobs, sessions, shell direction, Meterpreter extensions, and failed-session diagnosis in authorized labs.
+> Metasploit Framework is an open-source, modular penetration-testing toolkit.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/metasploit/framework/
 - **Markdown URL:** https://eng-asl.com/notes/security/metasploit/framework.md
-- **Category:** Security / Metasploit
+- **Category:** Security / Metasploit & Meterpreter
 - **Published:** 2026-12-01
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-05
 - **Ports:** Module-specific ports
 - **Daemon:** PostgreSQL (optional database)
 - **Tags:** Security, Metasploit, PostgreSQL, Nmap, Enumeration, Meterpreter, Sessions
 
-## Metasploit Fundamentals
+## Module Types
 
-**Key takeaway:** Start in `msfconsole` and choose a module by the job it performs.
-
-Metasploit Framework is an open-source, modular penetration-testing toolkit. Its primary interface is `msfconsole`.
-
-> **Authorized labs and CTFs only**
-> `192.168.56.101` and `192.168.56.0/24` are isolated practice-network examples. Use only targets within your assigned lab scope.
-
-#### Diagram: Metasploit study and lab workflow
-
-Organize findings, discover services, select and validate a module, execute it in scope, then document the result.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/metasploit-workflow.webp
-
-Diagram description: Metasploit workflow from database and workspace setup through discovery, module selection, configuration, checking, execution, and documentation.
+Run `msfconsole` in the terminal to open the framework. Choose a module by the task it performs.
 
 | Module type | Purpose |
 | --- | --- |
-| Auxiliary | Scan, enumerate, or perform other supporting tests. |
-| Payload | Perform an action when executed. |
-| Encoder | Transform payload bytes to meet byte constraints. |
+| Auxiliary | Perform supporting tasks such as service identification. |
 | Exploit | Exercise a vulnerability. |
-| Post | Work through an existing session. |
-| Evasion | Test security detection controls. |
+| Payload | Define the action performed on execution. |
+| Post | Work within an existing session. |
+| Encoder | Change how payload bytes are represented. |
 | NOP | Generate no-operation instructions. |
+| Evasion | Evaluate detection controls. |
 
 ## Follow the Topic You Are Studying
 
-**Key takeaway:** Use the dedicated notes for session basics, receivers, generation options, and source-analysis concepts.
-
-Keep framework navigation here and open the detailed subject when you need it.
+New to these topics? Each has its own note. For now, focus on understanding the Metasploit Framework itself.
 
 - Reference: [Meterpreter Basics](/notes/security/meterpreter/basics/)
 
-- Reference: [Callbacks & Handlers](/notes/security/meterpreter/callbacks-handlers/)
+- Reference: [Handlers in Meterpreter Basics](/notes/security/meterpreter/basics/#part-handler)
 
 - Reference: [MSFVenom Basics](/notes/security/msfvenom/basics/)
 
@@ -57,96 +42,86 @@ Keep framework navigation here and open the detailed subject when you need it.
 
 - Reference: [Session routing in Pivoting](/notes/security/post-exploitation/pivoting-lateral-movement/#part-session-routing)
 
-## Private Modules and Historical Examples
-
-**Key takeaway:** Load trusted modules with the expected directory structure; verify the exact target environment.
-
-A module from an external source runs with your console user's access. Read it before loading it.
-
-**Load a reviewed local module directory**
-
-```text
-$ loadpath /home/kali/study/modules
-$ reload_all
-```
-
-The directory should contain module-type subdirectories such as exploits or auxiliary with the required categories beneath them. Loading an arbitrary exploit file does not turn it into a valid Framework module or prove it is a zero-day.
-
-> **Aurora is a historical compatibility example**
-> exploit/windows/browser/ms10_002_aurora belongs to an old Internet Explorer vulnerability context. A Windows XP course demonstration is not a claim that a clicked link creates a session on current Windows or browser versions. Check the module's targets, service packs, browser version, and prerequisites.
-
-- Reference: [Rapid7: private modules](https://docs.metasploit.com/docs/using-metasploit/intermediate/running-private-modules.html)
-
-- Reference: [SearchSploit and Metasploit search](/notes/security/vulnerability-management/understanding-cve/#part-research-sources)
-
 ## Database Initialization
 
-**Key takeaway:** Initialize PostgreSQL storage on first use and check the connection with `db_status` in each lab session.
+Metasploit uses PostgreSQL to organize hosts, services and vulnerabilities. On Kali Linux, check the service first, initialize the database on first use, then verify the connection from the console.
 
-Metasploit can store hosts, services, and vulnerability records in PostgreSQL. Many standalone modules can run without a database.
-
-**Check database status on Kali**
+**1. Check the database status**
 
 ```bash
 $ sudo systemctl status postgresql
 $ sudo msfdb status
 ```
 
-| Command | When to use it |
+**2. Manage the database**
+
+| Command | Purpose |
 | --- | --- |
 | sudo systemctl start postgresql | Start a stopped service. |
 | sudo systemctl enable --now postgresql | Start now and at boot. |
 | sudo msfdb init | Set up the database on first use. |
 | msfconsole | Launch the console as your regular user. |
 
-**Confirm the PostgreSQL connection**
+**3. Verify the connection**
 
 ```text
 msf6 > db_status
+[*] Connected to msf. Connection type: postgresql.
 ```
 
-*Look for an active PostgreSQL connection.*
+If the console reports no connection, check the PostgreSQL service and the database connection settings. The `msfdb reinit` command resets the database and can delete existing records.
+
+### What works without a database?
+
+Many modules still run. To save discovered hosts, services and vulnerabilities across sessions, or to organize records into workspaces, connect the database.
 
 ## Workspace Management
 
-**Key takeaway:** Confirm the active workspace before importing records or running a database-backed scan.
-
-A workspace groups database findings by lab or engagement.
-
-**Create, select, and list workspaces**
-
-```text
-msf6 > workspace -a lab01
-msf6 > workspace lab01
-msf6 > workspace
-```
-
-## Nmap Integration
-
-**Key takeaway:** Use `db_nmap` or `db_import` to put Nmap findings in the active workspace.
-
-`db_nmap` accepts Nmap flags and imports supported results for later queries.
-
-**Scan the lab host and query saved results**
-
-```text
-msf6 > db_nmap -sV 192.168.56.101
-msf6 > hosts
-msf6 > services
-```
+A workspace is a named collection of database records. Use a separate workspace for each engagement to keep its hosts, services and findings together.
 
 | Command | Purpose |
 | --- | --- |
-| services -p 445 | Filter service records by port. |
-| services -S http | Search stored service records. |
-| vulns | List recorded vulnerabilities, if any. |
-| db_import scan.xml | Import an existing Nmap XML report. |
+| workspace | List the workspaces. |
+| workspace lab01 | Switch to lab01. |
+| workspace -a lab01 | Create lab01 and make it active. |
+| workspace -d lab01 | Delete lab01 and its associated records. |
+
+**List available workspaces**
+
+```text
+msf6 > workspace
+  default
+* lab01
+  lab02
+```
+
+The asterisk marks the active workspace. New records go into `lab01` in this example.
+
+## Nmap Integration
+
+Nmap results saved in the active workspace can be filtered and reused without repeating a scan.
+
+**Import an existing Nmap XML report**
+
+```text
+msf6 > db_import scan.xml
+```
+
+For scans started inside the console, `db_nmap` saves supported results directly to the active workspace. Both methods populate the same records.
+
+**Read the stored results**
+
+| Command | Purpose |
+| --- | --- |
+| hosts | List discovered hosts. |
+| services | List recorded ports and services. |
+| services -p 445 | Show service records for port 445. |
+| services -S http | Search service records for HTTP. |
+| vulns | List recorded vulnerabilities. |
 
 ## Essential Console Commands
 
-**Key takeaway:** Read `info`, confirm the target and defaults in `show options`, and check required fields with `show missing`.
-
-Use `search -h` to check supported filters and record the full module path in your notes because result indices can change.
+These commands let you navigate the console, search for modules, configure their options and execute them.
 
 | Command | Purpose |
 | --- | --- |
@@ -165,34 +140,190 @@ Use `search -h` to check supported filters and record the full module path in yo
 
 ## Common Module Options
 
-**Key takeaway:** Use the exact option names shown by the selected module.
+Each module defines its own required and optional fields. Use `show options` to see which fields the selected module supports.
 
-Each module exposes its own set of required and optional fields.
-
-| Setting | Description |
+| Option | Description |
 |---|---|
-| `LHOST` | Local or callback address. |
+| `LHOST` | Local-side IP address. |
 | `LPORT` | Local callback or listener port. |
-| `RHOST` | Remote host for modules that expose it. |
+| `RHOST` | IP address or hostname of a single remote host. |
 | `RHOSTS` | Remote address, list, or range accepted by a scanner. |
 | `RPORT` | Remote service port. |
 | `PORTS` | Port list or range for a scanner. |
-| `THREADS` | Scanner concurrency. |
+| `THREADS` | Number of scanning tasks that can run concurrently. |
 
 ## Staged and Stageless Payloads
 
-**Key takeaway:** A staged payload uses a stager and a stage, while a stageless payload arrives in one piece.
+Staged and stageless describe how a payload is delivered.
 
-Staged and stageless describe how Metasploit packages the payload.
+### 1. Staged payload
 
-| Type | Delivery |
+A small first component, the stager, loads the stage. The stage contains the main functionality. This keeps the initial delivery small, but an interrupted second transfer can prevent the stage from loading.
+
+Source to target, in two transfers: first the stager, then the stage.
+
+### 2. Stageless payload
+
+The complete payload arrives in one unit. The first delivery is usually larger, and initialization needs no second transfer.
+
+Source to target, in a single transfer containing the complete payload.
+
+### 3. Read the name
+
+In many Metasploit names, a slash separates the stage and stager. A related stageless name often joins the function and transport with an underscore. Read the components from left to right.
+
+Common naming patterns: staged, platform/stage/stager. Stageless, platform/function_transport.
+
+| Component | What it identifies | Examples |
+| --- | --- | --- |
+| Platform | Operating system | Windows, Linux |
+| Architecture | Processor family, when specified | x86, x64, ARM |
+| Stage | Main functionality | Shell, Meterpreter |
+| Stager | Component that loads the stage | Reverse TCP stager |
+| Transport | Communication mechanism | TCP, HTTP, HTTPS |
+
+### Shell or Meterpreter?
+
+A shell provides the operating system's command line. Meterpreter provides its own commands and communication protocol.
+
+### Bind and reverse shells
+
+#### Diagram: Bind shell and reverse shell connection direction
+
+The attacker stays left in blue and the target stays right in gold; only the listener and connection direction change.
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
+
+Diagram description: Side-by-side shell paths with the blue attacker fixed on the left and the gold target fixed on the right: bind connects attacker to target, while reverse connects target back to attacker.
+
+| Terms | Question they answer |
 | --- | --- |
-| Staged | A small stager loads a larger stage. |
-| Stageless | A single unit contains the payload. |
+| Reverse / Bind | Which side initiates the connection? |
+| TCP / HTTP / HTTPS | Which communication protocol is used? |
+| Shell / Meterpreter | What interface is provided? |
+| Staged / Stageless | How is the payload delivered? |
 
-## Kali Linux Directory Structure
+## Port Scanning
 
-**Key takeaway:** Look under `/usr/share/metasploit-framework/` for the Kali system package and `~/.msf4/` for user data.
+Port scanning identifies open, closed and filtered ports. An open port indicates that a service is listening.
+
+### Example: TCP SYN port scanning
+
+Metasploit's auxiliary SYN scanner uses the same half-open technique as Nmap. It reads the response to a SYN probe without completing the TCP three-way handshake.
+
+**Check the local web service from msfconsole**
+
+```text
+msf6 > db_nmap -sT -p 80,443 127.0.0.1
+msf6 > services 127.0.0.1
+```
+
+This example uses a TCP connect scan of two ports on the console machine. With the database connected, `services` displays its stored service records.
+
+- Reference: [Nmap: the handshake and SYN scan results](/notes/security/footprinting/nmap/#part-tcp-scans)
+
+## Service Enumeration
+
+Auxiliary modules can also identify services running on open ports. A version scanner queries a service for its software version, banner or protocol details.
+
+**Common Service Version Scanners**
+
+| Protocol | Auxiliary module |
+| --- | --- |
+| SMB | `auxiliary/scanner/smb/smb_version` |
+| SSH | `auxiliary/scanner/ssh/ssh_version` |
+| FTP | `auxiliary/scanner/ftp/ftp_version` |
+| SMTP | `auxiliary/scanner/smtp/smtp_version` |
+| IMAP | `auxiliary/scanner/imap/imap_version` |
+| POP3 | `auxiliary/scanner/pop3/pop3_version` |
+| HTTP | `auxiliary/scanner/http/http_version` |
+
+## Exploitation, Jobs and Sessions
+
+A module can run in the foreground or as a background job. A session is a separate interaction channel, such as a shell or Meterpreter.
+
+| Console term | Meaning |
+| --- | --- |
+| exploit | Foreground execution. The console waits for the module to finish. |
+| exploit -j | A background job. The console can accept other commands while the job runs. |
+| Session | The framework has an established connection to a remote system. |
+
+### Jobs and sessions management
+
+| Command | Purpose |
+| --- | --- |
+| jobs | List background jobs. |
+| sessions | List established sessions. |
+| sessions -i <ID> | Select an established session by its session ID. |
+| background | Leave the Meterpreter prompt and keep the session open. |
+
+Job IDs and session IDs are independent. A job can be running even when the sessions list is empty.
+
+## Meterpreter Session Basics
+
+An established Meterpreter session has its own prompt and command set.
+
+| Command | Purpose |
+| --- | --- |
+| sysinfo | Display system information. |
+| shell | Open the operating system's command shell. |
+| help or ? | List the available Meterpreter commands. |
+| background | Return to the framework console while the session stays open. |
+
+- Reference: [Read Meterpreter Basics](/notes/security/meterpreter/basics/)
+
+## Payload Architecture and Privileges
+
+### Payload architecture
+
+| Architecture | Description |
+| --- | --- |
+| x86 | 32-bit architecture. |
+| x64 | 64-bit architecture. |
+
+A 64-bit operating system may also support 32-bit processes. The operating system and the process can therefore have different architectures.
+
+### Payload functionality
+
+Some payloads establish an interactive session. Others perform a single action and finish.
+
+| Payload | Functionality |
+| --- | --- |
+| windows/meterpreter/reverse_tcp | Interactive Meterpreter session over a reverse TCP connection. |
+| windows/exec | A predefined command in an x86 process. |
+| windows/x64/exec | A predefined command in an x64 process. |
+| windows/adduser | Account creation, subject to the permissions of the process. |
+
+### Payload privileges
+
+A payload runs with the permissions of its user or process. Successful execution alone does not grant administrative privileges.
+
+#### Diagram: Account creation under two privilege levels
+
+Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/process-privileges.svg
+
+Diagram description: The same request to create a local account is denied to a standard user without account-management rights. An elevated administrator can create it if policy permits.
+
+## Post-Exploitation with Metasploit
+
+- Reference: [Read Post-Exploitation with Metasploit](/notes/security/post-exploitation/metasploit/)
+
+## Exploit Completed but No Session
+
+A completion message does not prove that payload execution or session creation succeeded.
+
+Read the saved Wireshark capture in timestamp order alongside the console output. Record the last exchange the capture actually shows. If the transcript ends without a session, record that outcome as unconfirmed access.
+
+A local Kali firewall can affect the traffic you see. A matching firewall log entry is evidence of a block. Silence in the capture alone does not identify the cause.
+
+## Must Memorize: Choose the Exploit
+
+Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.
+
+> **A version match is not proof**
+> A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created.
+
+## Metasploit Directory Structure
 
 Installation paths vary by distribution and installer.
 
@@ -219,209 +350,57 @@ Installation paths vary by distribution and installer.
 └── tools/
 ```
 
-## TCP SYN Port Scanning
+## External Modules
 
-**Key takeaway:** A SYN scan infers a TCP port's state from its response to an initial connection request.
+An external module extends the framework with functionality outside its built-in library. It might be a module your team maintains or one published by a third party.
 
-Nmap and Metasploit both support half-open SYN probes. Raw-packet scans commonly need elevated privileges.
+External modules run with the privileges of the console user. Before trusting one, review its source, confirm who maintains it and check which framework versions it supports.
 
-**Nmap SYN scan of selected lab ports**
-
-```bash
-$ sudo nmap -sS -p 21,22,25,80,445 192.168.56.101
-```
-
-**Metasploit SYN scan of the same lab ports**
-
-```text
-msf6 > use auxiliary/scanner/portscan/syn
-msf6 auxiliary(scanner/portscan/syn) > set RHOSTS 192.168.56.101
-msf6 auxiliary(scanner/portscan/syn) > set PORTS 21,22,25,80,445
-msf6 auxiliary(scanner/portscan/syn) > show missing
-msf6 auxiliary(scanner/portscan/syn) > run
-```
-
-## Service Enumeration
-
-**Key takeaway:** Record scanner output as a service observation and verify vulnerability claims separately.
-
-A version scanner can report the service banner or protocol details. SMB may also report a dialect, operating system, or domain.
-
-**Identify SMB on the lab host**
-
-```text
-msf6 > use auxiliary/scanner/smb/smb_version
-msf6 auxiliary(scanner/smb/smb_version) > set RHOSTS 192.168.56.101
-msf6 auxiliary(scanner/smb/smb_version) > show options
-msf6 auxiliary(scanner/smb/smb_version) > show missing
-msf6 auxiliary(scanner/smb/smb_version) > run
-msf6 auxiliary(scanner/smb/smb_version) > back
-```
-
-| Protocol | Version scanner |
-| --- | --- |
-| SMB | `auxiliary/scanner/smb/smb_version` |
-| SSH | `auxiliary/scanner/ssh/ssh_version` |
-| FTP | `auxiliary/scanner/ftp/ftp_version` |
-| SMTP | `auxiliary/scanner/smtp/smtp_version` |
-| IMAP | `auxiliary/scanner/imap/imap_version` |
-| POP3 | `auxiliary/scanner/pop3/pop3_version` |
-| HTTP | `auxiliary/scanner/http/http_version` |
-
-## Quick Recall
-
-**Key takeaway:** Review the workspace, selected scanner, and target options before `run`.
-
-Database-backed discovery and scanner selection in console order.
-
-```text
-db_status → workspace → db_nmap → hosts/services
-→ search → use → info → show options → set → show missing → run
-```
-
-## Exploitation Jobs and Sessions
-
-**Key takeaway:** A background exploit is a job; only a completed connection appears in the sessions list.
-
-Separate framework execution state from target access when reading console output.
-
-> **SMB checkpoint**
-> TCP 445 usually carries SMB directly, while TCP 139 carries SMB through the NetBIOS Session Service. An open port proves service reachability, not vulnerability.
-
-| Command | Console behavior |
-| --- | --- |
-| `exploit` | Runs the selected module in the foreground. |
-| `exploit -j` | Starts the selected module as a background job and returns the console prompt. |
-
-**Inspect and enter a Meterpreter session**
-
-```text
-msf6 > sessions
-msf6 > sessions -i 1
-meterpreter > sysinfo
-meterpreter > shell
-meterpreter > ?
-```
-
-*These commands require an established session for the session-specific steps.*
-
-## Bind and Reverse Shells
-
-**Key takeaway:** The shell type decides which side listens and which side initiates the TCP connection.
-
-Connection direction changes the routing, firewall, and NAT conditions that must be satisfied.
-
-#### Diagram: Bind shell and reverse shell connection direction
-
-The attacker stays left in blue and the target stays right in gold; only the listener and connection direction change.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp
-
-Diagram description: Side-by-side shell paths with the blue attacker fixed on the left and the gold target fixed on the right: bind connects attacker to target, while reverse connects target back to attacker.
-
-| Shell | Listener | Connection | Common constraint |
-| --- | --- | --- | --- |
-| Bind | Target | Tester connects to target | Inbound firewall or NAT rules can block access. |
-| Reverse | Tester | Target connects back | Routing and egress filtering can block the callback. |
-
-> **Why reverse connections are common**
-> An authorized tester may choose a reverse connection when the lab target can make an outbound connection but cannot accept a new inbound connection. Success still depends on routing, filtering, listener settings, and payload compatibility.
-
-## Meterpreter and Payload Notes
-
-**Key takeaway:** Match payload architecture and connection direction to the lab without treating payload selection as proof of access.
-
-Payload names describe architecture and behavior, but the current process privileges control what an established session can do.
-
-| Payload | Study meaning |
-| --- | --- |
-| `windows/meterpreter/reverse_tcp` | Windows Meterpreter reverse TCP payload. |
-| `windows/exec` | Runs a predefined command with an x86 payload. |
-| `windows/x64/exec` | Runs a predefined command with an x64 payload. |
-| `payload/windows/adduser` | Creates a user only when the current privileges and settings permit it. |
-
-> **No automatic privilege escalation**
-> An add-user payload runs with the privileges of the current process. Administrative membership depends on the payload settings and the access already available; the payload does not create higher privileges by itself.
-
-## Post-Exploitation Extensions and Windows Credential Stores
-
-**Key takeaway:** Load extensions only inside an authorized Meterpreter session and treat credential material as sensitive data.
-
-Meterpreter extensions add commands to an existing session; they do not create the session.
-
-**Load Kiwi and inspect its command list**
-
-```text
-meterpreter > load kiwi
-meterpreter > ?
-Reference commands: creds_all and lsa_dump_sam
-```
-
-*Credential commands require explicit authorization and sufficient session privileges.*
-
-| Item | Purpose |
-| --- | --- |
-| Kiwi | Meterpreter extension based on Mimikatz for authorized Windows credential inspection. |
-| `creds_all` | Requests credential material exposed by supported Windows authentication packages. |
-| `lsa_dump_sam` | Requests local account records and password hashes from SAM when privileges permit it. |
-| Espia | Legacy screen-capture extension. |
-| Stdapi `screenshot` | Modern standard Meterpreter screenshot command. |
-
-> **Sensitive lab data**
-> Run credential-related commands only with explicit authorization. Do not store, reuse, or publish extracted credentials or hashes.
-
-## Exploit Completed but No Session
-
-**Key takeaway:** Exploit completed means the framework finished the attempt; it does not prove that payload execution or session creation succeeded.
-
-Read the output stage by stage and mark only directly observed events as successful.
-
-#### Diagram: Exploit attempt and session result
-
-A handler and service connection can succeed even when the trigger, payload, callback, or session remains unconfirmed.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-session-outcome.webp
-
-Diagram description: Metasploit attempt flow from handler and SMB connection through fingerprint, trigger, payload, callback, and a failed session result.
-
-| Stage | Observed result |
-| --- | --- |
-| Reverse TCP handler on TCP 4444 | Successful |
-| Connection to target SMB port 445 | Successful |
-| Windows XP SP3 fingerprint | Successful |
-| Vulnerability trigger | Unconfirmed |
-| Payload execution | Unconfirmed |
-| Reverse TCP callback | Unconfirmed |
-| Meterpreter session | Failed |
-
-**High-level failure categories**
-
-- The vulnerability trigger did not succeed.
-- The payload did not match the target architecture or environment.
-- Routing, egress filtering, or listener settings blocked the callback.
-- The target service or payload process crashed.
-- The callback occurred but session initialization failed.
-
-Verify each observation in the isolated lab. A fingerprint or completed module is not proof of compromise.
-
-## Must Memorize: Choose the Exploit
-
-**Key takeaway:** Compatibility is a chain: platform, version, preconditions, and reliability all need evidence.
-
-Before selecting a module, match the target platform and architecture, confirm the product or service and exact version, identify required access and configuration, then read the module rank, side effects, and recovery notes.
-
-> **A version match is not proof**
-> A banner or version match is evidence to investigate. It does not prove that the target is exploitable, that the module is safe, or that a session will be created.
-
-#### Diagram: Must memorize: exploit selection checklist
-
-Check platform and architecture, service and exact version, required access and configuration, then module rank and side effects.
-
-Illustration URL: https://eng-asl.com/media/notes/security/metasploit/framework/exploit-selection-checklist.webp
-
-Diagram description: Four-card Metasploit exploit-selection checklist covering platform and architecture, target service and exact version, required access and configuration, and module rank, side effects, and recovery.
+- Reference: [How to interpret a SearchSploit result](/notes/security/vulnerability-management/understanding-cve/#part-research-sources)
 
 ## Additional Extended Reference
+
+### SMB
+
+Dialect, operating system and domain.
+
+- An SMB response may identify supported dialects and disclose an OS or domain. Compare the reported dialects with your approved protocol versions.
+
+### SSH
+
+Protocol version and cryptography.
+
+- The identification string gives the SSH version. Key exchange and authentication negotiation can separately reveal algorithms and methods such as public key or password.
+
+### FTP
+
+Anonymous access and TLS.
+
+- A greeting may identify the server. Anonymous login and TLS support require separate checks. Use their results to assess file exposure and cleartext transfers.
+
+### SMTP
+
+Authentication and STARTTLS.
+
+- Advertised SMTP capabilities can include STARTTLS and authentication mechanisms such as LOGIN or PLAIN. A banner alone cannot confirm whether TLS is required.
+
+### IMAP
+
+Mailbox capabilities and authentication.
+
+- Capability responses can describe mailbox features, TLS and authentication mechanisms, including OAuth. These settings help assess how mailbox access is protected.
+
+### POP3
+
+Authentication and transport security.
+
+- Server responses can report authentication methods such as USER/PASS or APOP. Check TLS separately when assessing protection for credentials and retrieved mail.
+
+### HTTP
+
+Server headers and methods.
+
+- Headers may name Apache or Nginx. Advertised methods can include GET, POST, PUT or DELETE. Whether a user can perform a particular action depends on access controls.
 
 ### Module types
 
@@ -433,22 +412,13 @@ A module packages one kind of task in the framework.
 
 ### Database initialization
 
-`msfdb init` prepares the database and its connection configuration.
+`msfdb init` creates the PostgreSQL user, database schema and connection configuration.
 
 - On the Kali package, check the PostgreSQL service and `sudo msfdb status`. Start the service if it is stopped and initialize only if the database has never been configured.
 - `sudo systemctl enable postgresql` schedules the service for startup at boot. The `--now` flag starts it immediately as well.
 - If `db_status` shows no connection, inspect the running service and the connection configuration for your console user.
 
 **Security Note:** `msfdb reinit` can remove existing database records. Back up records you need before resetting the database.
-
-### Workspace management
-
-A workspace is a named collection of Metasploit database records.
-
-- `workspace` marks the active workspace with `*`. Imported hosts and services go to the current workspace.
-- Use network controls such as a host-only virtual network to isolate the lab.
-
-**Security Note:** `workspace -d lab01` deletes the workspace and its associated records. Switch away first and confirm you have saved any findings you need.
 
 ### LHOST
 
@@ -472,19 +442,19 @@ The remote host when the module exposes a singular host field.
 
 The remote target or set of targets accepted by the selected module.
 
-- A value such as `192.168.56.101` limits the example to one host. A range expands the scope to multiple addresses.
+- Depending on the module, this field can represent one address, several addresses or a range.
 
 ### RPORT
 
 The port on the remote host where the module expects a service.
 
-- Compare the module default with the observed lab service port and check whether the module accepts a different port.
+- A service can use a different port from its registered default.
 
 ### PORTS
 
 The set of ports probed by a port scanner.
 
-- The SYN scanner accepts a comma-separated selection like `21,22,25,80,445`. Consult `info` for its range syntax.
+- A port list contains individual numbers. A range includes the ports between its two endpoints.
 
 ### THREADS
 
@@ -492,111 +462,11 @@ The number of scanner jobs the module can handle concurrently.
 
 - Higher concurrency can increase traffic and load. Use the module default when checking behavior on one lab host.
 
-### Staged payload
-
-A staged payload consists of an initial stager and a separate stage.
-
-- The stager establishes communication and loads the stage. Metasploit commonly separates the stage and stager names with `/`.
-
-### Stageless payload
-
-A stageless payload contains its code in a single delivery unit.
-
-- Some names use `_` where related staged names use `/`. Confirm the type in the payload information.
-
-### SYN scan
-
-A half-open TCP probe sends a SYN and reads the response before completing a handshake.
-
-- SYN-ACK indicates an open port. RST indicates a closed port. Filtering can prevent a response.
-- Host discovery, retries, and packet filtering can lead to different results across scanners. TCP SYN probes remain visible to network monitors.
-
-### Service version modules
-
-An auxiliary version scanner queries a service for identifiable responses.
-
-- Use `info` and `show options` to confirm the module's supported ports and TLS modes. A service's encrypted port alone gives no indication that a particular scanner can negotiate its TLS mode.
-- Record the service, port, observed response, and scan date. Verify observations again if the service has changed.
-
-### Exploit job
-
-A background job is framework work that continues while the console remains available.
-
-- A job can run without producing a target session. Use `jobs` for jobs and `sessions` for established sessions.
-
-### Meterpreter session
-
-A Meterpreter session is an established interaction channel, not a background job.
-
-- Use `sessions -i 1` to enter session 1 after it appears in the sessions list.
-
-### Bind shell
-
-The target listens and the tester initiates the connection to it.
-
-- The listening target port must be reachable through the lab firewall and network path.
-
-### Reverse shell
-
-The tester listens and the target initiates the callback.
-
-- The target needs a route to the listener and permission to make the outbound connection.
-
-### Payload architecture
-
-The payload architecture must match the execution environment.
-
-- A legacy 32-bit Windows XP lab commonly needs an x86 payload; verify the actual target before selection.
-
-### Add-user privilege context
-
-User creation inherits the privileges already available to the current process.
-
-- Creating an account does not elevate the session by itself.
-
-**Security Note:** Account changes alter the target. Use only a disposable authorized VM and remove test accounts after the exercise.
-
-### Kiwi
-
-Kiwi is a Meterpreter extension based on Mimikatz for Windows credential inspection.
-
-- Load it only from an established Meterpreter session and use `?` to view available commands.
-
-**Security Note:** Credential material is sensitive. Use only explicit lab authorization and do not retain extracted values.
-
-### Windows SAM
-
-SAM stores local Windows account records and password hashes, not plaintext passwords.
-
-- The protected file is commonly located at `C:\Windows\System32\config\SAM`.
-- Active Directory domain account data is stored primarily in `NTDS.dit` on a domain controller.
-
-**Security Note:** Do not publish, reuse, or retain hashes obtained during an authorized exercise.
-
-### Espia
-
-Espia is a legacy Meterpreter screen-capture extension.
-
-- Its historical command is `screengrab`; modern sessions normally use Stdapi instead.
-
-### Stdapi screenshot
-
-Stdapi supplies the standard Meterpreter `screenshot` command.
-
-- Loading Espia is usually unnecessary for modern Meterpreter screen capture.
-
-### No-session diagnosis
-
-A completed attempt can stop before payload execution, callback, or session initialization.
-
-- Separate observed successes from unconfirmed stages before changing the lab configuration.
-
 ## References and Source Attribution
 
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
 - Canonical article: https://eng-asl.com/notes/security/metasploit/framework/
 - Security section index: https://eng-asl.com/notes/security/
-- The examples use host 192.168.56.101 on the private 192.168.56.0/24 subnet to illustrate an isolated lab.
 - [Kali Linux Metasploit setup](https://www.kali.org/docs/tools/starting-metasploit-framework-in-kali/): PostgreSQL and msfdb commands for the Kali package.
 - [Metasploit database support](https://docs.metasploit.com/docs/using-metasploit/intermediate/metasploit-database-support.html): Database setup, connection checks, and reset behavior.
 - [Metasploit console and modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html): Module search, selection, and options.

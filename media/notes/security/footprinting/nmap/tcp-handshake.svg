@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 242" role="img" aria-labelledby="title desc">
+  <title id="title">TCP three-way handshake</title>
+  <desc id="desc">SYN to the server, SYN-ACK to the client, then ACK to the server.</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#e0ae4e"/></marker>
+  </defs>
+  <rect width="620" height="242" fill="#10141a"/>
+  <g font-family="system-ui,sans-serif" fill="#eef0f3">
+    <g text-anchor="middle" font-size="22" font-weight="600"><text x="93" y="40">Client</text><text x="527" y="40">Server</text></g>
+    <path d="M93 58v166m434-166v166" fill="none" stroke="#748293" stroke-dasharray="4 6"/>
+    <text x="310" y="88" text-anchor="middle" font-size="21">1. SYN</text><path d="M93 96H527" fill="none" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="310" y="145" text-anchor="middle" font-size="21">2. SYN-ACK</text><path d="M527 153H93" fill="none" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/>
+    <text x="310" y="202" text-anchor="middle" font-size="21">3. ACK</text><path d="M93 210H527" fill="none" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/>
+  </g>
+</svg>

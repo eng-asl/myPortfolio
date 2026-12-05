@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 304" role="img" aria-labelledby="title desc">
+  <title id="title">Same request, different permissions</title>
+  <desc id="desc">A standard user lacks account-management rights. An elevated administrator can create a local account if policy permits.</desc>
+  <rect width="680" height="304" fill="#111519"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <g fill="#202b33" stroke="#5197c2"><rect x="18" y="16" width="308" height="66" rx="8"/></g>
+    <g fill="#332d20" stroke="#cc9e44"><rect x="354" y="16" width="308" height="66" rx="8"/></g>
+    <g font-size="21" fill="#fff" font-weight="600"><text x="172" y="57">Standard user</text><text x="508" y="57">Elevated administrator</text></g>
+    <g fill="none" stroke="#ccd3da" stroke-width="2.5">
+      <path d="M172 83v27m-7-7 7 7 7-7m329-20v27m-7-7 7 7 7-7"/>
+      <path d="M172 178v28m-7-7 7 7 7-7m329-21v28m-7-7 7 7 7-7"/>
+    </g>
+    <g fill="#20262c" stroke="#536473"><rect x="18" y="114" width="308" height="64" rx="8"/><rect x="354" y="114" width="308" height="64" rx="8"/></g>
+    <g font-size="20" fill="#eef1f3"><text x="172" y="154">Create a local account</text><text x="508" y="154">Create a local account</text></g>
+    <g fill="#693637"><rect x="18" y="211" width="308" height="55" rx="7"/></g>
+    <g fill="#26593f"><rect x="354" y="211" width="308" height="55" rx="7"/></g>
+    <g font-size="20" fill="#fff"><text x="172" y="245">Access denied</text><text x="508" y="245">Account can be created</text></g>
+    <text x="340" y="290" font-size="15" fill="#c8d0da">The outcome depends on the process rights and local policy.</text>
+  </g>
+</svg>

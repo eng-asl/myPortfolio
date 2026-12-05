@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 235" role="img" aria-labelledby="title desc">
+  <title id="title">SYN responses and port states</title>
+  <desc id="desc">SYN-ACK means open, reset means closed, and silence after retries or a filtering ICMP error means filtered.</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#e0ae4e"/></marker>
+  </defs>
+  <rect width="620" height="235" fill="#10141a"/>
+  <g font-family="system-ui,sans-serif" fill="#eef0f3">
+    <text x="28" y="40" fill="#b4bfd0" font-size="17">Response to a SYN probe</text><text x="438" y="40" fill="#b4bfd0" font-size="17">Port state</text>
+    <path d="M28 56H592" stroke="#34404c"/><text x="28" y="88" font-size="21">SYN-ACK</text><path d="M387 81h30" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/><text x="438" y="88" fill="#82c2a2" font-size="22" font-weight="600">Open</text>
+    <path d="M28 115H592" stroke="#34404c"/><text x="28" y="147" font-size="21">RST</text><path d="M387 140h30" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/><text x="438" y="147" fill="#eea093" font-size="22" font-weight="600">Closed</text>
+    <path d="M28 174H592" stroke="#34404c"/><text x="28" y="206" font-size="21">No reply or filtering ICMP error</text><path d="M387 199h30" stroke="#e0ae4e" stroke-width="2" marker-end="url(#tip)"/><text x="438" y="206" fill="#e0ae4e" font-size="22" font-weight="600">Filtered</text>
+  </g>
+</svg>
