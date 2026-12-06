@@ -7,7 +7,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution.md
 - **Category:** Security / MSFVenom
 - **Published:** 2026-12-02
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-06
 - **Ports:** Lab-specific
 - **Daemon:** Metasploit Framework
 - **Tags:** Security, Meterpreter, Metasploit, Study
@@ -53,7 +53,7 @@ A comment claims no RWX, yet the decryption routine visibly requests PAGE_EXECUT
 
 This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested.
 
-- Reference: [Network handlers in Meterpreter Basics](/notes/security/meterpreter/basics/#part-handler)
+- Reference: [Network handlers in Meterpreter Basics](/notes/security/metasploit/framework/#part-handler)
 
 - Reference: [Static versus dynamic analysis](/notes/security/msfvenom/basics/#part-analysis)
 

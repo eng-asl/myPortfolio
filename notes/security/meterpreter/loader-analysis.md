@@ -7,7 +7,7 @@
 - **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis.md
 - **Category:** Security / MSFVenom
 - **Published:** 2026-12-02
-- **Updated:** 2026-12-02
+- **Updated:** 2026-12-06
 - **Ports:** Lab-specific
 - **Daemon:** Metasploit Framework
 - **Tags:** Security, Meterpreter, Metasploit, Study
