@@ -163,6 +163,7 @@ function serializeBlocks(
   const lines: string[] = [];
 
   const appendSubSection = (sub: NoteSubSection) => {
+    if (sub.reviewLabel) lines.push("**NEW**", "");
     lines.push(`### ${cleanDashes(sub.title)}`);
     lines.push("");
     if (sub.intro) {
@@ -414,6 +415,7 @@ export function renderSecurityNoteMarkdown(
   ];
 
   for (const part of note.parts) {
+    if (part.reviewLabel) out.push("**NEW**", "");
     out.push(`## ${cleanDashes(part.title)}`);
     out.push("");
     if (part.takeaway) {

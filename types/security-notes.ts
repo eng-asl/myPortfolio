@@ -128,6 +128,7 @@ export interface StepCardItem {
 }
 
 export interface NoteSubSection {
+  reviewLabel?: "NEW";
   id: string;
   label: string;
   shortLabel: string;
@@ -225,6 +226,7 @@ export type NoteContentBlock =
     }
   | {
       type: "comparison-table";
+      codeColumn?: number;
       compactFirstColumn?: boolean;
       actionLabel?: string;
       id: string;
@@ -259,6 +261,7 @@ export type NoteContentBlock =
     };
 
 export interface NotePart {
+  reviewLabel?: "NEW";
   id: string;
   indexLabel?: string;
   shortTitle: string;

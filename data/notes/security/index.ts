@@ -9,7 +9,7 @@ import { metasploitPostNote } from "./post-exploitation/metasploit";
 import { metasploitNote } from "./metasploit/framework";
 import { pivotingLateralMovementNote } from "./post-exploitation/pivoting-lateral-movement";
 import { understandingCveNote } from "./vulnerability-management/understanding-cve";
-import { meterpreterBasicsNote, callbackExecutionNote, loaderAnalysisNote, msfvenomBasicsNote } from "./meterpreter/study";
+import { callbackExecutionNote, loaderAnalysisNote, msfvenomBasicsNote } from "./meterpreter/study";
 
 // Folder order and each notes array define the public reading order.
 export const securityFolders: SecurityFolderEntry[] = [
@@ -31,11 +31,11 @@ export const securityFolders: SecurityFolderEntry[] = [
   },
   {
     slug: "metasploit",
-    title: "Metasploit & Meterpreter",
+    title: "Metasploit",
     phaseCode: "TOOLKIT",
     summary:
       "Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.",
-    notes: [metasploitNote, meterpreterBasicsNote]
+    notes: [metasploitNote]
   },
   {
     slug: "msfvenom", title: "MSFVenom", phaseCode: "TOOLKIT",

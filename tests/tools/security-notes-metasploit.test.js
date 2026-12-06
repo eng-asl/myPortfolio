@@ -5,12 +5,14 @@ import { register } from "node:module";
 import { ftpNote } from "../../data/notes/security/footprinting/ftp.ts";
 import { imapPop3Note } from "../../data/notes/security/footprinting/imap-pop3.ts";
 import { smtpNote } from "../../data/notes/security/footprinting/smtp.ts";
-import { metasploitNote } from "../../data/notes/security/metasploit/framework.ts";
 import { publicImageManifest } from "../../data/public-image-manifest.generated.ts";
 
 const read = (filePath) => readFileSync(filePath, "utf8");
 register("../../scripts/ts-loader.mjs", import.meta.url);
+const { metasploitNote } = await import("../../data/notes/security/metasploit/framework.ts");
 const { getAllSecurityFolders, getSecurityNote } = await import("../../data/notes/security/index.ts");
+
+const contentParts = metasploitNote.parts.flatMap((part) => part.blocks[0].sections.map((sub) => ({ ...sub, id: sub.id.replace(/^part-/, "") })));
 
 const protocolSections = [
   [ftpNote, "nmap-footprinting", ["ftp"]],
@@ -62,21 +64,19 @@ test("Metasploit owns the Framework note as a top-level Security folder", () => 
   const folders = getAllSecurityFolders();
   assert.ok(folders.some((folder) => folder.slug === "footprinting"));
   const owners = folders.filter((folder) => folder.notes.includes(metasploitNote));
-  assert.deepEqual(owners.map((folder) => [folder.slug, folder.title]), [["metasploit", "Metasploit & Meterpreter"]]);
+  assert.deepEqual(owners.map((folder) => [folder.slug, folder.title]), [["metasploit", "Metasploit"]]);
   assert.equal(getSecurityNote("metasploit", "framework"), metasploitNote);
   assert.equal(getSecurityNote("footprinting", "framework"), null);
 });
 
 test("Metasploit has the complete quick-reference inventory", () => {
-  assert.equal(metasploitNote.title, "Metasploit Framework Quick Reference");
-  assert.deepEqual(metasploitNote.parts.map((part) => part.id), [
-    "fundamentals", "study-navigation", "database", "workspaces", "nmap-integration",
-    "console-commands", "module-options", "payload-types",
-    "port-scanning", "service-enumeration",
-    "exploitation-jobs-sessions", "meterpreter-payloads", "payload-architecture",
-    "post-exploitation-extensions", "exploit-no-session", "exploit-selection-checklist", "directories", "private-modules"
+  assert.equal(metasploitNote.title, "Metasploit Framework");
+  assert.deepEqual(metasploitNote.parts.map(({ id }) => id), [
+    "fundamentals", "database-management", "working-with-metasploit", "reconnaissance",
+    "exploit-selection", "payloads", "communication", "exploitation", "meterpreter",
+    "post-exploitation", "related-articles"
   ]);
-  const servicePart = metasploitNote.parts.find((part) => part.id === "service-enumeration");
+  const servicePart = contentParts.find((part) => part.id === "service-enumeration");
   const scannerTable = servicePart.blocks.find((block) => block.id === "msf-service-scanners");
   const paths = scannerTable.rows.map((row) => row.cells[1].replaceAll("`", ""));
   for (const modulePath of [
@@ -90,10 +90,10 @@ test("Metasploit has the complete quick-reference inventory", () => {
 test("Metasploit expansion distinguishes jobs, sessions, payload context, and failed outcomes", () => {
   const content = JSON.stringify(metasploitNote);
   for (const value of [
-    "exploit -j", "sessions -i <ID>", "sysinfo", "shell",
+    "exploit -j", "sessions -i 1", "sysinfo", "shell",
     "windows/meterpreter/reverse_tcp", "windows/exec", "windows/x64/exec"
   ]) assert.ok(content.includes(value), `Missing ${value}`);
-  const link = metasploitNote.parts.find((part) => part.id === "post-exploitation-extensions").blocks[0].links[0];
+  const link = contentParts.find((part) => part.id === "post-exploitation-extensions").blocks[0].links[0];
   assert.equal(link.href, "/notes/security/post-exploitation/metasploit/");
   assert.ok(getSecurityNote("post-exploitation", "metasploit"));
   assert.match(content, /does not grant administrative privileges/i);
@@ -102,13 +102,13 @@ test("Metasploit expansion distinguishes jobs, sessions, payload context, and fa
 });
 
 for (const [id, partId, src] of [
-  ["bind-vs-reverse-shell", "payload-types", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"]
+  ["bind-vs-reverse-shell", "communication", "/media/notes/security/metasploit/framework/bind-vs-reverse-shell.webp"]
 ]) {
   test(`${id} is a project-owned accessible diagram`, () => {
     const diagram = metasploitNote.diagrams.find((item) => item.id === id);
-    const part = metasploitNote.parts.find((item) => item.id === partId);
+    const part = contentParts.find((item) => item.id === "handler");
     assert.ok(diagram);
-    assert.equal(diagram.partId, part.id);
+    assert.equal(diagram.partId, partId);
     assert.equal(diagram.imageSrc, src);
     assert.equal(diagram.swapPath, `public${src}`);
     assert.ok(diagram.alt.length > 40);
@@ -121,14 +121,15 @@ for (const [id, partId, src] of [
 }
 
 test("payload figures have accessible descriptions and precede the connection diagram", () => {
-  const part = metasploitNote.parts.find(({ id }) => id === "payload-types");
+  const part = contentParts.find(({ id }) => id === "payload-types");
   const figures = part.blocks.filter(({ type }) => type === "payload-figure");
-  assert.deepEqual(figures.map(({ variant }) => variant), ["staged", "stageless", "names"]);
+  assert.deepEqual(figures.map(({ variant }) => variant), ["staged"]);
+  assert.ok(contentParts.find(({ id }) => id === "stageless-payloads").blocks.some(({ variant }) => variant === "stageless"));
+  assert.ok(contentParts.find(({ id }) => id === "payload-names").blocks.some(({ variant }) => variant === "names"));
   assert.ok(figures.every(({ description }) => description.length > 30));
-  const heading = part.blocks.findIndex((block) => block.id === "part-bind-reverse-shells");
-  assert.ok(heading > 0);
-  assert.deepEqual(part.blocks[heading + 1].diagramIds, ["bind-vs-reverse-shell"]);
-  const embeds = metasploitNote.parts.flatMap(({ blocks }) => blocks.filter(({ type }) => type === "diagram-embed"));
+  const handler = contentParts.find(({ id }) => id === "handler");
+  assert.ok(handler.blocks.some((block) => block.type === "diagram-embed" && block.diagramIds.includes("bind-vs-reverse-shell")));
+  const embeds = contentParts.flatMap(({ blocks }) => blocks.filter(({ type }) => type === "diagram-embed"));
   assert.equal(embeds.length, 2);
   assert.ok(embeds.every((block) => block.disableZoom));
 });
@@ -140,7 +141,7 @@ test("the module-type inspector explains both limits of encoding", () => {
 });
 
 test("the show missing reference distinguishes option presence from target and port correctness", () => {
-  const commands = metasploitNote.parts.find((part) => part.id === "console-commands");
+  const commands = contentParts.find((part) => part.id === "console-commands");
   const table = commands.blocks.find((block) => block.id === "msf-console-commands");
   const row = table.rows.find((item) => item.cells[0] === "show missing");
   assert.match(row.cells[1], /required options.*unset/i);
@@ -156,7 +157,7 @@ test("the Metasploit exports omit the retired lab attribution", () => {
 });
 
 test("the overview introduces the seven module families in study order", () => {
-  const [overview] = metasploitNote.parts;
+  const overview = contentParts.find(({id}) => id === "module-types");
   assert.deepEqual(overview.blocks.map(({ type }) => type), ["comparison-table"]);
   assert.deepEqual(overview.blocks[0].rows.map(({ cells }) => cells[0]), [
     "Auxiliary", "Exploit", "Payload", "Post", "Encoder", "NOP", "Evasion"
@@ -167,7 +168,7 @@ test("the file map keeps handlers in Basics and callback execution in the MSFVen
   const folders = getAllSecurityFolders();
   const framework = folders.find(({ slug }) => slug === "metasploit");
   const payloads = folders.find(({ slug }) => slug === "msfvenom");
-  assert.deepEqual(framework.notes.map(({ slug }) => slug), ["framework", "basics"]);
-  assert.ok(framework.notes[1].parts.some(({ id }) => id === "handler"));
+  assert.deepEqual(framework.notes.map(({ slug }) => slug), ["framework"]);
+  assert.ok(contentParts.some(({ id }) => id === "handler"));
   assert.deepEqual(payloads.notes.map(({ slug }) => slug), ["basics", "callback-execution", "loader-analysis"]);
 });

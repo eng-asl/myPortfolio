@@ -10,51 +10,12 @@ const terminal = (id: string, title: string, environment: TerminalBlockData["env
 const part = (id: string, title: string, takeaway: string, blocks: NoteContentBlock[]): NotePart => ({ id, shortTitle: title, title, takeaway, intro: "", diagramIds: [], blocks });
 const makeNote = (slug: string, title: string, summary: string, parts: NotePart[]): SecurityNoteEntry => ({
   slug, folderSlug: "meterpreter", folderTitle: "Metasploit & Meterpreter", title, summary,
-  publishedAt: "2026-12-02", updatedAt: "2026-12-02", difficulty: "Study Reference", readingTime: 8,
+  publishedAt: "2026-12-02", updatedAt: "2026-12-06", difficulty: "Study Reference", readingTime: 8,
   tags: ["Security", "Meterpreter", "Metasploit", "Study"], protocolBadge: "Study Notes", ports: "Lab-specific", daemon: "Metasploit Framework",
   authorAttributionNote: "Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.",
   quickFacts: [], diagrams: [], inspectors: {}, parts,
   references: [{ label: "Metasploit documentation", href: "https://docs.metasploit.com/" }]
 });
-
-export const meterpreterBasicsNote = makeNote("basics", "Meterpreter Basics", "Sessions, command context, architecture, extensions, and the privileges you actually have.", [
-  part("mental-model", "What a Meterpreter Session Represents", "A session is an established control channel; a job is work running in the framework.", [
-    table("session-contexts", ["Context", "Where commands run", "Evidence"], [
-      ["Kali terminal", "Local operating system", "Local processes and files"],
-      ["msfconsole", "Metasploit framework", "Selected modules, jobs, and session list"],
-      ["Meterpreter", "An established session on the lab VM", "Session identity and supported commands"],
-      ["Windows shell", "The current Windows process context", "Windows commands with inherited rights"]
-    ]),
-    paragraph("A Meterpreter channel uses its own protocol and features. A plain command shell exchanges command input and output. Netcat is not a Meterpreter protocol handler."),
-  ]),
-  {
-    id: "handler", shortTitle: "Handlers", title: "What is a handler?",
-    intro: "A handler is the framework component that manages the connection used by a payload. With a reverse connection, the remote process initiates contact with the handler.",
-    diagramIds: [],
-    blocks: [
-      table("handler-evidence", ["What the console reports", "What it means"], [
-        ["Handler listening", "The framework is waiting for a connection."],
-        ["Session opened", "The framework established a channel and assigned it a session ID."],
-        ["Session backgrounded", "The operator returned to the framework prompt. The session can remain open."]
-      ]),
-      paragraph("A handler job and a session have separate lifetimes. A listening job alone is insufficient evidence of an established session.")
-    ]
-  },
-  part("session-basics", "List, Enter, Inspect, and Background", "Check which prompt you are using before entering a command.", [
-    terminal("meterpreter-console", "Find and enter an existing session", "MSFCONSOLE", ["sessions", "sessions -i 1"]),
-    { type: "code-sample", caption: "Inside an existing Meterpreter session", lines: ["help", "sysinfo", "getuid", "shell", "background"] },
-    bullets("Use the actual Session ID from your session list; 1 is only an example.", "sysinfo describes the system; getuid reports the security context of the session. Neither command grants privileges.", "shell enters the operating-system command shell. Use its exit command to return when supported; background at the Meterpreter prompt returns to msfconsole without terminating the session.", "Backgrounding is different from ending the session. Confirm the session list after either action.")
-  ]),
-  part("architecture", "Architecture and Payload Compatibility", "Match the execution process, payload, transport, and handler.", [
-    paragraph("An x64 operating system can host some x86 processes, but this does not make every x86 or x64 payload interchangeable. Confirm both the OS and process architecture and the selected payload requirements. Legacy XP examples often use x86; verify the actual VM."),
-    table("payload-packaging", ["Term", "Meaning"], [["Staged", "A small stager establishes the path and retrieves a stage."], ["Stageless", "The payload arrives as one delivery unit."], ["Command shell", "OS command stream; use a compatible shell receiver."], ["Meterpreter", "Structured session protocol; use a matching Metasploit handler."]])
-  ]),
-  part("extensions", "Extensions and Privilege Context", "An extension adds capabilities to a session; it does not create authority.", [
-    paragraph("Load a supported extension inside Meterpreter, then inspect its help. Kiwi is based on Mimikatz and concerns credential material; Stdapi supplies ordinary system interaction. Espia is a legacy screen-capture extension; modern Meterpreter commonly supplies screenshot through Stdapi."),
-    bullets("Privilege escalation means obtaining higher rights. Creating a user with existing administrative rights is not, by itself, privilege escalation.", "SAM concerns local accounts and password hashes. Active Directory domain account storage is a different topic involving NTDS.dit on a domain controller.", "A successful API call, loaded extension, or open session does not prove that every operation is permitted."),
-    { type: "context-links", links: [{ label: "Post-Exploitation with Metasploit", href: "/notes/security/post-exploitation/metasploit/" }, { label: "Pivoting & Lateral Movement", href: "/notes/security/post-exploitation/pivoting-lateral-movement/" }] }
-  ])
-]);
 
 export const msfvenomBasicsNote = makeNote("basics", "MSFVenom: Payloads, Formats & Encoding", "Understand generation options, bad characters, NOP sleds, iterations, variable names, and what detection results can actually establish.", [
   part("options", "Read the Options by Their Actual Purpose", "Payload selection, encoding, and output formatting solve different problems.", [
@@ -130,7 +91,7 @@ export const callbackExecutionNote = makeNote("callback-execution", "Callback Ex
   part("reading-method", "Read the Control Flow", "Follow data, permissions, and invocation as separate evidence trails.", [
     { type: "steps-grid", cards: [{ code: "01", title: "Identify input", body: "Locate the embedded data and how its size is derived." }, { code: "02", title: "Describe transformation", body: "Explain the transformation conceptually and note when data changes." }, { code: "03", title: "Track permissions", body: "Record the requested memory protections and restoration paths." }, { code: "04", title: "Identify invocation", body: "Distinguish registering a callback from evidence that it ran." }] },
     paragraph("This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested."),
-    { type: "context-links", links: [{ label: "Network handlers in Meterpreter Basics", href: "/notes/security/meterpreter/basics/#part-handler" }, { label: "Static versus dynamic analysis", href: "/notes/security/msfvenom/basics/#part-analysis" }] }
+    { type: "context-links", links: [{ label: "Network handlers in Meterpreter Basics", href: "/notes/security/metasploit/framework/#part-handler" }, { label: "Static versus dynamic analysis", href: "/notes/security/msfvenom/basics/#part-analysis" }] }
   ])
 ]);
 
@@ -157,8 +118,6 @@ export const loaderAnalysisNote = makeNote("loader-analysis", "Loader Concepts: 
   ])
 ]);
 
-attachStudyDiagram(meterpreterBasicsNote, "mental-model", "study-session", "Console, session, and operating-system shell", "A blue console selects a gold Meterpreter session, which can enter a green operating-system shell. Jobs and sessions represent different states.");
-attachStudyDiagram(meterpreterBasicsNote, "handler", "study-handler", "Bind and reverse TCP: fixed hosts and explicit directions", "The blue tester stays left and the gold target stays right. Bind starts tester to target; reverse starts target to tester. Inbound and outbound labels are relative to each host.", true);
 attachStudyDiagram(msfvenomBasicsNote, "options", "study-payload", "Selection, byte constraints, and output format", "Select platform and behavior, account for byte constraints, then choose the output format. Encoding and file size do not establish detection bypass.");
 attachStudyDiagram(msfvenomBasicsNote, "analysis", "study-analysis", "Static and dynamic analysis", "An artifact can be examined statically without execution and dynamically by observing an executed path. A failed scan is different from non-detection.");
 attachStudyDiagram(callbackExecutionNote, "callback-meaning", "study-callback", "A function callback is an API contract", "An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.");

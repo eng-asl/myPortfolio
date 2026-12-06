@@ -54,7 +54,10 @@ for (const note of securityNotes) {
 
 // Keep the previous Markdown URL useful for readers who bookmarked the separate note.
 writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "callbacks-handlers.md"),
-  "# Handlers\n\n[Read the handler section in Meterpreter Basics](https://eng-asl.com/notes/security/meterpreter/basics/#part-handler).\n");
+  "# Handlers\n\n[Read the handler section in Meterpreter Basics](https://eng-asl.com/notes/security/metasploit/framework/#part-handler).\n");
+
+writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "basics.md"),
+  "# Meterpreter\n\n[Read Meterpreter in the Metasploit Framework reference](https://eng-asl.com/notes/security/metasploit/framework/#part-meterpreter).\n");
 
 const virtualizationDocs = [];
 for (const note of virtualizationNotes) {

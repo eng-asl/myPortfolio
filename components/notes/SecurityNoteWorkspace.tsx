@@ -469,7 +469,8 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
   };
 
   const renderSubSection = (sub: NoteSubSection) => (
-    <div key={sub.id} className={styles.subSectionBlock}>
+    <div key={sub.id} id={sub.id} className={styles.subSectionBlock}>
+      {sub.reviewLabel ? <span className={styles.reviewLabel}>{sub.reviewLabel}</span> : null}
       <h3 id={slugifyHeading(sub.title)} className={styles.docSubheading}>
         {sub.title}
       </h3>
@@ -769,7 +770,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                     <tr key={rIdx} id={`row-${block.id}-${rIdx}`}>
                       {row.cells.map((cell, cIdx) => (
                         <td key={cIdx}>
-                          {cIdx === 0 ? (
+                          {cIdx === (block.codeColumn ?? 0) ? (
                             <code className={styles.settingCode}>{cell}</code>
                           ) : (
                             renderInlineCode(cell)
@@ -911,6 +912,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
       className={styles.docSection}
       aria-labelledby={`part-heading-${part.id}`}
     >
+      {part.reviewLabel ? <span className={styles.reviewLabel}>{part.reviewLabel}</span> : null}
       <h2 id={`part-heading-${part.id}`}>{part.title}</h2>
       {part.takeaway ? (
         <p className={styles.docTakeaway}>

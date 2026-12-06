@@ -1989,3 +1989,16 @@ h4.docSubheading {
     font-size: 1.48rem;
   }
 }
+
+.reviewLabel {
+  justify-self: start;
+  padding: 3px 7px;
+  border: 1px solid var(--asl-gold);
+  color: var(--asl-gold);
+  font: 600 0.7rem/1.3 var(--asl-mono);
+  letter-spacing: 0.06em;
+}
+
+.subSectionBlock {
+  scroll-margin-top: calc(var(--asl-header, 72px) + 28px);
+}
