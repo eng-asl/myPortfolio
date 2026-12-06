@@ -32,17 +32,17 @@ export const profile: Profile = {
     { src: asset("/images/profilePicture/profile2.jpg"), alt: "Portrait of Ahmed Ibrahim Asl outdoors" },
     { src: asset("/images/profilePicture/profile3.png"), alt: "Professional portrait of Ahmed Ibrahim Asl" }
   ],
-  cv: "https://drive.google.com/file/d/1G9lNDitCXg250JGz8vRperY6zMPoT9gs/view?usp=sharing",
+  cv: asset("/cv/Ahmed_Ibrahim_Asl_CV.pdf"),
   scholar: "https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en",
   scholarId: "o72gFwkAAAAJ",
   email: "aassal950@gmail.com",
   phone: "+20 106 816 3322",
   whatsapp: "https://wa.me/201068163322",
   socials: [
-    { label: "GitHub", href: "https://github.com/ahmed-ibrahim-asl" },
+    { label: "GitHub", href: "https://github.com/eng-asl" },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/ahmed-ibrahim-asl/"
+      href: "https://www.linkedin.com/in/eng-asl/"
     },
     {
       label: "Google Scholar",
@@ -50,7 +50,7 @@ export const profile: Profile = {
     },
     { label: "TryHackMe", href: "https://tryhackme.com/p/MRH0N3Y" },
     { label: "Behance", href: "https://www.behance.net/ahmedassal3" },
-    { label: "YouTube", href: "https://www.youtube.com/@ahmed-ibrahim-asl" }
+    { label: "YouTube", href: "https://www.youtube.com/@eng-asl" }
   ]
 };
 
@@ -594,22 +594,6 @@ export const projects: Project[] = [
 
 export const tutorials: Tutorial[] = [
   {
-    title: "ROS Requirements Crash Course",
-    description:
-      "A sequence of short lessons covering the Python, Linux, and tooling foundations used with Robot Operating System.",
-    tags: ["Python", "Linux", "ROS"],
-    image: asset("/media/optimized/tutorial-ros.webp"),
-    href: "https://www.youtube.com/playlist?list=PLMSkmiBu0cz6m-LOsum_j4yto_h9PMG70"
-  },
-  {
-    title: "Intro to Embedded Systems World",
-    description:
-      "A recorded introduction to embedded software architecture, microcontrollers, and IoT design.",
-    tags: ["Arduino", "AVR", "IoT"],
-    image: asset("/media/optimized/tutorial-intro-embedded.webp"),
-    href: "https://web.facebook.com/watch/live/?ref=watch_permalink&v=1456207331975013"
-  },
-  {
     title: "Embedded System Workshop L1",
     description:
       "A workshop on embedded hardware, digital logic, and C/C++ fundamentals.",
@@ -657,7 +641,7 @@ export const experience: Experience[] = [
     role: "Teaching Assistant",
     organization: "Delta University for Science and Technology",
     type: "Former full-time role",
-    period: "Sep 2025 - 2026",
+    period: "Sep 2025 - Sep 2026",
     location: "Gamasa, Ad Daqahliyah, Egypt / On-site",
     description:
       "Taught undergraduate lectures and labs in Satellite Communication, Acoustics, Digital and Logic Circuits, and Measurement and Sensors.",

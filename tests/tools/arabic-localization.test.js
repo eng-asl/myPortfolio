@@ -14,6 +14,7 @@ test("Arabic dictionary covers the shared shell with authored labels", () => {
 
 test("language switching preserves known routes and falls back to an Arabic index", () => {
   assert.equal(toLocalePath("/tools/category/satellite/", "ar"), "/ar/tools/category/satellite/");
+  assert.equal(toLocalePath("/tools/satellite/antenna/", "ar"), "/ar/tools/rf/antenna/");
   assert.equal(toLocalePath("/ar/about/", "en"), "/about/");
   assert.equal(toLocalePath("/notes/untranslated-note/", "ar"), "/ar/notes/");
 });
@@ -21,6 +22,7 @@ test("language switching preserves known routes and falls back to an Arabic inde
 test("Arabic category cards localize only calculators with real Arabic routes", () => {
   assert.equal(toLocalizedToolPath("/tools/satellite/orbit/", "ar"), "/ar/tools/satellite/orbit/");
   assert.equal(toLocalizedToolPath("/tools/rf/antenna/", "ar"), "/ar/tools/rf/antenna/");
+  assert.equal(toLocalizedToolPath("/tools/satellite/antenna/", "ar"), "/ar/tools/rf/antenna/");
   assert.equal(toLocalizedToolPath("/tools/gradify/", "ar"), "/tools/gradify/");
   assert.equal(toLocalizedToolPath("/tools/ohms-law-calculator/", "ar"), "/tools/ohms-law-calculator/");
 });

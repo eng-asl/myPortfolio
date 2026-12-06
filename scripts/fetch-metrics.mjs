@@ -10,8 +10,8 @@ async function fetchMetrics() {
   };
 
   try {
-    console.log("Fetching GitHub metrics for ahmed-ibrahim-asl...");
-    const ghResponse = await fetch("https://api.github.com/users/ahmed-ibrahim-asl/repos?per_page=100");
+    console.log("Fetching GitHub metrics for eng-asl...");
+    const ghResponse = await fetch("https://api.github.com/users/eng-asl/repos?per_page=100");
     if (ghResponse.ok) {
       const repos = await ghResponse.json();
       defaultMetrics.githubStars = repos.reduce((acc, repo) => acc + repo.stargazers_count, 0);
@@ -26,7 +26,7 @@ async function fetchMetrics() {
     const ytKey = process.env.YOUTUBE_API_KEY;
     if (ytKey) {
       const ytResponse = await fetch(
-        `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=@ahmed-ibrahim-asl&key=${ytKey}`
+        `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=@eng-asl&key=${ytKey}`
       );
       if (ytResponse.ok) {
         const ytData = await ytResponse.json();
