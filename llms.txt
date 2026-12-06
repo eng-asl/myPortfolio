@@ -108,9 +108,9 @@
 
 ## Identity and references
 
-- [GitHub](https://github.com/ahmed-ibrahim-asl)
-- [LinkedIn](https://www.linkedin.com/in/ahmed-ibrahim-asl/)
+- [GitHub](https://github.com/eng-asl)
+- [LinkedIn](https://www.linkedin.com/in/eng-asl/)
 - [Google Scholar](https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en)
 - [TryHackMe](https://tryhackme.com/p/MRH0N3Y)
 - [Behance](https://www.behance.net/ahmedassal3)
-- [YouTube](https://www.youtube.com/@ahmed-ibrahim-asl)
+- [YouTube](https://www.youtube.com/@eng-asl)
