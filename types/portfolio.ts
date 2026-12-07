@@ -92,6 +92,7 @@ export interface Tutorial {
   tags: string[];
   image: string;
   href: string;
+  actionLabel?: string;
 }
 
 export interface Course {

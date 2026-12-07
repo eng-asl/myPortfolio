@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
+import { TeachingHighlights } from "@/components/TeachingHighlights";
 import { education, experience, profile } from "@/data/portfolio";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -113,6 +114,12 @@ export default function ArabicAboutPage() {
           </div>
         </div>
       </section>
+
+      <TeachingHighlights
+        id="ar-teaching-highlights"
+        heading="أبرز ما قدمته كمعيد"
+        intro="حصيلة سنة المعيد: مادة أعدت بناءها مع سلسلة معمل مصورة، ونماذج طلاب فازت بجوائز، ونهائي مسابقة دولية، ومحاضرة في اليوم العلمي للقسم."
+      />
 
       <section id="ar-education" className="section shell">
         <div className="section-heading">

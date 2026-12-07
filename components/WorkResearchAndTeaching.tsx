@@ -1,5 +1,6 @@
 import { publications, publicationSource, tutorials } from "@/data/portfolio";
 import { PublicImage } from "@/components/PublicImage";
+import { MediaCard } from "@/components/MediaCard";
 
 export function WorkResearchAndTeaching() {
   return <>
@@ -113,19 +114,7 @@ export function WorkResearchAndTeaching() {
         </div>
         <div className="tutorial-grid">
           {tutorials.map((tutorial) => (
-            <a className="tutorial-card" href={tutorial.href} target="_blank" rel="noreferrer" key={tutorial.title}>
-              <PublicImage src={tutorial.image} alt={`${tutorial.title} cover`} loading="lazy" />
-              <div>
-                <div className="tag-row">
-                  {tutorial.tags.map((tag) => (
-                    <span className="tag" key={tag}>{tag}</span>
-                  ))}
-                </div>
-                <h3>{tutorial.title}</h3>
-                <p>{tutorial.description}</p>
-                <span className="text-link">Watch session</span>
-              </div>
-            </a>
+            <MediaCard item={tutorial} key={tutorial.title} />
           ))}
         </div>
       </section>

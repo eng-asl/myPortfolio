@@ -600,6 +600,24 @@ export const projects: Project[] = [
   }
 ];
 
+const digitalLogicLab: Tutorial = {
+  title: "Digital and Logic Laboratory",
+  description:
+    "Laboratory sessions on digital electronics, logic gates, and circuit implementation.",
+  tags: ["Electronics", "Digital Logic"],
+  image: "https://img.youtube.com/vi/B80aGV47fhw/maxresdefault.jpg",
+  href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixN3QzpHG2rQrzKVBPwN4i4"
+};
+
+const matlabSeries: Tutorial = {
+  title: "Matlab Basics",
+  description:
+    "Lessons on Matlab programming for engineering calculations, data visualization, and algorithms.",
+  tags: ["Matlab", "Engineering"],
+  image: "https://img.youtube.com/vi/hD-5lLwu4TM/maxresdefault.jpg",
+  href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixe_1k4BWNVCg0HXdYx6BPw"
+};
+
 export const tutorials: Tutorial[] = [
   {
     title: "Embedded System Workshop L1",
@@ -609,22 +627,8 @@ export const tutorials: Tutorial[] = [
     image: asset("/media/optimized/tutorial-embedded-workshop.webp"),
     href: "https://youtube.com/playlist?list=PLzFyd8nPA2MyZav2MILCrSjpu92iy4PC4&si=twUFB8WvJpBhWeN2"
   },
-  {
-    title: "Digital and Logic Laboratory",
-    description:
-      "Laboratory sessions on digital electronics, logic gates, and circuit implementation.",
-    tags: ["Electronics", "Digital Logic"],
-    image: "https://img.youtube.com/vi/B80aGV47fhw/maxresdefault.jpg",
-    href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixN3QzpHG2rQrzKVBPwN4i4"
-  },
-  {
-    title: "Matlab Basics",
-    description:
-      "Lessons on Matlab programming for engineering calculations, data visualization, and algorithms.",
-    tags: ["Matlab", "Engineering"],
-    image: "https://img.youtube.com/vi/hD-5lLwu4TM/maxresdefault.jpg",
-    href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixe_1k4BWNVCg0HXdYx6BPw"
-  },
+  digitalLogicLab,
+  matlabSeries,
   {
     title: "Learn Cisco Packet Tracer",
     description:
@@ -632,6 +636,52 @@ export const tutorials: Tutorial[] = [
     tags: ["Networking", "Cisco Packet Tracer"],
     image: "https://i.ytimg.com/vi/3AnSQQCfKXU/maxresdefault.jpg",
     href: "https://www.youtube.com/playlist?list=PLYt83m8l2miz9kJS0g82ghh3ffdRYjfZ1"
+  }
+];
+
+export const teachingHighlights: Tutorial[] = [
+  {
+    ...digitalLogicLab,
+    title: "Digital Logic Circuits, rebuilt",
+    description:
+      "Redesigned the course with the course professor around system-level design, wrote its new course book and recorded this 7-part lab series.",
+    tags: ["Curriculum Design", "Digital Logic", "Video Lab Series"],
+    actionLabel: "Watch the lab series"
+  },
+  {
+    title: "Smart Irrigation System, 1st place",
+    description:
+      "One of the ESP32 student prototypes I supervised in the Measurement and Sensors lab. Others won 2nd place (smart energy meter) and best project in Analog Communication (RF motor-wear monitor).",
+    tags: ["ESP32", "IoT", "Student Prototype"],
+    image: asset("/media/teaching/smart-irrigation-prototype.jpg"),
+    href: "https://www.linkedin.com/in/eng-asl/details/experience/",
+    actionLabel: "See the TA record"
+  },
+  {
+    title: "IEEE IC-ESI'2026 finalist",
+    description:
+      "Co-supervised a low-cost Kinect V2 3D scanning system that reached the top 10 of 83 teams at the IEEE Egypt AP-S/MTT-S competition in Alexandria.",
+    tags: ["Competition", "3D Scanning", "IEEE"],
+    image: asset("/media/teaching/ic-esi-2026.jpg"),
+    href: "https://new.deltauniv.edu.eg/AR/ReadNews/ic-esi/index",
+    actionLabel: "Read the university article"
+  },
+  {
+    title: "A Peek into the World of Satellite Hacking",
+    description:
+      "Speaker at the Electronics and Communications department Scientific Day, 1 Dec 2025, alongside Prof. Esam Hagras on 6G network security.",
+    tags: ["Talk", "Satellite Communication", "Security"],
+    image: asset("/media/teaching/scientific-day-poster.jpg"),
+    href: "https://www.facebook.com/photo/?fbid=122300887958208146&set=a.122109489620208146",
+    actionLabel: "View the faculty post"
+  },
+  {
+    ...matlabSeries,
+    title: "MATLAB for Analog Communication",
+    description:
+      "A 6-part series that gives students a structured first step into MATLAB and signal analysis.",
+    tags: ["MATLAB", "Signals", "Video Series"],
+    actionLabel: "Watch the series"
   }
 ];
 

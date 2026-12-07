@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { VolunteerRecord } from "@/components/CommunityRecord";
+import { TeachingHighlights } from "@/components/TeachingHighlights";
 import {
   coursesTaught,
   education,
@@ -166,6 +167,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <TeachingHighlights />
 
       <section id="skills" className="section shell about-capabilities-section">
         <div className="section-heading">
