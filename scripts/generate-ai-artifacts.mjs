@@ -59,6 +59,17 @@ writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "callbacks-hand
 writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "basics.md"),
   "# Meterpreter\n\n[Read Meterpreter in the Metasploit Framework reference](https://eng-asl.com/notes/security/metasploit/framework/#part-meterpreter).\n");
 
+const { getAllElectronicsNotes } = await import("@/data/notes/electronics");
+const electronicsNotes = getAllElectronicsNotes();
+const electronicsDocs = electronicsNotes.map(note => {
+  const md = renderSecurityNoteMarkdown(note, {
+    canonicalPathname: `/notes/electronics/${note.slug}/`,
+    markdownPathname: `/notes/electronics/${note.slug}.md`
+  });
+  writeUtf8Lf(path.join(publicNotesDir, "electronics", `${note.slug}.md`), md);
+  return md;
+});
+
 const virtualizationDocs = [];
 for (const note of virtualizationNotes) {
   const md = renderSecurityNoteMarkdown(note, {
@@ -83,6 +94,7 @@ const llmsTxt = renderLlmsTxt({
   profile,
   securityFolders,
   virtualizationNotes,
+  electronicsNotes,
   posts: publishedPosts,
   projectGroups: groupWork(projects),
   publications,
@@ -92,7 +104,7 @@ const llmsTxt = renderLlmsTxt({
 
 const llmsFullTxt = renderLlmsFullTxt({
   summaryTxt: llmsTxt,
-  securityNotesMarkdown: [...securityDocs, ...virtualizationDocs],
+  securityNotesMarkdown: [...securityDocs, ...virtualizationDocs, ...electronicsDocs],
   postsMarkdown: postDocs
 });
 

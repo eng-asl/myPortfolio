@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 
 import { getAllPosts } from "@/lib/content";
 import { getAllSecurityFolders, getAllSecurityNotes } from "@/data/notes/security";
+import { getAllElectronicsNotes } from "@/data/notes/electronics";
 import { getAllVirtualizationNotes } from "@/data/notes/virtualization";
 import { siteConfig } from "@/lib/site";
 import { getAllTools } from "@/lib/tools";
@@ -133,5 +134,12 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.65
   }));
-  return [...new Map([...pages, ...calculators, ...posts, ...securityFolders, ...securityNotes, ...virtualizationNotes, ...gradify, ...categories, ...work, ...satellite, ...rf, ...arabicRoutes].map(entry => [entry.url, entry])).values()];
+  const electronicsNotes = [
+    { url: `${siteConfig.url}/notes/electronics/`, changeFrequency: "weekly", priority: 0.8 },
+    ...getAllElectronicsNotes().map(note => ({
+      url: `${siteConfig.url}/notes/electronics/${note.slug}/`,
+      lastModified: new Date(note.updatedAt), changeFrequency: "monthly", priority: 0.75
+    }))
+  ];
+  return [...new Map([...pages, ...calculators, ...posts, ...securityFolders, ...securityNotes, ...virtualizationNotes, ...electronicsNotes, ...gradify, ...categories, ...work, ...satellite, ...rf, ...arabicRoutes].map(entry => [entry.url, entry])).values()];
 }

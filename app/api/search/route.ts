@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/content";
 import { getAllPrompts } from "@/lib/prompts";
 import { getAllSecurityNotes } from "@/data/notes/security";
+import { getAllElectronicsNotes } from "@/data/notes/electronics";
 import { getAllVirtualizationNotes } from "@/data/notes/virtualization";
 import { engineeringTools } from "@/data/tools";
 
@@ -27,6 +28,10 @@ export async function GET() {
       summary: n.summary,
       url: `/notes/virtualization/${n.slug}`,
       tags: n.tags
+    })),
+    ...getAllElectronicsNotes().map(n => ({
+      type: "note", title: `Electronics / ${n.title}`,
+      summary: n.summary, url: `/notes/electronics/${n.slug}/`, tags: n.tags
     })),
     ...posts.map(p => ({
       type: "note",

@@ -209,6 +209,10 @@ function serializeBlocks(
         lines.push("");
         break;
 
+      case "equation":
+        lines.push("$$", block.tex, "$$", "");
+        break;
+
       case "payload-figure":
         lines.push(block.description, "");
         break;
@@ -522,6 +526,7 @@ export interface LlmsContextInput {
   };
   securityFolders: SecurityFolderEntry[];
   virtualizationNotes: SecurityNoteEntry[];
+  electronicsNotes?: SecurityNoteEntry[];
   posts: Post[];
   projectGroups: Array<{
     id: string;
@@ -539,6 +544,7 @@ export function renderLlmsTxt(input: LlmsContextInput): string {
     profile,
     securityFolders,
     virtualizationNotes,
+    electronicsNotes = [],
     posts,
     projectGroups,
     publications,
@@ -594,6 +600,13 @@ export function renderLlmsTxt(input: LlmsContextInput): string {
       lines.push(
         `  - [${cleanDashes(note.title)}](${htmlUrl}) ([Markdown version](${mdUrl})): ${cleanDashes(note.summary)}`
       );
+    }
+  }
+
+  if (electronicsNotes.length > 0) {
+    lines.push(`- [Electronics](${SITE_ORIGIN}/notes/electronics/): Waveforms and circuit fundamentals.`);
+    for (const note of electronicsNotes) {
+      lines.push(`  - [${cleanDashes(note.title)}](${SITE_ORIGIN}/notes/electronics/${note.slug}/) ([Markdown version](${SITE_ORIGIN}/notes/electronics/${note.slug}.md)): ${cleanDashes(note.summary)}`);
     }
   }
 

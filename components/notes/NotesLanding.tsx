@@ -3,6 +3,7 @@ import styles from "@/app/notes/NotesIndex.module.css";
 import type { Locale } from "@/lib/i18n/types";
 import { WritingIndex } from "@/components/WritingIndex";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { getElectronicsNotesAsPostSummaries } from "@/data/notes/electronics";
 import { getVirtualizationNotesAsPostSummaries } from "@/data/notes/virtualization";
 import { getAllPosts, toPostSummary } from "@/lib/content";
 
@@ -11,7 +12,7 @@ export function NotesLanding({ locale }: { locale: Locale }) {
   const allPosts = getAllPosts().map(toPostSummary);
   const securityPosts = getSecurityNotesAsPostSummaries();
   const virtualizationPosts = getVirtualizationNotesAsPostSummaries();
-  const posts = [...securityPosts, ...virtualizationPosts, ...allPosts];
+  const posts = [...securityPosts, ...virtualizationPosts, ...getElectronicsNotesAsPostSummaries(), ...allPosts];
 
   return (
     <div className={`asl-page asl-field-notes ${arabic ? "asl-arabic-page" : ""} ${styles.notesIndex}`}>

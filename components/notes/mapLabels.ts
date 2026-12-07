@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n/types";
 const arabicFolders: Record<string, string> = {
   All: "الكل",
   Cybersecurity: "الأمن السيبراني",
+  Electronics: "الإلكترونيات",
   Virtualization: "المحاكاة الافتراضية",
   "Wireless Security": "\u0623\u0645\u0646 \u0627\u0644\u0634\u0628\u0643\u0627\u062a \u0627\u0644\u0644\u0627\u0633\u0644\u0643\u064a\u0629",
   Footprinting: "جمع المعلومات",

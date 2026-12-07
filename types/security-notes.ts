@@ -158,6 +158,7 @@ export interface NoteContextLink {
 }
 
 export type NoteContentBlock =
+  | { type: "equation"; tex: string }
   | {
       type: "paragraph";
       text: string;
@@ -190,6 +191,7 @@ export type NoteContentBlock =
       diagramIds: string[];
       layout?: "single" | "pair";
       hideSummary?: boolean;
+      hideCaption?: boolean;
       disableZoom?: boolean;
       caption?: string;
     }
@@ -261,6 +263,7 @@ export type NoteContentBlock =
     };
 
 export interface NotePart {
+  titleMath?: string;
   reviewLabel?: "NEW";
   id: string;
   indexLabel?: string;

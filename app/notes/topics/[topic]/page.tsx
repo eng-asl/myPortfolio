@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { getElectronicsNotesAsPostSummaries } from "@/data/notes/electronics";
 import { getVirtualizationNotesAsPostSummaries } from "@/data/notes/virtualization";
 import { getAllPosts, toPostSummary } from "@/lib/content";
 import { WritingIndex } from "@/components/WritingIndex";
@@ -10,6 +11,7 @@ export async function generateStaticParams() {
   const posts = [
     ...getSecurityNotesAsPostSummaries(),
     ...getVirtualizationNotesAsPostSummaries(),
+    ...getElectronicsNotesAsPostSummaries(),
     ...getAllPosts()
   ];
   const tags = new Set<string>();
@@ -32,6 +34,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   const allPosts = [
     ...getSecurityNotesAsPostSummaries(),
     ...getVirtualizationNotesAsPostSummaries(),
+    ...getElectronicsNotesAsPostSummaries(),
     ...getAllPosts().map(toPostSummary)
   ];
   const posts = allPosts.filter(p => 

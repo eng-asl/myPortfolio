@@ -22,6 +22,7 @@ import type {
 } from "@/types/security-notes";
 import { slugifyHeading } from "@/lib/ai-markdown";
 import type { NoteWindowPosition } from "./useNoteDraggable";
+import MathEquation from "@/components/tools/design/MathEquation";
 import { NoteTerminal } from "./NoteTerminal";
 import { PayloadFigure } from "./PayloadFigure";
 import { DiagramPlate } from "./DiagramPlate";
@@ -544,6 +545,9 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           </figure>
         );
 
+      case "equation":
+        return <MathEquation key={key} tex={block.tex} />;
+
       case "payload-figure":
         return <PayloadFigure key={key} {...block} />;
 
@@ -565,6 +569,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                   }
                   compact={isPair}
                   hideSummary={Boolean(block.hideSummary)}
+                  hideCaption={Boolean(block.hideCaption)}
                   sizes={
                     isPair ? "(max-width: 720px) 100vw, 370px" : "(max-width: 900px) 100vw, 760px"
                   }
@@ -913,7 +918,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
       aria-labelledby={`part-heading-${part.id}`}
     >
       {part.reviewLabel ? <span className={styles.reviewLabel}>{part.reviewLabel}</span> : null}
-      <h2 id={`part-heading-${part.id}`}>{part.title}</h2>
+      <h2 id={`part-heading-${part.id}`}>{part.titleMath ? <MathEquation tex={part.titleMath} inline /> : part.title}</h2>
       {part.takeaway ? (
         <p className={styles.docTakeaway}>
           <strong>Key takeaway:</strong> {renderInlineCode(part.takeaway)}

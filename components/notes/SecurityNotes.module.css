@@ -2002,3 +2002,10 @@ h4.docSubheading {
 .subSectionBlock {
   scroll-margin-top: calc(var(--asl-header, 72px) + 28px);
 }
+
+.docFigure[data-diagram-id="values"] .diagramCanvas,
+.docFigure[data-diagram-id="phase-shift"] .diagramCanvas,
+.docFigure[data-diagram-id="half-wave-area"] .diagramCanvas {
+  padding: 0;
+  background: #0b0d10;
+}

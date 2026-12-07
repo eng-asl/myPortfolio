@@ -14,6 +14,7 @@ interface DiagramPlateProps {
   onZoomDiagram?: (diagram: DiagramSlot, event?: React.MouseEvent<HTMLElement>) => void;
   compact?: boolean;
   hideSummary?: boolean;
+  hideCaption?: boolean;
   sizes?: string;
 }
 
@@ -22,6 +23,7 @@ export function DiagramPlate({
   onZoomDiagram,
   compact = false,
   hideSummary = false,
+  hideCaption = false,
   sizes = "(max-width: 900px) 100vw, 760px"
 }: DiagramPlateProps) {
   return (
@@ -47,7 +49,7 @@ export function DiagramPlate({
         ) : null}
       </div>
 
-      <figcaption className={styles.docFigcaption}>
+      {!hideCaption ? <figcaption className={styles.docFigcaption}>
         <div className={styles.docFigcaptionCopy}>
           <strong className={styles.docFigureTitle}>{diagram.title}</strong>
           {!hideSummary ? (
@@ -66,7 +68,7 @@ export function DiagramPlate({
             <span>View Large</span>
           </button>
         ) : null}
-      </figcaption>
+      </figcaption> : null}
     </figure>
   );
 }

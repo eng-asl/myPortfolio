@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { WritingIndex } from "@/components/WritingIndex";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { getElectronicsNotesAsPostSummaries } from "@/data/notes/electronics";
 import { getVirtualizationNotesAsPostSummaries } from "@/data/notes/virtualization";
 import { getAllPosts, toPostSummary } from "@/lib/content";
 import { createPageMetadata } from "@/lib/seo";
@@ -17,7 +18,7 @@ export default function WritingPage() {
   const allPosts = getAllPosts().map(toPostSummary);
   const securityPosts = getSecurityNotesAsPostSummaries();
   const virtualizationPosts = getVirtualizationNotesAsPostSummaries();
-  const posts = [...securityPosts, ...virtualizationPosts, ...allPosts];
+  const posts = [...securityPosts, ...virtualizationPosts, ...getElectronicsNotesAsPostSummaries(), ...allPosts];
 
   return (
     <div className="asl-page asl-field-notes">

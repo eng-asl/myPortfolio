@@ -34,3 +34,14 @@
     font-size: 1.05rem;
   }
 }
+
+.inlineMath {
+  display: inline-block;
+  padding-block: 0.15em;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.inlineMath :global(.katex) {
+  font-size: 1em;
+}
