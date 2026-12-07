@@ -453,6 +453,17 @@
 <priority>0.75</priority>
 </url>
 <url>
+<loc>https://eng-asl.com/notes/electronics/</loc>
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://eng-asl.com/notes/electronics/rms-peak-average/</loc>
+<lastmod>2026-12-06T00:00:00.000Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.75</priority>
+</url>
+<url>
 <loc>https://eng-asl.com/tools/gradify/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>

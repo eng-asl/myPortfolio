@@ -40,6 +40,8 @@
   - [Introduction to Wi-Fi Penetration Testing with Wifit3](https://eng-asl.com/notes/security/wireless/wifi-fundamentals/) ([Markdown version](https://eng-asl.com/notes/security/wireless/wifi-fundamentals.md)): Use a wireless lab example to read a network advertisement, interpret a client connection and write a finding you can support.
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
   - [Linux Guest Tools for VirtualBox and VMware](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
+- [Electronics](https://eng-asl.com/notes/electronics/): Waveforms and circuit fundamentals.
+  - [RMS, Peak, and Average Values](https://eng-asl.com/notes/electronics/rms-peak-average/) ([Markdown version](https://eng-asl.com/notes/electronics/rms-peak-average.md)): Understand average, peak and effective voltage, then derive why a sine wave has an RMS value of its peak divided by the square root of two.
 
 ## Public projects
 
