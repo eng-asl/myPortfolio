@@ -199,7 +199,8 @@ export const coursesTaught: Course[] = [
   {
     title: "Satellite Communication",
     institution: "Delta University",
-    description: "Undergraduate lectures and laboratory instruction."
+    description:
+      "Undergraduate lectures and labs. Also gave the department's Scientific Day talk, \"A Peek into the World of Satellite Hacking\" (Dec 2025)."
   },
   {
     title: "Acoustics",
@@ -209,17 +210,24 @@ export const coursesTaught: Course[] = [
   {
     title: "Digital and Logic Circuits",
     institution: "Delta University",
-    description: "Undergraduate lectures and laboratory instruction."
+    description:
+      "Rebuilt the outdated curriculum with the course professor around system-level design, so students reason about the logic of a whole circuit first. Wrote the new course book used in the lab and recorded a 7-part video lab series. A student 3-bit ALU built from logic ICs on a 2-layer PCB was the semester's best project.",
+    href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixN3QzpHG2rQrzKVBPwN4i4",
+    actionLabel: "Watch the lab series"
   },
   {
     title: "Measurement and Sensors",
     institution: "Delta University",
-    description: "Undergraduate lectures and laboratory instruction."
+    description:
+      "Ran the lab with a prototype-first approach: student teams built working ESP32 systems early. Award winners included a smart IoT irrigation system (1st place) and a smart energy meter tracking voltage, current and power (2nd place)."
   },
   {
     title: "Analog Communication",
     institution: "Delta University",
-    description: "Practical MATLAB laboratory work for analog communication concepts and signal analysis."
+    description:
+      "Practical MATLAB labs that give students a structured first step into signal analysis. Supervised an RF motor-wear monitoring system (current, temperature, vibration) that won the course's best project.",
+    href: "https://www.youtube.com/playlist?list=PLYt83m8l2mixe_1k4BWNVCg0HXdYx6BPw",
+    actionLabel: "Watch the MATLAB series"
   },
   {
     title: "MATLAB Onramp",
@@ -644,8 +652,8 @@ export const experience: Experience[] = [
     period: "Sep 2025 - Sep 2026",
     location: "Gamasa, Ad Daqahliyah, Egypt / On-site",
     description:
-      "Taught undergraduate lectures and labs in Satellite Communication, Acoustics, Digital and Logic Circuits, and Measurement and Sensors.",
-    tags: ["Satellite Communication", "Acoustics", "Digital & Logic", "Sensors"]
+      "Taught undergraduate lectures and labs in Satellite Communication, Acoustics, Digital and Logic Circuits, Measurement and Sensors, and Analog Communication. Rebuilt the Digital Logic curriculum around system-level design and wrote its course book and video lab series. Supervised student ESP32 prototypes that won best-project awards (smart irrigation, energy metering, motor-wear monitoring), co-supervised a top-10 finalist of 83 teams at IEEE IC-ESI 2026, and spoke at the department's Scientific Day on satellite hacking.",
+    tags: ["Curriculum Design", "Digital & Logic", "Sensors", "ESP32 Prototyping", "MATLAB", "Satellite Communication"]
   },
   {
     role: "Video Editor",
