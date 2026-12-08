@@ -34,7 +34,7 @@ export default function ArabicAboutPage() {
             </a>
             <a className="text-link" href="#ar-experience">الخبرة العملية</a>
             <a className="text-link" href="#ar-education">التعليم</a>
-            <Link className="text-link" href="/work/#publications">الأبحاث والمنشورات ↗</Link>
+            <Link className="text-link" href="/research/">الأبحاث والمنشورات ↗</Link>
             <Link className="text-link" href="/ar/contact/">تواصل لمشروع</Link>
           </nav>
         </div>

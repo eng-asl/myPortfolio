@@ -17,6 +17,7 @@ const routes = [
   { pathname: "", changeFrequency: "weekly", priority: 1 },
   { pathname: "/work", changeFrequency: "monthly", priority: 0.9 },
   { pathname: "/about", changeFrequency: "monthly", priority: 0.9 },
+  { pathname: "/research", changeFrequency: "monthly", priority: 0.9 },
   { pathname: "/notes", changeFrequency: "weekly", priority: 0.9 },
   { pathname: "/tools", changeFrequency: "monthly", priority: 0.85 },
   { pathname: "/tools/battery-estimator", changeFrequency: "yearly", priority: 0.7 },

@@ -18,6 +18,8 @@ export interface Profile {
   cv: string;
   scholar: string;
   scholarId: string;
+  orcid: string;
+  researchCv: string;
   email: string;
   phone: string;
   whatsapp: string;

@@ -1,49 +1,66 @@
 {
-    "schemaVersion":  1,
-    "profileId":  "o72gFwkAAAAJ",
-    "profileUrl":  "https://scholar.google.com/citations?user=o72gFwkAAAAJ\u0026hl=en",
-    "source":  "user-verified-google-scholar-profile",
-    "lastSyncedAt":  null,
-    "publications":  [
-                         {
-                             "id":  "o72gFwkAAAAJ:unet-aerial-images-egypt",
-                             "title":  "An Enhanced U-Net Architecture for Semantic Segmentation of Aerial Images from Egypt",
-                             "authors":  "BM El-Den, Ahmed Ibrahim Asl",
-                             "venue":  "2026 43rd National Radio Science Conference (NRSC), 200-207",
-                             "year":  "2026",
-                             "citedBy":  0,
-                             "href":  "https://scholar.google.com/citations?user=o72gFwkAAAAJ\u0026hl=en",
-                             "citesHref":  null,
-                             "tags":  [
-                                          "Image Processing",
-                                          "Machine Learning",
-                                          "Conference Paper"
-                                      ],
-                             "publicationType":  "Conference Paper",
-                             "ranking":  null,
-                             "conferenceEvidence":  {
-                                                        "image":  "/media/portfolio/nrsc-2026-enhanced-unet-post-conference.jpg",
-                                                        "alt":  "Certificate presentation following the NRSC 2026 conference session for the enhanced U-Net aerial-image paper.",
-                                                        "caption":  "Immediately after the conference presentation of the enhanced U-Net aerial-image paper at NRSC 2026.",
-                                                        "href":  "https://web.facebook.com/share/p/1CKC3wMXTT/"
-                                                    }
-                         },
-                         {
-                             "id":  "o72gFwkAAAAJ:smart-rouv-suez-canal",
-                             "title":  "Smart ROUV advances for enhanced navigation in the Suez Canal",
-                             "authors":  "K Oqda, KM Ibrahim, AI Mustafa, RG Allam, MA Saad, Ahmed Ibrahim Asl, et al.",
-                             "venue":  "Scientific Reports 15 (1), 39011",
-                             "year":  "2025",
-                             "citedBy":  2,
-                             "href":  "https://www.nature.com/articles/s41598-025-23281-8",
-                             "citesHref":  null,
-                             "tags":  [
-                                          "ROUV",
-                                          "Navigation",
-                                          "Scientific Reports"
-                                      ],
-                             "publicationType":  "Journal Paper",
-                             "ranking":  "Q1"
-                         }
-                     ]
+    "schemaVersion": 1,
+    "profileId": "o72gFwkAAAAJ",
+    "profileUrl": "https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en",
+    "source": "user-verified-google-scholar-profile",
+    "lastSyncedAt": "2026-12-08",
+    "publications": [
+        {
+            "id": "o72gFwkAAAAJ:unet-aerial-images-egypt",
+            "title": "An Enhanced U-Net Architecture for Semantic Segmentation of Aerial Images from Egypt",
+            "authors": "BM El-Den, Ahmed Ibrahim Asl",
+            "venue": "2026 43rd National Radio Science Conference (NRSC), 200-207",
+            "year": "2026",
+            "citedBy": 0,
+            "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=o72gFwkAAAAJ&citation_for_view=o72gFwkAAAAJ:u-x6o8ySG0sC",
+            "citesHref": null,
+            "tags": [
+                "Image Processing",
+                "Machine Learning",
+                "Conference Paper"
+            ],
+            "publicationType": "Conference Paper",
+            "ranking": null,
+            "conferenceEvidence": {
+                "image": "/media/portfolio/nrsc-2026-enhanced-unet-post-conference.jpg",
+                "alt": "Certificate presentation following the NRSC 2026 conference session for the enhanced U-Net aerial-image paper.",
+                "caption": "Immediately after the conference presentation of the enhanced U-Net aerial-image paper at NRSC 2026.",
+                "href": "https://web.facebook.com/share/p/1CKC3wMXTT/"
+            }
+        },
+        {
+            "id": "o72gFwkAAAAJ:resilience-renewable-energy-review",
+            "title": "Framework for Evaluating Resilience in Renewable and Integrated Energy Systems",
+            "authors": "B El-Den, Ahmed Ibrahim Asl, H Mousa",
+            "venue": "Delta University Scientific Journal 9 (3), 1149-1154",
+            "year": "2026",
+            "citedBy": 0,
+            "href": "https://doi.org/10.21608/DUSJ.2026.536424",
+            "citesHref": null,
+            "tags": [
+                "Renewable Energy",
+                "Resilience",
+                "Review Paper"
+            ],
+            "publicationType": "Review Paper",
+            "ranking": null
+        },
+        {
+            "id": "o72gFwkAAAAJ:smart-rouv-suez-canal",
+            "title": "Smart ROUV advances for enhanced navigation in the Suez Canal",
+            "authors": "K Oqda, KM Ibrahim, AI Mustafa, RG Allam, MA Saad, Ahmed Ibrahim Asl, et al.",
+            "venue": "Scientific Reports 15 (1), 39011",
+            "year": "2025",
+            "citedBy": 2,
+            "href": "https://www.nature.com/articles/s41598-025-23281-8",
+            "citesHref": null,
+            "tags": [
+                "ROUV",
+                "Navigation",
+                "Scientific Reports"
+            ],
+            "publicationType": "Journal Paper",
+            "ranking": "Q1"
+        }
+    ]
 }

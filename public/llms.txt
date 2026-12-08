@@ -74,7 +74,8 @@
 
 ## Research publications
 
-- [An Enhanced U-Net Architecture for Semantic Segmentation of Aerial Images from Egypt](https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en): BM El-Den, Ahmed Ibrahim Asl. 2026 43rd National Radio Science Conference (NRSC), 200-207 (2026).
+- [An Enhanced U-Net Architecture for Semantic Segmentation of Aerial Images from Egypt](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=o72gFwkAAAAJ&citation_for_view=o72gFwkAAAAJ:u-x6o8ySG0sC): BM El-Den, Ahmed Ibrahim Asl. 2026 43rd National Radio Science Conference (NRSC), 200-207 (2026).
+- [Framework for Evaluating Resilience in Renewable and Integrated Energy Systems](https://doi.org/10.21608/DUSJ.2026.536424): B El-Den, Ahmed Ibrahim Asl, H Mousa. Delta University Scientific Journal 9 (3), 1149-1154 (2026).
 - [Smart ROUV advances for enhanced navigation in the Suez Canal](https://www.nature.com/articles/s41598-025-23281-8): K Oqda, KM Ibrahim, AI Mustafa, RG Allam, MA Saad, Ahmed Ibrahim Asl, et al.. Scientific Reports 15 (1), 39011 (2025).
 
 ## Free engineering tools
@@ -112,6 +113,7 @@
 - [GitHub](https://github.com/eng-asl)
 - [LinkedIn](https://www.linkedin.com/in/eng-asl/)
 - [Google Scholar](https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en)
+- [ORCID](https://orcid.org/0009-0001-4557-3641)
 - [TryHackMe](https://tryhackme.com/p/MRH0N3Y)
 - [Behance](https://www.behance.net/ahmedassal3)
 - [YouTube](https://www.youtube.com/@eng-asl)

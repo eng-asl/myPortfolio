@@ -20,7 +20,7 @@ export function SiteHeader() {
     { href: `${prefix}/notes`, label: dictionary.nav.notes }
   ];
   const moreLinks = [
-    { href: "/work/#publications", label: locale === "ar" ? "الأبحاث والمؤلفات" : "Research" },
+    { href: "/research/", label: locale === "ar" ? "الأبحاث والمؤلفات" : "Research" },
     { href: `${prefix}/about`, label: dictionary.nav.about },
     { href: "/notes/library", label: locale === "ar" ? "المكتبة (PDF)" : "PDF Library" },
     { href: "/prompts", label: locale === "ar" ? "أدلة البرومبت" : "Prompts" }

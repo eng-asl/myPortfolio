@@ -46,7 +46,7 @@ export default function AboutPage() {
             <a className="text-link" href={profile.cv} target="_blank" rel="noreferrer">Open CV ↗</a>
             <a className="text-link" href="#experience">Experience</a>
             <a className="text-link" href="#education">Education</a>
-            <Link className="text-link" href="/work/#publications">Publications</Link>
+            <Link className="text-link" href="/research/">Research &amp; publications</Link>
             <Link className="text-link" href="/work/#recognition">Awards</Link>
             <a className="text-link" href="#volunteering">Volunteering</a>
           </nav>

@@ -8,6 +8,7 @@ import { workCategories } from "@/data/work-categories";
 import { engineeringTools } from "@/data/tools";
 import { getAllPosts } from "@/lib/content";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { getElectronicsNotesAsPostSummaries } from "@/data/notes/electronics";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/types";
 import { JsonLd } from "@/components/JsonLd";
@@ -25,9 +26,13 @@ export function HomePageView({ locale }: { locale: Locale }) {
   const prefix = isAr ? "/ar" : "";
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
   const featuredTools = engineeringTools.slice(0, 3);
-  const notes = [...getSecurityNotesAsPostSummaries(), ...getAllPosts()]
-    .sort((a, b) => Date.parse(b.updatedAt || b.publishedAt) - Date.parse(a.updatedAt || a.publishedAt))
-    .slice(0, 3);
+  // Electronics notes are pinned first; the rest follow newest first.
+  const byNewest = (a: { updatedAt?: string; publishedAt: string }, b: { updatedAt?: string; publishedAt: string }) =>
+    Date.parse(b.updatedAt || b.publishedAt) - Date.parse(a.updatedAt || a.publishedAt);
+  const notes = [
+    ...getElectronicsNotesAsPostSummaries().sort(byNewest),
+    ...[...getSecurityNotesAsPostSummaries(), ...getAllPosts()].sort(byNewest)
+  ].slice(0, 3);
 
   return (
     <div className={`home-page${isAr ? " asl-arabic-page" : ""}`}>
@@ -86,6 +91,13 @@ export function HomePageView({ locale }: { locale: Locale }) {
               </>
             )}
           </p>
+          <p className="home-research-line">
+            {isAr ? (
+              <>متاح أيضًا لوظائف مساعد باحث عن بُعد في الذكاء الاصطناعي على الأنظمة المدمجة والموثوقية. <Link href="/research/">الأبحاث ←</Link></>
+            ) : (
+              <>Also open to remote research assistant roles in embedded AI and reliability. <Link href="/research/">Research →</Link></>
+            )}
+          </p>
           <div className="home-actions">
             <Link className="btn-primary home-action-primary" href={`${prefix}/work/`}>
               {dictionary.actions.viewProjects}
@@ -98,7 +110,10 @@ export function HomePageView({ locale }: { locale: Locale }) {
             <a href={profile.cv} target="_blank" rel="noreferrer">
               {isAr ? "السيرة الذاتية (CV) ↗" : "CV (PDF) ↗"}
             </a>
-            <Link href="/work/#publications">
+            <a href={profile.researchCv} target="_blank" rel="noreferrer">
+              {isAr ? "السيرة البحثية ↗" : "Research CV ↗"}
+            </a>
+            <Link href="/research/">
               {isAr ? "الأبحاث والمؤلفات" : "Research & Papers"}
             </Link>
             <Link href={`${prefix}/notes/`}>

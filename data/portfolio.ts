@@ -35,6 +35,8 @@ export const profile: Profile = {
   cv: asset("/cv/Ahmed_Ibrahim_Asl_CV.pdf"),
   scholar: "https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en",
   scholarId: "o72gFwkAAAAJ",
+  orcid: "https://orcid.org/0009-0001-4557-3641",
+  researchCv: asset("/cv/Ahmed_Ibrahim_Asl_CV_Research.pdf"),
   email: "aassal950@gmail.com",
   phone: "+20 106 816 3322",
   whatsapp: "https://wa.me/201068163322",
@@ -48,6 +50,7 @@ export const profile: Profile = {
       label: "Google Scholar",
       href: "https://scholar.google.com/citations?user=o72gFwkAAAAJ&hl=en"
     },
+    { label: "ORCID", href: "https://orcid.org/0009-0001-4557-3641" },
     { label: "TryHackMe", href: "https://tryhackme.com/p/MRH0N3Y" },
     { label: "Behance", href: "https://www.behance.net/ahmedassal3" },
     { label: "YouTube", href: "https://www.youtube.com/@eng-asl" }

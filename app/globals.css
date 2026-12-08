@@ -2241,3 +2241,14 @@ html.motion-ready [data-motion-state="visible"] {
     transform: none !important;
   }
 }
+
+/* Research page and home research line */
+.research-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.research-interest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.research-review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.research-interest{border:1px solid var(--line,currentColor);border-radius:12px;padding:20px 22px}
+.research-interest h3{margin:0 0 8px;font-size:1.1rem;line-height:1.35}
+.research-interest p{margin:0 0 6px}
+.research-note{opacity:.75;font-size:.92rem}
+.home-research-line{margin-top:10px;font-size:.98rem}
+.home-research-line a{font-weight:600}
