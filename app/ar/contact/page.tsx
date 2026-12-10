@@ -27,8 +27,10 @@ export default function ArabicContactPage() {
           action={profile.contactFormAction}
           method="POST"
         >
-          <input type="hidden" name="_subject" value="Arabic portfolio inquiry" />
-          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="access_key" value={profile.contactFormKey} />
+          <input type="hidden" name="subject" value="Arabic portfolio inquiry" />
+          <input type="hidden" name="from_name" value="eng-asl.com" />
+          <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
           <label>
             <span>الاسم أو الشركة</span>
             <input name="name" required placeholder="اسمك أو اسم الشركة" />

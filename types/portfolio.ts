@@ -21,6 +21,7 @@ export interface Profile {
   orcid: string;
   researchCv: string;
   contactFormAction: string;
+  contactFormKey: string;
   email: string;
   phone: string;
   whatsapp: string;
