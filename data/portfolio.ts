@@ -37,6 +37,8 @@ export const profile: Profile = {
   scholarId: "o72gFwkAAAAJ",
   orcid: "https://orcid.org/0009-0001-4557-3641",
   researchCv: asset("/cv/Ahmed_Ibrahim_Asl_CV_Research.pdf"),
+  // FormSubmit alias for the contact form, so the email address is not exposed in the page HTML.
+  contactFormAction: "https://formsubmit.co/e3d7bfb3921ff436146a6613893259c0",
   email: "aassal950@gmail.com",
   phone: "+20 106 816 3322",
   whatsapp: "https://wa.me/201068163322",

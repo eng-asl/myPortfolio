@@ -26,7 +26,7 @@ export default function ContactPage() {
       <div className="contact-grid">
         <form
           className="contact-form"
-          action={`https://formsubmit.co/${profile.email}`}
+          action={profile.contactFormAction}
           method="POST"
         >
           <input type="hidden" name="_subject" value="New portfolio inquiry" />

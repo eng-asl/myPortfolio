@@ -20,6 +20,7 @@ export interface Profile {
   scholarId: string;
   orcid: string;
   researchCv: string;
+  contactFormAction: string;
   email: string;
   phone: string;
   whatsapp: string;
