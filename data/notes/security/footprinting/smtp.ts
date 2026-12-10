@@ -17,10 +17,10 @@ export const smtpNote: SecurityNoteEntry = {
       "keyPoints": [
         "Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message."
       ],
-      "imageSrc": "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
-      "swapPath": "public/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
-      "alt": "White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.",
-      "aspectRatio": "3 / 2"
+      "imageSrc": "/media/notes/security/footprinting/smtp/smtp-mail-flow.svg",
+      "mobileImageSrc": "/media/notes/security/footprinting/smtp/smtp-mail-flow-mobile.svg",
+      "swapPath": "public/media/notes/security/footprinting/smtp/smtp-mail-flow.svg",
+      "alt": "White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3."
     }
   ],
   "inspectors": {},

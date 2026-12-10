@@ -29,7 +29,7 @@ FTP (File Transfer Protocol) is an application-layer protocol in the TCP/IP stac
 
 FTP separates commands on TCP port 21 from file transfers and directory listings on a dedicated Data Connection.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-two-channels.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-two-channels.svg
 
 Diagram description: Diagram distinguishing Client and FTP Server connected by Control Channel on TCP port 21 (commands USER, PASS, LIST, STOR, RETR, PORT, PASV and status codes) and a separate Data Channel for file transfers and listings.
 
@@ -79,7 +79,7 @@ FTP supports two modes for establishing the Data Connection.
 
 The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.svg
 
 Diagram description: White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.
 
@@ -107,7 +107,7 @@ Mode in which the client advertises a listening endpoint with PORT and the serve
 
 Client connects from port 51000 to server port 21, sends PORT 51001, and the server initiates the Data Connection back (traditionally from source port 20).
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-active-mode.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-active-mode.svg
 
 Diagram description: Active FTP sequence showing client port 51000 opening control socket to server port 21, advertising client port 51001 via PORT, and server port 20 initiating the Data Connection back to client port 51001.
 
@@ -134,7 +134,7 @@ Mode in which the server opens a listening port after PASV so the client initiat
 
 Client connects to server port 21, sends PASV, receives a server listening port (e.g. 52000), and opens both TCP connections outbound.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-passive-mode.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-passive-mode.svg
 
 Diagram description: Passive FTP sequence showing client port 51000 connecting to server port 21, sending PASV, receiving listening port 52000, and client port 51002 initiating the Data Connection outbound to server port 52000.
 
@@ -146,7 +146,7 @@ Diagram description: Passive FTP sequence showing client port 51000 connecting t
 
 #### Diagram: Complete FTP Overview Visual Sheet
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-overview-full.jpg
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-overview-full.svg
 
 Combined visual summary of FTP Dual TCP Connections (Control TCP 21 and Data Channel), Active FTP (PORT), Passive FTP (PASV), authentication, cleartext transport, and anonymous access.
 
@@ -170,7 +170,7 @@ Install the vsFTPd package, filter active directives from /etc/vsftpd.conf, and 
 
 Visual reference contrasting FTP capabilities, password authentication, plain-text transport exposure, and anonymous access.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-quick-facts.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-quick-facts.svg
 
 Diagram description: Visual summary strip covering FTP operations, username/password login, cleartext security exposure, and anonymous FTP.
 

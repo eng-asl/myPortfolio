@@ -15,7 +15,7 @@ export const ftpNote: SecurityNoteEntry = {
   protocolBadge: "TCP/IP Application Layer",
   ports: "TCP 21 (Control), TCP 20 / PASV (Data)",
   daemon: "vsFTPd (/etc/vsftpd.conf)",
-  overviewSheetImage: "/media/notes/security/footprinting/ftp/ftp-overview-full.jpg",
+  overviewSheetImage: "/media/notes/security/footprinting/ftp/ftp-overview-full.svg",
   authorAttributionNote:
     "Authorized lab command examples reference Hack The Box Academy host 10.129.14.136.",
   references: [
@@ -82,10 +82,10 @@ export const ftpNote: SecurityNoteEntry = {
      "keyPoints": [
        "The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client."
      ],
-     "imageSrc": "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
-     "swapPath": "public/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
-     "alt": "White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.",
-     "aspectRatio": "3 / 2"
+     "imageSrc": "/media/notes/security/footprinting/ftp/ftp-modes-overview.svg",
+     "mobileImageSrc": "/media/notes/security/footprinting/ftp/ftp-modes-overview-mobile.svg",
+     "swapPath": "public/media/notes/security/footprinting/ftp/ftp-modes-overview.svg",
+     "alt": "White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections."
    },
     {
       id: "ftp-two-channels",
@@ -99,10 +99,10 @@ export const ftpNote: SecurityNoteEntry = {
         "Data Channel opens a second TCP socket for file payloads and directory listings.",
         "Both channels carry traffic bidirectionally once established."
       ],
-      imageSrc: "/media/notes/security/footprinting/ftp/ftp-two-channels.png",
-      swapPath: "public/media/notes/security/footprinting/ftp/ftp-two-channels.png",
+      imageSrc: "/media/notes/security/footprinting/ftp/ftp-two-channels.svg",
+      mobileImageSrc: "/media/notes/security/footprinting/ftp/ftp-two-channels-mobile.svg",
+      swapPath: "public/media/notes/security/footprinting/ftp/ftp-two-channels.svg",
       alt: "Diagram distinguishing Client and FTP Server connected by Control Channel on TCP port 21 (commands USER, PASS, LIST, STOR, RETR, PORT, PASV and status codes) and a separate Data Channel for file transfers and listings.",
-      aspectRatio: "1000 / 224",
       relatedInspectorIds: ["control-channel", "data-channel"]
     },
     {
@@ -117,10 +117,10 @@ export const ftpNote: SecurityNoteEntry = {
         "Client sends PORT specifying its listening endpoint (e.g. port 51001).",
         "Server initiates the Data Connection back toward client port 51001."
       ],
-      imageSrc: "/media/notes/security/footprinting/ftp/ftp-active-mode.png",
-      swapPath: "public/media/notes/security/footprinting/ftp/ftp-active-mode.png",
+      imageSrc: "/media/notes/security/footprinting/ftp/ftp-active-mode.svg",
+      mobileImageSrc: "/media/notes/security/footprinting/ftp/ftp-active-mode-mobile.svg",
+      swapPath: "public/media/notes/security/footprinting/ftp/ftp-active-mode.svg",
       alt: "Active FTP sequence showing client port 51000 opening control socket to server port 21, advertising client port 51001 via PORT, and server port 20 initiating the Data Connection back to client port 51001.",
-      aspectRatio: "498 / 310",
       relatedInspectorIds: ["active-ftp"]
     },
     {
@@ -135,10 +135,10 @@ export const ftpNote: SecurityNoteEntry = {
         "Server replies to PASV with its listening ephemeral data port (e.g. port 52000).",
         "Client connects outbound from a local ephemeral port (e.g. 51002) to server port 52000."
       ],
-      imageSrc: "/media/notes/security/footprinting/ftp/ftp-passive-mode.png",
-      swapPath: "public/media/notes/security/footprinting/ftp/ftp-passive-mode.png",
+      imageSrc: "/media/notes/security/footprinting/ftp/ftp-passive-mode.svg",
+      mobileImageSrc: "/media/notes/security/footprinting/ftp/ftp-passive-mode-mobile.svg",
+      swapPath: "public/media/notes/security/footprinting/ftp/ftp-passive-mode.svg",
       alt: "Passive FTP sequence showing client port 51000 connecting to server port 21, sending PASV, receiving listening port 52000, and client port 51002 initiating the Data Connection outbound to server port 52000.",
-      aspectRatio: "505 / 310",
       relatedInspectorIds: ["passive-ftp"]
     },
     {
@@ -152,10 +152,10 @@ export const ftpNote: SecurityNoteEntry = {
         "FTP defines the protocol; software such as vsFTPd implements it on the server.",
         "Standard FTP transmits credentials and payloads in plain text."
       ],
-      imageSrc: "/media/notes/security/footprinting/ftp/ftp-quick-facts.png",
-      swapPath: "public/media/notes/security/footprinting/ftp/ftp-quick-facts.png",
-      alt: "Visual summary strip covering FTP operations, username/password login, cleartext security exposure, and anonymous FTP.",
-      aspectRatio: "1000 / 74"
+      imageSrc: "/media/notes/security/footprinting/ftp/ftp-quick-facts.svg",
+      mobileImageSrc: "/media/notes/security/footprinting/ftp/ftp-quick-facts-mobile.svg",
+      swapPath: "public/media/notes/security/footprinting/ftp/ftp-quick-facts.svg",
+      alt: "Visual summary strip covering FTP operations, username/password login, cleartext security exposure, and anonymous FTP."
     },
     {
       id: "ftp-chroot-sandbox",
@@ -270,8 +270,7 @@ export const ftpNote: SecurityNoteEntry = {
           type: "diagram-embed",
           diagramIds: ["ftp-two-channels"],
           layout: "single",
-          hideSummary: true,
-          disableZoom: true
+          hideSummary: true
         },
         {
           type: "subheading",

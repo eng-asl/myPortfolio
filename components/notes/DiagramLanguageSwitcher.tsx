@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { DiagramSlot } from "@/types/security-notes";
-import { PublicImage } from "@/components/PublicImage";
+import { DiagramPlate } from "./DiagramPlate";
 import styles from "./SecurityNotes.module.css";
 
 type DiagramLanguage = "ar" | "en";
@@ -44,11 +44,10 @@ export function DiagramLanguageSwitcher({
         </div>
       </div>
       {activeDiagram.imageSrc && (
-        <div className={styles.docFigure} data-diagram-id={activeDiagram.id} lang={language}>
-          <PublicImage
-            src={activeDiagram.imageSrc}
-            alt={activeDiagram.alt}
-            className={styles.diagramImg}
+        <div lang={language}>
+          <DiagramPlate
+            diagram={activeDiagram}
+            hideSummary
             sizes="(max-width: 900px) 100vw, 1100px"
           />
         </div>

@@ -21,7 +21,7 @@
 
 - [Security Field Notes](https://eng-asl.com/notes/security/): Structured cybersecurity reconnaissance, hardening, and protocol notes.
 - [Footprinting folder](https://eng-asl.com/notes/security/footprinting/): Service and protocol reconnaissance notes covering banners, default ports, configuration hardening, anonymous access, and enumeration techniques.
-  - [Nmap: Host Discovery and Port Scanning](https://eng-asl.com/notes/security/footprinting/nmap/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/nmap.md)): Read host discovery responses, follow the TCP handshake and interpret the port states in an Nmap report.
+  - [Nmap · Reading a network report](https://eng-asl.com/notes/security/footprinting/nmap/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/nmap.md)): Read a saved Nmap report in seven parts. Separate what responded, which ports the report covers and how the results were saved.
   - [FTP Footprinting](https://eng-asl.com/notes/security/footprinting/ftp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/ftp.md)): Essential FTP fundamentals, Linux server configuration with vsFTPd, and practical footprinting and enumeration techniques.
   - [SMTP (Simple Mail Transfer Protocol)](https://eng-asl.com/notes/security/footprinting/smtp/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/smtp.md)): A compact SMTP field reference for service discovery, TLS, EHLO capabilities, manual mail sessions, response codes, and relay risks.
   - [IMAP & POP3 (Mail Access Protocols)](https://eng-asl.com/notes/security/footprinting/imap-pop3/) ([Markdown version](https://eng-asl.com/notes/security/footprinting/imap-pop3.md)): Practical IMAP and POP3 footprinting notes: ports, TLS, capabilities, mailbox enumeration, message retrieval, and Dovecot authentication risks.
@@ -29,13 +29,13 @@
   - [CVSS, CWE, CPE, CAPEC, CVE: What Do They Mean?](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve/) ([Markdown version](https://eng-asl.com/notes/security/vulnerability-management/understanding-cve.md)): How to read the acronyms in a vulnerability report and understand what a SearchSploit result tells you.
 - [Metasploit folder](https://eng-asl.com/notes/security/metasploit/): Framework setup, database-backed organization, scanning, module selection, options, payload models, and service enumeration.
   - [Metasploit Framework](https://eng-asl.com/notes/security/metasploit/framework/) ([Markdown version](https://eng-asl.com/notes/security/metasploit/framework.md)): Metasploit Framework is an open-source, modular penetration-testing toolkit.
-- [MSFVenom folder](https://eng-asl.com/notes/security/msfvenom/): Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.
-  - [MSFVenom: Payloads, Formats & Encoding](https://eng-asl.com/notes/security/msfvenom/basics/) ([Markdown version](https://eng-asl.com/notes/security/msfvenom/basics.md)): Payload generation, output formats, byte constraints, encoding and how to interpret analysis results.
-  - [Callback Execution: A Static Study](https://eng-asl.com/notes/security/meterpreter/callback-execution/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/callback-execution.md)): Read a Windows function callback in source code and distinguish event-driven execution from claims about antivirus detection.
-  - [Loader Concepts: A Static Study](https://eng-asl.com/notes/security/meterpreter/loader-analysis/) ([Markdown version](https://eng-asl.com/notes/security/meterpreter/loader-analysis.md)): Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
-- [Post-Exploitation folder](https://eng-asl.com/notes/security/post-exploitation/): Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.
+- [Malware Lab folder](https://eng-asl.com/notes/security/malware-lab/): Start with malware analysis, follow a Windows program from disk to memory, then study callbacks and XOR.
+  - [Introduction to Malware Analysis](https://eng-asl.com/notes/security/malware-lab/introduction-to-malware-analysis/) ([Markdown version](https://eng-asl.com/notes/security/malware-lab/introduction-to-malware-analysis.md)): How to distinguish malware types, compare file and memory evidence, and interpret an antivirus result.
+  - [Callback Execution & XOR](https://eng-asl.com/notes/security/malware-lab/callback-execution/) ([Markdown version](https://eng-asl.com/notes/security/malware-lab/callback-execution.md)): Follow a Windows program from source code to memory, then compare who calls a function with how a byte is represented.
+  - [MSFVenom: Payloads, Formats & Encoding](https://eng-asl.com/notes/security/malware-lab/msfvenom/) ([Markdown version](https://eng-asl.com/notes/security/malware-lab/msfvenom.md)): Payload generation, output formats, byte constraints, encoding and how to interpret analysis results.
+- [Post-Exploitation folder](https://eng-asl.com/notes/security/post-exploitation/): How network reachability differs from evidence of access to another system.
   - [Post-Exploitation with Metasploit](https://eng-asl.com/notes/security/post-exploitation/metasploit/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/metasploit.md)): Read a Meterpreter session transcript and distinguish session capabilities, permissions and observed activity.
-  - [Pivoting & Lateral Movement](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md)): A lab-focused guide to pivot hosts, tunnels, SOCKS proxies, port forwarding, internal routing, and the boundary between pivoting and lateral movement.
+  - [Pivoting & Lateral Movement](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md)): What is a pivot host, and what evidence would show that someone gained access to another system?
 - [Wireless Security folder](https://eng-asl.com/notes/security/wireless/): Wi-Fi network identity, authentication and the evidence behind a wireless assessment.
   - [Introduction to Wi-Fi Penetration Testing with Wifit3](https://eng-asl.com/notes/security/wireless/wifi-fundamentals/) ([Markdown version](https://eng-asl.com/notes/security/wireless/wifi-fundamentals.md)): Use a wireless lab example to read a network advertisement, interpret a client connection and write a finding you can support.
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
@@ -126,105 +126,127 @@
 
 ---
 
-# Nmap: Host Discovery and Port Scanning
+# Nmap · Reading a network report
 
-> Read host discovery responses, follow the TCP handshake and interpret the port states in an Nmap report.
+> Read a saved Nmap report in seven parts. Separate what responded, which ports the report covers and how the results were saved.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/footprinting/nmap/
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/nmap.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-12-05
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-10
 - **Ports:** TCP and UDP
 - **Daemon:** Not applicable
-- **Tags:** Security, Nmap, TCP, Footprinting
+- **Tags:** Security, Nmap, TCP, UDP
 
-## Host discovery
+## 01. Host Discovery
 
-Ping checks whether a host responds to an ICMP echo request. A host can be online even when echo requests are blocked.
+### How is the report organized?
 
-Host discovery asks which machines respond. Port scanning asks which services are reachable on each machine. A closed port can still be evidence that the machine is up.
+The handwritten mnemonic `DsP TPo t` follows the seven fields in the report header.
 
-| Probe | What a reply tells you |
+| No. | Field |
 | --- | --- |
-| ICMP echo | An echo reply confirms that the host responded. |
-| ARP | An IPv4 host can answer on the same Ethernet network. Routers do not forward ARP requests. |
-| TCP | A SYN-ACK or reset can establish that the host responded, even when the port is closed. |
-| UDP | A UDP reply or ICMP port-unreachable message is evidence of a response. Silence is inconclusive. |
+| 01 | Host Discovery |
+| 02 | Scan Type |
+| 03 | Ports |
+| 04 | Timing Template |
+| 05 | Packet Options |
+| 06 | Output |
+| 07 | Target |
 
-With `-sn`, Nmap performs host discovery only. With `-Pn`, it skips discovery and treats the specified hosts as online.
+### What does a ping tell us?
 
-## TCP connect and SYN scans
+Ping checks whether a host responds to an ICMP Echo Request. A reply records a successful exchange. Silence alone cannot tell us whether the machine was offline or the message was lost or blocked.
 
-A TCP connect scan (`-sT`) uses the operating system's connection function. When a port accepts the connection, the client and server complete the three-way handshake.
+#### Diagram: ICMP echo request and reply
 
-#### Diagram: The TCP three-way handshake
+Host A sends an echo request to Host B. Host B sends the reply back to Host A.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/tcp-handshake.svg
+Illustration URL: https://eng-asl.com/media/notes/security/figures/echo.svg
 
-Diagram description: The client sends SYN, the server replies with SYN-ACK, and the client sends ACK to complete the connection.
+### Where does ARP fit?
 
-### How a SYN scan reads the reply
+Address Resolution Protocol (ARP) associates an IPv4 address with a link-layer address on the local network. Routers do not forward an Ethernet ARP broadcast to a remote network.
 
-A SYN scan (`-sS`) sends the first packet and classifies the response. On an open port, the scanner receives SYN-ACK and ends the attempt with a reset before completing the handshake. This is why it is called half-open. Sending raw TCP packets normally requires elevated privileges.
+A report can also contain TCP and UDP observations. A host’s availability and the state of an individual service are different questions.
 
-#### Diagram: Port states in a SYN scan
+## 02. Scan Types
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/syn-responses.svg
+### TCP connections
 
-Diagram description: After a SYN probe, SYN-ACK indicates open and RST indicates closed. Silence after retries or certain ICMP errors are classified as filtered.
+A TCP connection begins with a three-way handshake. The client and server exchange initial sequence numbers and acknowledge them. The final acknowledgement completes the connection.
 
-## UDP and ACK scan results
+#### Diagram: A complete TCP connection
 
-| Scan | How to read the result |
+The client and server exchange SYN, SYN/ACK and ACK to establish a TCP connection.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/tcp.svg
+
+The terms TCP Connect and TCP SYN describe different kinds of records in a report. A completed connection and an initial exchange carry different amounts of evidence.
+
+### What are raw-packet privileges?
+
+These are operating system permissions for working directly with network packets. Ordinary applications usually ask the operating system to manage their connections.
+
+### How is UDP different?
+
+UDP carries independent datagrams. There is no connection handshake. Whether an application sends a reply depends on its own protocol, so a missing reply leaves the outcome uncertain.
+
+#### Diagram: UDP carries independent messages
+
+A client sends a datagram. The service may send a separate response. UDP has no connection handshake.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/udp.svg
+
+## 03. Ports
+
+A port number identifies an endpoint within a transport protocol. Read it alongside TCP or UDP, the reported state and the service label.
+
+#### Diagram: Four entries in one example report
+
+The example report lists SSH and HTTP as open. HTTPS and MySQL are listed as closed.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ports.svg
+
+| Report entry | What it means |
 | --- | --- |
-| UDP | A UDP reply indicates an open port. An ICMP port-unreachable reply indicates a closed port. After retries, silence is reported as `open\|filtered` because both an open service and a filter can drop the probe. |
-| TCP ACK | A reset indicates `unfiltered`. Silence or certain ICMP errors indicate `filtered`. This scan cannot distinguish open ports from closed ones. |
+| Open | A service was accepting traffic at that endpoint during the observation. |
+| Closed | No service was listening there at the time. |
+| Not listed | The report may cover only a selection of ports or summarize some entries elsewhere. |
 
-## Which ports were checked?
+A service label is a conventional association. For instance, 443 is commonly associated with HTTPS. The number by itself cannot identify the software running there.
 
-Read the port selection before interpreting a report. A port outside that selection has no result.
+## 04. Timing Templates
 
-| Option | Selection |
-| --- | --- |
-| -p | A single port (`80`), a comma-separated list (`22,80,443`) or a range (`1-1000`). |
-| -r | Visit the selected ports in consecutive order. |
-| --top-ports | Select the requested number of most frequently seen ports. |
-| -F | Fast scan. With the standard service database, check the 100 most common ports per scanned protocol. |
+The handwritten notes list this field without covering timing templates.
 
-## Read the scan settings
+## 05. Packet Options
 
-The command at the top of a saved report records the discovery mode, scan type, ports, timing, packet options, output and target. Read those settings alongside the results.
+The handwritten notes list this field without covering individual packet options.
 
-### Timing and packets
+## 06. Output Options
 
-The timing template controls how quickly Nmap sends probes and how long it waits for replies. T3 is the normal default. A busy link can lose probes or replies, so consider network load when comparing two reports.
+The same observations can appear in several files. The extension helps you choose the right one for the task.
 
-Packet settings can change fragmentation or the amount of data in a probe. A packet capture can therefore contain several IP fragments belonging to one probe.
+#### Diagram: One report in three formats
 
-### Other scan types
+Files with the same base name contain normal text, XML and grepable records for the same observation.
 
-FIN, NULL and Xmas scans use different combinations of TCP flags. A silent port can be open or filtered. With idle or decoy scans, the source addresses seen in the capture are insufficient on their own to identify the originating scanner.
+Illustration URL: https://eng-asl.com/media/notes/security/figures/reports.svg
 
-### Nmap Scripting Engine
+| Format | File | Use |
+| --- | --- | --- |
+| Normal | scan.nmap | Read the human-readable report. |
+| XML | scan.xml | Import structured records or render them as an HTML report. |
+| Grepable | scan.gnmap | Read compact, line-oriented records organized by host. |
 
-NSE adds script results to a scan report. Categories describe the purpose of a script, such as authentication checks or vulnerability checks. Read the individual script output to see what it actually observed.
+When all three formats are saved together, they share the same base name. Three files can describe a single observation.
 
-## Save the results
+## 07. Target Specification
 
-| Option | Output |
-| --- | --- |
-| -oN | Normal text report for reading. |
-| -oX | XML for importing into other tools. |
-| -oG | Grepable text with a compact host record. |
-| -oA | Save normal, XML and grepable reports with the same filename prefix. |
-
-Prefer the handwritten version? Download the six-page PDF, or choose Word for an editable copy of this article.
-
-- Reference: [Handwritten notes (PDF)](/media/notes/security/footprinting/nmap/handwritten-notes.pdf)
-
-- Reference: [Typed notes (Word)](/media/notes/security/footprinting/nmap/nmap-notes.docx)
+The handwritten notes include the target in the overview and do not cover it separately.
 
 ---
 
@@ -259,7 +281,7 @@ FTP (File Transfer Protocol) is an application-layer protocol in the TCP/IP stac
 
 FTP separates commands on TCP port 21 from file transfers and directory listings on a dedicated Data Connection.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-two-channels.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-two-channels.svg
 
 Diagram description: Diagram distinguishing Client and FTP Server connected by Control Channel on TCP port 21 (commands USER, PASS, LIST, STOR, RETR, PORT, PASV and status codes) and a separate Data Channel for file transfers and listings.
 
@@ -309,7 +331,7 @@ FTP supports two modes for establishing the Data Connection.
 
 The client opens control in both modes. Active FTP opens data from the server; passive FTP opens data from the client.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-modes-overview.svg
 
 Diagram description: White diagram comparing active and passive FTP. Control connections go from client to TCP 21; the server initiates active data connections and the client initiates passive data connections.
 
@@ -337,7 +359,7 @@ Mode in which the client advertises a listening endpoint with PORT and the serve
 
 Client connects from port 51000 to server port 21, sends PORT 51001, and the server initiates the Data Connection back (traditionally from source port 20).
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-active-mode.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-active-mode.svg
 
 Diagram description: Active FTP sequence showing client port 51000 opening control socket to server port 21, advertising client port 51001 via PORT, and server port 20 initiating the Data Connection back to client port 51001.
 
@@ -364,7 +386,7 @@ Mode in which the server opens a listening port after PASV so the client initiat
 
 Client connects to server port 21, sends PASV, receives a server listening port (e.g. 52000), and opens both TCP connections outbound.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-passive-mode.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-passive-mode.svg
 
 Diagram description: Passive FTP sequence showing client port 51000 connecting to server port 21, sending PASV, receiving listening port 52000, and client port 51002 initiating the Data Connection outbound to server port 52000.
 
@@ -376,7 +398,7 @@ Diagram description: Passive FTP sequence showing client port 51000 connecting t
 
 #### Diagram: Complete FTP Overview Visual Sheet
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-overview-full.jpg
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-overview-full.svg
 
 Combined visual summary of FTP Dual TCP Connections (Control TCP 21 and Data Channel), Active FTP (PORT), Passive FTP (PASV), authentication, cleartext transport, and anonymous access.
 
@@ -400,7 +422,7 @@ Install the vsFTPd package, filter active directives from /etc/vsftpd.conf, and 
 
 Visual reference contrasting FTP capabilities, password authentication, plain-text transport exposure, and anonymous access.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-quick-facts.png
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/ftp/ftp-quick-facts.svg
 
 Diagram description: Visual summary strip covering FTP operations, username/password login, cleartext security exposure, and anonymous FTP.
 
@@ -1209,7 +1231,7 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.svg
 
 Diagram description: White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.
 
@@ -1436,7 +1458,7 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.svg
 
 Diagram description: White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.
 
@@ -2232,11 +2254,9 @@ External modules run with the privileges of the console user. Before trusting on
 
 ### Continue studying
 
-- Reference: [MSFVenom](/notes/security/msfvenom/basics/)
+- Reference: [MSFVenom](/notes/security/malware-lab/msfvenom/)
 
-- Reference: [Callback Execution](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Loader Concepts](/notes/security/meterpreter/loader-analysis/)
+- Reference: [Callback Execution & XOR](/notes/security/malware-lab/callback-execution/)
 
 - Reference: [Pivoting & Lateral Movement](/notes/security/post-exploitation/pivoting-lateral-movement/)
 
@@ -2360,14 +2380,406 @@ The number of scanner jobs the module can handle concurrently.
 
 ---
 
+# Introduction to Malware Analysis
+
+> How to distinguish malware types, compare file and memory evidence, and interpret an antivirus result.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/malware-lab/introduction-to-malware-analysis/
+- **Markdown URL:** https://eng-asl.com/notes/security/malware-lab/introduction-to-malware-analysis.md
+- **Category:** Security / Malware Lab
+- **Published:** 2026-12-08
+- **Updated:** 2026-12-10
+- **Ports:** Not applicable
+- **Daemon:** Concepts
+- **Tags:** Security, Malware Analysis, Antivirus, Memory Analysis
+
+## 01. Fundamentals
+
+### What is Malware?
+
+Malware (Malicious Software) is software designed to perform unauthorized or harmful actions on a system, such as stealing information, damaging files, or gaining unauthorized access.
+
+### What is Malware Analysis?
+
+Malware analysis is the process of examining malicious software to understand its functionality, behavior, capabilities, and impact on a system.
+
+Four questions guide the analysis.
+
+- What does the malware do?
+- How does it work?
+- How can it be detected?
+- How can it be prevented?
+
+## 02. Malware Types
+
+Malware can be classified according to its functionality and behavior.
+
+#### Diagram: Common malware types
+
+Ten illustrated categories in two rows. Backdoor, adware, ransomware, worm and rootkit appear above RAT, banking malware, spyware, Trojan and virus.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/common-malware-types.png
+
+| Type | Description |
+| --- | --- |
+| Backdoor | Provides unauthorized access to a system. |
+| Adware | Displays unwanted advertisements and may modify browser settings. |
+| Ransomware | Encrypts files, locks systems, or steals data to demand a ransom. |
+| Worm | Replicates independently and can spread from device to device. |
+| Rootkit | Conceals malicious activity or unauthorized access within a system. |
+| RAT (Remote Access Trojan) | Enables unauthorized remote control of a system. |
+| Banking Malware | Targets banking applications, credentials, and financial transactions. |
+| Spyware | Secretly collects information about users or systems. |
+| Trojan | Disguises itself as legitimate software to deceive users. |
+| Virus | Attaches itself to other files or programs and replicates when executed. |
+
+A single malware sample can belong to multiple categories. For example, WannaCry combines ransomware functionality with worm-like propagation.
+
+### How does a virus differ from a worm?
+
+A virus attaches to a host file or program. When that file runs, the virus can infect other files. A copy of an infected file can also carry the virus to another computer.
+
+#### Diagram: Virus · File-dependent
+
+A red virus symbol appears inside three host files. Two solid arrows labelled Infects connect File 1 to File 2 and then File 3.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/virus-file-infection.png
+
+A worm is a standalone program. It can make copies of itself and spread between devices automatically. The distinction is whether replication depends on a host file.
+
+#### Diagram: Worm · Self-contained
+
+Four laptops form a diamond. Dashed arrows branch from Device 1 to two devices on the network and converge on Device 4. Each screen shows the same red worm.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/worm-network.png
+
+## 03. Types of Malware Analysis
+
+#### Diagram: From one sample to hybrid analysis
+
+A sample.exe file branches into static, dynamic and memory analysis. The three paths rejoin in hybrid analysis, combining file structure, observed behavior and runtime contents.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/analysis-branches.png
+
+### Static Analysis
+
+Suppose you receive a file named sample.exe. Start by examining the file without running it. What can its contents tell you?
+
+| Examined component | Question |
+| --- | --- |
+| PE (Portable Executable) Headers | How is the executable organized? |
+| File Hashes | Have we seen this exact file before? |
+| Imported DLLs and APIs | Which external functions might it use? |
+| Exported Functions | What functions does it offer to other programs? |
+| Strings | Which URLs, file paths or messages are readable? |
+| CPU Instructions | What logic do the instructions implement? |
+
+### Dynamic Analysis
+
+An analyst observes a run of the program in an isolated environment. The resulting record shows which actions occurred under those conditions.
+
+| Activity | Question |
+| --- | --- |
+| Network | Which addresses did the program contact? |
+| Files | Which files did it create, change or delete? |
+| Processes | Did it start or stop another process? |
+| Registry | Which Windows Registry values changed? |
+| Memory | Did it allocate memory or change page permissions? |
+
+A single run covers only the paths taken during that test. If no file changed during the run, we still cannot rule out file changes under different conditions.
+
+### Memory Analysis
+
+Examine the process’s memory during a run or study a captured memory dump. A path assembled at runtime may be readable there even if the complete string never appeared on disk. A snapshot can also contain variables, loaded DLLs, allocated pages and their permissions.
+
+### Hybrid Analysis
+
+Combine the findings. An imported file function suggests a capability. A path in memory identifies a possible file. A recorded write event establishes that the program actually changed it during the test.
+
+| Method | Main question |
+| --- | --- |
+| Static | What is inside the file? |
+| Dynamic | What happened during this run? |
+| Memory | What was in memory at that moment? |
+| Hybrid | Which conclusions do these findings support together? |
+
+## 04. Antivirus Detection Methods
+
+An antivirus engine can combine several kinds of evidence when it evaluates a file.
+
+#### Diagram: Common antivirus detection methods
+
+Four illustrations show signatures, heuristics, behavior and machine learning. The second row shows memory scanning, reputation and emulation.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/detection-methods.png
+
+| Detection Method | How It Works | Example |
+| --- | --- | --- |
+| Signature-Based | Matches known malicious patterns. | Recognizing known malware bytes. |
+| Heuristic-Based | Identifies suspicious characteristics using rules and indicators. | Unusual executable structure. |
+| Behavior-Based | Monitors actions during execution. | Unauthorized encryption of files. |
+| Machine Learning | Classifies files and behavior using trained models. | Identifying potentially malicious previously unknown files. |
+| Memory Scanning | Examines runtime memory. | Identifying suspicious code in RAM. |
+| Reputation-Based | Evaluates the reputation of files, publishers, and sources. | Identifying known malicious downloads. |
+| Emulation | Simulates code execution in a controlled environment. | Examining simulated program behavior. |
+
+A heuristic can flag a legitimate program that happens to match a suspicious pattern. This is a false positive. A detection is a finding to investigate.
+
+## 05. Analysis vs. Detection vs. Prevention
+
+| Concept | Main Question |
+| --- | --- |
+| Analysis | What does the software do? |
+| Detection | Is the software or its behavior malicious? |
+| Prevention | How can the harmful action be blocked? |
+
+### Can prevention work without detection?
+
+A security mechanism does not always need to identify malware to prevent an unauthorized operation.
+
+For example, DEP (Data Execution Prevention) restricts execution from non-executable memory regions regardless of whether the stored bytes have been classified as malware.
+
+## 06. Understanding Antivirus Results
+
+| Result | Meaning |
+| --- | --- |
+| Detected | The engine flagged the file or its behavior as a potential threat. |
+| Not Detected | No detection was reported under the tested conditions. |
+| Not Scanned | The sample was not examined. |
+| Scan Failed | The analysis did not complete successfully. |
+
+### Was the classification correct?
+
+The scan status tells you whether the engine finished. To judge accuracy, compare a completed verdict with what you know about the file. A false positive flags a legitimate file. A false negative misses a malicious one.
+
+#### Diagram: Antivirus detection outcomes
+
+Two rows compare detected and undetected files. The left column shows true positives and true negatives. The right column shows false positives and false negatives.
+
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/introduction/detection-outcomes.png
+
+> **What does “Not Detected” mean?**
+> The engine reported no threat under the tested conditions. Record the file, engine, date and settings with the result. A skipped or failed scan leaves the question unanswered.
+
+- Reference: [Next · Callback Execution & XOR](/notes/security/malware-lab/callback-execution/)
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/malware-lab/introduction-to-malware-analysis/
+- Security section index: https://eng-asl.com/notes/security/
+- [Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-antivirus)
+- [Advanced Technologies at the Core of Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/defender-endpoint/adv-tech-of-mdav)
+- [Behavioral, Heuristic and Real-Time Protection](https://learn.microsoft.com/en-us/defender-endpoint/configure-protection-features-microsoft-defender-antivirus)
+
+---
+
+# Callback Execution & XOR
+
+> Follow a Windows program from source code to memory, then compare who calls a function with how a byte is represented.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/malware-lab/callback-execution/
+- **Markdown URL:** https://eng-asl.com/notes/security/malware-lab/callback-execution.md
+- **Category:** Security / Malware Lab
+- **Published:** 2026-12-02
+- **Updated:** 2026-12-10
+- **Ports:** Not applicable
+- **Daemon:** Not applicable
+- **Tags:** Windows, PE, Virtual Memory, DLLs, Callbacks, XOR
+
+## 01. From source code to an executable
+
+### What is inside an EXE?
+
+Imagine a small program that sorts a list of words. The compiler translates its source into object code. The linker combines the pieces and records the information Windows needs to load the program.
+
+#### Diagram: From source code to an EXE
+
+A compiler translates source into object code. A linker combines object files and libraries into a PE image.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/pe-file.svg
+
+### What is PE?
+
+Portable Executable (PE) is the file format that defines how Windows organizes an EXE or a dynamic-link library (DLL). It describes the layout of the file as a whole.
+
+| Component | What it contains |
+| --- | --- |
+| Headers | Loading information, section locations and the entry point. |
+| Code | Machine instructions that the CPU can execute. |
+| Data | Variables, constants and other program values. |
+| Imports | Functions and data the program expects from other libraries. |
+| Resources | Application icons, images and other assets. |
+
+## 02. From disk to virtual memory
+
+When the program starts, the Windows loader maps the executable image into the new process. To understand where the code goes, we first need to know what an address means to that process.
+
+### What is virtual memory?
+
+Each process has its own virtual address space. The program uses addresses in that space. Windows divides the space into pages and maintains page tables that describe their mappings.
+
+### Can two processes use the same address?
+
+Yes. For a page resident in RAM, the CPU’s memory management unit (MMU) uses the current process’s mappings to translate a virtual address into a physical address. Two copies of our program can use the same virtual address for different lists of words.
+
+#### Diagram: One address, two processes
+
+The same virtual page in processes A and B maps to two different physical frames through separate page tables.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/page-map.svg
+
+The two lists can occupy different physical frames. Processes can also share a frame, for example when they use the same read-only library code.
+
+## 03. DLLs and the Import Address Table
+
+The executable also depends on code outside its own file. A dynamic-link library (DLL) supplies reusable functions and data to other programs.
+
+| Library | Examples |
+| --- | --- |
+| user32.dll | Windows, menus and message boxes. |
+| kernel32.dll | Files, processes and memory management. |
+| ws2_32.dll | Network communication through Windows Sockets. |
+| gdi32.dll | Drawing, fonts and graphics. |
+
+### How does a program find an imported function?
+
+A normal import can identify a library and a function by name. The address depends on where the relevant code is mapped. During loading, Windows resolves ordinary imports and writes the addresses into the Import Address Table (IAT).
+
+#### Diagram: A library name becomes a usable address
+
+An import names a function in a DLL. Windows resolves that function and records its address in the import address table.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/imports.svg
+
+Some dependencies are resolved later at runtime. An import list tells an analyst what a file declares. To find out which functions ran, the analyst needs evidence from execution.
+
+## 04. The entry point
+
+With the image mapped and its dependencies ready, where does control go? The PE header field `AddressOfEntryPoint` gives an offset relative to the base of the loaded image.
+
+| Term | Meaning |
+| --- | --- |
+| Image base | The starting virtual address of the loaded image. |
+| RVA | A relative virtual address measured from that base. |
+| VA | The resulting address in the process’s virtual address space. |
+
+For example, an image loaded at 0x00400000 with an entry point RVA of 0x1000 starts at 0x00401000. The same offset works if the image moves to another base.
+
+#### Diagram: Where execution starts
+
+The image base and the entry point offset identify the runtime startup code that normally calls main.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/entry-point.svg
+
+For a typical C or C++ console program, the entry point leads to runtime startup code. That code prepares the runtime before calling `main()`. This explains why a debugger can show activity before the first line of main.
+
+## 05. Memory permissions and DEP
+
+A valid address tells us where a byte lives. The protection on its page determines what the process may do there.
+
+| Permission | Allowed operation |
+| --- | --- |
+| R | Read data. |
+| W | Write or modify data. |
+| X | Execute instructions. |
+| RW | Read and write. |
+| RX | Read and execute. |
+| RWX | Read, write and execute. |
+
+#### Diagram: Reading, writing and executing
+
+A typical code page permits reading and execution. A data page permits reading and writing. A constant page permits reading.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/permissions.svg
+
+In a typical PE image, .text contains instructions (RX), .data holds writable variables (RW) and .rdata holds constants (R). These are common conventions. The actual permissions belong to the mapped pages.
+
+### What does DEP prevent?
+
+Data Execution Prevention (DEP) blocks instruction execution from pages marked non-executable. The bytes of our word list can be read and edited on a writable data page. Storing them there gives the CPU no permission to execute them.
+
+## 06. Windows APIs and callbacks
+
+### What is the Windows API?
+
+Windows provides functions for common operating system tasks. An application can call `MessageBoxW` to display a message, `CreateFileW` to open a file or `GetSystemInfo` to read system information.
+
+### What if the API needs to call our code?
+
+A callback is a function a program supplies to another routine. That routine decides when to call it and what arguments to pass. For example, `EnumWindows` calls the application’s callback for each top-level window it enumerates.
+
+#### Diagram: Who calls the function?
+
+A direct call goes from the program to its function. In a callback, a Windows API invokes the supplied function.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/callback.svg
+
+### A sorting example
+
+Here is the same relationship in Python. We give `sorted` the function `by_length`. The sorting routine asks for each word’s length and uses those numbers as sort keys.
+
+```python
+def by_length(word):
+    return len(word)
+
+words = ['banana', 'fig', 'apple']
+print(sorted(words, key=by_length))
+# ['fig', 'apple', 'banana']
+```
+
+The calls happen during the sort. A callback can also run later in response to an event. The word describes who invokes the function and says nothing about network activity.
+
+## 07. Data representation and XOR
+
+Our sorting function used the length of a word. Now take just one character from that word. How can its stored bits change while the original value stays recoverable?
+
+| Concept | Purpose |
+| --- | --- |
+| Encoding | Represent information in a form suitable for storage or transmission. |
+| Obfuscation | Make information harder to understand while preserving its intended use. |
+| Encryption | Protect confidentiality using a cryptographic algorithm and a key. |
+
+### What does exclusive OR do?
+
+XOR returns 1 when two bits differ and 0 when they match. Each 1 in the key flips the corresponding input bit. Applying the same key again flips those bits back.
+
+| A | B | A XOR B |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+### From a single bit to a byte
+
+Try the two switches first. Then start with the character A (0x41) and the key 0x05. The first result is D (0x44). Apply the key again to recover A.
+
+Interactive XOR example: choose a character and a one-byte key. The result shows which bits flip; applying the same key again recovers the original character.
+
+Using a fixed key to obscure a value is a simple example of XOR obfuscation. A repeated single-byte key offers little confidentiality. XOR changes a value’s representation. A callback changes which routine invokes a function. They answer separate questions about a program.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/malware-lab/callback-execution/
+- Security section index: https://eng-asl.com/notes/security/
+- [Microsoft Learn · PE format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
+- [Microsoft Learn · Virtual address space](https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space)
+- [Microsoft Learn · Data Execution Prevention](https://learn.microsoft.com/en-us/windows/win32/memory/data-execution-prevention)
+
+---
+
 # MSFVenom: Payloads, Formats & Encoding
 
 > Payload generation, output formats, byte constraints, encoding and how to interpret analysis results.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/msfvenom/basics/
-- **Markdown URL:** https://eng-asl.com/notes/security/msfvenom/basics.md
-- **Category:** Security / MSFVenom
+- **Canonical URL:** https://eng-asl.com/notes/security/malware-lab/msfvenom/
+- **Markdown URL:** https://eng-asl.com/notes/security/malware-lab/msfvenom.md
+- **Category:** Security / Malware Lab
 - **Published:** 2026-12-02
 - **Updated:** 2026-12-06
 - **Ports:** Not applicable
@@ -2479,7 +2891,7 @@ Processed input: A B C
 
 #### Diagram: Null-terminated input
 
-Illustration URL: https://eng-asl.com/media/notes/security/msfvenom/basics/null-byte.png
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/msfvenom/null-byte.png
 
 Diagram description: The string A B C stops at the null byte. D E F remain outside the processed string.
 
@@ -2581,7 +2993,7 @@ A NOP sled is a sequence of NOP instructions historically used in certain memory
 
 #### Diagram: Conceptual NOP instruction layout
 
-Illustration URL: https://eng-asl.com/media/notes/security/msfvenom/basics/nop-sled.png
+Illustration URL: https://eng-asl.com/media/notes/security/malware-lab/msfvenom/nop-sled.png
 
 Diagram description: Without padding, execution starts at the useful instructions. With a NOP sled, several entry positions lead toward the useful instructions.
 
@@ -2691,157 +3103,19 @@ Standard VirusTotal submissions may be shared with security vendors and customer
 
 ## 10. Related Articles
 
+- Reference: [Introduction to Malware Analysis](/notes/security/malware-lab/introduction-to-malware-analysis/)
+
 - Reference: [Metasploit Framework](/notes/security/metasploit/framework/)
 
-- Reference: [Callback Execution](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Loader Analysis](/notes/security/meterpreter/loader-analysis/)
+- Reference: [Callback Execution & XOR](/notes/security/malware-lab/callback-execution/)
 
 ## References and Source Attribution
 
 - Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/msfvenom/basics/
+- Canonical article: https://eng-asl.com/notes/security/malware-lab/msfvenom/
 - Security section index: https://eng-asl.com/notes/security/
 - [MSFVenom source and option definitions](https://github.com/rapid7/metasploit-framework/blob/master/msfvenom)
 - [VirusTotal private scanning](https://docs.virustotal.com/docs/private-scanning)
-
----
-
-# Callback Execution: A Static Study
-
-> Read a Windows function callback in source code and distinguish event-driven execution from claims about antivirus detection.
-
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/callback-execution.md
-- **Category:** Security / MSFVenom
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-06
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
-
-## Two Meanings of Callback
-
-**Key takeaway:** A function callback and a reverse network connection are different mechanisms.
-
-#### Diagram: A function callback is an API contract
-
-An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
-
-Diagram description: An application registers a callback with an API. The API invokes that function for an event. This function call does not imply any network connection.
-
-| Term | Meaning | Question to ask |
-| --- | --- | --- |
-| Function callback | A function address supplied to an API for later invocation. | Which API calls which function, with which signature? |
-| Network callback | A connection initiated back to a listener. | Which process connects to which endpoint? |
-
-A program can use a function callback without any network connection. A callback name alone does not identify a reverse shell, Meterpreter, or malicious behavior.
-
-## What the Supplied Source Shows
-
-**Key takeaway:** These are static source observations, not a binary execution report.
-
-The supplied Callback.cpp contains payload transformation, memory-permission changes, and multiple callback-oriented execution paths. Enumeration APIs, timer-related behavior, and a verifier-related path appear in the text. Source comments also describe timing checks.
-
-A comment claims no RWX, yet the decryption routine visibly requests PAGE_EXECUTE_READWRITE through VirtualProtect before restoring protection. This contradicts an absolute no-RWX interpretation of that comment. It does not prove which path a separately built executable actually takes.
-
-- Separate declarations, comments, call sites, return values, and verified runtime events.
-- A callback signature must match the API contract; a cast alone does not prove compatibility or correctness.
-- API success or a printed success message does not establish that the intended payload completed.
-- Encoded bytes can become readable in memory after transformation; file-only observations are incomplete.
-
-## Read the Control Flow
-
-**Key takeaway:** Follow data, permissions, and invocation as separate evidence trails.
-
-- **Identify input:** Locate the embedded data and how its size is derived.
-- **Describe transformation:** Explain the transformation conceptually and note when data changes.
-- **Track permissions:** Record the requested memory protections and restoration paths.
-- **Identify invocation:** Distinguish registering a callback from evidence that it ran.
-
-This note records a static reading only. No source was compiled, no embedded bytes were executed, and no detection-bypass claim was tested.
-
-- Reference: [Network handlers in Meterpreter Basics](/notes/security/metasploit/framework/#part-handler)
-
-- Reference: [Static versus dynamic analysis](/notes/security/msfvenom/basics/#part-analysis)
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/callback-execution/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Metasploit documentation](https://docs.metasploit.com/)
-
----
-
-# Loader Concepts: A Static Study
-
-> Understand the supplied loader at the level of data flow, memory, API resolution, execution paths, and limits of static evidence.
-
-- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
-- **Canonical URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis/
-- **Markdown URL:** https://eng-asl.com/notes/security/meterpreter/loader-analysis.md
-- **Category:** Security / MSFVenom
-- **Published:** 2026-12-02
-- **Updated:** 2026-12-06
-- **Ports:** Lab-specific
-- **Daemon:** Metasploit Framework
-- **Tags:** Security, Meterpreter, Metasploit, Study
-
-## What a Loader Does
-
-**Key takeaway:** A loader prepares content and transfers control; the details determine its behavior.
-
-#### Diagram: Read the artifact, code paths, and claims separately
-
-Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
-
-Diagram description: Inspect the source artifact, identify transformations and API use, then separate observed facts from inference and runtime unknowns.
-
-Loader is a broad term. Legitimate applications also load code dynamically. For this supplied project, distinguish the wrapper, embedded data, transformations, operating-system interactions, and execution trigger. The wrapper name is not evidence that the artifact contains Meterpreter.
-
-| Area | Observed source features | What remains unverified |
-| --- | --- | --- |
-| API resolution | Function pointers, GetProcAddress, and dynamically resolved APIs | The exact runtime-resolved addresses and calls |
-| Data preparation | Embedded data and transformation/decryption logic | The behavior of the resulting bytes |
-| Memory | Allocation, mapping, and protection-related paths | Which path executes and what protection history results |
-| Invocation | Callback-oriented branches and a thread-based fallback | Successful execution and session creation |
-| Environment checks | Debugger, timing, and parent-process checks | Reliability and effect in any particular environment |
-
-## Read Claims Against Evidence
-
-**Key takeaway:** API hiding or encryption does not remove the eventual behavior.
-
-The source contains interaction with AMSI-related code and environment checks. These are relevant to defensive analysis because they may affect inspection and which paths run. This note identifies their presence; it does not reproduce patch bytes or provide a bypass implementation.
-
-Dynamic API lookup may reduce the completeness of a simple import listing. Other static evidence and runtime events can remain. Mapping the same memory through different views also does not, by itself, establish invisibility or success.
-
-A timing difference may reflect many conditions. A comment or printed label saying sandbox detected is not independent proof that a sandbox was present. The thread fallback is described as guaranteed in a comment, but no source comment can guarantee execution across all architectures, permissions, or protection settings.
-
-## Build a Static Reading Report
-
-**Key takeaway:** Write observed, inferred, and unknown as separate categories.
-
-- Observed: cite a source function or call and describe what its arguments request.
-- Inferred: state the likely purpose and explain which observation supports it.
-- Unknown: state what would require runtime evidence or a verified build match.
-- Record artifact hashes separately from source review. Source and a shipped binary are not automatically identical.
-
-The archive contains source and build artifacts. These notes are based on source inspection only; there is no executed sample, measured detection rate, or proof that the built artifact matches the reviewed source.
-
-- Reference: [Callback execution](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Encoding and analysis basics](/notes/security/msfvenom/basics/)
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/meterpreter/loader-analysis/
-- Security section index: https://eng-asl.com/notes/security/
-- Personal study examples use isolated virtual machines. Source-analysis observations are identified separately from runtime evidence.
-- [Metasploit documentation](https://docs.metasploit.com/)
 
 ---
 
@@ -2881,251 +3155,47 @@ For each reported change, match the transcript timestamp to a host event or anot
 
 # Pivoting & Lateral Movement
 
-> A lab-focused guide to pivot hosts, tunnels, SOCKS proxies, port forwarding, internal routing, and the boundary between pivoting and lateral movement.
+> What is a pivot host, and what evidence would show that someone gained access to another system?
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/
 - **Markdown URL:** https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md
 - **Category:** Security / Post-Exploitation
 - **Published:** 2026-12-01
-- **Updated:** 2026-12-02
-- **Ports:** Lab-specific
-- **Daemon:** SSH or another authorized tunnel service
-- **Tags:** Security, Pivoting, Lateral Movement, SOCKS, Proxychains, SSH, Post-Exploitation
+- **Updated:** 2026-12-10
+- **Ports:** Not applicable
+- **Daemon:** Not applicable
+- **Tags:** Security, Pivoting, Lateral Movement
 
-## One Reachable Host, Another Network
+## 01. Pivoting and lateral movement
 
-**Key takeaway:** Pivoting builds a usable path. Lateral Movement uses access to reach and access another host.
+### What is the difference?
 
-A system becomes a pivot host when you already control it within scope and it can communicate with a network your own machine cannot reach directly.
+Pivoting means using a compromised system as an intermediary to reach a network or system that was previously unreachable. That intermediary is called a pivot host.
 
-> **Authorized labs and assigned ranges only**
-> A tunnel can expose routes that were intentionally unreachable from your workstation. Confirm the pivot host, destination subnet, protocols, and testing window before forwarding traffic.
+Lateral movement means gaining access to a second host from an existing foothold. A network path can exist without anyone signing in to the second machine.
 
-#### Diagram: Pivoting creates the path; lateral movement uses it
+## 02. The Pivot Host
 
-The external tester sends authorized traffic through a pivot host that can reach the internal network, then may use that path to access another in-scope host.
+In the lab drawing, one machine has two network interfaces. One belongs to the workstation’s network and the other belongs to the internal network.
 
-Illustration URL: https://eng-asl.com/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp
+#### Diagram: A host on two networks
 
-Diagram description: Linear authorized-lab diagram showing an external attacker tunneling to a pivot host, routed access into an internal network, and an internal host reached through that path.
+A blue workstation and a green internal host belong to different networks. The gold intermediary has a network interface on each one.
 
-| Concept | Question it answers | Result |
-| --- | --- | --- |
-| Pivoting | How can my traffic reach that network? | A route, tunnel, or proxy path. |
-| Lateral Movement | How do I use current access to reach another host? | Access or action on another in-scope system. |
-| Privilege Escalation | How do I gain more rights on this host? | A higher local or domain privilege context. |
+Illustration URL: https://eng-asl.com/media/notes/security/figures/network-roles.svg
 
-## Pivot Hosts, DMZs, Tunnels, and Forwarding
+The drawing describes where each device is connected. Two interfaces alone do not establish that the machine forwarded traffic or that anyone accessed the internal host.
 
-**Key takeaway:** The pivot host relays traffic because it has network reachability that your workstation lacks.
+## 03. What does the evidence show?
 
-A pivot host often has two useful paths: one back to the tester and one toward an internal segment. A DMZ is a segmented network for exposed services, not a network with no security controls.
-
-- **Confirm reachability:** Document which internal subnet the pivot host can reach.
-- **Choose the path:** Use a local forward for one service or SOCKS for several TCP destinations.
-- **Bind locally:** Keep the proxy listener on loopback unless the lab requires another binding.
-- **Test narrowly:** Start with one approved host and port before expanding the lab check.
-
-> **Port forwarding and tunneling are related, not identical**
-> Port forwarding maps traffic from one listening endpoint to another destination. A tunnel carries traffic inside another connection. SSH can provide both behaviors.
-
-## Authorized SSH Dynamic Forwarding Lab
-
-**Key takeaway:** `ssh -D` creates a local SOCKS listener; compatible TCP applications can ask it to reach destinations through the SSH server.
-
-The example assumes `192.168.56.101` is your assigned pivot host and that its SSH service and the `10.10.10.0/24` lab subnet are in scope.
-
-**Create a local SOCKS listener**
-
-```bash
-$ ssh -D 9050 ubuntu@192.168.56.101
-```
-
-*Run on the tester workstation.*
-
-```text
-socks5 127.0.0.1 9050
-```
-
-*Matching Proxychains endpoint*
-
-**Send a TCP connect scan through the proxy**
-
-```bash
-$ proxychains nmap -sT -Pn 10.10.10.0/24
-```
-
-*Use only the subnet and hosts assigned to your lab.*
-
-> **Why `-sT` instead of `-sS`?**
-> SOCKS proxies relay application TCP connections. A raw SYN scan crafts packets below that interface, so Proxychains cannot carry it through the SOCKS listener.
-
-## Route an Internal Subnet Through an Existing Session
-
-**Key takeaway:** Metasploit routes select a session path; they do not change the entire Kali routing table.
-
-The example assumes an existing supported session 1 on your pivot VM and an assigned internal lab subnet 10.10.10.0/24.
-
-#### Diagram: A session routes traffic through the pivot
-
-Kali selects a framework session route through the pivot host to a known internal service. External clients need a proxy path such as SOCKS.
-
-Diagram description: Kali selects a framework session route through the pivot host to a known internal service. External clients need a proxy path such as SOCKS.
-
-```text
-background
-```
-
-*From an established Meterpreter session*
-
-**Add one explicit internal lab route**
-
-```text
-$ use post/multi/manage/autoroute
-$ show options
-$ set SESSION 1
-$ set CMD add
-$ set SUBNET 10.10.10.0
-$ set NETMASK 255.255.255.0
-$ run
-$ route print
-$ route get 10.10.10.10
-```
-
-Confirm the actual session ID, subnet, and mask before running. The pivot must already reach the destination service. A successful route entry proves registration; a narrow service check through a compatible module proves the path works.
-
-| Consumer | How it reaches the internal service |
+| Observation | What it establishes |
 | --- | --- |
-| Compatible Metasploit module | Uses the framework session route. |
-| External TCP client | Needs a SOCKS proxy or another configured forwarding path. |
-| Raw-packet scanner | Does not become compatible with SOCKS just because a route exists. |
+| Interface inventory | The intermediary is connected to two networks. |
+| Forwarded traffic | Traffic crossed the intermediary. The purpose still needs investigation. |
+| Successful sign-in on the second host | The receiving system accepted an identity. Check the account, source and time against authorized activity. |
 
-**Expose the framework route through a loopback SOCKS proxy**
-
-```text
-$ use auxiliary/server/socks_proxy
-$ show options
-$ set SRVHOST 127.0.0.1
-$ set SRVPORT 1080
-$ set VERSION 4a
-$ run -j
-```
-
-```text
-socks4 127.0.0.1 1080
-```
-
-*Matching external client configuration*
-
-Use the TCP connect client behavior explained in the SSH + SOCKS section, beginning with one assigned host and service. Port 1080 here identifies the local proxy endpoint, not the target service or reverse callback port.
-
-**Remove only the route created for this example**
-
-```text
-$ route remove 10.10.10.0/24 1
-$ route print
-$ jobs
-```
-
-Stop your SOCKS job separately using its actual job ID. Removing a route does not end the underlying session. Avoid flushing unrelated routes when you only intended to remove this lab path.
-
-## From Network Path to Another Host
-
-**Key takeaway:** Reachability alone is not lateral movement; the transition happens when current access helps you reach and access another host.
-
-After the tunnel exposes an internal service, you still need explicit scope and an approved authentication or validation method before interacting with that service.
-
-| Stage | Evidence | Meaning |
-| --- | --- | --- |
-| Pivot established | The proxy listener accepts a connection. | A local forwarding endpoint exists. |
-| Internal route works | An approved internal service answers through the tunnel. | The path reaches the destination network. |
-| Lateral access | An authorized session starts on another host. | Access moved from the pivot host to a second host. |
-| Privilege change | The session gains additional rights on its current host. | Privilege Escalation occurred; this is a separate axis. |
-
-> **Do not confuse access with authority**
-> A route that technically reaches a system does not place that system in scope. Stop at the documented boundary.
-
-## Pivoting Field Checklist
-
-**Key takeaway:** Record both sides of the path so you can explain where each connection begins and ends.
-
-Use the checklist before troubleshooting tools or adding more routes.
-
-- Write down the tester, pivot, and internal destination addresses.
-- Confirm the pivot host can reach the destination before blaming the proxy.
-- Identify the local listening port and whether it provides a fixed forward or SOCKS.
-- Use TCP-aware clients through SOCKS and keep raw-packet scans outside that path.
-- Separate network reachability, host access, and privilege level in your notes.
-- Close the tunnel and remove temporary lab configuration when the exercise ends.
-
-## Additional Extended Reference
-
-### Pivoting
-
-Using an accessible in-scope host to create a path toward a network your workstation cannot reach directly.
-
-- Pivoting changes network reachability. It does not automatically create a session on the destination host.
-
-### Pivot Host
-
-A controlled in-scope host that can relay authorized traffic between the tester and another network.
-
-- The host usually has useful reachability on both sides of the path.
-
-### Port Forwarding
-
-Redirecting connections received at one address and port to another destination address and port.
-
-- A local forward is useful when you need one known internal service.
-
-### Tunneling
-
-Carrying one traffic flow inside another connection, such as forwarding application traffic through SSH.
-
-- The outer connection protects and transports the inner application flow.
-
-### SOCKS
-
-A proxy protocol through which a client requests a TCP connection to a destination host and port.
-
-- OpenSSH dynamic forwarding can provide a local SOCKS4 or SOCKS5 listener.
-
-### Proxychains
-
-A wrapper that directs compatible TCP client connections through configured proxy endpoints.
-
-- It does not turn a SOCKS proxy into a raw-packet transport.
-
-### DMZ
-
-A segmented network that separates exposed services from more trusted internal systems.
-
-- DMZ means demilitarized zone. It still uses security controls, filtering, and monitoring.
-
-### Lateral Movement
-
-Using access on one in-scope system to reach and obtain access on another in-scope system.
-
-- A working pivot path may enable lateral movement, but the concepts describe different outcomes.
-
-### Privilege Escalation
-
-Gaining a higher permission level within the current system or identity boundary.
-
-- Privilege Escalation changes authority. Lateral Movement changes which host or resource you access.
-
-## References and Source Attribution
-
-- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
-- Canonical article: https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/
-- Security section index: https://eng-asl.com/notes/security/
-- All addresses and commands use isolated private lab networks. Run them only against systems and routes included in your written authorization.
-- [Metasploit pivoting and internal routes](https://docs.metasploit.com/docs/using-metasploit/intermediate/pivoting-in-metasploit.html): Autoroute, manual route verification, and SOCKS for external TCP clients.
-- [OpenSSH ssh(1) manual](https://man.openbsd.org/ssh.1): Authoritative description of `-D` dynamic application-level port forwarding and SOCKS support.
-- [ProxyChains-NG project](https://github.com/rofl0r/proxychains-ng): Proxy wrapper behavior, configuration, and supported TCP applications.
-- [Nmap TCP Connect Scan](https://nmap.org/book/scan-methods-connect-scan.html): How `-sT` completes operating-system TCP connections.
-- [MITRE ATT&CK Lateral Movement](https://attack.mitre.org/tactics/TA0008/): Lateral Movement tactic and related techniques.
+Separate the questions in the incident timeline. Which systems could communicate? What traffic actually crossed the network? Which account gained access, and was that activity expected?
 
 ---
 
@@ -3311,7 +3381,7 @@ $$
 
 #### Diagram: Mean, peak and RMS on a sine wave
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/values-shaded.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/values-shaded.svg
 
 Diagram description: A sine wave with gold-shaded positive areas marked plus and blue-shaded negative areas marked minus. The equal areas cancel, giving Mean (Average) = 0. Peak and RMS levels are labelled.
 
@@ -3321,7 +3391,7 @@ A half-wave rectifier keeps the positive half of a sine wave and sets the negati
 
 #### Diagram: Area and average of a half-wave rectified sine
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/half-wave-area.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/half-wave-area.svg
 
 Diagram description: A half-wave rectified sine has shaded positive area A theta from zero to pi and zero voltage from pi to two pi. Dividing the area by two pi gives V average = V peak / pi.
 
@@ -3365,7 +3435,7 @@ Sine and cosine have the same waveform with a 90° phase shift.
 
 #### Diagram: Sine and cosine phase shift
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/phase-shift.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/phase-shift.svg
 
 Diagram description: Equal-amplitude sine and cosine waves. Cosine peaks at 0 degrees, sine peaks at 90 degrees, showing a quarter-cycle phase shift.
 

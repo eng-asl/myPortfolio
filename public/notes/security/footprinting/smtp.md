@@ -26,7 +26,7 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 Submission, server-to-server relay, and local delivery are distinct stages. IMAP or POP3 reads the delivered message.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/smtp/smtp-mail-flow.svg
 
 Diagram description: White diagram showing submission on TCP 587 with STARTTLS or 465 with implicit TLS, relay on TCP 25, local delivery, and recipient access using IMAP or POP3.
 

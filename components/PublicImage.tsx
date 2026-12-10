@@ -34,7 +34,14 @@ export function PublicImage({
   }
 
   if (!asset) {
-    return <img src={src} alt={alt} loading={loading} decoding={decoding} {...props} />;
+    const img = <img src={src} alt={alt} loading={loading} decoding={decoding} {...props} />;
+    // Unregistered assets (such as SVG figures) can still swap to a narrow layout on small screens.
+    return mobileSrc ? (
+      <picture style={{ display: "contents" }}>
+        <source media="(max-width: 720px)" srcSet={mobileSrc} />
+        {img}
+      </picture>
+    ) : img;
   }
 
   const resolvedWideAsset = wideSrc ? publicImageManifest[wideSrc] : asset.wide;

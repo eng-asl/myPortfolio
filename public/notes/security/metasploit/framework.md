@@ -441,11 +441,9 @@ External modules run with the privileges of the console user. Before trusting on
 
 ### Continue studying
 
-- Reference: [MSFVenom](/notes/security/msfvenom/basics/)
+- Reference: [MSFVenom](/notes/security/malware-lab/msfvenom/)
 
-- Reference: [Callback Execution](/notes/security/meterpreter/callback-execution/)
-
-- Reference: [Loader Concepts](/notes/security/meterpreter/loader-analysis/)
+- Reference: [Callback Execution & XOR](/notes/security/malware-lab/callback-execution/)
 
 - Reference: [Pivoting & Lateral Movement](/notes/security/post-exploitation/pivoting-lateral-movement/)
 

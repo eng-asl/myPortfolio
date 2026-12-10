@@ -7,7 +7,7 @@ import {
   ExternalLink,
   Download,
   FileText,
-  Maximize2,
+  Images,
   ShieldAlert,
   Terminal,
   Wrench
@@ -26,6 +26,7 @@ import MathEquation from "@/components/tools/design/MathEquation";
 import { NoteTerminal } from "./NoteTerminal";
 import { PayloadFigure } from "./PayloadFigure";
 import { DiagramPlate } from "./DiagramPlate";
+import { XorLab } from "./XorLab";
 import { DiagramLanguageSwitcher } from "./DiagramLanguageSwitcher";
 import { FloatingNoteWindow } from "./FloatingNoteWindow";
 import {
@@ -277,8 +278,7 @@ function buildNoteSearchIndex(note: SecurityNoteEntry): NoteSearchItem[] {
 function renderActionIcon(actionKind?: NoteActionKind) {
   switch (actionKind) {
     case "view-diagram":
-    case "view-large":
-      return <Maximize2 size={13} aria-hidden="true" />;
+      return <Images size={13} aria-hidden="true" />;
     case "setup-guide":
       return <Wrench size={13} aria-hidden="true" />;
     case "view-output":
@@ -403,8 +403,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
     event?: React.MouseEvent<HTMLElement>
   ) => {
     captureTrigger(event);
-    const nextPos = computePopupPosition(true, event);
-    if (nextPos) setFloatingPos(nextPos);
+    setFloatingPos({ x: Math.max(12, Math.round((window.innerWidth - 1320) / 2)), y: 24 });
     setActiveInspectorId(null);
     setPreviewDiagram(diagram);
   };
@@ -424,7 +423,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
           "Arrows in mode diagrams indicate TCP connection initiation direction, not file transfer direction."
         ],
         imageSrc: note.overviewSheetImage,
-        swapPath: "public/media/notes/security/footprinting/ftp/ftp-overview-full.jpg",
+        swapPath: "public" + note.overviewSheetImage,
         alt: "Complete FTP overview diagram showing Control Channel on TCP 21, Data Channel, Active FTP, Passive FTP, authentication, security, and anonymous FTP."
       },
       event
@@ -548,6 +547,9 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
       case "equation":
         return <MathEquation key={key} tex={block.tex} />;
 
+      case "xor-lab":
+        return <XorLab key={key} caption={block.caption} />;
+
       case "payload-figure":
         return <PayloadFigure key={key} {...block} />;
 
@@ -562,11 +564,6 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                 <DiagramPlate
                   key={diagram.id}
                   diagram={diagram}
-                  inspectors={note.inspectors}
-                  onInspectTerm={(id) => openInspector(id)}
-                  onZoomDiagram={
-                    block.disableZoom ? undefined : (item, ev) => openDiagramPreview(item, ev)
-                  }
                   compact={isPair}
                   hideSummary={Boolean(block.hideSummary)}
                   hideCaption={Boolean(block.hideCaption)}
@@ -624,7 +621,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                     data-testid={`diagram-trigger-overview-sheet`}
                     onClick={(e) => openFullOverviewSheet(e)}
                   >
-                    <Maximize2 size={13} aria-hidden="true" />
+                    <Images size={13} aria-hidden="true" />
                     <span>{link.label}</span>
                   </button>
                 );
@@ -640,7 +637,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
                     data-testid={`diagram-trigger-${link.diagramId}`}
                     onClick={(e) => openDiagramPreview(targetDiagram, e)}
                   >
-                    <Maximize2 size={13} aria-hidden="true" />
+                    <Images size={13} aria-hidden="true" />
                     <span>{link.label}</span>
                   </button>
                 );

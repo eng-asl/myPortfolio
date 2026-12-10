@@ -9,7 +9,9 @@ import { metasploitPostNote } from "./post-exploitation/metasploit";
 import { metasploitNote } from "./metasploit/framework";
 import { pivotingLateralMovementNote } from "./post-exploitation/pivoting-lateral-movement";
 import { understandingCveNote } from "./vulnerability-management/understanding-cve";
-import { callbackExecutionNote, loaderAnalysisNote, msfvenomBasicsNote } from "./meterpreter/study";
+import { malwareAnalysisIntroNote } from "./malware-lab/introduction";
+import { msfvenomBasicsNote } from "./malware-lab/msfvenom";
+import { callbackExecutionNote } from "./malware-lab/static-studies";
 
 // Folder order and each notes array define the public reading order.
 export const securityFolders: SecurityFolderEntry[] = [
@@ -38,16 +40,19 @@ export const securityFolders: SecurityFolderEntry[] = [
     notes: [metasploitNote]
   },
   {
-    slug: "msfvenom", title: "MSFVenom", phaseCode: "TOOLKIT",
-    summary: "Payload formats, architecture, bad characters, encoders, NOP sleds, and analysis concepts.",
-    notes: [msfvenomBasicsNote, callbackExecutionNote, loaderAnalysisNote]
+    slug: "malware-lab",
+    title: "Malware Lab",
+    phaseCode: "LAB",
+    summary:
+      "Start with malware analysis, follow a Windows program from disk to memory, then study callbacks and XOR.",
+    notes: [malwareAnalysisIntroNote, callbackExecutionNote, msfvenomBasicsNote]
   },
   {
     slug: "post-exploitation",
     title: "Post-Exploitation",
     phaseCode: "PHASE 04",
     summary:
-      "Authorized-lab notes for pivot paths, tunnels, internal routing, privilege context, and lateral movement concepts.",
+      "How network reachability differs from evidence of access to another system.",
     notes: [metasploitPostNote, pivotingLateralMovementNote]
   },
   {
@@ -57,12 +62,15 @@ export const securityFolders: SecurityFolderEntry[] = [
   }
 ];
 
+// Retired folder URLs still render their successor folder (canonical points to the new slug).
+export const folderAliases: Record<string, string> = { meterpreter: "metasploit", msfvenom: "malware-lab" };
+
 export function getAllSecurityFolders(): SecurityFolderEntry[] {
   return securityFolders;
 }
 
 export function getSecurityFolder(folderSlug: string): SecurityFolderEntry | null {
-  const canonicalSlug = folderSlug === "meterpreter" ? "metasploit" : folderSlug;
+  const canonicalSlug = folderAliases[folderSlug] ?? folderSlug;
   return securityFolders.find((folder) => folder.slug === canonicalSlug) ?? null;
 }
 

@@ -39,7 +39,7 @@ Examples use the fictional lab host mail.lab.example at 192.0.2.25. Replace it w
 
 IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp
+Illustration URL: https://eng-asl.com/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.svg
 
 Diagram description: White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.
 

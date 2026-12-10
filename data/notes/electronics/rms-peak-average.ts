@@ -28,8 +28,9 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
       "title": "Mean, peak and RMS on a sine wave",
       "summary": "",
       "keyPoints": [],
-      "imageSrc": "/media/notes/electronics/rms-peak-average/values-shaded.webp",
-      "swapPath": "public/media/notes/electronics/rms-peak-average/values-shaded.webp",
+      "imageSrc": "/media/notes/electronics/rms-peak-average/values-shaded.svg",
+      "mobileImageSrc": "/media/notes/electronics/rms-peak-average/values-shaded-mobile.svg",
+      "swapPath": "public/media/notes/electronics/rms-peak-average/values-shaded.svg",
       "alt": "A sine wave with gold-shaded positive areas marked plus and blue-shaded negative areas marked minus. The equal areas cancel, giving Mean (Average) = 0. Peak and RMS levels are labelled."
     },
     {
@@ -39,8 +40,9 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
       "title": "Sine and cosine phase shift",
       "summary": "",
       "keyPoints": [],
-      "imageSrc": "/media/notes/electronics/rms-peak-average/phase-shift.webp",
-      "swapPath": "public/media/notes/electronics/rms-peak-average/phase-shift.webp",
+      "imageSrc": "/media/notes/electronics/rms-peak-average/phase-shift.svg",
+      "mobileImageSrc": "/media/notes/electronics/rms-peak-average/phase-shift-mobile.svg",
+      "swapPath": "public/media/notes/electronics/rms-peak-average/phase-shift.svg",
       "alt": "Equal-amplitude sine and cosine waves. Cosine peaks at 0 degrees, sine peaks at 90 degrees, showing a quarter-cycle phase shift."
     },
     {
@@ -50,8 +52,9 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
       "title": "Area and average of a half-wave rectified sine",
       "summary": "",
       "keyPoints": [],
-      "imageSrc": "/media/notes/electronics/rms-peak-average/half-wave-area.webp",
-      "swapPath": "public/media/notes/electronics/rms-peak-average/half-wave-area.webp",
+      "imageSrc": "/media/notes/electronics/rms-peak-average/half-wave-area.svg",
+      "mobileImageSrc": "/media/notes/electronics/rms-peak-average/half-wave-area-mobile.svg",
+      "swapPath": "public/media/notes/electronics/rms-peak-average/half-wave-area.svg",
       "alt": "A half-wave rectified sine has shaded positive area A theta from zero to pi and zero voltage from pi to two pi. Dividing the area by two pi gives V average = V peak / pi."
     }
   ],
@@ -100,9 +103,7 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
           "diagramIds": [
             "values"
           ],
-          "disableZoom": true,
-          "hideSummary": true,
-          "hideCaption": true
+          "hideSummary": true
         }
       ]
     },
@@ -120,9 +121,7 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
           "diagramIds": [
             "half-wave-area"
           ],
-          "hideCaption": true,
-          "hideSummary": true,
-          "disableZoom": true
+          "hideSummary": true
         },
         {
           "type": "paragraph",
@@ -184,9 +183,7 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
           "diagramIds": [
             "phase-shift"
           ],
-          "disableZoom": true,
-          "hideSummary": true,
-          "hideCaption": true
+          "hideSummary": true
         },
         {
           "type": "paragraph",
