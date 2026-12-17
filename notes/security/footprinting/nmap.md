@@ -1,99 +1,121 @@
-# Nmap: Host Discovery and Port Scanning
+# Nmap · Reading a network report
 
-> Read host discovery responses, follow the TCP handshake and interpret the port states in an Nmap report.
+> Read a saved Nmap report in seven parts. Separate what responded, which ports the report covers and how the results were saved.
 
 - **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
 - **Canonical URL:** https://eng-asl.com/notes/security/footprinting/nmap/
 - **Markdown URL:** https://eng-asl.com/notes/security/footprinting/nmap.md
 - **Category:** Security / Footprinting
 - **Published:** 2026-12-05
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-10
 - **Ports:** TCP and UDP
 - **Daemon:** Not applicable
-- **Tags:** Security, Nmap, TCP, Footprinting
+- **Tags:** Security, Nmap, TCP, UDP
 
-## Host discovery
+## 01. Host Discovery
 
-Ping checks whether a host responds to an ICMP echo request. A host can be online even when echo requests are blocked.
+### How is the report organized?
 
-Host discovery asks which machines respond. Port scanning asks which services are reachable on each machine. A closed port can still be evidence that the machine is up.
+The handwritten mnemonic `DsP TPo t` follows the seven fields in the report header.
 
-| Probe | What a reply tells you |
+| No. | Field |
 | --- | --- |
-| ICMP echo | An echo reply confirms that the host responded. |
-| ARP | An IPv4 host can answer on the same Ethernet network. Routers do not forward ARP requests. |
-| TCP | A SYN-ACK or reset can establish that the host responded, even when the port is closed. |
-| UDP | A UDP reply or ICMP port-unreachable message is evidence of a response. Silence is inconclusive. |
+| 01 | Host Discovery |
+| 02 | Scan Type |
+| 03 | Ports |
+| 04 | Timing Template |
+| 05 | Packet Options |
+| 06 | Output |
+| 07 | Target |
 
-With `-sn`, Nmap performs host discovery only. With `-Pn`, it skips discovery and treats the specified hosts as online.
+### What does a ping tell us?
 
-## TCP connect and SYN scans
+Ping checks whether a host responds to an ICMP Echo Request. A reply records a successful exchange. Silence alone cannot tell us whether the machine was offline or the message was lost or blocked.
 
-A TCP connect scan (`-sT`) uses the operating system's connection function. When a port accepts the connection, the client and server complete the three-way handshake.
+#### Diagram: ICMP echo request and reply
 
-#### Diagram: The TCP three-way handshake
+Host A sends an echo request to Host B. Host B sends the reply back to Host A.
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/tcp-handshake.svg
+Illustration URL: https://eng-asl.com/media/notes/security/figures/echo.svg
 
-Diagram description: The client sends SYN, the server replies with SYN-ACK, and the client sends ACK to complete the connection.
+### Where does ARP fit?
 
-### How a SYN scan reads the reply
+Address Resolution Protocol (ARP) associates an IPv4 address with a link-layer address on the local network. Routers do not forward an Ethernet ARP broadcast to a remote network.
 
-A SYN scan (`-sS`) sends the first packet and classifies the response. On an open port, the scanner receives SYN-ACK and ends the attempt with a reset before completing the handshake. This is why it is called half-open. Sending raw TCP packets normally requires elevated privileges.
+A report can also contain TCP and UDP observations. A host’s availability and the state of an individual service are different questions.
 
-#### Diagram: Port states in a SYN scan
+## 02. Scan Types
 
-Illustration URL: https://eng-asl.com/media/notes/security/footprinting/nmap/syn-responses.svg
+### TCP connections
 
-Diagram description: After a SYN probe, SYN-ACK indicates open and RST indicates closed. Silence after retries or certain ICMP errors are classified as filtered.
+A TCP connection begins with a three-way handshake. The client and server exchange initial sequence numbers and acknowledge them. The final acknowledgement completes the connection.
 
-## UDP and ACK scan results
+#### Diagram: A complete TCP connection
 
-| Scan | How to read the result |
+The client and server exchange SYN, SYN/ACK and ACK to establish a TCP connection.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/tcp.svg
+
+The terms TCP Connect and TCP SYN describe different kinds of records in a report. A completed connection and an initial exchange carry different amounts of evidence.
+
+### What are raw-packet privileges?
+
+These are operating system permissions for working directly with network packets. Ordinary applications usually ask the operating system to manage their connections.
+
+### How is UDP different?
+
+UDP carries independent datagrams. There is no connection handshake. Whether an application sends a reply depends on its own protocol, so a missing reply leaves the outcome uncertain.
+
+#### Diagram: UDP carries independent messages
+
+A client sends a datagram. The service may send a separate response. UDP has no connection handshake.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/udp.svg
+
+## 03. Ports
+
+A port number identifies an endpoint within a transport protocol. Read it alongside TCP or UDP, the reported state and the service label.
+
+#### Diagram: Four entries in one example report
+
+The example report lists SSH and HTTP as open. HTTPS and MySQL are listed as closed.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ports.svg
+
+| Report entry | What it means |
 | --- | --- |
-| UDP | A UDP reply indicates an open port. An ICMP port-unreachable reply indicates a closed port. After retries, silence is reported as `open\|filtered` because both an open service and a filter can drop the probe. |
-| TCP ACK | A reset indicates `unfiltered`. Silence or certain ICMP errors indicate `filtered`. This scan cannot distinguish open ports from closed ones. |
+| Open | A service was accepting traffic at that endpoint during the observation. |
+| Closed | No service was listening there at the time. |
+| Not listed | The report may cover only a selection of ports or summarize some entries elsewhere. |
 
-## Which ports were checked?
+A service label is a conventional association. For instance, 443 is commonly associated with HTTPS. The number by itself cannot identify the software running there.
 
-Read the port selection before interpreting a report. A port outside that selection has no result.
+## 04. Timing Templates
 
-| Option | Selection |
-| --- | --- |
-| -p | A single port (`80`), a comma-separated list (`22,80,443`) or a range (`1-1000`). |
-| -r | Visit the selected ports in consecutive order. |
-| --top-ports | Select the requested number of most frequently seen ports. |
-| -F | Fast scan. With the standard service database, check the 100 most common ports per scanned protocol. |
+The handwritten notes list this field without covering timing templates.
 
-## Read the scan settings
+## 05. Packet Options
 
-The command at the top of a saved report records the discovery mode, scan type, ports, timing, packet options, output and target. Read those settings alongside the results.
+The handwritten notes list this field without covering individual packet options.
 
-### Timing and packets
+## 06. Output Options
 
-The timing template controls how quickly Nmap sends probes and how long it waits for replies. T3 is the normal default. A busy link can lose probes or replies, so consider network load when comparing two reports.
+The same observations can appear in several files. The extension helps you choose the right one for the task.
 
-Packet settings can change fragmentation or the amount of data in a probe. A packet capture can therefore contain several IP fragments belonging to one probe.
+#### Diagram: One report in three formats
 
-### Other scan types
+Files with the same base name contain normal text, XML and grepable records for the same observation.
 
-FIN, NULL and Xmas scans use different combinations of TCP flags. A silent port can be open or filtered. With idle or decoy scans, the source addresses seen in the capture are insufficient on their own to identify the originating scanner.
+Illustration URL: https://eng-asl.com/media/notes/security/figures/reports.svg
 
-### Nmap Scripting Engine
+| Format | File | Use |
+| --- | --- | --- |
+| Normal | scan.nmap | Read the human-readable report. |
+| XML | scan.xml | Import structured records or render them as an HTML report. |
+| Grepable | scan.gnmap | Read compact, line-oriented records organized by host. |
 
-NSE adds script results to a scan report. Categories describe the purpose of a script, such as authentication checks or vulnerability checks. Read the individual script output to see what it actually observed.
+When all three formats are saved together, they share the same base name. Three files can describe a single observation.
 
-## Save the results
+## 07. Target Specification
 
-| Option | Output |
-| --- | --- |
-| -oN | Normal text report for reading. |
-| -oX | XML for importing into other tools. |
-| -oG | Grepable text with a compact host record. |
-| -oA | Save normal, XML and grepable reports with the same filename prefix. |
-
-Prefer the handwritten version? Download the six-page PDF, or choose Word for an editable copy of this article.
-
-- Reference: [Handwritten notes (PDF)](/media/notes/security/footprinting/nmap/handwritten-notes.pdf)
-
-- Reference: [Typed notes (Word)](/media/notes/security/footprinting/nmap/nmap-notes.docx)
+The handwritten notes include the target in the overview and do not cover it separately.
