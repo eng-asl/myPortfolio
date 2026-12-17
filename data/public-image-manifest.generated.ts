@@ -2725,306 +2725,321 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
       ]
     }
   },
-  "/media/notes/security/footprinting/ftp/ftp-active-mode.png": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-active-mode.png",
-    "width": 498,
-    "height": 310,
+  "/media/notes/security/malware-lab/introduction/analysis-branches.png": {
+    "source": "/media/notes/security/malware-lab/introduction/analysis-branches.png",
+    "width": 979,
+    "height": 805,
     "avif": [],
     "webp": [
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-active-mode/320.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/320.webp",
         "width": 320,
-        "bytes": 62244
+        "bytes": 20890
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-active-mode/480.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/480.webp",
         "width": 480,
-        "bytes": 123610
+        "bytes": 35274
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-active-mode/498.webp",
-        "width": 498,
-        "bytes": 115726
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/640.webp",
+        "width": 640,
+        "bytes": 49140
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/768.webp",
+        "width": 768,
+        "bytes": 61666
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/960.webp",
+        "width": 960,
+        "bytes": 77542
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/analysis-branches/979.webp",
+        "width": 979,
+        "bytes": 28246
       }
     ],
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
-  "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-modes-overview.webp",
-    "width": 1536,
-    "height": 1024,
+  "/media/notes/security/malware-lab/introduction/common-malware-types.png": {
+    "source": "/media/notes/security/malware-lab/introduction/common-malware-types.png",
+    "width": 1672,
+    "height": 941,
     "avif": [],
     "webp": [
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/320.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/320.webp",
         "width": 320,
-        "bytes": 51562
+        "bytes": 77776
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/480.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/480.webp",
         "width": 480,
-        "bytes": 102092
+        "bytes": 151764
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/640.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/640.webp",
         "width": 640,
-        "bytes": 163590
+        "bytes": 256222
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/768.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/768.webp",
         "width": 768,
-        "bytes": 188516
+        "bytes": 346418
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/960.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/960.webp",
         "width": 960,
-        "bytes": 277420
+        "bytes": 502184
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/1280.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/1280.webp",
         "width": 1280,
-        "bytes": 453512
+        "bytes": 849894
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-modes-overview/1536.webp",
-        "width": 1536,
-        "bytes": 565746
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/1600.webp",
+        "width": 1600,
+        "bytes": 1215566
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/common-malware-types/1672.webp",
+        "width": 1672,
+        "bytes": 1252040
       }
     ],
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
-  "/media/notes/security/footprinting/ftp/ftp-overview-full.jpg": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-overview-full.jpg",
-    "width": 1024,
-    "height": 768,
+  "/media/notes/security/malware-lab/introduction/detection-methods.png": {
+    "source": "/media/notes/security/malware-lab/introduction/detection-methods.png",
+    "width": 1672,
+    "height": 941,
     "avif": [],
     "webp": [
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/320.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/320.webp",
         "width": 320,
-        "bytes": 87252
+        "bytes": 78268
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/480.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/480.webp",
         "width": 480,
-        "bytes": 184342
+        "bytes": 154348
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/640.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/640.webp",
         "width": 640,
-        "bytes": 298520
+        "bytes": 257730
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/768.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/768.webp",
         "width": 768,
-        "bytes": 406214
+        "bytes": 352096
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/960.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/960.webp",
         "width": 960,
-        "bytes": 611818
+        "bytes": 509336
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-overview-full/1024.webp",
-        "width": 1024,
-        "bytes": 590198
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/footprinting/ftp/ftp-passive-mode.png": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-passive-mode.png",
-    "width": 505,
-    "height": 310,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-passive-mode/320.webp",
-        "width": 320,
-        "bytes": 63782
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-passive-mode/480.webp",
-        "width": 480,
-        "bytes": 124868
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-passive-mode/505.webp",
-        "width": 505,
-        "bytes": 122962
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/footprinting/ftp/ftp-quick-facts.png": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-quick-facts.png",
-    "width": 1000,
-    "height": 74,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/320.webp",
-        "width": 320,
-        "bytes": 9218
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/480.webp",
-        "width": 480,
-        "bytes": 18346
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/640.webp",
-        "width": 640,
-        "bytes": 29222
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/768.webp",
-        "width": 768,
-        "bytes": 40620
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/960.webp",
-        "width": 960,
-        "bytes": 59184
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-quick-facts/1000.webp",
-        "width": 1000,
-        "bytes": 57822
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/footprinting/ftp/ftp-two-channels.png": {
-    "source": "/media/notes/security/footprinting/ftp/ftp-two-channels.png",
-    "width": 1000,
-    "height": 224,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/320.webp",
-        "width": 320,
-        "bytes": 25720
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/480.webp",
-        "width": 480,
-        "bytes": 52602
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/640.webp",
-        "width": 640,
-        "bytes": 85352
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/768.webp",
-        "width": 768,
-        "bytes": 118528
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/960.webp",
-        "width": 960,
-        "bytes": 177838
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/ftp/ftp-two-channels/1000.webp",
-        "width": 1000,
-        "bytes": 167942
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp": {
-    "source": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
-    "width": 1536,
-    "height": 1024,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/320.webp",
-        "width": 320,
-        "bytes": 60274
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/480.webp",
-        "width": 480,
-        "bytes": 119862
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/640.webp",
-        "width": 640,
-        "bytes": 193276
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/768.webp",
-        "width": 768,
-        "bytes": 230140
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/960.webp",
-        "width": 960,
-        "bytes": 337412
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/1280.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/1280.webp",
         "width": 1280,
-        "bytes": 549884
+        "bytes": 859580
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access/1536.webp",
-        "width": 1536,
-        "bytes": 696640
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/1600.webp",
+        "width": 1600,
+        "bytes": 1244374
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-methods/1672.webp",
+        "width": 1672,
+        "bytes": 1278128
       }
     ],
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
-  "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp": {
-    "source": "/media/notes/security/footprinting/smtp/smtp-mail-flow.webp",
-    "width": 1536,
-    "height": 1024,
+  "/media/notes/security/malware-lab/introduction/detection-outcomes.png": {
+    "source": "/media/notes/security/malware-lab/introduction/detection-outcomes.png",
+    "width": 999,
+    "height": 561,
     "avif": [],
     "webp": [
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/320.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/320.webp",
         "width": 320,
-        "bytes": 40696
+        "bytes": 13730
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/480.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/480.webp",
         "width": 480,
-        "bytes": 80792
+        "bytes": 25908
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/640.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/640.webp",
         "width": 640,
-        "bytes": 131164
+        "bytes": 41018
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/768.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/768.webp",
         "width": 768,
-        "bytes": 151828
+        "bytes": 54314
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/960.webp",
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/960.webp",
         "width": 960,
-        "bytes": 224294
+        "bytes": 74632
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/1280.webp",
-        "width": 1280,
-        "bytes": 363700
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/detection-outcomes/999.webp",
+        "width": 999,
+        "bytes": 12940
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/malware-lab/introduction/virus-file-infection.png": {
+    "source": "/media/notes/security/malware-lab/introduction/virus-file-infection.png",
+    "width": 941,
+    "height": 410,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/virus-file-infection/320.webp",
+        "width": 320,
+        "bytes": 8742
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/footprinting/smtp/smtp-mail-flow/1536.webp",
-        "width": 1536,
-        "bytes": 459684
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/virus-file-infection/480.webp",
+        "width": 480,
+        "bytes": 13940
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/virus-file-infection/640.webp",
+        "width": 640,
+        "bytes": 19862
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/virus-file-infection/768.webp",
+        "width": 768,
+        "bytes": 24286
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/virus-file-infection/941.webp",
+        "width": 941,
+        "bytes": 10476
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/malware-lab/introduction/worm-network.png": {
+    "source": "/media/notes/security/malware-lab/introduction/worm-network.png",
+    "width": 942,
+    "height": 476,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/worm-network/320.webp",
+        "width": 320,
+        "bytes": 9084
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/worm-network/480.webp",
+        "width": 480,
+        "bytes": 14488
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/worm-network/640.webp",
+        "width": 640,
+        "bytes": 20248
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/worm-network/768.webp",
+        "width": 768,
+        "bytes": 24422
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/introduction/worm-network/942.webp",
+        "width": 942,
+        "bytes": 8416
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/malware-lab/msfvenom/nop-sled.png": {
+    "source": "/media/notes/security/malware-lab/msfvenom/nop-sled.png",
+    "width": 827,
+    "height": 697,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/nop-sled/320.webp",
+        "width": 320,
+        "bytes": 12920
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/nop-sled/480.webp",
+        "width": 480,
+        "bytes": 22084
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/nop-sled/640.webp",
+        "width": 640,
+        "bytes": 32174
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/nop-sled/768.webp",
+        "width": 768,
+        "bytes": 40524
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/nop-sled/827.webp",
+        "width": 827,
+        "bytes": 14246
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/notes/security/malware-lab/msfvenom/null-byte.png": {
+    "source": "/media/notes/security/malware-lab/msfvenom/null-byte.png",
+    "width": 878,
+    "height": 376,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/null-byte/320.webp",
+        "width": 320,
+        "bytes": 6768
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/null-byte/480.webp",
+        "width": 480,
+        "bytes": 10730
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/null-byte/640.webp",
+        "width": 640,
+        "bytes": 14732
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/null-byte/768.webp",
+        "width": 768,
+        "bytes": 18296
+      },
+      {
+        "src": "/media/generated/responsive/media/notes/security/malware-lab/msfvenom/null-byte/878.webp",
+        "width": 878,
+        "bytes": 8370
       }
     ],
     "role": "gallery-evidence",
@@ -3080,251 +3095,46 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "gallery-evidence",
     "sizesPreset": "article"
   },
-  "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp": {
-    "source": "/media/notes/security/metasploit/framework/exploit-selection-checklist.webp",
-    "width": 1800,
-    "height": 820,
+  "/media/notes/security/metasploit/framework/payload-names.webp": {
+    "source": "/media/notes/security/metasploit/framework/payload-names.webp",
+    "width": 1536,
+    "height": 1024,
     "avif": [],
     "webp": [
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/320.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/320.webp",
         "width": 320,
-        "bytes": 14354
+        "bytes": 32234
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/480.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/480.webp",
         "width": 480,
-        "bytes": 27858
+        "bytes": 65992
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/640.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/640.webp",
         "width": 640,
-        "bytes": 46092
+        "bytes": 95896
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/768.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/768.webp",
         "width": 768,
-        "bytes": 62010
+        "bytes": 105030
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/960.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/960.webp",
         "width": 960,
-        "bytes": 77134
+        "bytes": 148262
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1280.webp",
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/1280.webp",
         "width": 1280,
-        "bytes": 122910
+        "bytes": 244004
       },
       {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1600.webp",
-        "width": 1600,
-        "bytes": 171980
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-selection-checklist/1800.webp",
-        "width": 1800,
-        "bytes": 189750
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/metasploit/framework/exploit-session-outcome.webp": {
-    "source": "/media/notes/security/metasploit/framework/exploit-session-outcome.webp",
-    "width": 1672,
-    "height": 941,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/320.webp",
-        "width": 320,
-        "bytes": 33766
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/480.webp",
-        "width": 480,
-        "bytes": 64436
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/640.webp",
-        "width": 640,
-        "bytes": 103454
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/768.webp",
-        "width": 768,
-        "bytes": 136508
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/960.webp",
-        "width": 960,
-        "bytes": 179644
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1280.webp",
-        "width": 1280,
-        "bytes": 285546
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1600.webp",
-        "width": 1600,
-        "bytes": 401974
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/exploit-session-outcome/1672.webp",
-        "width": 1672,
-        "bytes": 407128
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/metasploit/framework/metasploit-workflow.webp": {
-    "source": "/media/notes/security/metasploit/framework/metasploit-workflow.webp",
-    "width": 1920,
-    "height": 640,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/320.webp",
-        "width": 320,
-        "bytes": 15704
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/480.webp",
-        "width": 480,
-        "bytes": 36448
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/640.webp",
-        "width": 640,
-        "bytes": 64268
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/768.webp",
-        "width": 768,
-        "bytes": 87404
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/960.webp",
-        "width": 960,
-        "bytes": 137334
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1280.webp",
-        "width": 1280,
-        "bytes": 235846
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1600.webp",
-        "width": 1600,
-        "bytes": 361736
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/metasploit-workflow/1920.webp",
-        "width": 1920,
-        "bytes": 492110
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp": {
-    "source": "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp",
-    "width": 1752,
-    "height": 897,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/320.webp",
-        "width": 320,
-        "bytes": 33944
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/480.webp",
-        "width": 480,
-        "bytes": 65370
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/640.webp",
-        "width": 640,
-        "bytes": 105424
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/768.webp",
-        "width": 768,
-        "bytes": 138072
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/960.webp",
-        "width": 960,
-        "bytes": 179454
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1280.webp",
-        "width": 1280,
-        "bytes": 282166
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1600.webp",
-        "width": 1600,
-        "bytes": 406840
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path/1752.webp",
-        "width": 1752,
-        "bytes": 438522
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp": {
-    "source": "/media/notes/security/vulnerability-management/understanding-cve/cve-concepts.webp",
-    "width": 1752,
-    "height": 897,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/320.webp",
-        "width": 320,
-        "bytes": 36044
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/480.webp",
-        "width": 480,
-        "bytes": 68672
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/640.webp",
-        "width": 640,
-        "bytes": 106528
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/768.webp",
-        "width": 768,
-        "bytes": 137134
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/960.webp",
-        "width": 960,
-        "bytes": 177820
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1280.webp",
-        "width": 1280,
-        "bytes": 275758
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1600.webp",
-        "width": 1600,
-        "bytes": 403458
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-concepts/1752.webp",
-        "width": 1752,
-        "bytes": 436332
+        "src": "/media/generated/responsive/media/notes/security/metasploit/framework/payload-names/1536.webp",
+        "width": 1536,
+        "bytes": 294044
       }
     ],
     "role": "gallery-evidence",
@@ -3425,56 +3235,6 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
         "src": "/media/generated/responsive/media/notes/security/vulnerability-management/understanding-cve/cve-memory-en/1672.webp",
         "width": 1672,
         "bytes": 1288026
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "article"
-  },
-  "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp": {
-    "source": "/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration.webp",
-    "width": 1672,
-    "height": 941,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/320.webp",
-        "width": 320,
-        "bytes": 22002
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/480.webp",
-        "width": 480,
-        "bytes": 41372
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/640.webp",
-        "width": 640,
-        "bytes": 64706
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/768.webp",
-        "width": 768,
-        "bytes": 85000
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/960.webp",
-        "width": 960,
-        "bytes": 107988
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1280.webp",
-        "width": 1280,
-        "bytes": 172020
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1600.webp",
-        "width": 1600,
-        "bytes": 243468
-      },
-      {
-        "src": "/media/generated/responsive/media/notes/virtualization/virtualbox-guest-tools/guest-tools-integration/1672.webp",
-        "width": 1672,
-        "bytes": 236864
       }
     ],
     "role": "gallery-evidence",

@@ -1,18 +1,8 @@
-import Link from "next/link";
+import { NoteRedirect, noteRedirectMetadata } from "@/components/notes/NoteRedirect";
 
 const destination = "/notes/security/metasploit/framework/#part-handler";
+export const metadata = noteRedirectMetadata("Handlers in the Metasploit Framework reference", destination);
 
-export const metadata = {
-  title: "Handlers in the Metasploit Reference",
-  alternates: { canonical: "/notes/security/metasploit/framework/" },
-  robots: { index: false, follow: true }
-};
-
-export default function PreviousHandlersPage() {
-  return (
-    <main className="shell">
-      <meta httpEquiv="refresh" content={`0;url=${destination}`} />
-      <p>Handlers are now covered in <Link href={destination}>the Metasploit Framework reference</Link>.</p>
-    </main>
-  );
+export default function RetiredNotePage() {
+  return <NoteRedirect destination={destination} label="Handlers in the Metasploit Framework reference" />;
 }

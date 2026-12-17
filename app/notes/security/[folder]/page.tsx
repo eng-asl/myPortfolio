@@ -3,7 +3,7 @@ import { WritingIndex } from "@/components/WritingIndex";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { getAllSecurityFolders, getSecurityFolder, getSecurityNotesAsPostSummaries } from "@/data/notes/security";
+import { folderAliases, getAllSecurityFolders, getSecurityFolder, getSecurityNotesAsPostSummaries } from "@/data/notes/security";
 import { createBreadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import styles from "@/components/notes/SecurityNotes.module.css";
 
@@ -12,7 +12,7 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return [...getAllSecurityFolders().map(({ slug }) => ({ folder: slug })), { folder: "meterpreter" }];
+  return [...getAllSecurityFolders().map(({ slug }) => ({ folder: slug })), ...Object.keys(folderAliases).map((folder) => ({ folder }))];
 }
 
 export const dynamicParams = false;

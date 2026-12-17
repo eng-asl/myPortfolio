@@ -32,7 +32,7 @@ $$
 
 #### Diagram: Mean, peak and RMS on a sine wave
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/values-shaded.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/values-shaded.svg
 
 Diagram description: A sine wave with gold-shaded positive areas marked plus and blue-shaded negative areas marked minus. The equal areas cancel, giving Mean (Average) = 0. Peak and RMS levels are labelled.
 
@@ -42,7 +42,7 @@ A half-wave rectifier keeps the positive half of a sine wave and sets the negati
 
 #### Diagram: Area and average of a half-wave rectified sine
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/half-wave-area.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/half-wave-area.svg
 
 Diagram description: A half-wave rectified sine has shaded positive area A theta from zero to pi and zero voltage from pi to two pi. Dividing the area by two pi gives V average = V peak / pi.
 
@@ -86,7 +86,7 @@ Sine and cosine have the same waveform with a 90° phase shift.
 
 #### Diagram: Sine and cosine phase shift
 
-Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/phase-shift.webp
+Illustration URL: https://eng-asl.com/media/notes/electronics/rms-peak-average/phase-shift.svg
 
 Diagram description: Equal-amplitude sine and cosine waves. Cosine peaks at 0 degrees, sine peaks at 90 degrees, showing a quarter-cycle phase shift.
 

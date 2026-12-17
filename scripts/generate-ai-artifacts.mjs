@@ -59,6 +59,18 @@ writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "callbacks-hand
 writeUtf8Lf(path.join(publicNotesDir, "security", "meterpreter", "basics.md"),
   "# Meterpreter\n\n[Read Meterpreter in the Metasploit Framework reference](https://eng-asl.com/notes/security/metasploit/framework/#part-meterpreter).\n");
 
+// Malware Lab replaced the MSFVenom folder and the separate Meterpreter static studies.
+for (const [from, to, title] of [
+  ["msfvenom/basics.md", "malware-lab/msfvenom.md", "MSFVenom: Payloads, Formats & Encoding"],
+  ["meterpreter/callback-execution.md", "malware-lab/callback-execution.md", "Callback Execution & XOR"]
+]) {
+  writeUtf8Lf(path.join(publicNotesDir, "security", ...from.split("/")),
+    `# ${title}
+
+[This note moved to the Malware Lab folder](https://eng-asl.com/notes/security/${to}).
+`);
+}
+
 const { getAllElectronicsNotes } = await import("@/data/notes/electronics");
 const electronicsNotes = getAllElectronicsNotes();
 const electronicsDocs = electronicsNotes.map(note => {

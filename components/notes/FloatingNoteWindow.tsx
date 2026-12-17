@@ -78,7 +78,7 @@ export function FloatingNoteWindow({
         role="region"
         aria-labelledby={titleId}
         data-testid="floating-note-window"
-        className={`${styles.floatingWindow} ${styles.floatingWindowWide} ${
+        className={`${styles.floatingWindow} ${styles.figurePreview} ${
           isDragging ? styles.floatingWindowDragging : ""
         }`}
         style={{ transform: `translate3d(${position.x}px, ${position.y}px, 0px)` }}
@@ -118,17 +118,17 @@ export function FloatingNoteWindow({
               diagramPreview.imageSrc
                 ? styles.diagramCanvasLightMat
                 : styles.diagramCanvasBlueprint
-            } ${diagramPreview.panoramic ? styles.panoramicCanvas : ""}`}
-            tabIndex={diagramPreview.panoramic ? 0 : undefined}
-            role={diagramPreview.panoramic ? "region" : undefined}
-            aria-label={diagramPreview.panoramic ? `${diagramPreview.title}. Scroll horizontally to see all stages.` : undefined}
+            } ${diagramPreview.imageSrc ? styles.previewCanvas : ""}`}
+            tabIndex={diagramPreview.imageSrc ? 0 : undefined}
+            role={diagramPreview.imageSrc ? "region" : undefined}
+            aria-label={diagramPreview.imageSrc ? diagramPreview.title : undefined}
           >
             {diagramPreview.imageSrc ? (
               <PublicImage
                 src={diagramPreview.imageSrc}
                 alt={diagramPreview.alt}
                 className={styles.diagramImg}
-                sizes={diagramPreview.panoramic ? "1080px" : "(max-width: 760px) 100vw, 720px"}
+                original
                 loading="eager"
               />
             ) : diagramPreview.placeholderKind ? (
@@ -139,8 +139,8 @@ export function FloatingNoteWindow({
             ) : null}
           </div>
 
-          <p className={styles.floatingLead}>{renderInlineCode(diagramPreview.summary)}</p>
-          {diagramPreview.panoramic && <p className={styles.panHint}>Scroll horizontally to see all stages.</p>}
+          {diagramPreview.summary && <p className={styles.floatingLead}>{renderInlineCode(diagramPreview.summary)}</p>}
+          {diagramPreview.imageSrc && <p className={styles.panHint}>Scroll inside the image to see more.</p>}
 
           {diagramPreview.keyPoints.length > 0 ? (
             <ul className={styles.floatingDetailList}>
@@ -273,6 +273,7 @@ export function FloatingNoteWindow({
               {linkedDiagram.imageSrc ? (
                 <PublicImage
                   src={linkedDiagram.imageSrc}
+                  mobileSrc={linkedDiagram.mobileImageSrc}
                   alt={linkedDiagram.alt}
                   className={styles.diagramImg}
                   sizes="(max-width: 760px) 100vw, 680px"

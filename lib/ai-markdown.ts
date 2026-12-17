@@ -80,7 +80,7 @@ function renderDiagramMarkdown(
   if (diagram.imageSrc) {
     out.push(`Illustration URL: ${SITE_ORIGIN}${diagram.imageSrc}`, "");
   }
-  out.push(`Diagram description: ${cleanDashes(diagram.alt)}`);
+  if (diagram.alt !== diagram.summary) out.push(`Diagram description: ${cleanDashes(diagram.alt)}`);
   if (diagram.keyPoints.length > 0) {
     out.push("");
     for (const point of diagram.keyPoints) {
@@ -198,8 +198,12 @@ function serializeBlocks(
         lines.push("");
         break;
 
+      case "xor-lab":
+        lines.push("Interactive XOR example: choose a character and a one-byte key. The result shows which bits flip; applying the same key again recovers the original character.", "");
+        break;
+
       case "code-sample":
-        lines.push("```text");
+        lines.push("```" + (block.language ?? "text"));
         lines.push(cleanDashes(block.lines.join("\n")));
         lines.push("```");
         if (block.caption) {

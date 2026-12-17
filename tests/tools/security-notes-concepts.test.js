@@ -34,19 +34,53 @@ test("Pivoting note separates route creation from lateral access", () => {
   assert.ok(pivotModule);
   const note = pivotModule.pivotingLateralMovementNote;
   assert.equal(note.title, "Pivoting & Lateral Movement");
-  assert.deepEqual(note.parts.map((part) => part.id), [
-    "mental-model", "pivot-path", "ssh-socks-lab", "session-routing", "lateral-movement", "field-checklist"
+  assert.deepEqual(note.parts.map(part => part.id), ["mental-model", "pivot-path", "lateral-movement"]);
+  assert.match(JSON.stringify(note), /Pivot Host/);
+  assert.match(JSON.stringify(note), /access to a second host/i);
+  assert.ok(note.parts.every(part => part.blocks.every(block => block.type !== "terminal")));
+});
+
+test("The introductory reading order separates analysis from Windows internals", () => {
+  const intro = getSecurityNote("malware-lab", "introduction-to-malware-analysis");
+  assert.deepEqual(intro.parts.map(p => p.id), ["fundamentals", "malware-types", "analysis-types", "detection-methods", "analysis-detection-prevention", "antivirus-results"]);
+  assert.deepEqual(intro.diagrams.map(d => d.id), [
+    "common-malware-types", "virus-file-infection", "worm-network",
+    "analysis-branches", "detection-methods", "detection-outcomes"
   ]);
-  const content = JSON.stringify(note);
-  for (const term of [
-    "Pivot Host", "Port Forwarding", "Tunneling", "SOCKS", "Proxychains",
-    "DMZ", "Privilege Escalation", "Lateral Movement"
-  ]) assert.ok(content.includes(term), `Missing ${term}`);
-  assert.ok(content.includes("ssh -D 9050 ubuntu@192.168.56.101"));
-  assert.ok(content.includes("proxychains nmap -sT -Pn 10.10.10.0/24"));
-  assert.match(content, /pivoting.*path|path.*pivoting/i);
-  assert.match(content, /lateral movement.*access|access.*lateral movement/i);
-  assert.doesNotMatch(content, /proxychains nmap -sS/i);
+  const windows = getSecurityNote("malware-lab", "callback-execution");
+  assert.deepEqual(windows.parts.map(p => p.id), ["pe-format", "virtual-memory", "imports", "entry-point", "permissions", "callback-meaning", "xor"]);
+  assert.equal(windows.parts.flatMap(p => p.blocks).filter(b => b.type === "xor-lab").length, 1);
+  assert.doesNotMatch(JSON.stringify(getAllSecurityFolders()), /loader-analysis/);
+});
+
+test("The report follows the seven headings and distinguishes missing coverage", () => {
+  const report = getSecurityNote("footprinting", "nmap");
+  assert.deepEqual(report.parts.map(p => p.id), ["host-discovery", "tcp-scans", "ports", "timing", "packets", "output", "target"]);
+  for (const extension of [".nmap", ".xml", ".gnmap"]) assert.ok(JSON.stringify(report).includes(extension));
+  for (const i of [3, 4, 6]) assert.match(report.parts[i].intro, /handwritten/);
+});
+
+test("Every diagram belongs to its section and original artwork keeps one composition", () => {
+  const notes = getAllSecurityFolders().flatMap(f => f.notes).filter(n => ["introduction-to-malware-analysis", "callback-execution", "nmap", "pivoting-lateral-movement"].includes(n.slug));
+  for (const note of notes) {
+    assert.ok(note.diagrams.length);
+    for (const diagram of note.diagrams) {
+      const part = note.parts.find(p => p.id === diagram.partId);
+      assert.ok(part.diagramIds.includes(diagram.id));
+      assert.ok(part.blocks.some(b => b.type === "diagram-embed" && b.diagramIds.includes(diagram.id)));
+      assert.ok(diagram.alt.length > 40);
+      if (note.slug === "introduction-to-malware-analysis") {
+        assert.match(diagram.imageSrc, /\.png$/);
+        assert.ok(existsSync(diagram.swapPath));
+        assert.equal(diagram.mobileImageSrc, undefined);
+        continue;
+      }
+      for (const src of [diagram.imageSrc, diagram.mobileImageSrc]) {
+        assert.ok(src && existsSync("public" + src), String(src));
+        assert.match(readFileSync("public" + src, "utf8"), /viewBox=/);
+      }
+    }
+  }
 });
 
 test("CVE note explains the ecosystem without equating identifiers and exploits", () => {
@@ -64,24 +98,6 @@ test("CVE note explains the ecosystem without equating identifiers and exploits"
   assert.equal(switcher.arabicDiagramId, "cve-memory-ar");
   assert.equal(switcher.englishDiagramId, "cve-memory-en");
 });
-
-for (const [noteGetter, id, src] of [
-  [() => pivotModule?.pivotingLateralMovementNote, "pivoting-path", "/media/notes/security/post-exploitation/pivoting-lateral-movement/pivoting-path.webp"]
-]) {
-  test(`${id} is a project-owned accessible WebP diagram`, () => {
-    const note = noteGetter();
-    assert.ok(note);
-    const diagram = note.diagrams.find((item) => item.id === id);
-    assert.ok(diagram);
-    assert.equal(diagram.imageSrc, src);
-    assert.equal(diagram.swapPath, `public${src}`);
-    assert.ok(diagram.alt.length > 60);
-    const image = readFileSync(diagram.swapPath);
-    assert.equal(image.toString("ascii", 0, 4), "RIFF");
-    assert.equal(image.toString("ascii", 8, 12), "WEBP");
-    assert.ok(publicImageManifest[src]?.webp.length);
-  });
-}
 
 for (const [id, src] of [
   ["cve-memory-ar", "/media/notes/security/vulnerability-management/understanding-cve/cve-memory-ar.webp"],

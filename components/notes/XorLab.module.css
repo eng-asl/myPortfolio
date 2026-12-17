@@ -1,0 +1,183 @@
+.lab {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: var(--asl-sunken);
+  border: 1px solid var(--asl-line);
+  border-radius: var(--r-1, 2px);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: end;
+}
+
+.controls label {
+  display: grid;
+  gap: 6px;
+  color: var(--asl-text-secondary);
+  font-size: 0.85rem;
+}
+
+.controls output {
+  color: var(--asl-gold);
+  font-family: var(--asl-mono);
+}
+
+.charInput {
+  width: 3.2rem;
+  padding: 6px 0;
+  text-align: center;
+  font: 700 1.2rem/1 var(--asl-mono);
+  color: var(--asl-text);
+  background: var(--asl-page);
+  border: 1px solid var(--asl-line);
+}
+
+.controls input[type="range"] {
+  width: min(260px, 60vw);
+  accent-color: var(--asl-gold);
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.rowLabel {
+  color: var(--asl-text-secondary);
+  font-size: 0.85rem;
+}
+
+.bits {
+  display: inline-grid;
+  grid-template-columns: repeat(8, minmax(0, 2rem));
+  gap: 4px;
+}
+
+.bit {
+  display: grid;
+  place-items: center;
+  height: 2.2rem;
+  font: 700 1rem/1 var(--asl-mono);
+  color: var(--asl-text);
+  background: var(--asl-page);
+  border: 1px solid var(--asl-line);
+}
+
+.row[data-tone="key"] .bit {
+  color: #60a5fa;
+}
+
+.row[data-tone="result"] .bit {
+  color: #4ade80;
+}
+
+.bit[data-changed] {
+  color: var(--asl-gold) !important;
+  border-color: var(--asl-gold);
+  background: var(--asl-gold-a12);
+}
+
+.value {
+  font-family: var(--asl-mono);
+  font-size: 0.9rem;
+  color: var(--asl-text-secondary);
+}
+
+.value b {
+  color: var(--asl-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.actions button {
+  padding: 8px 14px;
+  color: var(--asl-text);
+  background: var(--asl-page);
+  border: 1px solid var(--asl-gold);
+  cursor: pointer;
+}
+
+.actions button:focus-visible,
+.controls input:focus-visible {
+  outline: 2px solid var(--asl-gold);
+  outline-offset: 2px;
+}
+
+.actions p {
+  margin: 0;
+  color: var(--asl-text-secondary);
+  font-size: 0.85rem;
+}
+
+.caption {
+  color: var(--asl-text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .rowLabel {
+    grid-column: 1;
+  }
+
+  .value {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+  }
+
+  .bits {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.gate {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 2vw, 14px);
+  font: 700 0.95rem/1.4 var(--asl-mono);
+  color: var(--asl-text);
+}
+
+.gate button, .gate output {
+  min-width: 42px;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid var(--asl-line);
+  color: inherit;
+  background: var(--asl-page);
+  font: inherit;
+}
+
+.gate button { cursor: pointer; }
+.gate button[aria-pressed="true"] { color: var(--asl-gold); border-color: currentColor; }
+.gate button:focus-visible { outline: 2px solid var(--asl-gold); outline-offset: 2px; }
+.gate output { color: #172435; background: #92d775; }
+.lab .caption { margin: 0; }
+
+@media (max-width: 400px) {
+  .lab { padding: 12px; }
+  .gate { font-size: 0.85rem; }
+  .gate button { padding: 10px 6px; }
+}

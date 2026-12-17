@@ -1089,7 +1089,6 @@ export const metasploitNote: SecurityNoteEntry = {
                   "diagramIds": [
                     "process-privileges"
                   ],
-                  "disableZoom": true,
                   "hideSummary": true
                 }
               ]
@@ -1140,7 +1139,6 @@ export const metasploitNote: SecurityNoteEntry = {
                     "bind-vs-reverse-shell"
                   ],
                   "layout": "single",
-                  "disableZoom": true,
                   "hideSummary": true
                 },
                 {
@@ -1623,15 +1621,11 @@ export const metasploitNote: SecurityNoteEntry = {
                   "links": [
                     {
                       "label": "MSFVenom",
-                      "href": "/notes/security/msfvenom/basics/"
+                      "href": "/notes/security/malware-lab/msfvenom/"
                     },
                     {
-                      "label": "Callback Execution",
-                      "href": "/notes/security/meterpreter/callback-execution/"
-                    },
-                    {
-                      "label": "Loader Concepts",
-                      "href": "/notes/security/meterpreter/loader-analysis/"
+                      "label": "Callback Execution & XOR",
+                      "href": "/notes/security/malware-lab/callback-execution/"
                     },
                     {
                       "label": "Pivoting & Lateral Movement",

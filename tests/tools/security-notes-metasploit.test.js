@@ -131,7 +131,7 @@ test("payload figures have accessible descriptions and precede the connection di
   assert.ok(handler.blocks.some((block) => block.type === "diagram-embed" && block.diagramIds.includes("bind-vs-reverse-shell")));
   const embeds = contentParts.flatMap(({ blocks }) => blocks.filter(({ type }) => type === "diagram-embed"));
   assert.equal(embeds.length, 2);
-  assert.ok(embeds.every((block) => block.disableZoom));
+  assert.ok(embeds.every((block) => !("disableZoom" in block)));
 });
 
 test("the module-type inspector explains both limits of encoding", () => {
@@ -164,11 +164,11 @@ test("the overview introduces the seven module families in study order", () => {
   ]);
 });
 
-test("the file map keeps handlers in Basics and callback execution in the MSFVenom sequence", () => {
+test("the file map keeps handlers in Basics and callback execution in the Malware Lab sequence", () => {
   const folders = getAllSecurityFolders();
   const framework = folders.find(({ slug }) => slug === "metasploit");
-  const payloads = folders.find(({ slug }) => slug === "msfvenom");
+  const payloads = folders.find(({ slug }) => slug === "malware-lab");
   assert.deepEqual(framework.notes.map(({ slug }) => slug), ["framework"]);
   assert.ok(contentParts.some(({ id }) => id === "handler"));
-  assert.deepEqual(payloads.notes.map(({ slug }) => slug), ["basics", "callback-execution", "loader-analysis"]);
+  assert.deepEqual(payloads.notes.map(({ slug }) => slug), ["introduction-to-malware-analysis", "callback-execution", "msfvenom"]);
 });

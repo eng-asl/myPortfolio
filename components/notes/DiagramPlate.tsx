@@ -1,17 +1,12 @@
 "use client";
 
-import React from "react";
-import { Maximize2 } from "lucide-react";
-import type { DiagramSlot, InspectorEntry } from "@/types/security-notes";
+import type { DiagramSlot } from "@/types/security-notes";
 import { PublicImage } from "@/components/PublicImage";
 import { DiagramBlueprint } from "./DiagramBlueprint";
 import styles from "./SecurityNotes.module.css";
 
 interface DiagramPlateProps {
   diagram: DiagramSlot;
-  inspectors?: Record<string, InspectorEntry>;
-  onInspectTerm?: (inspectorId: string) => void;
-  onZoomDiagram?: (diagram: DiagramSlot, event?: React.MouseEvent<HTMLElement>) => void;
   compact?: boolean;
   hideSummary?: boolean;
   hideCaption?: boolean;
@@ -20,7 +15,6 @@ interface DiagramPlateProps {
 
 export function DiagramPlate({
   diagram,
-  onZoomDiagram,
   compact = false,
   hideSummary = false,
   hideCaption = false,
@@ -39,6 +33,7 @@ export function DiagramPlate({
         {diagram.imageSrc ? (
           <PublicImage
             src={diagram.imageSrc}
+            mobileSrc={diagram.mobileImageSrc}
             alt={diagram.alt}
             className={styles.diagramImg}
             sizes={sizes}
@@ -49,26 +44,14 @@ export function DiagramPlate({
         ) : null}
       </div>
 
-      {!hideCaption ? <figcaption className={styles.docFigcaption}>
-        <div className={styles.docFigcaptionCopy}>
+      {!hideCaption && (
+        <figcaption className={styles.docFigcaption}>
           <strong className={styles.docFigureTitle}>{diagram.title}</strong>
-          {!hideSummary ? (
+          {!hideSummary && diagram.summary ? (
             <p className={styles.docFigureSummary}>{diagram.summary}</p>
           ) : null}
-        </div>
-
-        {onZoomDiagram ? (
-          <button
-            type="button"
-            className={styles.contextBtn}
-            onClick={(event) => onZoomDiagram(diagram, event)}
-            aria-label={`View Large: ${diagram.title}`}
-          >
-            <Maximize2 size={13} aria-hidden="true" />
-            <span>View Large</span>
-          </button>
-        ) : null}
-      </figcaption> : null}
+        </figcaption>
+      )}
     </figure>
   );
 }

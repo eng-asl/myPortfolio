@@ -59,7 +59,8 @@
 .zoom { margin-inline-start: auto; }
 .zoom output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
 .canvas {
-  height: clamp(22rem, 58vh, 37rem);
+  container-type: inline-size;
+  height: clamp(26rem, 76vh, 60rem);
   overflow: auto;
   overscroll-behavior: contain;
   cursor: grab;
@@ -139,4 +140,28 @@
 @media (max-width: 600px) {
   .zoom { margin-inline-start: 0; }
   .tree { padding: 1rem; }
+}
+
+/* Keep the folder and its connected article titles readable on narrow screens. */
+@container (max-width: 33rem) {
+  .tree[data-folder="true"][data-top="false"] {
+    width: 100cqi;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  .tree[data-folder="true"][data-top="false"] .branches {
+    width: 100%;
+  }
+  .tree[data-folder="true"][data-top="false"] .branches::before {
+    display: none;
+  }
+  .tree[data-folder="true"][data-top="false"] li:first-child::before {
+    border-inline-start: var(--connector);
+  }
+  .tree[data-folder="true"][data-top="false"] .node {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
 }

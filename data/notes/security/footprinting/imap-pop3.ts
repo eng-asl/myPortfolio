@@ -17,10 +17,10 @@ export const imapPop3Note: SecurityNoteEntry = {
       "keyPoints": [
         "IMAP shares mailbox state across devices. POP3 downloads messages; deletion remains a separate action."
       ],
-      "imageSrc": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
-      "swapPath": "public/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.webp",
-      "alt": "White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages.",
-      "aspectRatio": "3 / 2"
+      "imageSrc": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.svg",
+      "mobileImageSrc": "/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access-mobile.svg",
+      "swapPath": "public/media/notes/security/footprinting/imap-pop3/imap-pop3-mail-access.svg",
+      "alt": "White diagram contrasting IMAP synchronization on 993 or STARTTLS on 143 with POP3 retrieval on 995 or STLS on 110. Retrieval does not automatically delete messages."
     }
   ],
   "inspectors": {},

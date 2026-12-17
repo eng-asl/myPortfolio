@@ -26,3 +26,13 @@ test("English and Arabic Notes show only published material", () => {
   assert.match(landing, /<WritingIndex /);
   assert.doesNotMatch(landing, /PlannedNotes|planned-notes/);
 });
+
+test("Notes indexes use the shared searchable file map, including security folders", () => {
+  const browser = readFileSync("components/WritingIndex.tsx", "utf8");
+  assert.match(browser, /<NoteFileMap\s/);
+  for (const route of ["security", "security/[folder]", "electronics", "virtualization"]) {
+    const page = readFileSync(`app/notes/${route}/page.tsx`, "utf8");
+    assert.match(page, /<WritingIndex\s/, route);
+    assert.doesNotMatch(page, /indexArticleList|SecurityFolderShelf/, route);
+  }
+});

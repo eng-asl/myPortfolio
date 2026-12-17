@@ -35,7 +35,7 @@ export interface TerminalBlockData {
   lines: TerminalLine[];
 }
 
-export type StudyDiagramKind = "study-session" | "study-handler" | "study-payload" | "study-callback" | "study-loader" | "study-analysis" | "study-pivot";
+export type StudyDiagramKind = "study-session" | "study-handler" | "study-payload" | "study-analysis";
 
 export type DiagramPlaceholderKind =
   | StudyDiagramKind
@@ -54,6 +54,8 @@ export interface DiagramSlot {
   summary: string;
   keyPoints: string[];
   imageSrc?: string;
+  /** Narrow layout served below 720px wide, for figures whose text would be too small when scaled down. */
+  mobileImageSrc?: string;
   panoramic?: boolean;
   swapPath: string;
   alt: string;
@@ -141,7 +143,6 @@ export interface NoteSubSection {
 export type NoteActionKind =
   | "inspect"
   | "view-diagram"
-  | "view-large"
   | "view-example"
   | "view-output"
   | "setup-guide"
@@ -180,6 +181,12 @@ export type NoteContentBlock =
       type: "code-sample";
       lines: string[];
       caption?: string;
+      /** Markdown fence language for exports; defaults to text. */
+      language?: string;
+    }
+  | {
+      type: "xor-lab";
+      caption?: string;
     }
   | {
       type: "payload-figure";
@@ -192,7 +199,6 @@ export type NoteContentBlock =
       layout?: "single" | "pair";
       hideSummary?: boolean;
       hideCaption?: boolean;
-      disableZoom?: boolean;
       caption?: string;
     }
   | {

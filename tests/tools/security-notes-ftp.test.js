@@ -154,13 +154,13 @@ test("FTP field notes implement all 12 revised Stage 2 sections and preserve uni
   }
 });
 
-test("every raster image referenced in FTP note exists under public/", () => {
+test("every image referenced in FTP note exists under public/", () => {
   const ftpSource = read("data/notes/security/footprinting/ftp.ts");
   const matches = [
     ...ftpSource.matchAll(/(?:imageSrc|overviewSheetImage):\s*"([^"]+)"/g)
   ].map((m) => m[1]);
 
-  assert.ok(matches.length >= 4, "expected at least 4 raster diagram assets");
+  assert.ok(matches.length >= 4, "expected at least 4 diagram assets");
   for (const relUrl of matches) {
     const diskPath = join("public", relUrl.replace(/^\//, ""));
     assert.ok(existsSync(diskPath), `missing image file on disk: ${diskPath}`);
@@ -177,8 +177,8 @@ test("Shared Stage 2 Notes architecture supports sticky TOC, focus-managed pop-u
   assert.equal(floating.includes("floatingRelated"), false, "nested pop-up links must be avoided");
 
   const diagramPlate = read("components/notes/DiagramPlate.tsx");
-  assert.match(diagramPlate, />View Large</);
-  assert.equal(diagramPlate.includes("View larger"), false);
+  assert.doesNotMatch(diagramPlate, /view large|onZoomDiagram|<button|Maximize2/i);
+  assert.match(diagramPlate, /<figcaption/);
 
   const toc = read("components/notes/NoteTableOfContents.tsx");
   assert.match(toc, /IntersectionObserver/);
