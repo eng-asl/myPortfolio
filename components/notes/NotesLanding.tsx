@@ -16,16 +16,6 @@ export function NotesLanding({ locale }: { locale: Locale }) {
 
   return (
     <div className={`asl-page asl-field-notes ${arabic ? "asl-arabic-page" : ""} ${styles.notesIndex}`}>
-      <section className="page-intro shell writing-intro asl-page-intro">
-        <p className="eyebrow">{arabic ? "ملاحظات ميدانية" : "Field notes / reproducible methods"}</p>
-        <h1>{arabic ? "شروحات لينكس وملاحظات هندسية" : "Linux Walkthroughs and Engineering Tutorials"}</h1>
-        <p className="page-lede">
-          {arabic
-            ? "أوثّق هنا قرارات التصميم والاختبارات والمشكلات التي واجهتها في الأنظمة المدمجة ولينكس والأمن السيبراني وفلاتر والذكاء الاصطناعي."
-            : "I document the commands, design decisions, tests, and failure modes behind embedded systems, Linux, cybersecurity, Flutter, and AI work."}
-        </p>
-      </section>
-
       <section
         className="shell page-section writing-index-section"
         id="published-field-logs"
@@ -33,7 +23,7 @@ export function NotesLanding({ locale }: { locale: Locale }) {
       >
         <div className="section-heading writing-library-heading">
           <div>
-            <h2 id="published-field-logs-title">{arabic ? "الملاحظات الهندسية المنشورة" : "Published engineering notes"}</h2>
+            <h1 id="published-field-logs-title">{arabic ? "الملاحظات الهندسية المنشورة" : "Published engineering notes"}</h1>
             <p className="section-intro">
               {arabic
                 ? "افتح مجلدًا في الخريطة أو ابحث عن موضوع أو أداة. المقالات التفصيلية متاحة بالإنجليزية."

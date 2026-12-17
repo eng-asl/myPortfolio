@@ -996,7 +996,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
             onSelectSearchHit={handleSelectSearchHit}
           />
 
-          <article className={styles.docBody} data-testid="vertical-note-article">
+          <article className={styles.docBody} data-testid="vertical-note-article" data-folder={note.folderSlug}>
             {note.parts.map((part) => renderPartBody(part))}
 
             {!note.inlineInspectorsOnly && Object.keys(note.inspectors).length > 0 ? <details

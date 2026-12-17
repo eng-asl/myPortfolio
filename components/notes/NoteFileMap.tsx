@@ -137,7 +137,8 @@ export function NoteFileMap({ posts, searching, filterKey, locale, scope }: MapP
       <div className={styles.canvas} ref={viewport} data-grid={grid} dir={direction === "rtl" ? "rtl" : "ltr"}
         onPointerDown={startPan} onPointerMove={pan} onLostPointerCapture={() => { drag.current = null; }}
         tabIndex={0} role="region" aria-label={labels.folders}>
-        <div ref={tree} className={styles.tree} data-top={direction === "top"} style={{ zoom }}>
+        <div ref={tree} className={styles.tree} data-top={direction === "top"}
+          data-folder={scope?.kind === "folder"} style={{ zoom }}>
           <span className={styles.root}>{root.title}</span>
           <FolderTree locale={locale} key={JSON.stringify([filterKey, collapse.revision])} root={root}
             expanded={searching && filterKey !== collapse.filter} />

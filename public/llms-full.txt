@@ -38,6 +38,10 @@
   - [Pivoting & Lateral Movement](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement/) ([Markdown version](https://eng-asl.com/notes/security/post-exploitation/pivoting-lateral-movement.md)): What is a pivot host, and what evidence would show that someone gained access to another system?
 - [Wireless Security folder](https://eng-asl.com/notes/security/wireless/): Wi-Fi network identity, authentication and the evidence behind a wireless assessment.
   - [Introduction to Wi-Fi Penetration Testing with Wifit3](https://eng-asl.com/notes/security/wireless/wifi-fundamentals/) ([Markdown version](https://eng-asl.com/notes/security/wireless/wifi-fundamentals.md)): Use a wireless lab example to read a network advertisement, interpret a client connection and write a finding you can support.
+- [Active Directory folder](https://eng-asl.com/notes/security/active-directory/): How a company organizes accounts, verifies identity, grants access and looks up employees with LDAP.
+  - [Active Directory Architecture](https://eng-asl.com/notes/security/active-directory/architecture/) ([Markdown version](https://eng-asl.com/notes/security/active-directory/architecture.md)): Mahmoud manages 100 computers and 50 databases and services. What changes when he gives Mohamed one domain account?
+  - [Authentication and Windows Permissions](https://eng-asl.com/notes/security/active-directory/authentication/) ([Markdown version](https://eng-asl.com/notes/security/active-directory/authentication.md)): Follow Mohamed’s sign-in with NTLM and Kerberos, then see how Windows uses account identifiers and group membership to check access.
+  - [Understanding LDAP](https://eng-asl.com/notes/security/active-directory/ldap/) ([Markdown version](https://eng-asl.com/notes/security/active-directory/ldap.md)): Two employees are named John Smith. How does an application find the right person and read only the information it needs?
 - [Virtualization Field Notes](https://eng-asl.com/notes/virtualization/): Virtual-machine setup and guest integration notes for reproducible labs.
   - [Linux Guest Tools for VirtualBox and VMware](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools/) ([Markdown version](https://eng-asl.com/notes/virtualization/virtualbox-guest-tools.md)): Guest tools help a virtual machine work with its host. One visible change is that the guest desktop can resize when you resize the VM window.
 - [Electronics](https://eng-asl.com/notes/electronics/): Waveforms and circuit fundamentals.
@@ -3277,6 +3281,761 @@ Wifit3's project lists supported adapter chipsets and radio bands. Check the har
 - Security section index: https://eng-asl.com/notes/security/
 - [Wifit3 project documentation](https://github.com/derv82/wifit3#supported-hardware): Supported USB adapters and radio bands.
 - [Apple Platform Security](https://support.apple.com/en-ie/guide/security-pdf/sec8a67fa93d/1/web/1): Wireless security modes and management frame protection.
+
+---
+
+# Active Directory Architecture
+
+> Mahmoud manages 100 computers and 50 databases and services. What changes when he gives Mohamed one domain account?
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/active-directory/architecture/
+- **Markdown URL:** https://eng-asl.com/notes/security/active-directory/architecture.md
+- **Category:** Security / Active Directory
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+- **Ports:** Multiple
+- **Daemon:** AD DS
+- **Tags:** Security, Active Directory, AD DS, Domains, Group Policy
+
+## 01. Why Do We Need Active Directory?
+
+Before we dive into Active Directory, let's first understand the problem it was designed to solve.
+
+Imagine a company with 100 computers, 50 databases and services, and multiple employees. Mohamed is an employee, and Mahmoud is the company's IT administrator.
+
+### Without Active Directory
+
+If each computer or service uses separate local accounts, Mahmoud must create an account for Mohamed on every computer or service he needs to access.
+
+Mahmoud must repeat this process whenever Mohamed's permissions need to be changed or his accounts need to be removed.
+
+#### Diagram: Without AD · Separate local accounts
+
+Mahmoud manages a separate account for Mohamed on each of three workstations and a database.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-local.svg
+
+### With Active Directory
+
+Instead of managing separate local accounts across the company, Mahmoud can create a single domain account for Mohamed and centrally manage his access to domain resources.
+
+If Mohamed leaves the company, Mahmoud can disable his domain account centrally instead of repeating the process on every computer or service.
+
+#### Diagram: With AD · One domain account
+
+Mahmoud manages Mohamed’s domain account on a domain controller. Domain clients and integrated services use the same identity.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-central.svg
+
+## 02. What Is Active Directory?
+
+Active Directory (AD) is a Microsoft directory service that allows centralized management of users, computers, groups, security policies, and access to network resources.
+
+Active Directory represents users, computers, groups and other directory resources as objects. Each object has a set of attributes that describe it.
+
+| Object | Example attributes |
+| --- | --- |
+| User | Username, email address, password-related information |
+| Computer | Computer name, operating system |
+| Group | Group name, members |
+
+Why do we call them objects? A user account is a directory entry with attributes. The files that Mohamed can open are separate resources.
+
+## 03. AD, AD DS and DC
+
+| Term | Meaning |
+| --- | --- |
+| AD | Active Directory is the general name for Microsoft’s directory technology. |
+| AD DS | Active Directory Domain Services manages identities and resources within a domain. |
+| DC | A domain controller is a server running AD DS. |
+
+In practice, when someone says Active Directory, they usually mean AD DS.
+
+## 04. Active Directory Architecture
+
+### Clients, resources and the domain controller
+
+Imagine our company has two main components.
+
+- Clients are the computers employees use. Once they join the domain, we call them domain-joined clients.
+- Resources include shared files, printers, databases and applications.
+
+Where does Mahmoud manage the accounts that employees use to sign in? The domain controller runs AD DS and handles authentication for the domain.
+
+#### Diagram: Domain clients and shared resources
+
+A domain controller runs AD DS. Employees sign in on domain clients and use shared files, databases and printers with the appropriate permissions.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-network.svg
+
+### Organizational units and security groups
+
+Now imagine hundreds of employees working across HR, IT and Finance. How would Mahmoud manage all those accounts if he kept them in one place?
+
+We use Organizational Units (OUs) to organize users and computers, apply department-specific policies, and delegate administrative tasks.
+
+#### Diagram: Organizational units in company.local
+
+The HR, IT and Finance OUs each contain an employee account and a computer account.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-departments.svg
+
+If a new employee joins HR, does placing their account in the HR OU give them access to the department’s shared folder?
+
+No. Mahmoud grants the HR security group access to the folder. If a new employee joins the HR department, we simply add their account to the appropriate security group instead of assigning all the permissions individually.
+
+- OUs determine how we organize and manage objects.
+- Security groups let us assign permissions to members as a group.
+
+### What is a domain?
+
+A domain brings users, computers, organizational units and groups together in a shared directory. They use the same system for authentication and administration.
+
+#### Diagram: One domain, three departments
+
+Within company.local, the domain controller serves the HR, IT and Finance departments. Each has user and computer accounts and a security group for resource access.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-domain.svg
+
+## 05. Domains, Trees and Forests
+
+So far, we have discussed a company operating within a single domain. Imagine that our company expands and opens several branches in Egypt, Europe, and the United States.
+
+Instead of managing all branches within a single domain, the company may choose to create separate domains while keeping them connected within a common Active Directory environment.
+
+#### Diagram: Two trees in one forest
+
+The company.com tree contains eg.company.com and eu.company.com. The subsidiary.com tree uses a separate DNS namespace in the same forest.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-forest.svg
+
+### How do we read this structure?
+
+| Level | In our example |
+| --- | --- |
+| Forest | The entire group of companies. Its domains share a schema and configuration. |
+| Tree | A set of domains in a continuous DNS namespace, such as company.com and its child domains. |
+| Root domain | The first domain in a tree. Here, company.com is also the forest root. |
+| Child domain | A domain under a parent domain, such as eg.company.com. |
+| OU | A department within a domain, such as HR, IT or Finance. |
+| Objects | Employee accounts, computers and groups within those OUs. |
+
+### Does every branch need a domain?
+
+No. A company can have 50 branches within a single domain, with each branch represented by a separate OU.
+
+#### Diagram: Two branches in one domain
+
+Cairo and Alexandria each have an OU with separate containers for users and computers under company.com.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-branches.svg
+
+### Trust relationships
+
+Imagine that Mohamed has a domain account in the Egyptian branch but needs to access a file server located in the European branch.
+
+A trust allows one domain to accept identities authenticated by another. Mohamed still needs permission to open the file. The trust alone gives him no access to it.
+
+## 06. Domain Controllers and Replication
+
+Imagine that our company has only one domain controller, and that server becomes unavailable. To improve reliability and availability, we can deploy multiple domain controllers within the same domain.
+
+#### Diagram: Two writable domain controllers in company.com
+
+DC01 and DC02 each hold a copy of the domain data and replicate changes in both directions.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-replication.svg
+
+Each writable domain controller maintains a copy of its domain’s directory data. Active Directory replication synchronizes changes between controllers. If one becomes unavailable, another can still handle sign-ins.
+
+## 07. Group Policy Objects
+
+Imagine that Mahmoud wants to apply the same security settings to all computers in the HR department. Instead of configuring each computer individually, Mahmoud can create a Group Policy Object (GPO) and link it to the HR OU.
+
+A Group Policy Object is a collection of configuration and security settings that can be centrally applied to users and computers.
+
+Examples include desktop settings, firewall configurations and software restrictions. Password policies for domain accounts require the appropriate domain-level configuration.
+
+In short, OUs organize objects, GPOs configure settings, and security groups help manage access.
+
+## 08. The Active Directory Database
+
+The `NTDS.dit` file is the database used by Active Directory Domain Services to store directory objects and their attributes.
+
+| Stored data | Examples |
+| --- | --- |
+| Users | User accounts |
+| Computers | Computer accounts |
+| Groups | Security groups and memberships |
+| Organizational units | IT, HR, Finance |
+| Credential information | Protected password hashes and related data |
+| Object attributes | Names, identifiers and other properties |
+
+We now know where Mohamed’s account lives. When he opens a shared folder, how does the file server know who he is and what he can access?
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/active-directory/architecture/
+- Security section index: https://eng-asl.com/notes/security/
+- [Microsoft Learn · The Active Directory logical model](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model)
+
+---
+
+# Authentication and Windows Permissions
+
+> Follow Mohamed’s sign-in with NTLM and Kerberos, then see how Windows uses account identifiers and group membership to check access.
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/active-directory/authentication/
+- **Markdown URL:** https://eng-asl.com/notes/security/active-directory/authentication.md
+- **Category:** Security / Active Directory
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+- **Ports:** Multiple
+- **Daemon:** KDC
+- **Tags:** Security, Active Directory, Windows, NTLM, Kerberos, SID
+
+## 01. Authentication and Authorization
+
+Imagine that Mohamed signs in successfully but gets “Access denied” when he tries to open a file in Finance. If Windows knows who he is, why can’t he open the file?
+
+| Question | What Windows checks |
+| --- | --- |
+| Who are you? | Authentication verifies Mohamed’s identity. |
+| What can you access? | Authorization checks whether Mohamed has permission to read the file. |
+
+Let’s look at two ways to answer the first question. NTLM uses a challenge and a response. Kerberos uses tickets.
+
+## 02. NTLM Authentication
+
+NTLM (NT LAN Manager) allows a client to prove its identity without sending the user’s password directly.
+
+### How does it work?
+
+Imagine that Mohamed wants to access a file server using his domain account.
+
+#### Diagram: NTLM · A domain account on a file server
+
+The client and file server exchange a request, a challenge and a response. The domain controller validates the response for the file server.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-ntlm.svg
+
+| Message | What happens |
+| --- | --- |
+| 1 · Request | The client requests authentication from the file server. |
+| 2 · Challenge | The file server sends the client a random value. |
+| 3 · Response | The client calculates a response using the challenge and a password-derived secret. |
+| 4 · Validation | The file server asks a domain controller to validate the response. |
+| 5 · Result | The domain controller returns the authentication result to the file server. |
+
+If authentication is successful, the file server checks Mohamed's permissions to determine whether he can access the requested resource.
+
+### What is the challenge?
+
+The server generates a random value to tie the response to this authentication attempt. A password salt serves a different purpose. It is used when deriving a value from a password for storage.
+
+### Is the password transmitted?
+
+No. During normal NTLM authentication, the client sends the calculated response. It keeps both the plaintext password and the raw password hash out of the exchange.
+
+## 03. Kerberos Authentication
+
+Kerberos is a ticket-based authentication protocol that allows users to authenticate and access network services using tickets instead of repeatedly providing their passwords. It is the preferred authentication protocol in Active Directory environments.
+
+### The main idea
+
+Imagine that Mohamed wants to access a file server. Instead of authenticating directly with the file server using his password, Mohamed requests a ticket from a central authority.
+
+Once Mohamed obtains the appropriate ticket, he presents it to the file server to authenticate and access the requested resource, provided he has the required permissions.
+
+### What is the Key Distribution Center?
+
+In Active Directory, the Key Distribution Center (KDC) runs on the domain controller. It has two main services.
+
+| Service | Responsibility |
+| --- | --- |
+| AS | The Authentication Service handles initial authentication and issues a ticket-granting ticket (TGT). |
+| TGS | The Ticket-Granting Service validates the TGT and issues a service ticket (ST) for the requested service. |
+
+#### Diagram: Kerberos · Two tickets with different jobs
+
+The client obtains a TGT from the authentication service, uses it to request a service ticket from the ticket-granting service and presents the service ticket to the file server.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-kerberos.svg
+
+### Which ticket goes where?
+
+- Mohamed’s client uses the TGT to request service tickets from the KDC.
+- It presents the service ticket to the file server. A service principal name (SPN) identifies the service instance.
+
+If Mohamed needs another service, his client can use its valid TGT to request a ticket for that service. Each service still checks his permissions.
+
+## 04. Windows Accounts and Security Contexts
+
+### Local user or domain user?
+
+Imagine that Mohamed has a personal computer that is not connected to an Active Directory domain. When Mohamed creates a Windows account, this account is created and managed locally on his computer.
+
+However, when Mohamed joins a company that uses Active Directory, Mahmoud can create a domain account for him. Mohamed can then use this account to access authorized computers and resources within the domain.
+
+#### Diagram: The same username in two places
+
+DESKTOP01 manages one account named Mohamed. The COMPANY domain manages a different account with the same name.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-identities.svg
+
+| Account | Username format | Example |
+| --- | --- | --- |
+| Local | `COMPUTER\Username` | `DESKTOP01\Mohamed` |
+| Domain | `DOMAIN\Username` | `COMPANY\Mohamed` |
+
+### Workgroup or domain?
+
+When a Windows computer is not joined to an Active Directory domain, it can operate as part of a workgroup. Each computer manages its own local accounts and security settings. Many Windows installations use `WORKGROUP` as the default name.
+
+A workgroup operates without Active Directory. Joining a domain allows central management of users, computers and policies. The computer can still have local accounts.
+
+### Identity and local privileges
+
+Being a local user or a domain user does not necessarily determine the account's privileges. Both can have administrative or standard user permissions on a computer.
+
+| Security context | What it means on this computer |
+| --- | --- |
+| Standard user | Limited permissions for everyday work. |
+| Administrator | A local or domain account with administrative rights on the computer. |
+| SYSTEM | A highly privileged built-in identity used by Windows and certain services. |
+
+### Administrator and SYSTEM
+
+An administrator signs in with a user account. A Windows service may run as `NT AUTHORITY\SYSTEM`. Those are different identities even when both can perform administrative tasks.
+
+### Understanding your own Windows identity
+
+Windows uses an access token to describe a process’s security context. The `whoami` utility reports the current identity. Its detailed output distinguishes the account name and SID, group memberships and privileges in the current token.
+
+## 05. Security Identifiers and Relative Identifiers
+
+Imagine that Ahmed creates a user account for John and later decides to change John's username. How does Windows recognize that this is still the same account?
+
+A SID is a unique identifier used by Windows to identify security principals, such as users, computers, and security groups. Renaming John’s account leaves its SID unchanged.
+
+#### Diagram: An account SID, split at the last hyphen
+
+The computer or domain SID is S-1-5-21-111111-222222-333333. The account RID is 1002.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-sid.svg
+
+For a regular local or domain account, the final component is the relative identifier (RID). It identifies the account within the issuing computer or domain. You can’t read John’s permissions from that number.
+
+### Well-known RIDs
+
+| RID | Account or group |
+| --- | --- |
+| 500 | Built-in Administrator |
+| 501 | Built-in Guest |
+| 512 | Domain Admins |
+| 513 | Domain Users |
+| 515 | Domain Computers |
+| 516 | Domain Controllers |
+| 518 | Schema Admins |
+| 519 | Enterprise Admins |
+
+## 06. Local Groups and Domain Groups
+
+Imagine that Ahmed wants to give John administrative permissions on a single computer without granting him administrative access to the entire domain.
+
+| Feature | Local groups | Domain groups |
+| --- | --- | --- |
+| Location | Local computer | Active Directory |
+| Management | On the computer | Centrally in the directory |
+| Purpose | Access on this computer | Access to local and network resources |
+| Members | Eligible local or domain identities | Eligible identities according to group scope |
+| Example | Local Administrators | Domain Admins |
+
+John can belong to the local Administrators group on one workstation while remaining a regular domain user. He does not need to belong to Domain Admins.
+
+### What do the predefined groups do?
+
+Active Directory provides several predefined security groups with different administrative responsibilities.
+
+#### Diagram: Administrative groups and operator groups
+
+Domain, Enterprise and Schema Admins have different scopes. Backup, Server, Account and Print Operators have more specific responsibilities.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-groups.svg
+
+| Group | Main responsibility |
+| --- | --- |
+| Domain Users | Regular domain user membership |
+| Domain Admins | Administration of one domain |
+| Enterprise Admins | Forest-wide administration |
+| Schema Admins | Changes to the Active Directory schema |
+| Backup Operators | Backup and restoration |
+| Server Operators | Certain administrative tasks on domain controllers |
+| Account Operators | Management of certain accounts and groups |
+| Print Operators | Printer administration on domain controllers |
+
+### What is the Active Directory schema?
+
+The schema defines the structure of Active Directory objects, while security groups help determine access and administrative permissions.
+
+- Object classes define which kinds of objects can exist.
+- Attributes define what information an object can contain.
+
+| Object class | Example attributes |
+| --- | --- |
+| User | Username, email address, display name |
+| Computer | Computer name, operating system |
+| Group | Group name, members |
+
+## 07. Windows Credential Management
+
+### Where does Windows store credentials?
+
+Windows uses different components to store or manage credentials depending on the account type and authentication process.
+
+#### Diagram: Local accounts, logon sessions and domain accounts
+
+On a workstation, SAM holds local account data and LSASS manages authentication and sessions. A domain controller stores domain data in NTDS.dit.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-credentials.svg
+
+| Component | Role |
+| --- | --- |
+| SAM | The Security Accounts Manager stores local account information and password hashes. |
+| NTDS.dit | The AD DS database stores domain objects and protected credential information. |
+| LSASS | The Local Security Authority Subsystem Service handles authentication and manages logon sessions. |
+
+### Why is LSASS critical?
+
+The Windows process `lsass.exe` helps enforce security policy. The sensitive data associated with a logon session depends on the authentication method and Windows configuration.
+
+| Credential type | Description |
+| --- | --- |
+| NT hashes | Password-derived values used in NTLM authentication |
+| Kerberos tickets | Ticket-granting tickets and service tickets |
+| Plaintext passwords | May be present under certain legacy configurations |
+
+### What makes credential exposure dangerous?
+
+LSASS credential dumping refers to the theft of sensitive authentication data from the process’s memory. Exposure can lead to impersonation, unauthorized access, privilege escalation and lateral movement.
+
+### What does replication have to do with credentials?
+
+Remember DC01 and DC02 from the first article? They replicate changes to keep their copies of the directory in sync. DCSync refers to abuse of directory replication rights that can expose protected domain credentials.
+
+Backup privileges and replication rights are separate. Membership in Backup Operators alone does not grant directory replication rights.
+
+## 08. Essential Services and Protocols
+
+Active Directory relies on several network services and protocols for authentication, directory access, resource sharing, and remote management.
+
+| Service | Main purpose |
+| --- | --- |
+| DNS | Resolves names and helps clients locate domain controllers through SRV records. |
+| Kerberos | Provides ticket-based authentication. |
+| LDAP | Lets applications read and manage directory entries. |
+| SMB | Provides access to shared files, folders and printers. |
+| Global Catalog | Supports searches across domains in the forest. |
+| RPC | Lets processes request operations from remote processes or computers. |
+| WinRM | Supports Windows remote management, including PowerShell remoting. |
+
+### Common service ports
+
+| Port | Transport | Service and purpose |
+| --- | --- | --- |
+| 53 | TCP/UDP | DNS name resolution and service discovery |
+| 88 | TCP/UDP | Kerberos authentication |
+| 135 | TCP | RPC endpoint mapper |
+| 139 | TCP | Legacy SMB over NetBIOS |
+| 389 | TCP/UDP | LDAP queries over TCP and DC discovery via CLDAP over UDP |
+| 445 | TCP | SMB resource sharing |
+| 464 | TCP/UDP | Kerberos password changes |
+| 636 | TCP | LDAP over TLS |
+| 3268 | TCP | Global Catalog searches |
+| 3269 | TCP | Global Catalog over TLS |
+| 5985 | TCP | WinRM over HTTP |
+| 5986 | TCP | WinRM over HTTPS |
+
+Now imagine an internal application needs John’s work email address. How does it ask the directory for that one piece of information? That’s where LDAP comes in.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/active-directory/authentication/
+- Security section index: https://eng-asl.com/notes/security/
+- [Microsoft Learn · Kerberos authentication](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
+
+---
+
+# Understanding LDAP
+
+> Two employees are named John Smith. How does an application find the right person and read only the information it needs?
+
+- **Author:** [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/)
+- **Canonical URL:** https://eng-asl.com/notes/security/active-directory/ldap/
+- **Markdown URL:** https://eng-asl.com/notes/security/active-directory/ldap.md
+- **Category:** Security / Active Directory
+- **Published:** 2026-12-17
+- **Updated:** 2026-12-17
+- **Ports:** 389, 636
+- **Daemon:** AD DS
+- **Tags:** Security, Active Directory, LDAP, Distinguished Name, LDIF
+
+## 01. Why Do We Need LDAP?
+
+Imagine that our company uses Active Directory to centrally manage hundreds of users, computers, and security groups.
+
+Now imagine the company develops an internal application that needs employees’ usernames, email addresses, department names and security group memberships. All this information is already in Active Directory.
+
+How can the application retrieve it? For that, we need a standard communication protocol that allows applications to interact with directory services.
+
+#### Diagram: An application as an LDAP client
+
+An internal application requests information from AD DS on a domain controller and receives the permitted directory data.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-client.svg
+
+### What is LDAP?
+
+LDAP (Lightweight Directory Access Protocol) is a network protocol used to communicate with directory services. It allows applications to search, retrieve, create, modify, and delete directory entries, provided they have the required permissions.
+
+### Is LDAP specific to Active Directory?
+
+No. Microsoft Active Directory, OpenLDAP and OpenDJ all support LDAP. The presence of an LDAP service alone tells us very little about the operating system.
+
+| Protocol | TCP port | Connection |
+| --- | --- | --- |
+| LDAP | 389 | A client can use StartTLS to secure the connection. |
+| LDAPS | 636 | TLS protects the connection from the start. |
+
+## 02. Entries, Attributes and Values
+
+Imagine that Ahmed, the company's IT administrator, wants to retrieve information about an employee named John.
+
+Remember how we organized users under HR and IT in the first article? LDAP calls this hierarchy the Directory Information Tree (DIT).
+
+#### Diagram: Directory Information Tree (DIT)
+
+Under company.local, the HR OU contains John and David. The IT OU contains Ahmed and Michael.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-dit.svg
+
+| Term | Meaning |
+| --- | --- |
+| LDAP server | The server that provides access to the directory through LDAP. |
+| LDAP client | The application that communicates with the server. |
+| Directory | An organized collection of entries. |
+| Entry | An individual object in the directory. |
+| Attribute | A property that describes the entry. |
+| Value | The information associated with an attribute. |
+
+### John’s user account
+
+| Attribute | Value |
+| --- | --- |
+| cn | John Smith |
+| sAMAccountName | john |
+| mail | john@company.local |
+| department | HR |
+| objectClass | user (one of the class values) |
+
+John’s account is the entry. The attribute `department` has the value `HR`. When an LDAP client retrieves John's entry, the LDAP server can return the requested attributes and their corresponding values, subject to access permissions.
+
+## 03. Distinguished Names
+
+Now imagine that our company has two employees named John Smith, one in HR and another in IT. How does the LDAP server know which John Smith Ahmed means?
+
+#### Diagram: Two employees named John Smith
+
+The HR and IT OUs each contain a user with the common name John Smith. The OU distinguishes their full names.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-names.svg
+
+A Distinguished Name uniquely identifies an entry within a directory by describing its full location in the directory hierarchy.
+
+| Employee | Distinguished name (DN) |
+| --- | --- |
+| John in HR | `CN=John Smith,OU=HR,DC=company,DC=local` |
+| John in IT | `CN=John Smith,OU=IT,DC=company,DC=local` |
+
+### How do we read a DN?
+
+Notice that the Distinguished Name is written from the individual entry toward the root of the directory.
+
+#### Diagram: Reading a distinguished name
+
+Read from the named entry CN=John Smith, through OU=HR to the domain components DC=company and DC=local.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-dn.svg
+
+- CN means Common Name. Both entries have the same CN, John Smith.
+- OU means Organizational Unit. HR and IT are different containers.
+- DC means Domain Component here. The two DC values represent the two parts of `company.local`.
+
+Earlier, we used DC as shorthand for a domain controller. Inside a DN, each `DC` names one part of the domain name.
+
+## 04. What Is a Base DN?
+
+Imagine that Ahmed wants to retrieve information about all employees in the HR department rather than a specific employee. Instead of referring to John's individual DN, Ahmed can use the HR organizational unit as the starting point.
+
+The base DN is the DN of the entry where the search begins. Any entry can serve as the base, including John’s own entry.
+
+#### Diagram: John’s entry and the HR subtree
+
+On the left only John’s entry is highlighted. On the right HR and its children John and David are highlighted.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-base.svg
+
+| Question | Base DN | Scope |
+| --- | --- | --- |
+| John alone | `CN=John Smith,OU=HR,DC=company,DC=local` | Base |
+| The HR branch | `OU=HR,DC=company,DC=local` | Subtree |
+
+A DN identifies an entry. We call it the base DN when we use that entry as our starting point. The scope determines how much of the tree we include.
+
+## 05. LDAP Bind
+
+Imagine that Ahmed wants to retrieve the email addresses of all employees in the HR department. Before the server can decide what to return, it needs to know whose permissions apply.
+
+The Bind operation establishes the identity under which the LDAP client communicates with the server.
+
+#### Diagram: A bind and a search are separate operations
+
+The LDAP client and server exchange a bind request and response, then a search request and results.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-bind.svg
+
+| Method | Description |
+| --- | --- |
+| Anonymous bind | The client has no authenticated user identity. |
+| Simple bind | The client commonly supplies a DN and password. Protect credentials with TLS. |
+| SASL bind | An authentication framework supports mechanisms such as Kerberos through GSSAPI. |
+
+A successful bind establishes the session’s authentication state. The server still checks whether Ahmed may read each requested attribute.
+
+## 06. LDAP Search Scope
+
+Keep the base DN fixed at `OU=HR,DC=company,DC=local`. Now imagine David works in Payroll, a new OU inside HR. John is still directly under HR. Which entries fall within each scope?
+
+### Base
+
+Only the HR entry itself is in scope. John is already one level too far down.
+
+#### Diagram: Base · HR itself
+
+Only the HR OU is in scope. Its children John and Payroll are outside the scope.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-scope-base.svg
+
+### One level
+
+The immediate children of HR are John and the Payroll OU. David is one level deeper, so he is outside this scope.
+
+#### Diagram: One level · The immediate children of HR
+
+John and the Payroll OU are in scope. HR itself and David under Payroll are outside the scope.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-scope-one.svg
+
+### Subtree
+
+This scope includes HR itself and every entry below it, including David in Payroll. Ahmed is still outside the search because he belongs to the IT branch.
+
+#### Diagram: Subtree · HR and all its descendants
+
+HR, John, Payroll and David are in scope. IT and Ahmed stay outside the scope.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-scope-sub.svg
+
+## 07. Filters and Requested Attributes
+
+### Which entries should match?
+
+An OU can contain users, computers and security groups. A search filter specifies the conditions an entry must satisfy. An equality filter has the form `(attribute=value)`.
+
+For example, `(department=HR)` matches entries whose department attribute is HR. Placing an account in the HR OU does not automatically set its department attribute.
+
+### Which information should come back?
+
+Ahmed does not necessarily need every attribute associated with each employee. He may only need their names and email addresses. The client can request `cn` and `mail`. Access permissions still apply.
+
+### Putting everything together
+
+| Concept | In Ahmed’s example |
+| --- | --- |
+| Bind | Ahmed’s identity determines whose permissions apply. |
+| Base DN | The HR OU is the starting point. |
+| Scope | Subtree includes the Payroll branch. |
+| Filter | The department attribute must equal HR. |
+| Attributes | Return the common name and email address. |
+
+## 08. Reading LDAP Results
+
+One of the most common command-line LDAP clients is ldapsearch, which is part of the OpenLDAP utilities. It communicates with the directory as an LDAP client, just like the internal application we started with.
+
+### What does LDIF look like?
+
+LDAP search results are commonly displayed using LDIF (LDAP Data Interchange Format), a text-based format used to represent directory entries and their attributes.
+
+Imagine Ahmed requests John’s name, email address and department. An illustrative record would look like this.
+
+**John Smith · LDIF** *(Illustrative example)*
+
+```bash
+dn: CN=John Smith,OU=HR,DC=company,DC=local
+cn: John Smith
+mail: john@company.local
+department: HR
+```
+
+The `dn` line identifies John’s entry. Each remaining line pairs a requested attribute with its value. We can now tell which John Smith this email address belongs to.
+
+## 09. Root DSE and Naming Contexts
+
+So far, we have assumed that Ahmed already knows the directory structure and the Base DN. How does a client learn which directory partitions the server provides?
+
+### What is the Root DSE?
+
+Imagine entering a company and asking the receptionist about the company's structure. The receptionist tells you where the main sections are, but does not necessarily provide information about every employee or department inside them.
+
+The Root DSE (Directory System Agent-specific Entry) plays a similar role. This special entry has an empty DN and describes the server’s capabilities, supported authentication mechanisms and available naming contexts.
+
+### What is a naming context?
+
+Active Directory stores directory data in `NTDS.dit`. It divides the data logically into directory partitions, also called naming contexts (NCs).
+
+#### Diagram: Directory partitions on a domain controller
+
+The domain partition stores accounts and OUs, the configuration partition describes the forest, and the schema defines classes and attributes.
+
+Illustration URL: https://eng-asl.com/media/notes/security/figures/ad-partitions.svg
+
+| Partition | Example DN |
+| --- | --- |
+| Domain | `DC=company,DC=local` |
+| Configuration | `CN=Configuration,DC=company,DC=local` |
+| Schema | `CN=Schema,CN=Configuration,DC=company,DC=local` |
+
+### How does that help Ahmed?
+
+| Root DSE attribute | Meaning in this example |
+| --- | --- |
+| namingContexts | The DNs of the directory partitions the server holds, including those shown above. |
+| defaultNamingContext | The default domain partition in AD DS, here `DC=company,DC=local`. |
+| supportedLDAPVersion | The versions of LDAP the server supports, including version 3. |
+
+The Root DSE describes the directory partitions. John’s email address belongs to his entry in the domain partition. That’s why the application needs both the right starting point and permission to read John’s details.
+
+## References and Source Attribution
+
+- Author: [Ahmed Ibrahim Asl (ASL)](https://eng-asl.com/about/) (https://eng-asl.com/)
+- Canonical article: https://eng-asl.com/notes/security/active-directory/ldap/
+- Security section index: https://eng-asl.com/notes/security/
+- [RFC 4511 · LDAP searches and scope](https://www.rfc-editor.org/rfc/rfc4511.html#section-4.5.1.2)
+- [Microsoft Learn · RootDSE](https://learn.microsoft.com/en-us/windows/win32/adschema/rootdse)
 
 ---
 

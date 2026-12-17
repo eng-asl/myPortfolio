@@ -395,6 +395,19 @@ h4.docSubheading {
   overflow-x: auto;
 }
 
+/* Directory names can be longer than an entire phone screen. */
+@media (max-width: 600px) {
+  .docBody[data-folder="active-directory"] .docTable :is(td, th) {
+    padding-inline-end: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .docBody[data-folder="active-directory"] .docTable code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 .docTable {
   width: 100%;
   border-collapse: collapse;

@@ -2,9 +2,9 @@ import { NotesLanding } from "@/components/notes/NotesLanding";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Engineering Tutorials and Linux Walkthroughs",
+  title: "Engineering Notes",
   description:
-    "Read Ahmed Asl's tutorials on Linux, cybersecurity, embedded systems, Python, Git, Dart, Flutter, IoT, and machine learning.",
+    "Read Ahmed Asl's notes on Linux, cybersecurity, malware analysis, embedded systems, electronics, virtualization, and machine learning.",
   pathname: "/notes/"
 });
 

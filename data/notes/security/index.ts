@@ -12,6 +12,9 @@ import { understandingCveNote } from "./vulnerability-management/understanding-c
 import { malwareAnalysisIntroNote } from "./malware-lab/introduction";
 import { msfvenomBasicsNote } from "./malware-lab/msfvenom";
 import { callbackExecutionNote } from "./malware-lab/static-studies";
+import { architectureNote } from "./active-directory/architecture";
+import { authenticationNote } from "./active-directory/authentication";
+import { ldapNote } from "./active-directory/ldap";
 
 // Folder order and each notes array define the public reading order.
 export const securityFolders: SecurityFolderEntry[] = [
@@ -59,6 +62,13 @@ export const securityFolders: SecurityFolderEntry[] = [
     slug: "wireless", title: "Wireless Security",
     summary: "Wi-Fi network identity, authentication and the evidence behind a wireless assessment.",
     notes: [wifiFundamentalsNote]
+  },
+  {
+    slug: "active-directory",
+    title: "Active Directory",
+    phaseCode: "FOUNDATIONS",
+    summary: "How a company organizes accounts, verifies identity, grants access and looks up employees with LDAP.",
+    notes: [architectureNote, authenticationNote, ldapNote]
   }
 ];
 
