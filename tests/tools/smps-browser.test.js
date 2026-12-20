@@ -12,13 +12,13 @@ test('SMPS modes, phases, validation, artwork and responsive pages',async()=>{
   const click=async text=>{for(const b of await page.$$('button'))if((await b.evaluate(e=>e.textContent)).includes(text)){await b.click();return;}throw Error('Missing '+text);};
   assert.ok(await page.$('.katex-mathml math'));
   await mkdir('test-results/smps',{recursive:true});
-  for(const mode of ['AC mains → isolated DC','DC source → isolated DC']){
+  for(const mode of ['From AC mains','From DC']){
    await click(mode);
    for(const phase of ['1 · Store energy','2 · Deliver energy','3 · Idle interval']){await click(phase);assert.ok(await page.$('button[aria-pressed=true]'));}
    for(const width of [1440,390])for(const theme of ['dark','light']){
     await page.setViewport({width,height:1000});await page.evaluate(t=>{document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;},theme);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    await page.screenshot({path:`test-results/smps/${mode.startsWith('AC')?'ac':'dc'}-${width}-${theme}.png`,fullPage:true});
+    await page.screenshot({path:`test-results/smps/${mode.includes('AC')?'ac':'dc'}-${width}-${theme}.png`,fullPage:true});
    }
   }
   const input=await page.$('main input[type=number]');await input.click();await page.keyboard.down('Control');await page.keyboard.press('A');await page.keyboard.up('Control');await page.keyboard.press('Backspace');assert.equal(await input.evaluate(e=>e.value),'');await page.waitForSelector('[role=alert]');assert.equal(await page.$('svg[aria-label^="Isolated flyback"]'),null);

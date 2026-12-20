@@ -1,20 +1,11 @@
+import { bandMark } from "@/lib/resistorColors";
+
 export function ToolSection({ title, children }) {
   return (
     <section className="tool-section">
       <h3>{title}</h3>
       {children}
     </section>
-  );
-}
-
-export function Mnemonic({ tag, phrase, children }) {
-  return (
-    <aside className="tool-mnemonic">
-      <p className="eyebrow">Remember it</p>
-      {tag ? <p className="tool-mnemonic-tag">{tag}</p> : null}
-      {phrase ? <p className="tool-mnemonic-phrase">{phrase}</p> : null}
-      <div className="tool-mnemonic-note">{children}</div>
-    </aside>
   );
 }
 
@@ -28,8 +19,8 @@ export function WorkedExample({ children }) {
 }
 
 /**
- * The one calm learning region for a calculator page. Everything passed in - "What's going on",
- * the formula, mnemonic, worked example - shares one entry rule and heading instead of each
+ * The one calm learning region for a calculator page. Everything passed in - "What does it mean?",
+ * the formula, the example: shares one entry rule and heading instead of each
  * getting its own bordered panel.
  */
 export function CalculatorLearning({ children }) {
@@ -45,7 +36,7 @@ export function CalculatorLearning({ children }) {
  * Longer derivation, mnemonic, and worked-example content that would otherwise push the next
  * region more than one viewport away. Native disclosure keeps it reachable without another box.
  */
-export function LearningDisclosure({ summary = "Show the derivation, mnemonic, and worked example", children }) {
+export function LearningDisclosure({ summary = "How it works, with an example", children }) {
   return (
     <details className="tool-disclosure">
       <summary>{summary}</summary>
@@ -139,11 +130,12 @@ export function CalculatorResult({ label, value, unit }) {
   );
 }
 
+/** One band on one row. Each colour carries its own meaning, so there is no chart to look up. */
 export function ColorSwatchPicker({ label, colors, value, onChange, colorKey }) {
   const selected = colors.find((color) => color[colorKey] === value);
 
   return (
-    <div className="calculator-field">
+    <div className="band-picker">
       <span>{label}</span>
       <div className="swatch-row" role="group" aria-label={label}>
         {colors.map((color) => (
@@ -152,15 +144,16 @@ export function ColorSwatchPicker({ label, colors, value, onChange, colorKey }) 
             key={color.name}
             className={`swatch ${selected?.name === color.name ? "active" : ""}`}
             style={{ background: color.hex }}
-            aria-label={color.name}
+            data-dark={["Yellow", "White", "Gold", "Silver", "Orange"].includes(color.name) ? "true" : undefined}
+            title={color.name}
+            aria-label={`${color.name}, ${bandMark(color)}`}
             aria-pressed={selected?.name === color.name}
             onClick={() => onChange(color[colorKey])}
           >
-            <span className="sr-only">{color.name}</span>
+            {bandMark(color)}
           </button>
         ))}
       </div>
-      <p className="swatch-selected muted mono">{selected?.name ?? "-"}</p>
     </div>
   );
 }

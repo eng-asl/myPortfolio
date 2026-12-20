@@ -22,8 +22,7 @@ export function SiteHeader() {
   const moreLinks = [
     { href: "/research/", label: locale === "ar" ? "الأبحاث والمؤلفات" : "Research" },
     { href: `${prefix}/about`, label: dictionary.nav.about },
-    { href: "/notes/library", label: locale === "ar" ? "المكتبة (PDF)" : "PDF Library" },
-    { href: "/prompts", label: locale === "ar" ? "أدلة البرومبت" : "Prompts" }
+    { href: "/notes/library", label: locale === "ar" ? "المكتبة (PDF)" : "PDF Library" }
   ];
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);

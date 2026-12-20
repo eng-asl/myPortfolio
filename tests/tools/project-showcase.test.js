@@ -13,7 +13,8 @@ test("work exposes project covers while only verified originals use the original
     assert.ok(html.includes(`/showcase/${key}/photos-1.webp`), `${key} original missing`);
   }
   assert.ok(!html.includes("/showcase/agribot/photos-1.webp"), "AgriBot non-original image must not appear in the original-image gallery");
-  assert.equal((html.match(/<summary>Mobile app screens/g) || []).length, 4);
+  assert.equal((html.match(/<section[^>]*aria-label="[^"]* app screens"/g) || []).length, 4);
+  assert.doesNotMatch(html, /<summary>[^<]*(images|screens)/, "project pictures must be visible without opening anything");
   for (const [key, count] of [["plant-care", 2], ["mediamate", 3], ["smart-mosque", 4]]) {
     for (let i=1; i<=count; i++) {
       const path = `/media/portfolio/showcase/${key}/ui-${i}.webp`;

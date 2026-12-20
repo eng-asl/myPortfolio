@@ -10,53 +10,53 @@ export const toolCategories = Object.freeze([
     title: "Workbenches",
     label: "Guided systems",
     intro:
-      "Larger, guided environments for planning, simulation, code generation, and technical practice."
+      "The bigger tools: batteries, sensor code, PID, AI scripts, security commands and GPA."
   }),
   Object.freeze({
     slug: "circuit-design",
     title: "Circuit Design",
     label: "Interactive schematics",
     intro:
-      "Move from electrical fundamentals and resistor networks to timing, control logic, analog circuits, and practical power supplies."
+      "Resistors, capacitors, filters, timers, op-amps, logic and power supplies."
   }),
   Object.freeze({
     slug: "text-encoding",
     title: "Text & Encoding",
     label: "Letters and representations",
-    intro: "Explore letter shifts and translate ASCII text to and from hexadecimal."
+    intro: "Classic ciphers, hashes, AES, and text to hex and back."
   }),
   Object.freeze({
     slug: "conversions",
     title: "Conversions",
     label: "Units and markings",
     intro:
-      "Translate capacitor markings, capacitance units, and temperature scales without guesswork."
+      "Capacitor codes, capacitance units and temperature."
   }),
   Object.freeze({
     slug: "number-systems",
     title: "Number Systems",
     label: "Binary workshop",
-    intro: "Convert, calculate, shift, and inspect binary, hexadecimal, ASCII, and complements."
+    intro: "Binary, hex and octal: convert, calculate, shift and flip bits."
   }),
   Object.freeze({
     slug: "physics-math",
     title: "Physics & Math",
     label: "Motion and quantities",
-    intro: "Solve motion, force, wavelength, frequency, percentage, and root relationships."
+    intro: "Speed, force, waves, percentages and roots."
   }),
   Object.freeze({
     slug: "satellite",
     title: "Satellite",
     label: "Mission engineering",
     intro:
-      "Plan orbit geometry, spacecraft power, propagation timing, and end-to-end satellite links with connected engineering calculators."
+      "Orbits, dish pointing, satellite power and the full link budget."
   }),
   Object.freeze({
     slug: "rf-engineering",
     title: "RF Engineering",
     label: "Carrier to receiver",
     intro:
-      "Plan carriers and antennas, trace RF paths, evaluate receiver noise, and estimate multiple-access capacity."
+      "Bands, antennas, signal path, receiver noise and sharing a channel."
   })
 ]);
 

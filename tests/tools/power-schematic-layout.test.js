@@ -44,7 +44,7 @@ test('power schematics keep component labels off conductors and show a component
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.screenshot({path:`test-results/power-schematic-layout/smps-${width}-${theme}.png`,fullPage:true});
   }
-  for(const b of await page.$$('button'))if((await b.evaluate(e=>e.textContent)).includes('DC source → isolated DC')){await b.click();break;}
+  for(const b of await page.$$('button'))if((await b.evaluate(e=>e.textContent)).trim()==='From DC'){await b.click();break;}
   assert.equal(await page.$$eval('svg [data-bridge-diode]',els=>els.length),0,'DC bypasses bridge');
   await page.setViewport({width:1440,height:1000});
   await page.goto(`${testBaseUrl}/tools/category/power-conversion-supplies/`,{waitUntil:'networkidle0'});

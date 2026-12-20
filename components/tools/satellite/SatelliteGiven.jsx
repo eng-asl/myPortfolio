@@ -27,7 +27,7 @@ function Rows({ entries, prefix = "" }) {
 export default function SatelliteGiven({
   slug,
   values,
-  heading = "Given — normalized input units"
+  heading = "Given, normalized input units"
 }) {
   const fields = visibleFields(slug, values).filter(
     (f) => !(values.noiseMode === "nf" && values.nfInput !== "nf" && f.key === "noiseFigureDb")

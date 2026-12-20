@@ -1,0 +1,190 @@
+/* One set of proportions for every page, taken from the home hero on a 1536 x 735 laptop.
+   Loaded after the older theme files so the pages stop using their own spacing and colours. */
+:root main { --page-title: clamp(2.1rem, 3.4vw, 3.5rem); --section-title: clamp(1.7rem, 2.5vw, 2.5rem); --section-gap: clamp(36px, 3.6vw, 56px); }
+
+/* Page header */
+:root main .page-intro, :root main .contact-lead { padding-block: clamp(24px, 2.6vw, 40px) clamp(20px, 2vw, 32px); min-height: 0; }
+:root main .page-intro::after, :root main .contact-lead::after { content: none; }
+:root main .page-intro h1, :root main .contact-lead h1, :root main .asl-page .page-intro h1, :root main .asl-field-notes h1 { max-width: none; margin: 8px 0 10px; font-size: var(--page-title); line-height: 1.04; }
+:root main .page-intro .page-lede, :root main .contact-lead p:not(.eyebrow) { max-width: 88ch; margin: 0; font-size: 1.08rem; line-height: 1.6; }
+
+/* Tools index */
+:root main .section.asl-tools-header { padding-block: clamp(20px, 2vw, 30px) 12px; }
+:root main .asl-tools-header h1 { max-width: none; font-size: var(--page-title); line-height: 1.04; }
+:root main .asl-tools-heading-grid { align-items: end; margin-top: 6px; }
+:root main .section.tools-unified-section { padding-top: 0; }
+
+/* Sections */
+:root main .section, :root main .home-section, :root main .home-method { padding-block: var(--section-gap); }
+:root main .section-heading, :root main .home-section-head { margin-bottom: clamp(18px, 1.8vw, 26px); padding-bottom: 0; border: 0; }
+:root main .section-heading > div { max-width: none; }
+:root main .section-heading h2, :root main .home-section-head h2, :root main .home-contact-section h2 { max-width: none; margin: 6px 0 0; font-size: var(--section-title); line-height: 1.1; }
+:root main .section-heading .section-intro { max-width: 88ch; margin: 8px 0 0; font-size: 1.05rem; line-height: 1.55; }
+
+/* Leftover navy panels */
+:root main :is(.section-ink, .research-record-section, .teaching-section) { background: var(--bg-sunken); border-color: var(--line-hairline); }
+:root main :is(.publication-record, .tutorial-card, .publication-conference-evidence, .availability-note) { background: var(--bg-surface); border-color: var(--line-hairline); }
+:root main .tag-row .tag { background: var(--bg-page); border-color: var(--line-hairline); color: var(--text-secondary); }
+:root main :is(.publication-record-index, .publication-record-meta, .publication-record-meta a, .publication-conference-evidence strong, .timeline-meta) { color: var(--text-accent); border-color: var(--line-hairline); }
+:root main :is(.contact-aside, .contact-aside > *, .contact-socials a) { border-color: var(--line-hairline); }
+:root main .contact-socials a { background: var(--bg-surface); }
+:root main .button.text-button { background: transparent; border: 1px solid var(--line-strong); }
+
+/* Publications: the conference photo sits beside the text at its real size */
+:root main .publication-list { display: grid; gap: 12px; }
+:root main .publication-record { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; margin: 0; padding: 18px 20px; }
+:root main .publication-record:has(.publication-conference-evidence) { grid-template-columns: 90px minmax(0, 1fr) auto 270px; }
+:root main .publication-record-index > span { display: none; }
+:root main .publication-record-copy h3 { margin: 6px 0; font-size: 1.25rem; line-height: 1.3; }
+:root main .publication-record-copy p { margin: 0 0 4px; }
+:root main .publication-record-copy .tag-row { margin-top: 10px; }
+:root main .publication-conference-evidence { grid-column: 4; grid-row: 1; margin: 0; padding: 0; overflow: hidden; }
+:root main .publication-conference-evidence img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+:root main .publication-conference-evidence figcaption { display: block; padding: 8px 12px; font-size: .85rem; line-height: 1.4; }
+:root main .publication-conference-evidence figcaption span { display: none; }
+
+/* Cards that were stretched by empty space */
+:root main .tutorial-grid { gap: 14px; }
+:root main .tutorial-card > div { padding: 14px 16px; }
+:root main .courses-grid { gap: 1px; }
+:root main .about-statement { padding-block: 20px 36px; }
+:root main .technology-cluster h3 { margin: 12px 0 6px; font-size: 1.25rem; }
+:root main .technology-cluster > p { margin-bottom: 12px; }
+:root main .technology-tool-list { margin-top: 0 !important; }
+:root main .technology-matrix > .technology-cluster { min-height: 0; }
+:root main .portfolio-jump-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; }
+:root main .portfolio-jump-links .text-link { margin-top: 0; }
+:root main .profile-portrait--about { width: min(100%, 300px); justify-self: end; }
+:root main .home-contact-grid { padding-block: 0; align-items: center; }
+:root main .home-contact-section p { margin-bottom: 0; }
+
+/* Contact: the whole form on one laptop screen */
+@media (min-width: 900px) {
+  :root main .contact-page { padding-bottom: 40px; }
+  :root main .contact-lead { margin-bottom: 0; }
+  :root main .contact-grid { padding-top: 20px; border-top: 1px solid var(--line-hairline); align-items: start; }
+  :root main .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 20px 24px; }
+  :root main .contact-form > label:has(textarea), :root main .contact-form > .contact-field-grid, :root main .contact-form > button { grid-column: 1 / -1; }
+  :root main .contact-form textarea { height: 128px; min-height: 0; }
+  :root main .contact-form > button { justify-self: start; }
+  :root main .contact-aside > div { padding: 12px 18px; margin-top: 0 !important; }
+  :root main .contact-aside p { margin: 4px 0 0; font-size: .95rem; line-height: 1.45; }
+  :root main .contact-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  :root main .contact-socials a { min-height: 44px; padding: 6px 12px; }
+  :root main .availability-note { margin: 0; padding: 12px 18px; }
+}
+
+/* Notes: the folder map opens on the first screen */
+:root main .writing-index-section { width: 100%; max-width: none; padding: clamp(24px, 2.6vw, 40px) var(--page-gutter) 40px; }
+:root main .writing-library-heading { align-items: end; margin-bottom: 16px; }
+:root main .writing-tools { margin-bottom: 14px; padding: 12px 16px; }
+
+/* Home: each section reads as one screen */
+:root main .home-section-head { align-items: end; }
+:root main .home-section > .text-link { margin-top: 16px; }
+:root main .method-grid { margin-top: 18px; }
+:root main .method-grid > div { min-height: 0; padding: 20px 22px; }
+:root main .method-grid h3 { margin: 10px 0 6px; font-size: 1.4rem; }
+:root main .method-grid p { font-size: 1rem; line-height: 1.55; }
+:root main .notes-list .post-card { padding: 14px 20px; }
+:root main .tool-ledger { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; border: 0; }
+:root main .tool-entry { display: flex; flex-direction: column; gap: 0; align-items: stretch; padding: 0; background: var(--bg-page); border: 1px solid var(--line-hairline); }
+:root main .tool-entry:is(:hover, :focus-visible) { border-color: var(--accent); }
+:root main .tool-cover { height: 124px; border: 0; border-bottom: 1px solid var(--line-hairline); }
+:root main .tool-cover img { object-fit: cover; }
+:root main .tool-copy { padding: 12px 16px 14px; }
+:root main .tool-copy h3 { margin: 0 0 4px; font-size: 1.1rem; }
+:root main .tool-copy span { display: -webkit-box; overflow: hidden; font-size: .95rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+:root main .tool-ledger .calculator-thumbnail { width: 100%; height: 100%; min-height: 0; margin: 0; border: 0; background: #101318; }
+:root main .home-workbench .tool-cover:has(.calculator-thumbnail) { padding: 0; }
+@media (min-width: 900px) {
+  :root main .project-ledger { height: clamp(400px, 30vw, 440px); }
+  :root main .home-brain .notes-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border: 0; }
+  :root main .home-brain .post-card { grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; border: 1px solid var(--line-hairline); }
+  :root main .about-capabilities-section .technology-matrix { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :root main .asl-about-trace .tutorial-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Footer */
+.site-footer { padding-top: 0; }
+.site-footer .footer-grid { gap: 32px; align-items: center; padding-block: clamp(32px, 3.4vw, 52px); }
+.site-footer .footer-identity h2 { max-width: none; margin: 8px 0 18px; font-size: clamp(1.7rem, 2.5vw, 2.5rem); line-height: 1.1; text-transform: none; }
+.site-footer .footer-arabic { display: flex; gap: .4em; justify-self: end; font-size: clamp(2rem, 3.2vw, 3.2rem); }
+
+@media (max-width: 1100px) {
+  :root main .tool-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root main .publication-record:has(.publication-conference-evidence) { grid-template-columns: 90px minmax(0, 1fr) auto; }
+  :root main .publication-conference-evidence { grid-column: 2; grid-row: auto; max-width: 320px; margin-top: 10px; }
+}
+
+/* Phone: one clear message, two full buttons, then the square portrait */
+@media (max-width: 860px) {
+  :root main .publication-record, :root main .publication-record:has(.publication-conference-evidence) { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  :root main .publication-record > * { grid-column: 1; }
+  :root main .publication-record-meta { display: flex; justify-content: space-between; align-items: center; padding: 0; border: 0; }
+  :root main .publication-conference-evidence { max-width: none; }
+  .site-footer .footer-arabic { justify-self: start; }
+}
+@media (max-width: 560px) {
+  :root main .home-hero-copy { padding: 28px 20px; }
+  :root main .home-title-stack h1 { order: 1; margin: 0 0 14px; font-size: clamp(2.3rem, 11.4vw, 3rem); line-height: 1.02; }
+  :root main .home-mobile-title-line:last-child { font-size: 1em; }
+  :root main .home-intro { order: 2; font-size: 1.1rem; line-height: 1.55; }
+  :root main .home-actions { order: 3; gap: 10px; margin-top: 20px; }
+  :root main .home-actions a, :root main .home-actions .home-action-tools { min-height: 52px; margin: 0; font-size: 1rem; }
+  :root main .home-actions .home-action-tools { border: 1px solid var(--line-strong); text-decoration: none; }
+  :root main .home-mobile-identity { order: 4; display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 24px; padding: 0; border: 1px solid var(--line-hairline); }
+  :root main .home-mobile-identity img { width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; object-position: center 12%; }
+  :root main .home-mobile-identity-copy { padding: 14px 16px; border-top: 2px solid var(--accent); }
+  :root main .home-mobile-identity strong { font-size: 1.15rem; }
+  :root main .home-mobile-identity small { max-width: none; font-size: .95rem; }
+  :root main .home-mobile-capabilities { display: none; }
+  :root main .home-research-line { order: 5; margin-top: 20px; font-size: 1rem; }
+  :root main .home-quick-access { order: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  :root main .home-quick-access a { min-height: 44px; font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
+  :root main .tool-ledger { grid-template-columns: 1fr; gap: 10px; }
+  :root main .tool-entry { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  :root main .tool-cover { grid-column: auto; height: 100%; min-height: 88px; aspect-ratio: auto; border: 0; border-inline-end: 1px solid var(--line-hairline); }
+  :root main .tool-copy { padding: 10px 14px; }
+  :root main .method-grid > div { display: grid; grid-template-columns: 44px 1fr; gap: 0 10px; padding: 16px; }
+  :root main .method-grid span { grid-row: 1 / 3; font-size: 1.5rem; }
+  :root main .method-grid h3 { margin: 0 0 4px; }
+  :root main .project-entry, :root main .project-entry-1 { min-height: 230px; }
+  :root main .contact-form { padding: 16px; }
+  :root main .profile-portrait--about { justify-self: stretch; width: 100%; }
+}
+
+/* About: the first block fits one laptop screen */
+@media (min-width: 900px) {
+  :root main .about-story-intro { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; }
+  :root main .profile-portrait--about { width: 300px; }
+  :root main .profile-portrait--about figcaption { font-size: .8rem; }
+}
+
+/* Squares everywhere: the one round badge left on the site becomes a square */
+:root main :is(.timeline-index, .research-interest) { border-radius: 0; }
+/* Project titles stay readable on a bright picture */
+:root main .project-entry::after { inset: 0; background: linear-gradient(to bottom, rgba(5, 7, 9, .15), rgba(5, 7, 9, .72) 55%, rgba(5, 7, 9, .95)); }
+:root main .project-copy p { letter-spacing: .04em; }
+:root main .contact-socials a { justify-content: flex-start; gap: 12px; }
+:root main .contact-socials a .social-link-text { margin: 0; text-align: start; }
+
+/* One flat look: no offset shadows, and the contact panel follows the theme */
+:root main :is(.contact-form, .contact-aside, .publication-record, .tutorial-card, .timeline-item, .writing-tools, .post-card, .project-card, .button, .publication-conference-evidence, .availability-note, .profile-credential-card, .about-portrait) { box-shadow: none; }
+:root main .contact-aside { background: var(--bg-sunken); }
+:root main :is(.contact-aside p, .contact-socials a, .contact-socials .social-link-text) { color: var(--text-primary); }
+:root main .contact-aside-heading p { color: var(--text-secondary); }
+
+@media (max-width: 560px) {
+  :root main .contact-grid { padding-top: 16px; }
+  :root main .contact-lead { margin-bottom: 0; }
+}
+/* Explanations that sit outside the tool's own frame keep the page margin */
+.asl-workbench-shell > :is([data-tool-search-hook], [data-tool-direct-answer]) { margin-inline: var(--page-gutter); }
+/* Phones and tablets: the same margin on both sides */
+@media (max-width: 860px) { :root main .asl-page :is(.shell) { width: 100%; max-width: none; } }
+/* Form text at least 16px, so phones do not zoom in when a field is tapped */
+:root main .contact-form :is(input:not([type="hidden"], [type="checkbox"]), select, textarea) { padding-inline: 14px; font-size: 1rem; }
+@media (max-width: 860px) { :root main :is(.tool-head-summary, [data-tool-search-hook] p) { font-size: 1rem; } }
+:root main :is([data-security-mission], [data-model-mission], [data-tool-search-hook]) p { font-size: 1rem; }
+:root main .contact-socials a + a { margin-top: 0; }

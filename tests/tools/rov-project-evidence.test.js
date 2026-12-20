@@ -16,7 +16,6 @@ test("Wireless ROV presents the real prototype, SolidWorks design, and related Q
   assert.match(html, /wireless-rov\/prototype\.webp/);
   assert.match(html, /wireless-rov\/solidworks-design\.webp/);
   assert.match(html, /AI-styled project visualization/);
-  assert.match(html, /View original prototype and SolidWorks design/);
   assert.match(html, /Read the related Q1 Scientific Reports paper/);
   assert.match(html, /s41598-025-23281-8/);
 });
@@ -25,7 +24,6 @@ test("AgriBot does not present a generated image as an original project photo", 
   const html = await loadProject("/work/embedded-iot/agribot-architecture/");
 
   assert.doesNotMatch(html, /Original build photos below/);
-  assert.doesNotMatch(html, /View original project images/);
-  assert.match(html, /Mobile app screens/);
+  assert.match(html, /aria-label="[^"]* app screens"/);
   assert.match(html, /View award and certificates/);
 });

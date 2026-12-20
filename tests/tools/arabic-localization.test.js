@@ -51,7 +51,7 @@ test("Arabic Satellite and RF routes reuse numeric engines with localized chrome
   const workspace = readFileSync("components/tools/satellite/SatelliteWorkspace.jsx", "utf8");
   assert.match(workspace, /locale = "en"/);
   assert.match(workspace, /احسب واعرض النتائج/);
-  assert.match(workspace, /المحتوى التفصيلي متاح بالإنجليزية/);
+  assert.match(workspace, /الشرح بالإنجليزي/);
 });
 
 test("sitemap publishes substantive Arabic routes but no translated note placeholders", () => {

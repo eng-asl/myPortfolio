@@ -28,4 +28,5 @@
 @media (max-width: 1300px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1024px) { .layout { grid-template-columns: 155px minmax(0, 1fr); gap: 16px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .layout { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } .controls { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 16px; } .grid { gap: 12px; } }
-@media (max-width: 440px) { .grid { grid-template-columns: minmax(0, 1fr); } .cover { aspect-ratio: 2/1; } }
+/* Phone: two small cards a row, picture and name only */
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .copy { padding: 10px; } .copy h2 { margin: 0; } .copy small, .copy p, .copy svg { display: none; } }

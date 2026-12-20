@@ -39,3 +39,28 @@
 .detail { max-width: 1100px; margin: 32px auto 0; }
 .detail > article > a { aspect-ratio: 16 / 9; max-height: 570px; }
 @media(max-width:760px) { .featuredCard { grid-template-columns: minmax(0,1fr); } .hub { grid-template-columns: minmax(0,1fr); gap: 18px; } .category { min-height: 280px; } }
+
+/* Same proportions as the home page: six categories on one laptop screen. */
+.featuredSection { padding-top: 8px; }
+.featuredCard { padding: 20px 24px; }
+.featuredCopy h2 { margin: 8px 0 6px; font-size: 1.9rem; }
+.featuredOutcome, .featuredQuote { margin-bottom: 12px; }
+.featuredQuote p { font-size: .95rem; }
+.featuredMedia { max-height: 290px; }
+.hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-block: 16px 40px; }
+.category { min-height: 0; padding: 18px 22px; }
+.category h2 { margin: 8px 0 6px; font-size: 1.45rem; }
+.category p { margin-bottom: 8px; }
+.names { margin-bottom: 10px; font-size: .85rem; line-height: 1.5; }
+.category .enter { margin-top: auto; padding-top: 10px; }
+.page { padding-top: 12px; }
+.breadcrumb { padding-block: 4px 10px; }
+.heading h1 { margin-bottom: 8px; font-size: clamp(2rem, 3.2vw, 3.1rem); }
+.detail { max-width: none; margin-top: 16px; }
+@media (max-width: 1000px) { .hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .hub { grid-template-columns: minmax(0, 1fr); gap: 10px; } .featuredCard { padding: 16px; } .featuredMedia { order: -1; min-height: 0; aspect-ratio: 16 / 10; } }
+/* Project page: the picture and the facts side by side. */
+@media (min-width: 1000px) {
+  .detail > article { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .detail > article > a { position: sticky; top: 84px; max-height: none; border-bottom: 0; }
+}

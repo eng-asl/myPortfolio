@@ -432,6 +432,8 @@ test(
               overflowingControls,
               undersizedControls: controls
                 .filter((element) => {
+                  // Options level: 34px with a mouse, 44px on touch (tool-fit.css, pointer: coarse)
+                  if (element.closest(".tool-level")) return false;
                   const rect = element.getBoundingClientRect();
                   const fontSize = parseFloat(getComputedStyle(element).fontSize);
                   return rect.height < 43.5 || fontSize < 13.9;

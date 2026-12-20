@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -54,12 +53,8 @@ export function CapacitorCodeValueConverter() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Small ceramic capacitors are too tiny to print a full value on, so manufacturers stamp a
-            three-digit shorthand instead - the same space-saving trick resistors solve with color
-            bands, capacitors solve with a compact numeric code.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Small ceramic capacitors have no space for the full value, so you find three digits printed on them.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -68,27 +63,15 @@ export function CapacitorCodeValueConverter() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              The first two digits are significant figures, spelling out a two-digit number. The third
-              digit is a multiplier - how many zeros to add - and the result is always in picofarads,
-              the smallest practical capacitance unit, which is why even a &ldquo;small&rdquo;-looking
-              code can decode to a surprisingly large value once converted to nanofarads or microfarads.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The first two digits are the number. The third digit is how many zeros to add. The result is always in pF.</p>
+        </ToolSection>
 
-          <Mnemonic
-            tag="Two digits, one multiplier"
-            phrase="Same shape as a resistor's first three bands"
-          >
-            <p>
-              If you already read resistor color codes, you already know this pattern - two significant
-              digits, then a power-of-ten multiplier. Capacitors just print it as numbers instead of
-              colors.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>104 means 10 and four zeros: 100,000 pF, which is 100 nF. This is the one you find beside almost every IC.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Code: 104</p>
               <p className="step">Significant digits: 10</p>

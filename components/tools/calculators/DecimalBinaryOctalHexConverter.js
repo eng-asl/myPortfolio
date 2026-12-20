@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -61,13 +60,8 @@ export function DecimalBinaryOctalHexConverter() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A number doesn&rsquo;t change just because you write it differently - 42, 101010, 52, and
-            2A are all the exact same quantity, just counted in groups of ten, two, eight, and
-            sixteen. Base just decides how many symbols you get before you have to carry into the next
-            column.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>42, 101010, 52 and 2A are the same number written in four different ways. The base only says how many digits you have before you move to the next column.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -79,25 +73,15 @@ export function DecimalBinaryOctalHexConverter() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Decimal carries every 10 because it has ten digits (0 to 9). Binary carries every 2 because
-              it only has two (0 to 1) - which happens to match a transistor being on or off, so computers
-              think natively in it. Octal groups binary three bits at a time (2³ = 8), and hex groups it
-              four bits at a time (2⁴ = 16), which is why hex shows up constantly in memory addresses:
-              one hex digit is exactly one nibble.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Read from the right. Each digit is multiplied by the base raised to its position, then everything is added.</p>
+        </ToolSection>
 
-          <Mnemonic tag="4 bits = 1 hex digit" phrase="Group binary in fours to read hex instantly">
-            <p>
-              Split any binary string into groups of four from the right - 0000 through 1111 - and each
-              group is a single hex digit, 0 through F. It&rsquo;s the fastest way to convert binary to
-              hex by eye, no arithmetic required.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Four bits are exactly one hex digit. Split the binary number into groups of four from the right and you can read the hex directly.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Decimal 42</p>
               <p className="step">42 ÷ 2 repeatedly → binary 101010</p>

@@ -6,33 +6,33 @@ import { groupWork } from "@/data/work-categories";
 import styles from "./WorkPages.module.css";
 
 export function WorkHub() {
-  const featuredCase = projects.find((project) => project.slug === "topwood-rfid-catalog");
+  const recentProject = projects.find((project) => project.slug === "topwood-rfid-catalog");
   const groups = groupWork(projects);
 
   return (
     <>
-      {featuredCase ? (
-        <section className={styles.featuredSection} aria-labelledby="featured-case-study-title">
+      {recentProject ? (
+        <section className={styles.featuredSection} aria-labelledby="recent-project-title">
           <div className={styles.featuredCard}>
             <div className={styles.featuredCopy}>
-              <span className={styles.categoryMeta}>FEATURED CASE STUDY / {featuredCase.year || "VERIFIED"}</span>
-              <h2 id="featured-case-study-title">{featuredCase.title}</h2>
-              {featuredCase.role ? <p className={styles.featuredRole}>{featuredCase.role}</p> : null}
-              <p className={styles.featuredOutcome}>{featuredCase.outcome}</p>
-              {featuredCase.testimonial ? (
+              <span className={styles.categoryMeta}>Recent project{recentProject.year && ` / ${recentProject.year}`}</span>
+              <h2 id="recent-project-title">{recentProject.title}</h2>
+              {recentProject.role ? <p className={styles.featuredRole}>{recentProject.role}</p> : null}
+              <p className={styles.featuredOutcome}>{recentProject.outcome}</p>
+              {recentProject.testimonial ? (
                 <blockquote className={styles.featuredQuote}>
-                  <p>“{featuredCase.testimonial.translation || featuredCase.testimonial.quote}”</p>
-                  <footer>{featuredCase.testimonial.author} — {featuredCase.testimonial.context}</footer>
+                  <p>“{recentProject.testimonial.translation || recentProject.testimonial.quote}”</p>
+                  <footer>{recentProject.testimonial.author}, {recentProject.testimonial.context}</footer>
                 </blockquote>
               ) : null}
               <div className={styles.featuredActions}>
-                <Link className="btn-primary" href={`/work/embedded-iot/${featuredCase.slug}/`}>
-                  Inspect full case study
+                <Link className="btn-primary" href={`/work/embedded-iot/${recentProject.slug}/`}>
+                  See the project
                 </Link>
               </div>
             </div>
-            <Link className={styles.featuredMedia} href={`/work/embedded-iot/${featuredCase.slug}/`}>
-              <PublicImage src={featuredCase.image} alt={featuredCase.title} sizesPreset="home-project" />
+            <Link className={styles.featuredMedia} href={`/work/embedded-iot/${recentProject.slug}/`}>
+              <PublicImage src={recentProject.image} alt={recentProject.title} sizesPreset="home-project" />
             </Link>
           </div>
         </section>

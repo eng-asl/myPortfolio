@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -71,38 +70,25 @@ export function VoltageDividerCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Two resistors in series don&rsquo;t just add their resistance - they also split whatever
-            voltage is pushed across them, in proportion to their size. Tap the point between them and
-            you get a smaller, predictable voltage. It&rsquo;s how a 5 V sensor talks to a 3.3 V
-            microcontroller pin without a special chip.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Two resistors in series share the voltage between them. The point in the middle gives you a smaller voltage. This is how you read a 5 V signal on a 3.3 V pin.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
           <p className="mono">Vout = Vin × R2 / (R1 + R2)</p>
-          <p>Vout is measured across R2 - the resistor between the tap point and ground.</p>
+          <p>Vout is measured across R2, the resistor connected to ground.</p>
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              The same current flows through both resistors - it&rsquo;s one series path. Each
-              resistor&rsquo;s share of the total voltage matches its share of the total resistance: a
-              resistor that&rsquo;s half the total resistance carries half the total voltage. Tap the
-              midpoint between R1 and R2 and you read out whatever share R2 holds.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The same current passes through both, so the bigger resistor takes the bigger share. The output is the share of R2.</p>
+        </ToolSection>
 
-          <Mnemonic tag="TOT" phrase="Top Over Total">
-            <p>
-              Whichever resistor you&rsquo;re measuring across goes on top, the sum of both resistors
-              goes on the bottom, then multiply by Vin. Measuring across R2? R2 over (R1 + R2).
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>The result is without a load. If what you connect is close to R2 in value, the voltage will drop, so never use a divider to power something.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Vin = 9 V, R1 = 1,000 Ω, R2 = 2,000 Ω</p>
               <p className="step">Vout = 9 × 2000 / (1000 + 2000)</p>

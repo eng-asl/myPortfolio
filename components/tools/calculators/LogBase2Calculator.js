@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -48,12 +47,8 @@ export function LogBase2Calculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Log base 2 answers one question: how many times do you have to double 1 to reach this
-            number? It shows up constantly in computing because doubling is exactly what an extra bit
-            does - one more bit doubles how many values you can represent.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Log base 2 asks: how many times do I double 1 to reach this number?</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -61,23 +56,15 @@ export function LogBase2Calculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              1 doubled once is 2. Doubled again is 4. Again is 8. Three doublings got you from 1 to 8,
-              so log₂(8) = 3. That&rsquo;s also exactly how many bits it takes to count from 0 up to 7 -
-              eight distinct values, three bits. Log base 2 and bit counts are the same question asked
-              two different ways.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>1, 2, 4, 8 is three doublings, so log₂(8) = 3. It also tells you how many bits you need to count that many values.</p>
+        </ToolSection>
 
-          <Mnemonic tag="log₂" phrase="How many doublings get you there">
-            <p>
-              Don&rsquo;t think &ldquo;logarithm,&rdquo; think &ldquo;doublings.&rdquo; Count how many
-              times you&rsquo;d have to double 1 to land on your number - that count is the answer.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>For a 10-bit ADC with 1,024 levels, log₂(1024) = 10. Think in bits and it becomes easy.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">x = 1024</p>
               <p className="step">1 → 2 → 4 → 8 → … → 1024 (10 doublings)</p>

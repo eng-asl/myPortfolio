@@ -2,16 +2,10 @@
 
 import React, { useState, useMemo } from "react";
 import { ToolShell } from "@/components/tools/ToolShell";
-import { ToolInput } from "@/components/tools/ToolInput";
-import { ToolSlider } from "@/components/tools/ToolSlider";
+import { ToolRange } from "@/components/tools/ToolRange";
 import { ToolResultCard } from "@/components/tools/ToolResultCard";
 import { BATTERY_FIELD_RANGES, estimateBatteryLife, formatBatteryLife } from "@/lib/tools/battery-math";
 import { BATTERY_CHIP_PRESETS, getBatteryChipPreset } from "@/lib/tools/battery-presets";
-
-function rangeHint(name: keyof typeof BATTERY_FIELD_RANGES) {
-  const range = BATTERY_FIELD_RANGES[name];
-  return `Valid range ${range.min.toLocaleString()} to ${range.max.toLocaleString()} ${range.unit}`;
-}
 
 export default function BatteryEstimatorPage() {
   const [inputs, setInputs] = useState({
@@ -48,7 +42,7 @@ export default function BatteryEstimatorPage() {
     setInputs((prev) => {
       const raw = prev[name as keyof typeof prev] as number;
       if (!Number.isFinite(raw)) {
-        setNotices((n) => ({ ...n, [name]: `${range.label} must be a number - reset to ${range.default.toLocaleString()} ${range.unit}.` }));
+        setNotices((n) => ({ ...n, [name]: `${range.label} must be a number. Reset to ${range.default.toLocaleString()} ${range.unit}.` }));
         return { ...prev, [name]: range.default };
       }
       const clamped = Math.max(range.min, Math.min(range.max, raw));
@@ -77,336 +71,157 @@ export default function BatteryEstimatorPage() {
   const results = useMemo(() => estimateBatteryLife(inputs), [inputs]);
   const effectiveCapacityMah = inputs.capacityMah * (inputs.usableCapacityPercent / 100);
 
+  const phases = results.phaseConsumptionMah as { sleep: number; active: number; wifi: number } | undefined;
+  const cycle = (results.cycleConsumptionMah as number) || 1;
+  const shares = [
+    { name: "sleep", label: "Sleep", percent: ((phases?.sleep ?? 0) / cycle) * 100 },
+    { name: "active", label: "Awake", percent: ((phases?.active ?? 0) / cycle) * 100 },
+    { name: "wifi", label: "Wi-Fi", percent: ((phases?.wifi ?? 0) / cycle) * 100 }
+  ];
+  const biggest = shares.reduce((top, part) => (part.percent > top.percent ? part : top));
+  const advice = {
+    sleep: "Sleep takes the most. Use a board with a lower sleep current, because waking up less often will not help much.",
+    active: "Being awake takes the most. Make this part shorter or wake up less often.",
+    wifi: "Wi-Fi takes the most. Send less often, or collect a few readings and send them together."
+  }[biggest.name as "sleep" | "active" | "wifi"];
+
+  const range = (
+    name: keyof typeof BATTERY_FIELD_RANGES,
+    label: string,
+    extra: { hint?: string; step?: number; disabled?: boolean } = {}
+  ) => {
+    const { min, max, unit } = BATTERY_FIELD_RANGES[name];
+    return (
+      <ToolRange
+        id={name} name={name} label={label} unit={unit} min={min} max={max} step={extra.step}
+        value={inputs[name as keyof typeof inputs] as number} disabled={extra.disabled} notice={notices[name]}
+        hint={extra.hint ?? `From ${min.toLocaleString()} to ${max.toLocaleString()} ${unit}`}
+        onChange={handleChange} onBlur={handleBlur}
+      />
+    );
+  };
+
   return (
     <ToolShell
       slug="battery-estimator"
       title="ESP32 Battery Life & Power Estimator"
-      description="Estimate idealized battery life from repeating operating phases."
+      description="Your ESP32 sleeps, wakes up, sends over Wi-Fi and sleeps again. Put your numbers and see how long the battery lasts."
     >
       <div className="tool-controls battery-estimator">
         <section className="tool-phase-group" aria-labelledby="phase-battery">
-          <h2 id="phase-battery" className="mono tool-phase-heading">BATTERY</h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Battery Capacity (mAh)"
-              id="capacityMah"
-              name="capacityMah"
-              type="number"
-              min={BATTERY_FIELD_RANGES.capacityMah.min}
-              max={BATTERY_FIELD_RANGES.capacityMah.max}
-              value={inputs.capacityMah}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint={rangeHint("capacityMah")}
-              notice={notices.capacityMah}
-            />
-            <ToolSlider label="" id="capacityMahSlide" name="capacityMah" min="50" max="50000" step="10" value={inputs.capacityMah} onChange={handleChange} />
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Usable Capacity (%)"
-              id="usableCapacityPercent"
-              name="usableCapacityPercent"
-              type="number"
-              min={BATTERY_FIELD_RANGES.usableCapacityPercent.min}
-              max={BATTERY_FIELD_RANGES.usableCapacityPercent.max}
-              value={inputs.usableCapacityPercent}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint="How much of the rated capacity is usable before cutoff voltage - derating for age, temperature, and discharge curve."
-              notice={notices.usableCapacityPercent}
-            />
-            <ToolSlider label="" id="usableCapacityPercentSlide" name="usableCapacityPercent" min="10" max="100" step="1" value={inputs.usableCapacityPercent} onChange={handleChange} />
-          </div>
+          <h2 id="phase-battery" className="tool-phase-heading">Battery</h2>
+          {range("capacityMah", "Capacity")}
+          {range("usableCapacityPercent", "Usable part", { hint: "The share of the rated capacity you can use before the cutoff voltage. Lower it for an old battery or a cold place." })}
         </section>
 
         <section className="tool-phase-group" aria-labelledby="phase-sleep">
-          <h2 id="phase-sleep" className="mono tool-phase-heading">SLEEP</h2>
-
-          <div className="tool-input" style={{ marginBottom: "4px" }}>
-            <label htmlFor="chipPreset">
-              Chip preset (optional)
+          <h2 id="phase-sleep" className="tool-phase-heading">Deep sleep</h2>
+          <div className="battery-chip">
+            <label htmlFor="chipPreset">Board</label>
+            <select id="chipPreset" value={presetId} onChange={(event) => applyPreset(event.target.value)}>
+              <option value="">I will type the value</option>
+              {BATTERY_CHIP_PRESETS.map((preset) => <option key={preset.id} value={preset.id}>{preset.label}</option>)}
+            </select>
+            {activePreset && typeof activePreset.bareChipUa === "number" ? (
               <select
-                id="chipPreset"
-                value={presetId}
-                onChange={(e) => applyPreset(e.target.value)}
+                aria-label="Dev board or bare chip"
+                value={presetBoardType}
+                onChange={(event) => {
+                  const boardType = event.target.value as "bareChipUa" | "devBoardUa";
+                  setPresetBoardType(boardType);
+                  applyPreset(presetId, boardType);
+                }}
               >
-                <option value="">Custom / manual entry</option>
-                {BATTERY_CHIP_PRESETS.map((preset) => (
-                  <option key={preset.id} value={preset.id}>{preset.label}</option>
-                ))}
+                <option value="devBoardUa">Dev board ({activePreset.devBoardUa} µA)</option>
+                <option value="bareChipUa">Bare chip ({activePreset.bareChipUa} µA)</option>
               </select>
-            </label>
+            ) : null}
           </div>
-
-          {activePreset ? (
-            typeof activePreset.bareChipUa === "number" ? (
-              <div
-                role="radiogroup"
-                aria-label="Sleep-current source"
-                style={{ display: "flex", gap: "8px", marginBottom: "4px" }}
-              >
-                {(["devBoardUa", "bareChipUa"] as const).map((boardType) => (
-                  <label
-                    key={boardType}
-                    style={{
-                      flex: 1,
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      padding: "8px 10px",
-                      border: "1px solid",
-                      borderColor: presetBoardType === boardType ? "var(--pixel-cyan)" : "#354064",
-                      fontSize: "0.72rem",
-                      textTransform: "uppercase",
-                      color: presetBoardType === boardType ? "var(--pixel-cyan)" : "var(--muted)",
-                      cursor: "pointer"
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name="presetBoardType"
-                      value={boardType}
-                      checked={presetBoardType === boardType}
-                      onChange={() => {
-                        setPresetBoardType(boardType);
-                        applyPreset(presetId, boardType);
-                      }}
-                    />
-                    {boardType === "devBoardUa"
-                      ? `Typical dev board (${activePreset.devBoardUa}µA)`
-                      : `Bare chip / datasheet (${activePreset.bareChipUa}µA)`}
-                  </label>
-                ))}
-              </div>
-            ) : null
-          ) : null}
-
-          {activePreset ? (
-            <p style={{ margin: "0 0 12px", fontSize: "0.75rem", color: "var(--muted)" }}>
-              {activePreset.sourceNote}
-            </p>
-          ) : null}
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Deep Sleep Draw (µA)"
-              id="sleepCurrentUa"
-              name="sleepCurrentUa"
-              type="number"
-              min={BATTERY_FIELD_RANGES.sleepCurrentUa.min}
-              max={BATTERY_FIELD_RANGES.sleepCurrentUa.max}
-              value={inputs.sleepCurrentUa}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint={rangeHint("sleepCurrentUa")}
-              notice={notices.sleepCurrentUa}
-            />
-            <ToolSlider label="" id="sleepCurrentUaSlide" name="sleepCurrentUa" min="1" max="100000" step="1" value={inputs.sleepCurrentUa} onChange={handleChange} />
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Sleep Duration (sec)"
-              id="sleepDurationSec"
-              name="sleepDurationSec"
-              type="number"
-              min={BATTERY_FIELD_RANGES.sleepDurationSec.min}
-              max={BATTERY_FIELD_RANGES.sleepDurationSec.max}
-              value={inputs.sleepDurationSec}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint={rangeHint("sleepDurationSec")}
-              notice={notices.sleepDurationSec}
-            />
-            <ToolSlider label="" id="sleepDurationSecSlide" name="sleepDurationSec" min="1" max="604800" step="1" value={inputs.sleepDurationSec} onChange={handleChange} />
-          </div>
+          {activePreset ? <p className="battery-source">{activePreset.sourceNote}</p> : null}
+          {range("sleepCurrentUa", "Sleep current")}
+          {range("sleepDurationSec", "Sleep time")}
         </section>
 
         <section className="tool-phase-group" aria-labelledby="phase-active">
-          <h2 id="phase-active" className="mono tool-phase-heading">ACTIVE</h2>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Active Draw (mA)"
-              id="activeCurrentMa"
-              name="activeCurrentMa"
-              type="number"
-              min={BATTERY_FIELD_RANGES.activeCurrentMa.min}
-              max={BATTERY_FIELD_RANGES.activeCurrentMa.max}
-              value={inputs.activeCurrentMa}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint={rangeHint("activeCurrentMa")}
-              notice={notices.activeCurrentMa}
-            />
-            <ToolSlider label="" id="activeCurrentMaSlide" name="activeCurrentMa" min="1" max="1000" step="1" value={inputs.activeCurrentMa} onChange={handleChange} />
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-            <ToolInput
-              label="Active Duration (ms)"
-              id="activeDurationMs"
-              name="activeDurationMs"
-              type="number"
-              min={BATTERY_FIELD_RANGES.activeDurationMs.min}
-              max={BATTERY_FIELD_RANGES.activeDurationMs.max}
-              value={inputs.activeDurationMs}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              hint={rangeHint("activeDurationMs")}
-              notice={notices.activeDurationMs}
-            />
-            <ToolSlider label="" id="activeDurationMsSlide" name="activeDurationMs" min="1" max="60000" step="10" value={inputs.activeDurationMs} onChange={handleChange} />
-          </div>
+          <h2 id="phase-active" className="tool-phase-heading">Awake, reading sensors</h2>
+          {range("activeCurrentMa", "Current")}
+          {range("activeDurationMs", "Time", { step: 10 })}
         </section>
 
         <section className="tool-phase-group" aria-labelledby="phase-wifi">
-          <h2 id="phase-wifi" className="mono tool-phase-heading">WI-FI</h2>
-
-          <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--pixel-cyan)", fontSize: "0.8rem", textTransform: "uppercase" }}>
-            <input type="checkbox" name="wifiEnabled" checked={inputs.wifiEnabled} onChange={handleChange} style={{ width: "20px", height: "20px" }} />
-            Enable Wi-Fi Phase
-          </label>
-
-          {inputs.wifiEnabled && (
-            <>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-                <ToolInput
-                  label="Wi-Fi Draw (mA)"
-                  id="wifiCurrentMa"
-                  name="wifiCurrentMa"
-                  type="number"
-                  min={BATTERY_FIELD_RANGES.wifiCurrentMa.min}
-                  max={BATTERY_FIELD_RANGES.wifiCurrentMa.max}
-                  value={inputs.wifiCurrentMa}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  hint={rangeHint("wifiCurrentMa")}
-                  notice={notices.wifiCurrentMa}
-                />
-                <ToolSlider label="" id="wifiCurrentMaSlide" name="wifiCurrentMa" min="1" max="1000" step="1" value={inputs.wifiCurrentMa} onChange={handleChange} />
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
-                <ToolInput
-                  label="Wi-Fi Duration (ms)"
-                  id="wifiDurationMs"
-                  name="wifiDurationMs"
-                  type="number"
-                  min={BATTERY_FIELD_RANGES.wifiDurationMs.min}
-                  max={BATTERY_FIELD_RANGES.wifiDurationMs.max}
-                  value={inputs.wifiDurationMs}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  hint={rangeHint("wifiDurationMs")}
-                  notice={notices.wifiDurationMs}
-                />
-                <ToolSlider label="" id="wifiDurationMsSlide" name="wifiDurationMs" min="0" max="60000" step="10" value={inputs.wifiDurationMs} onChange={handleChange} />
-              </div>
-            </>
-          )}
+          <h2 id="phase-wifi" className="tool-phase-heading">
+            <label className="battery-wifi">
+              <input type="checkbox" name="wifiEnabled" checked={inputs.wifiEnabled} onChange={handleChange} />
+              Wi-Fi
+            </label>
+          </h2>
+          {range("wifiCurrentMa", "Current", { disabled: !inputs.wifiEnabled })}
+          {range("wifiDurationMs", "Time", { step: 10, disabled: !inputs.wifiEnabled })}
         </section>
-
-        <div className="tool-result-card" style={{ padding: "16px", background: "rgba(255, 228, 166, 0.05)", borderColor: "#465176", marginTop: "16px" }}>
-          <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--muted)" }}>
-            <strong>Estimate, not a measurement:</strong> this assumes constant battery-side current in each phase. Real battery life varies with regulator losses, battery age, temperature, self-discharge, voltage limits, and radio behavior.
-          </p>
-        </div>
       </div>
 
-      <div className="tool-results" aria-live="polite" aria-atomic="true" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+      <div className="tool-results battery-results" aria-live="polite" aria-atomic="true">
         {!results.ok ? (
           <div className="tool-result-card">
-            <span className="hud-card-label mono" style={{ color: "var(--tool-error)" }}>ERROR</span>
-            <div className="metric-value mono" style={{ fontSize: "1.5rem" }}>INVALID MODEL</div>
-            <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>Check inputs. Cannot calculate with zero energy or zero duration.</p>
+            <span className="hud-card-label">I can&rsquo;t calculate this</span>
+            <p>The battery capacity and the cycle time must both be more than zero.</p>
           </div>
         ) : (
           <>
-            <ToolResultCard
-              label="ESTIMATED BATTERY LIFE"
-              value={formatBatteryLife(results.totalDays as number).primary}
-            >
-              <div style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: "8px" }}>
-                Approximately {formatBatteryLife(results.totalDays as number).secondary}
-              </div>
-
-              <details style={{ marginTop: "14px" }}>
-                <summary
-                  className="mono"
-                  style={{ cursor: "pointer", fontSize: "0.7rem", color: "var(--pixel-cyan)", textTransform: "uppercase" }}
-                >
-                  Show the math
-                </summary>
-                <ol
-                  className="mono"
-                  style={{
-                    margin: "10px 0 0",
-                    paddingLeft: "18px",
-                    fontSize: "0.75rem",
-                    color: "var(--muted)",
-                    lineHeight: 1.7
-                  }}
-                >
-                  <li>
-                    Usable capacity: {inputs.capacityMah} mAh &times; {inputs.usableCapacityPercent}% ={" "}
-                    {effectiveCapacityMah.toFixed(0)} mAh
-                  </li>
-                  <li>
-                    Active phase draw: {inputs.activeCurrentMa} mA &times; {(inputs.activeDurationMs / 1000).toFixed(2)}s ={" "}
-                    {(results.phaseConsumptionMah as any).active.toPrecision(3)} mAh
-                  </li>
-                  {inputs.wifiEnabled ? (
-                    <li>
-                      Wi-Fi phase draw: {inputs.wifiCurrentMa} mA &times; {(inputs.wifiDurationMs / 1000).toFixed(2)}s ={" "}
-                      {(results.phaseConsumptionMah as any).wifi.toPrecision(3)} mAh
-                    </li>
-                  ) : null}
-                  <li>
-                    Sleep phase draw: {(inputs.sleepCurrentUa / 1000).toFixed(4)} mA &times; {inputs.sleepDurationSec}s ={" "}
-                    {(results.phaseConsumptionMah as any).sleep.toPrecision(3)} mAh
-                  </li>
-                  <li>
-                    Total per cycle: {(results.cycleConsumptionMah as number).toPrecision(3)} mAh over{" "}
-                    {(results.cycleDurationSec as number).toFixed(1)}s
-                  </li>
-                  <li>
-                    Cycles until exhausted: {effectiveCapacityMah.toFixed(0)} mAh &divide;{" "}
-                    {(results.cycleConsumptionMah as number).toPrecision(3)} mAh ={" "}
-                    {Math.round(effectiveCapacityMah / (results.cycleConsumptionMah as number)).toLocaleString()} cycles
-                  </li>
-                  <li>
-                    Total runtime: cycles &times; cycle length &divide; 3600 = {(results.totalHours as number).toFixed(1)} hours
-                  </li>
-                </ol>
-              </details>
+            <ToolResultCard label="The battery lasts" value={formatBatteryLife(results.totalDays as number).primary}>
+              <p>About {formatBatteryLife(results.totalDays as number).secondary}</p>
             </ToolResultCard>
+            <ToolResultCard label="Average current" value={(results.averageCurrentMa as number).toFixed(2)} unit="mA" />
+            <ToolResultCard label="Wakes up per day" value={Math.round(results.cyclesPerDay as number).toLocaleString()} />
+            <ToolResultCard label="Time awake" value={(results.activeTimePercent as number).toFixed(2)} unit="%" />
 
-            <ToolResultCard label="AVERAGE CURRENT" value={(results.averageCurrentMa as number).toFixed(2)} unit="mA" />
-            
-            <div className="tool-result-card">
-              <span className="hud-card-label mono">ENERGY PER CYCLE</span>
-              <div className="metric-value mono" style={{ fontSize: "1.5rem" }}>
-                {(results.cycleConsumptionMah as number).toPrecision(3)} <span style={{ fontSize: "0.5em" }}>mAh</span>
+            <div className="tool-result-card battery-share">
+              <span className="hud-card-label">Where the energy goes in one cycle ({(results.cycleConsumptionMah as number).toPrecision(3)} mAh)</span>
+              <div className="battery-bar">
+                {shares.map((part) => <span key={part.name} data-part={part.name} style={{ width: `${part.percent}%` }} />)}
               </div>
-              <div style={{ display: "flex", height: "24px", width: "100%", marginTop: "12px", border: "1px solid #354064" }}>
-                <div style={{ width: `${(results.phaseConsumptionMah as any).sleep / (results.cycleConsumptionMah as number) * 100}%`, background: "#30395e" }} title="Sleep" />
-                <div style={{ width: `${(results.phaseConsumptionMah as any).active / (results.cycleConsumptionMah as number) * 100}%`, background: "var(--pixel-cyan)" }} title="Active" />
-                <div style={{ width: `${(results.phaseConsumptionMah as any).wifi / (results.cycleConsumptionMah as number) * 100}%`, background: "var(--pixel-gold)" }} title="Wi-Fi" />
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "0.72rem", color: "var(--muted)", textTransform: "uppercase" }}>
-                <span>Sleep: {((results.phaseConsumptionMah as any).sleep / (results.cycleConsumptionMah as number) * 100).toFixed(1)}%</span>
-                <span>Active: {((results.phaseConsumptionMah as any).active / (results.cycleConsumptionMah as number) * 100).toFixed(1)}%</span>
-                <span>Wi-Fi: {((results.phaseConsumptionMah as any).wifi / (results.cycleConsumptionMah as number) * 100).toFixed(1)}%</span>
-              </div>
+              <ul>
+                {shares.map((part) => <li key={part.name} data-part={part.name}>{part.label} <strong>{part.percent.toFixed(1)}%</strong></li>)}
+              </ul>
+              <p>{advice}</p>
             </div>
 
-            <div style={{ display: "flex", gap: "16px" }}>
-              <ToolResultCard label="CYCLES/DAY" value={Math.round(results.cyclesPerDay as number)} />
-              <ToolResultCard label="ACTIVE TIME" value={(results.activeTimePercent as number).toFixed(2)} unit="%" />
-            </div>
+            <details className="tool-result-card battery-math">
+              <summary>Show the math</summary>
+              <ol>
+                <li>
+                  Usable capacity: {inputs.capacityMah} mAh &times; {inputs.usableCapacityPercent}% ={" "}
+                  {effectiveCapacityMah.toFixed(0)} mAh
+                </li>
+                <li>
+                  Active phase draw: {inputs.activeCurrentMa} mA &times; {(inputs.activeDurationMs / 1000).toFixed(2)}s ={" "}
+                  {(results.phaseConsumptionMah as any).active.toPrecision(3)} mAh
+                </li>
+                {inputs.wifiEnabled ? (
+                  <li>
+                    Wi-Fi phase draw: {inputs.wifiCurrentMa} mA &times; {(inputs.wifiDurationMs / 1000).toFixed(2)}s ={" "}
+                    {(results.phaseConsumptionMah as any).wifi.toPrecision(3)} mAh
+                  </li>
+                ) : null}
+                <li>
+                  Sleep phase draw: {(inputs.sleepCurrentUa / 1000).toFixed(4)} mA &times; {inputs.sleepDurationSec}s ={" "}
+                  {(results.phaseConsumptionMah as any).sleep.toPrecision(3)} mAh
+                </li>
+                <li>
+                  Total per cycle: {(results.cycleConsumptionMah as number).toPrecision(3)} mAh over{" "}
+                  {(results.cycleDurationSec as number).toFixed(1)}s
+                </li>
+                <li>
+                  Cycles until exhausted: {effectiveCapacityMah.toFixed(0)} mAh &divide;{" "}
+                  {(results.cycleConsumptionMah as number).toPrecision(3)} mAh ={" "}
+                  {Math.round(effectiveCapacityMah / (results.cycleConsumptionMah as number)).toLocaleString()} cycles
+                </li>
+                <li>
+                  Total runtime: cycles &times; cycle length &divide; 3600 = {(results.totalHours as number).toFixed(1)} hours
+                </li>
+              </ol>
+            </details>
+            <p className="battery-note">This is an estimate, not a measurement. A real battery also loses energy in the regulator, with age, in the cold and in weak Wi-Fi.</p>
           </>
         )}
       </div>

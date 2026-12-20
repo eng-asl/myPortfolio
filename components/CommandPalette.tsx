@@ -5,7 +5,7 @@ import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
 
 interface SearchResult {
-  type: "note" | "prompt" | "tool";
+  type: "note" | "tool";
   title: string;
   summary: string;
   url: string;
@@ -77,7 +77,7 @@ export function CommandPalette() {
           ref={inputRef}
           type="search" 
           className="command-input"
-          placeholder="Search tools, notes, and prompts..." 
+          placeholder="Search tools and notes" 
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

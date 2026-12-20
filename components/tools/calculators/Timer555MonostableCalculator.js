@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -65,13 +64,8 @@ export function Timer555MonostableCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            In monostable mode, a 555 timer sits quietly until it&rsquo;s triggered - then it outputs
-            one clean pulse of a fixed length and goes back to waiting. It&rsquo;s the
-            &ldquo;one-shot&rdquo; mode: a short low trigger pulse starts one timed action.
-            Return the trigger high before the timing interval ends; holding it low can extend the output pulse.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>In this mode the 555 waits. When you trigger it, it gives one pulse with a fixed length, then it goes back to waiting.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -80,24 +74,15 @@ export function Timer555MonostableCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              The trigger starts a single charge cycle on the capacitor through the resistor. The output
-              stays high for as long as that charge takes to cross a fixed internal threshold - about
-              two-thirds of the supply voltage. Bigger R or bigger C means the capacitor takes longer to
-              reach that threshold, so the pulse lasts longer.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The trigger starts charging the capacitor through the resistor. The output stays high until the capacitor reaches two thirds of the supply voltage.</p>
+        </ToolSection>
 
-          <Mnemonic tag="1.1RC" phrase="Same shape as RC, just 10% longer">
-            <p>
-              It&rsquo;s the RC time constant with a 1.1 out front instead of a bare 1 - because the
-              capacitor reaches the 555&rsquo;s two-thirds-VCC threshold after about 1.1 time constants. Remember plain RC
-              first, then tack on the 1.1.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>It is the RC time constant × 1.1. Return the trigger high before the pulse ends, because holding it low can make the pulse longer.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">R = 100 kΩ, C = 10 µF</p>
               <p className="step">T = 1.1 × 100,000 × 0.00001</p>

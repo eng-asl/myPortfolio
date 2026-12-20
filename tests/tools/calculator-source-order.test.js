@@ -61,7 +61,7 @@ test("calculation-critical diagrams sit inside the workspace, not the learning r
   assert.deepEqual(failures, []);
 });
 
-test("What's going on and The formula stay directly visible; derivation/mnemonic/example are disclosed", () => {
+test("The meaning and the formula stay directly visible; how it works, what to remember and the example are disclosed", () => {
   const failures = [];
 
   for (const file of calculatorFiles()) {
@@ -83,20 +83,20 @@ test("What's going on and The formula stay directly visible; derivation/mnemonic
     const before = region.slice(0, disclosureStart);
     const inside = region.slice(disclosureStart, disclosureEnd);
 
-    if (!before.includes('title="What\'s going on"')) {
-      failures.push(`${file}: "What's going on" is not directly visible`);
+    if (!before.includes('title="What does it mean?"')) {
+      failures.push(`${file}: "What does it mean?" is not directly visible`);
     }
     if (!before.includes('title="The formula"')) {
       failures.push(`${file}: "The formula" is not directly visible`);
     }
-    if (!inside.includes('title="Build it up"')) {
-      failures.push(`${file}: "Build it up" is not inside the disclosure`);
+    if (!inside.includes('title="How does it work?"')) {
+      failures.push(`${file}: "How does it work?" is not inside the disclosure`);
     }
-    if (!inside.includes("<Mnemonic")) {
-      failures.push(`${file}: Mnemonic is not inside the disclosure`);
+    if (!inside.includes('title="What should I remember?"')) {
+      failures.push(`${file}: "What should I remember?" is not inside the disclosure`);
     }
-    if (!inside.includes('title="Worked example"')) {
-      failures.push(`${file}: "Worked example" is not inside the disclosure`);
+    if (!inside.includes('title="Example"')) {
+      failures.push(`${file}: "Example" is not inside the disclosure`);
     }
   }
 

@@ -36,7 +36,7 @@ test('rebuilt tools simulate state, generate gates, render math and fit both the
     await clickText('Input B · 0');assert.equal(await page.$eval('output',e=>e.textContent),'Y = 0');
     await page.select('select[aria-label="Number of inputs"]','4');
     assert.equal(await page.$$eval('tbody tr',els=>els.length),16);
-    await clickText('+ Add alternative condition');assert.equal(await page.$eval('output',e=>e.textContent),'Y = 1');
+    await clickText('+ Add a row');assert.equal(await page.$eval('output',e=>e.textContent),'Y = 1');
     await page.goto(`${base}/tools/cascaded-opamp-gain-designer/`,{waitUntil:'networkidle0'});
     await clickText('Show full circuit');
     assert.equal(await page.$$eval('#full-cascade svg[aria-label^="Stage"]',els=>els.length),2);

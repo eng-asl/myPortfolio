@@ -13,7 +13,7 @@ export function SineWaveDiagram({ caption, rmsFraction = 1 / Math.SQRT2, peak })
   const steps = 120;
   for (let i = 0; i <= steps; i += 1) {
     const x = 30 + (i / steps) * (width - 60);
-    const y = midY - amplitude * Math.sin((i / steps) * Math.PI * 2);
+    const y = Number((midY - amplitude * Math.sin((i / steps) * Math.PI * 2)).toFixed(2));
     points.push(`${x},${y.toFixed(1)}`);
   }
   const rmsY = midY - amplitude * rmsFraction;

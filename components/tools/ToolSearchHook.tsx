@@ -19,24 +19,13 @@ export function ToolDirectAnswer({ slug }: ToolSearchHookProps) {
 
   return (
     <section className={styles.answer} aria-labelledby={headingId} data-tool-direct-answer>
-      <p className={styles.eyebrow}>Answer first</p>
       <h2 id={headingId}>{hook.primaryQuestion}</h2>
       <p>{hook.directAnswer}</p>
     </section>
   );
 }
 
-function DetailList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section className={styles.detailBlock}>
-      <h3>{title}</h3>
-      <ul>
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </section>
-  );
-}
-
+/** Everything under a tool: one example, what to watch for and three short questions. */
 export function ToolSearchHook({ slug }: ToolSearchHookProps) {
   const hook = getToolSearchHook(slug);
   if (!hook) return null;
@@ -45,52 +34,29 @@ export function ToolSearchHook({ slug }: ToolSearchHookProps) {
 
   return (
     <section className={styles.layer} aria-labelledby={headingId} data-tool-search-hook>
-      <header className={styles.layerHeader}>
-        <div>
-          <p className={styles.eyebrow}>Design guide</p>
-          <h2 id={headingId}>Use the result with engineering context</h2>
-        </div>
-        <p className={styles.reviewed}>Technical content reviewed <time dateTime={hook.reviewedOn}>{new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${hook.reviewedOn}T00:00:00Z`))}</time></p>
-      </header>
-
-      <div className={styles.detailGrid}>
-        <DetailList title="When this tool is useful" items={hook.usefulFor} />
-        <DetailList title="What the result includes" items={hook.outputs} />
-        <DetailList title="What the model does not guarantee" items={hook.limitations} />
-        <section className={`${styles.detailBlock} ${styles.scenario}`}>
-          <p className={styles.eyebrow}>Worked approach</p>
+      <h2 id={headingId}>Before you use the result</h2>
+      <div className={styles.grid}>
+        <section>
           <h3>{hook.scenario.title}</h3>
           <p>{hook.scenario.description}</p>
         </section>
-      </div>
-
-      <section className={styles.questions} aria-labelledby={`${slug}-questions`}>
-        <p className={styles.eyebrow}>Common decisions</p>
-        <h2 id={`${slug}-questions`}>Questions engineers ask</h2>
-        <div className={styles.questionGrid}>
-          {hook.questions.map((item) => (
-            <article className={styles.question} data-tool-question key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <div className={styles.bridgeGrid}>
-        <section className={styles.evidence}>
-          <p className={styles.eyebrow}>Related build evidence</p>
-          <h2>{hook.evidence.title}</h2>
-          <p>{hook.evidence.description}</p>
-          <Link href={hook.evidence.href}>See the project</Link>
+        <section>
+          <h3>What can it not tell you?</h3>
+          <ul>{hook.limitations.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
-        <section className={styles.cta}>
-          <p className={styles.eyebrow}>Apply it to real hardware</p>
-          <h2>{hook.cta.title}</h2>
-          <p>{hook.cta.description}</p>
-          <Link href={hook.cta.href}>Discuss the system</Link>
+        {hook.questions.map((item) => (
+          <article data-tool-question key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+        <section className={styles.next}>
+          <h3>Where to go next</h3>
+          <Link href={hook.evidence.href}>See a project I built: {hook.evidence.title}</Link>
+          <Link href={hook.cta.href}>Tell me what you want to build</Link>
         </section>
       </div>
+      <p className={styles.reviewed}>Checked on <time dateTime={hook.reviewedOn}>{new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${hook.reviewedOn}T00:00:00Z`))}</time></p>
     </section>
   );
 }

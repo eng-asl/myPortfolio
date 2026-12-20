@@ -81,7 +81,7 @@ test("mobile homepage leads with a proportional clear-service identity while des
           actionTextDecorations: actionStyles.map((style) => style.textDecorationLine),
           actionsWidth: rect(document.querySelector(".home-actions"))?.width,
           actionLabels: actions.map((action) => action.innerText.trim()),
-          order: [rect(identity)?.top, rect(title)?.top, rect(intro)?.top, rect(actions[0])?.top],
+          order: [rect(title)?.top, rect(intro)?.top, rect(actions[0])?.top, rect(identity)?.top],
           domOrder,
           overflow: document.documentElement.scrollWidth - innerWidth,
           h1Count: document.querySelectorAll("h1").length,
@@ -116,21 +116,20 @@ test("mobile homepage leads with a proportional clear-service identity while des
         assert.equal(mobile.identityVisible, true);
         assert.equal(mobile.desktopPortraitHidden, true);
         assert.ok(
-          mobile.portraitWidth >= 104 && mobile.portraitWidth <= 112,
+          Math.abs(mobile.portraitWidth - mobile.identityWidth) <= 2,
           `${width}/${theme}: ${mobile.portraitWidth}`
         );
         assert.ok(
-          mobile.identityCopyLeft >= mobile.portraitRight + 11,
-          `${width}/${theme}: identity is not a horizontal row`
+          mobile.identityCopyLeft < mobile.portraitRight,
+          `${width}/${theme}: name is not under the portrait`
         );
         assert.ok(mobile.nameFont >= 16);
-        assert.ok(mobile.roleFont >= 11 && mobile.roleFont <= 13);
-        assert.ok(mobile.capabilitiesFont >= 8 && mobile.capabilitiesFont <= 10);
+        assert.ok(mobile.roleFont >= 14);
         assert.ok(
-          mobile.titleFont >= 30 && mobile.titleFont <= 41,
+          mobile.titleFont >= 34 && mobile.titleFont <= 48,
           `${width}/${theme}: ${mobile.titleFont}`
         );
-        assert.ok(mobile.introFont >= 14 && mobile.introFont < 16);
+        assert.ok(mobile.introFont >= 16);
         assert.deepEqual(mobile.actionLabels, [
           "VIEW PROJECTS",
           "EXPLORE TOOLS"
@@ -150,8 +149,8 @@ test("mobile homepage leads with a proportional clear-service identity while des
         assert.ok(mobile.actionFits.every(Boolean), `${width}/${theme}: CTA text overflows`);
         assert.equal(
           mobile.actionBorders[1],
-          "0px",
-          `${width}/${theme}: tools action still looks boxed`
+          "1px",
+          `${width}/${theme}: tools action has no border`
         );
         assert.equal(
           mobile.actionBackgrounds[1],
@@ -160,8 +159,8 @@ test("mobile homepage leads with a proportional clear-service identity while des
         );
         assert.equal(
           mobile.actionTextDecorations[1],
-          "underline",
-          `${width}/${theme}: tools action is not a quiet text link`
+          "none",
+          `${width}/${theme}: tools action is underlined`
         );
         assert.ok(
           mobile.titleLineWidths.every((lineWidth) => lineWidth <= mobile.identityWidth),

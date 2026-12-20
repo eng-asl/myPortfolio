@@ -108,7 +108,7 @@ export default function TranspositionExplorer() {
         <label className={styles.field}>
           Input
           <textarea value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} spellCheck={false} />
-          <small>Non-letters are removed - transposition only rearranges letter positions.</small>
+          <small>Non-letters are removed. Transposition only rearranges letter positions.</small>
         </label>
         {error ? (
           <p role="status" className={styles.note}>
@@ -118,7 +118,7 @@ export default function TranspositionExplorer() {
           <label className={styles.field}>
             Output
             <textarea value={output} readOnly spellCheck={false} aria-live="polite" />
-            <small>Uppercase letters only - case and punctuation are not part of a classical transposition.</small>
+            <small>Uppercase letters only. Case and punctuation are not part of a classical transposition.</small>
           </label>
         )}
       </div>
@@ -174,7 +174,7 @@ export default function TranspositionExplorer() {
         ) : mode === 'columnar' ? (
           <p>
             Write the message into a grid, one row per line, as wide as the keyword. Read the columns back in the order
-            given by sorting the keyword&rsquo;s letters alphabetically - not left to right.
+            given by sorting the keyword&rsquo;s letters alphabetically. Not left to right.
           </p>
         ) : (
           <p>
@@ -184,7 +184,7 @@ export default function TranspositionExplorer() {
         )}
       </section>
       <p className={styles.note}>
-        Transposition only rearranges letters - it never changes what a letter is, only where it sits. Not secure
+        Transposition only rearranges letters. It never changes what a letter is, only where it sits. Not secure
         encryption. Do not use it to protect real secrets.
       </p>
     </>

@@ -32,7 +32,8 @@
   align-items: center;
   justify-content: center;
   gap: .45rem;
-  min-height: 2.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: .35rem .75rem;
   border: 1px solid var(--asl-line);
   background: var(--asl-surface);

@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -69,13 +68,8 @@ export function CapacitiveReactanceCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A capacitor blocks steady DC but lets AC through - sort of. It doesn&rsquo;t just let AC
-            pass freely; it resists it by an amount that depends on frequency. That
-            frequency-dependent resistance is called reactance, and for a capacitor, it goes down as
-            frequency goes up.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A capacitor blocks DC and lets AC pass, but not for free. The opposition it gives to AC is called reactance, and it depends on the frequency.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -84,25 +78,15 @@ export function CapacitiveReactanceCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              A capacitor resists change by storing charge and pushing back. At low frequency, the
-              voltage barely changes before the capacitor keeps up - so it blocks current effectively,
-              and reactance is high. At high frequency, the voltage is constantly reversing before the
-              capacitor can catch up, so more current slips through - reactance drops. A bigger
-              capacitor stores more charge for the same voltage swing, so it resists less at any given
-              frequency too.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>At low frequency the capacitor has time to charge and push back, so the reactance is high. At high frequency it has no time, so more current passes.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Xc = 1 / (2πfC)" phrase="Everything on the bottom, so bigger means lower">
-            <p>
-              Every quantity that can grow - frequency, capacitance - sits in the denominator. Grow
-              either one and reactance has nowhere to go but down.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Frequency and capacitance are both under the line. If one of them goes up, the reactance goes down.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">f = 1 kHz, C = 100 nF</p>
               <p className="step">Xc = 1 / (2π × 1,000 × 1e-7)</p>

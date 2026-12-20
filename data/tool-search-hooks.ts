@@ -35,7 +35,7 @@ const richToolSearchHooks = {
       "Estimate a first-pass DCM flyback SMPS operating point, transformer ratio, peak current, duty cycle, and switch stress for AC or DC input supplies.",
     primaryQuestion: "How do I estimate a DCM flyback SMPS operating point?",
     directAnswer:
-      "Use this flyback SMPS designer to estimate duty cycle, primary inductance, turns ratio, peak current, and semiconductor stress for a discontinuous-conduction operating point. The result gives you a first design to examine, not a production-ready mains supply. Magnetics, snubbers, feedback stability, isolation, EMI, and safety still need engineering review.",
+      "Enter the input range, the output and the switching frequency. You get the turns ratio, the primary inductance, the peak currents and the voltage on the switch. This is a first design to examine, not a supply to plug into the wall. The transformer, snubber, feedback, isolation and EMI still need real engineering work.",
     usefulFor: [
       "Comparing an AC-input flyback with a DC-input isolated converter",
       "Checking whether a target power and switching frequency produce practical first-pass stresses"
@@ -89,9 +89,9 @@ const richToolSearchHooks = {
     seoTitle: "Buck Converter Inductor and Capacitor Calculator",
     metaDescription:
       "Estimate buck converter duty cycle, inductor, output capacitor, ripple current, peak current, and first-pass power loss from your design targets.",
-    primaryQuestion: "How do I choose first-pass buck inductor and capacitor values?",
+    primaryQuestion: "How do I choose the inductor and capacitor for a buck converter?",
     directAnswer:
-      "This buck converter calculator turns input voltage, output voltage, load current, switching frequency, and ripple targets into first-pass inductor and capacitor values. It also estimates duty cycle, peak current, and power loss. Use the result to compare parts, then verify controller limits, transient response, saturation, thermal behavior, and layout with the selected datasheets.",
+      "Enter the input voltage, output voltage, load current, frequency and the ripple you accept. You get the inductor, the output capacitor, the peak current and an estimate of the loss. Use the numbers to choose parts, then check each part in its datasheet, mainly the inductor saturation current and the heat.",
     usefulFor: [
       "Sizing an initial inductor from an allowed ripple-current target",
       "Estimating output capacitance from switching frequency and voltage ripple"
@@ -146,9 +146,9 @@ const richToolSearchHooks = {
     metaDescription:
       "Describe the memory or state behavior you need and compare flip-flops, counters, registers, and shift registers with a live state table.",
     primaryQuestion:
-      "Which flip-flop, counter, register, or shift register matches my memory behavior?",
+      "Which flip-flop, counter or register do I need?",
     directAnswer:
-      "Describe the behavior first: how many bits you must store, whether changes happen on a clock edge, whether the state toggles, counts, or shifts, and whether you need explicit set or reset. The assistant maps those choices to a suitable flip-flop, counter, register, or shift-register family and shows the related state behavior.",
+      "Start with the behavior, not the part number. How many bits do you need to store? Does it change on a clock edge? Does it toggle, count or shift? The tool takes these answers and gives you the flip-flop, counter or register that does it, with its state table.",
     usefulFor: [
       "Choosing a memory element without starting from a part number",
       "Teaching the connection between desired state behavior and sequential logic"
@@ -203,9 +203,9 @@ const richToolSearchHooks = {
     metaDescription:
       "Set digital input conditions and generate a logic-gate network with its complete truth table for learning and early control-circuit design.",
     primaryQuestion:
-      "How can I turn ON and OFF requirements into a logic-gate circuit and truth table?",
+      "How do I turn ON and OFF conditions into logic gates?",
     directAnswer:
-      "Choose the input combinations that should switch the output on. The designer converts those conditions into a Boolean expression, a gate network, and a complete truth table. It helps you verify combinational behavior before selecting ICs or transistor stages. Timing, noisy inputs, output current, and safe power switching still require a hardware design step.",
+      "Choose which input combinations should turn the output ON. The tool writes the Boolean expression, draws the gates and fills the truth table. After that you still need to think about the hardware: noisy inputs, timing and what the output will drive.",
     usefulFor: [
       "Translating written ON and OFF conditions into combinational logic",
       "Checking every input combination before building gates or firmware"
@@ -259,9 +259,9 @@ const richToolSearchHooks = {
     seoTitle: "Cascaded Op-Amp Gain and Resistor Designer",
     metaDescription:
       "Split a target gain across inverting or non-inverting op-amp stages, calculate resistor ratios, and inspect the complete cascaded circuit.",
-    primaryQuestion: "How do I split a required gain across multiple op-amp stages?",
+    primaryQuestion: "How do I split a gain between more than one op-amp?",
     directAnswer:
-      "Set the input signal, target gain, and stage configuration to divide amplification across several op-amps. The designer calculates each ideal stage gain, resistor relationship, and final output, then draws the full cascade. Check supply rails, input and output range, bandwidth, noise, bias current, stability, and resistor tolerances before selecting the IC.",
+      "Choose the gain of each stage and the tool multiplies them for you and draws the circuit. Splitting the gain is useful because one op-amp with a very high gain loses bandwidth. Before you choose the IC, check its supply, output swing and bandwidth.",
     usefulFor: [
       "Avoiding one impractically high-gain op-amp stage",
       "Comparing inverting and non-inverting stage arrangements"
@@ -317,7 +317,7 @@ const richToolSearchHooks = {
       "Calculate NE555 astable frequency, high time, low time, and duty cycle from two resistors and one timing capacitor with a live waveform.",
     primaryQuestion: "How do I calculate 555 astable frequency and duty cycle?",
     directAnswer:
-      "Enter the two timing resistors and capacitor to calculate a standard 555 astable oscillator's high time, low time, frequency, and duty cycle. The live behavior view shows how the capacitor charges and discharges. Use datasheet limits and measured component values when frequency accuracy, output loading, temperature, or a near 50 percent duty cycle matters.",
+      "Enter R1, R2 and C. You get the frequency, the high time, the low time and the duty cycle, and you can see the capacitor charge and discharge. Real parts have tolerance, so expect the measured frequency to be a little different.",
     usefulFor: [
       "Choosing first-pass timing components for a free-running 555 oscillator",
       "Seeing how R1, R2, and C affect high time, low time, and duty cycle"
@@ -371,9 +371,9 @@ const richToolSearchHooks = {
     seoTitle: "Interactive PID Tuning Simulator for Drones and Cars",
     metaDescription:
       "Change P, I, and D gains and watch rise time, overshoot, steady-state error, settling, and line-following behavior in a live control simulation.",
-    primaryQuestion: "How do P, I, and D gains change rise time, overshoot, and settling?",
+    primaryQuestion: "What do P, I and D change?",
     directAnswer:
-      "Use the guided lessons to change proportional, integral, and derivative gains while a simulated drone holds altitude or a car follows a line. The simulator exposes overshoot, settling, and tracking error so you can connect each term to visible behavior. The gains are educational starting points and do not transfer directly to a physical plant.",
+      "P reacts to the error now, I removes the error that stays, and D slows the movement before it overshoots. Change one gain at a time and watch the drone or the line follower. The gains here are for learning. A real robot needs its own tuning.",
     usefulFor: [
       "Learning the effect of each PID term before tuning hardware",
       "Comparing the same controller idea on altitude and line-following problems"
@@ -427,9 +427,9 @@ const richToolSearchHooks = {
     seoTitle: "ESP32 and Arduino Sensor Code Generator",
     metaDescription:
       "Generate a runnable starting point for ESP32, Arduino, ESP-IDF, and PlatformIO sensors and communication interfaces with editable configuration.",
-    primaryQuestion: "How can I generate a safe starting point for ESP32 or Arduino sensor code?",
+    primaryQuestion: "How do I get starting code for a sensor on ESP32 or Arduino?",
     directAnswer:
-      "Choose a sensor or communication target, framework, protocol, and hardware parameters to generate a complete starting example. The output handles the selected configuration and shows the code you must adapt. Check the module voltage, pin mapping, bus addresses, library version, error handling, and electrical connections before running it on hardware.",
+      "Choose the board, the sensor and the framework, then set the pins. You get a full example, not a piece of one. Before you run it, check the voltage of your module, the pins and the I2C address, because two modules with the same name can be different.",
     usefulFor: [
       "Starting sensor bring-up without rebuilding common boilerplate",
       "Comparing Arduino, ESP-IDF, and PlatformIO configurations for supported targets"
@@ -483,9 +483,9 @@ const richToolSearchHooks = {
     seoTitle: "ESP32 Battery Life and Duty Cycle Calculator",
     metaDescription:
       "Estimate ESP32 battery life, average current, energy per cycle, Wi-Fi cost, and active duty cycle from realistic operating phases.",
-    primaryQuestion: "How long will an ESP32 battery last with active and sleep duty cycles?",
+    primaryQuestion: "How long will a battery run an ESP32 with deep sleep?",
     directAnswer:
-      "Enter usable battery capacity plus sleep, active, and optional Wi-Fi current and duration. The estimator calculates average current, energy per cycle, cycles per day, duty cycle, and idealized runtime. Use measured current for your actual board and include regulator loss, battery aging, temperature, self-discharge, cutoff voltage, and radio retries before planning deployment.",
+      "Enter the battery capacity, then the current and time for sleep, work and Wi-Fi. The tool calculates the average current and how long the battery will last. The best numbers are the ones you measure on your own board, because a dev board takes much more current in sleep than the chip alone.",
     usefulFor: [
       "Comparing firmware duty cycles before building a battery prototype",
       "Seeing whether sleep, sensing, or radio activity dominates each cycle"
@@ -539,9 +539,9 @@ const richToolSearchHooks = {
     seoTitle: "Runnable Edge AI and Computer Vision Project Generator",
     metaDescription:
       "Generate a structured Python project for object detection, segmentation, depth, classification, sensor AI, or classical machine learning.",
-    primaryQuestion: "How can I generate a runnable edge-AI project instead of a code snippet?",
+    primaryQuestion: "How do I generate a full edge AI project?",
     directAnswer:
-      "Choose the task, data source, model direction, execution settings, and deployment target to generate a structured Python project instead of an isolated snippet. Trainable tasks include the relevant data and training workflow; inference-only missions generate prediction code without pretending retraining is required. Every path still needs validation, hardware checks, package review, and measured deployment performance.",
+      "Choose the task, the data and the model, and you get a full Python project, not a snippet. Training tasks come with the data and training steps. Inference-only tasks come with the prediction code only. You still need to check it on your own data and on the device you will use.",
     usefulFor: [
       "Turning an AI experiment into a reproducible project structure",
       "Comparing supported detection, segmentation, depth, classification, and sensor-learning paths"
@@ -618,8 +618,8 @@ function boundedTitle(title: string): string {
 
 function boundedDescription(summary: string): string {
   const suffixes = [
-    " Enter your values, review the result, and follow the worked example in this free browser tool.",
-    " Check the assumptions and worked example before applying the result to a real design."
+    " Free, works in the browser, and comes with a short explanation and a worked example.",
+    " No account needed. Type your values and the result changes while you type."
   ];
   let value = normalizeCopy(summary);
   for (const suffix of suffixes) {
@@ -678,27 +678,27 @@ function evidenceFor(tool: PublicTool): ToolSearchHook["evidence"] {
 function limitationsFor(tool: PublicTool): string[] {
   if (["Text & Encoding", "Number Systems"].includes(tool.category))
     return [
-      "The result depends on the selected width, alphabet, encoding, and input format",
-      "Encoding and number conversion do not provide encryption, authentication, or protection for sensitive data"
+      "The result depends on the bit width, the alphabet and the format you type",
+      "Don't use it to protect anything private. Encoding and classic ciphers are not security, and AES here is for learning"
     ];
   if (["Conversions", "Physics & Math"].includes(tool.category))
     return [
-      "The calculation is only as accurate as the entered values, units, and rounding",
-      "The ideal relationship does not include measurement uncertainty, calibration error, or application-specific limits"
+      "The answer is only as good as the values and units you type",
+      "Yes, for the math. For a real measurement, remember that your sensor or meter also has an error"
     ];
   if (tool.slug === "security-command-builder")
     return [
-      "Generated commands are for owned or explicitly authorized lab targets only",
-      "The workbench cannot approve scope, credentials, network impact, legal authority, or the safety of a live environment"
+      "Use the commands only on your own systems or where you have written permission",
+      "Read the command first. The tool checks how it is written, but it can't know if you are authorized or how the target will react"
     ];
   if (tool.slug === "gradify")
     return [
-      "The planner cannot guarantee that a course will be offered or that university rules will remain unchanged",
-      "Imported transcripts and calculated plans must be checked against official records and academic advising"
+      "The planner can't know if a course will open next semester or if the university changes its rules",
+      "Use it to plan. Before you register, compare the plan with your official record and your academic advisor"
     ];
   return [
-    "The result follows an idealized educational model and the values you enter",
-    "It does not replace datasheet limits, tolerances, protection, thermal checks, measurement, or application-specific validation"
+    "The math is for ideal parts. Real parts have tolerance",
+    "Use it as a starting point. Then check the datasheet limits and the heat, and measure the real circuit"
   ];
 }
 
@@ -707,40 +707,40 @@ function buildGeneratedHook(tool: PublicTool): ToolSearchHook {
   const limitations = limitationsFor(tool);
   const directAnswer =
     seed.directAnswer ??
-    `${normalizeCopy(tool.summary)} Enter the known values and inspect the result immediately. For example, ${seed.example} Use the output to check your reasoning or shortlist a design, then verify the units, assumptions, and real-world limits that apply.`;
+    `${normalizeCopy(tool.summary)} The result changes while you type. Example: ${seed.example}`;
   return {
     slug: tool.slug,
     seoTitle: boundedTitle(tool.title),
     metaDescription: boundedDescription(tool.summary),
-    primaryQuestion: `How do I use a ${seed.primaryQuery}?`,
+    primaryQuestion: `How do I use ${/^([aeiou]|lc |led |rc |rms |smps )/i.test(seed.primaryQuery) ? "an" : "a"} ${seed.primaryQuery}?`,
     directAnswer,
     usefulFor: [
-      `Solving a ${seed.primaryQuery} task without repeating the arithmetic by hand`,
-      "Changing one input at a time to understand how it affects the result"
+      "Getting the answer without doing the math by hand",
+      "Changing one value to see what it does to the result"
     ],
     outputs: [
-      "A result calculated from the values and units you enter",
-      `A concrete reference case: ${seed.example}`
+      "The result for the values you type",
+      `An example you can check: ${seed.example}`
     ],
     limitations,
     scenario: {
-      title: "Try a concrete set of values",
-      description: `${seed.example} Change one input at a time, confirm the units, and compare the result with an independent calculation or relevant datasheet.`
+      title: "Try this example",
+      description: `${seed.example} Then change one value and see what happens.`
     },
     questions: [
       {
         question: `What should I enter in the ${tool.title}?`,
         answer:
-          "Use known values in the units shown beside each field. Keep every input within a realistic range and convert units before comparing the result with another source."
+          "Type the values you know. The unit is written beside each field, so convert first if yours is different."
       },
       {
-        question: `Can I use the ${tool.title} result directly?`,
-        answer: limitations[1]
+        question: `Can I use the result of the ${tool.title} directly?`,
+        answer: `${limitations[1]}.`
       },
       {
-        question: `How should I verify the ${tool.title} result?`,
+        question: `How do I know the ${tool.title} is right?`,
         answer:
-          "Repeat the worked example, check the units and assumptions, then compare the output with a second calculation, a trusted reference, or a measurement from the real system."
+          `Type this example first: ${seed.example} If you get the same answer, put your own values.`
       }
     ],
     evidence: evidenceFor(tool),
@@ -816,21 +816,21 @@ const specialistSearchHooks = Object.fromEntries(
           "Explanations, assumptions and links to related satellite calculators"
         ],
         limitations: [
-          "Analytical engineering models do not replace measurements or a mission-specific design review.",
-          "Spectrum permissions, launch operations and real satellite tracking are outside these calculators."
+          "The math is ideal. A real link needs measurements.",
+          "Using a frequency also needs a permission that this tool does not cover."
         ],
         scenario: { title: subjects[0], description: topic?.lessons[1]?.text ?? answer },
         questions: [
-          { question: `Which topics does ${tool.title} cover?`, answer: subjects.join("; ") + "." },
+          { question: `What is inside the ${tool.title}?`, answer: subjects.join("; ") + "." },
           {
-            question: `How should I check my work in ${tool.title}?`,
+            question: `How do I check my work in the ${tool.title}?`,
             answer:
-              "Read the stated assumptions and source references, check units and independently repeat a worked example before relying on the result."
+              "Check the units first, then repeat one of the examples and compare your answer with it."
           },
           {
-            question: `Does ${tool.title} operate real satellite equipment?`,
+            question: `Does the ${tool.title} control real equipment?`,
             answer:
-              "No. This is a browser-based educational resource. It does not transmit RF signals, command spacecraft or certify a working link."
+              "No. It only does the math in your browser."
           }
         ],
         evidence: {

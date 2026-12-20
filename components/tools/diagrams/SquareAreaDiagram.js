@@ -2,7 +2,7 @@ import { DiagramFrame } from "./Symbols";
 
 // A square with its side and area labeled - area in, side length out (or the reverse).
 export function SquareAreaDiagram({ area, side, caption }) {
-  const size = Number.isFinite(side) ? 110 * (2 / Math.PI) * Math.atan(Math.log1p(Math.abs(side))) : 0;
+  const size = Number.isFinite(side) ? Number((110 * (2 / Math.PI) * Math.atan(Math.log1p(Math.abs(side)))).toFixed(2)) : 0;
   const x = 130 - size / 2;
   const y = 120 - size;
 

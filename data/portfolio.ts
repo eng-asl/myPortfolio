@@ -177,27 +177,23 @@ export const technologyGroups: TechnologyGroup[] = [
 export const workingMethod: WorkingMethodItem[] = [
   {
     step: "01",
-    label: "Question",
-    description:
-      "I start by asking what the system needs to do, what already exists, and where the constraint actually lives."
+    en: { label: "Ask", description: "What should it do? What do you already have? What is stopping it? I ask these before I open any tool." },
+    ar: { label: "بسأل", description: "المفروض يعمل إيه؟ عندك إيه جاهز؟ وإيه اللي موقّفه؟ بسأل ده قبل ما أفتح أي برنامج." }
   },
   {
     step: "02",
-    label: "Learn",
-    description:
-      "I find the gap between what I know and what the problem needs, then close it through documentation, experimentation, or teaching myself the missing piece."
+    en: { label: "Learn", description: "There is usually one part I don't know yet. I read about it and try it alone first, before anything depends on it." },
+    ar: { label: "بتعلّم", description: "غالبًا فيه جزء لسه معرفوش. بقرا عنه وأجرّبه لوحده الأول، قبل ما أبني عليه حاجة." }
   },
   {
     step: "03",
-    label: "Build",
-    description:
-      "I build the smallest version that proves the idea works, keep notes on what breaks, and iterate until the system behaves consistently."
+    en: { label: "Build", description: "I start with the smallest version that works. Then I add one thing at a time, and write down what breaks." },
+    ar: { label: "ببني", description: "ببدأ بأصغر نسخة شغالة. وبعدين بزوّد حاجة حاجة، وبكتب اللي بيقع." }
   },
   {
     step: "04",
-    label: "Test",
-    description:
-      "I verify the result against the original goal, document failure modes, and check whether someone else can understand and use what I made."
+    en: { label: "Test", description: "Does it do what you asked for? I check that, I try to break it, then I see if someone else can use it without me." },
+    ar: { label: "بختبر", description: "بيعمل اللي طلبته؟ بتأكد من ده، وبحاول أوقّعه، وبعدين أشوف حد غيري يقدر يستخدمه من غيري ولا لأ." }
   }
 ];
 
@@ -247,13 +243,12 @@ export const coursesTaught: Course[] = [
 export const projects: Project[] = [
   {
     slug: "topwood-rfid-catalog", title: "Top Wood RFID Catalog", category: "Engineering & IoT", year: "2026",
-    video: { src: asset("/media/portfolio/showcase/topwood-rfid/highlight.mp4"), poster: asset("/media/portfolio/showcase/topwood-rfid/cover.webp"), caption: "Top Wood RFID Catalog: one-minute highlight" },
+    videos: [{ src: asset("/media/portfolio/showcase/topwood-rfid/highlight.mp4"), poster: asset("/media/portfolio/showcase/topwood-rfid/cover.webp"), caption: "Top Wood RFID Catalog: one-minute highlight" }],
     role: "Embedded Systems Engineer | ESP8266 Firmware | PCB Design | Web Portal",
     description: "Built the RFID system behind Top Wood's LTOP Interactive Catalog. A custom ESP8266 + RC522 board reads product cards and talks to the catalog over the local Wi-Fi network, so tapping a card opens that product straight away. The board serves its own setup portal for reading, writing and verifying cards and for Wi-Fi setup, and ships with a one-click Windows installer. I also designed a 3D-printable two-part enclosure for the board in SolidWorks: the board screws onto four standoffs at its real mounting holes, the lid carries the Top Wood name and a tap-card target over the RC522 antenna, and every KiCad 3D model was checked for clearance.",
     outcome: "Tap a card, the product opens in the catalog; cards written and verified in two taps",
     tags: ["ESP8266", "RC522 RFID", "C++", "KiCad", "SolidWorks", "Node.js", "Web portal", "Figma"],
     image: asset("/media/portfolio/showcase/topwood-rfid/board-render.webp"),
-    galleryOpen: true,
     gallery: [
       {src: asset("/media/portfolio/showcase/topwood-rfid/schematic.webp"), alt: "KiCad schematic of the Top Wood main board: 12 V input, LM2596 buck, AMS1117 3.3 V regulator, NodeMCU and RC522 header"},
       {src: asset("/media/portfolio/showcase/topwood-rfid/pcb-layout.webp"), alt: "KiCad PCB layout of the Top Wood main board, fully routed with power traces sized for the buck module"},
@@ -280,7 +275,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aqua-sync", title: "Aqua Sync 2.0.0", category: "Engineering & IoT", year: "",
-    video: { src: asset("/media/portfolio/showcase/aqua-sync/demo.mp4"), poster: asset("/media/portfolio/showcase/aqua-sync/demo-poster.webp"), caption: "Aqua Sync 2.0.0 — prototype demonstration" },
+    videos: [{ src: asset("/media/portfolio/showcase/aqua-sync/demo.mp4"), poster: asset("/media/portfolio/showcase/aqua-sync/demo-poster.webp"), caption: "Aqua Sync 2.0.0 prototype demonstration" }],
     role: "Embedded Systems Engineer | ESP32 Firmware Developer | CrowPanel HMI & OTA Integration",
     description: "Upgraded an existing ESP32-based Aqua Sync system by programming a 7-inch CrowPanel HMI to interface with 10 one-wire temperature sensors and a DHT sensor, connecting two embedded boards, and implementing OTA updates. Designed the interface in Figma before building the final UI in SquareLine Studio.",
     outcome: "Sensor monitoring, board-to-board integration, and OTA firmware updates",
@@ -445,7 +440,6 @@ export const projects: Project[] = [
     tags: ["ESP32", "NRF24L01+", "ROV"],
     image: asset("/media/portfolio/showcase/wireless-rov/cover-asl-v1.png"),
     imageNote: "AI-styled project visualization based on the real ROV prototype. Original prototype and SolidWorks mechanical design are available below.",
-    galleryLabel: "View original prototype and SolidWorks design",
     gallery: [
       {
         src: asset("/media/portfolio/showcase/wireless-rov/prototype.webp"),
@@ -470,14 +464,14 @@ export const projects: Project[] = [
     category: "Engineering & IoT",
     year: "2023",
     description:
-      "An access-control prototype that separates the human-machine interface from the electronic control unit to limit the effect of physical tampering.",
-    outcome: "Separated control and interface logic",
-    tags: ["AVR", "Security", "Embedded C"],
-    image: asset("/media/portfolio/multi-mcu-security-lock-architecture.svg"),
+      "A door lock with two microcontrollers. The keypad and the screen are outside the door. The password and the motor are inside. So if someone pulls the keypad off the wall, they still don't have the password. I wrote the drivers and both programs in C, and tested it as a simulation in Proteus.",
+    outcome: "Wrong password three times, and the alarm goes on",
+    tags: ["ATmega32", "Embedded C", "UART", "EEPROM", "Proteus simulation"],
+    image: asset("/media/portfolio/showcase/security-lock/proteus-door-open.webp"),
     gallery: [
-      { src: asset("/media/portfolio/lock-running.png"), alt: "Original Proteus simulation: door control with two ATmega32 microcontrollers" },
-      { src: asset("/media/portfolio/lock-password.png"), alt: "Original Proteus simulation: setting a new password" }
+      { src: asset("/media/portfolio/showcase/security-lock/proteus-new-password.webp"), alt: "Original Proteus simulation: setting a new password" }
     ],
+    links: [{ label: "Code and Proteus files on GitHub", href: "https://github.com/eng-asl/Door-Lock-System-Avr32", icon: "GitHub" }],
     featured: true
   },
   {
@@ -486,15 +480,18 @@ export const projects: Project[] = [
     category: "Robotics",
     year: "2022",
     description:
-      "Competition firmware and sensor logic for an autonomous sumo robot, built around fast control loops and arena-tuned behavior.",
+      "A sumo robot that fights on its own, with no remote. Four ultrasonic sensors look for the other robot, one on each side. Four line sensors watch for the white edge, so it doesn't drive out of the ring. I wrote the code that decides where it goes.",
     outcome: "2nd in Egypt / Sumo Mega (Adult), Robot Challenge 2022",
     tags: ["Arduino", "Robotics", "Control"],
     image: asset("/media/portfolio/showcase/robotics-covers/megasumo-asl-v1.png"),
     imageNote: "AI-styled cover based on the original build photo. Original image below.",
     gallery: [{ src: asset("/media/optimized/project-megasumo.webp"), alt: "Original MegaSumo robot with metal wedge, ultrasonic sensors and battery holders" }],
+    videos: [
+      { src: asset("/media/portfolio/showcase/megasumo/megasumo-demo.mp4"), poster: asset("/media/portfolio/showcase/megasumo/megasumo-demo-poster.webp"), caption: "Bench test: the relays and the wheels" },
+      { src: asset("/media/portfolio/showcase/megasumo/megasumo-demo-2.mp4"), poster: asset("/media/portfolio/showcase/megasumo/megasumo-demo-2-poster.webp"), caption: "The robot pushing a box" }
+    ],
     links: [
-      { label: "Watch project video 1", href: asset("/media/portfolio/showcase/megasumo/megasumo-demo.mp4") },
-      { label: "Watch project video 2", href: asset("/media/portfolio/showcase/megasumo/megasumo-demo-2.mp4") },
+      { label: "Robot code on GitHub", href: "https://github.com/eng-asl/MegaSumo-Nafisa", icon: "GitHub" },
       { label: "View competition result", href: "#dead-code-award" }
     ],
     featured: true

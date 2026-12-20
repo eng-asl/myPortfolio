@@ -13,7 +13,7 @@ export function SeriesResistorDiagram({ count }) {
     <DiagramFrame
       viewBox={`0 0 ${viewWidth} 80`}
       height={110}
-      caption={`${n} resistor${n === 1 ? "" : "s"} in series - one path, resistances add`}
+      caption={`${n} resistor${n === 1 ? "" : "s"} in series. One path, resistances add`}
     >
       <Wire x1={0} y1={y} x2={leadIn} y2={y} />
       {Array.from({ length: n }).map((_, index) => {

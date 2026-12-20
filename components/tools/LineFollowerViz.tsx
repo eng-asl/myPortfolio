@@ -1,6 +1,9 @@
 "use client";
-import React, { useRef, useEffect, useMemo } from "react";
+import React, { useCallback, useRef, useEffect } from "react";
+import { ModelViewer } from "@/components/model3d/ModelViewer";
+import type { TrackScene } from "@/components/model3d/pidScenes";
 import { createLineFollowerEngine, calculateLineFollowerMetrics, trackLateralOffset } from "@/lib/tools/line-follower-physics";
+import { HistoryChart, type HistoryChartHandle } from "./HistoryChart";
 
 interface LineFollowerVizProps {
   kp: number;
@@ -15,36 +18,27 @@ interface LineFollowerVizProps {
 const FIXED_STEP_SEC = 1 / 120;
 const MAX_FRAME_SEC = 0.1;
 const HISTORY_INTERVAL_SEC = 1 / 30;
-const VIEW_W = 1000;
-const VIEW_H = 260;
-const MID_Y = VIEW_H / 2;
 const TRACK_LENGTH = 800;
-const X_OFFSET = 60;
+const NONE: { id: string; text: string }[] = [];
 
 export function LineFollowerViz({ kp, ki, kd, speed, isRunning, onMetricsUpdate, resetTrigger }: LineFollowerVizProps) {
-  const carRef = useRef<SVGGElement>(null);
-  const trailRef = useRef<SVGPolylineElement>(null);
+  const scene = useRef<TrackScene | null>(null);
+  const chart = useRef<HistoryChartHandle>(null);
+  const load = useCallback(async () => {
+    const { buildTrack } = await import("@/components/model3d/pidScenes");
+    scene.current = await buildTrack((x) => trackLateralOffset(x, TRACK_LENGTH));
+    return scene.current;
+  }, []);
 
   const engineRef = useRef(createLineFollowerEngine());
   const simStateRef = useRef({
     lastHistoryTime: 0,
-    lastMetricsUpdate: 0,
-    trail: [] as { x: number; y: number }[]
+    lastMetricsUpdate: 0
   });
-
-  const trackPath = useMemo(() => {
-    const points: string[] = [];
-    for (let i = 0; i <= 100; i += 1) {
-      const x = (i / 100) * TRACK_LENGTH;
-      const y = MID_Y + trackLateralOffset(x, TRACK_LENGTH);
-      points.push(`${i === 0 ? "M" : "L"} ${X_OFFSET + x} ${y}`);
-    }
-    return points.join(" ");
-  }, []);
 
   useEffect(() => {
     engineRef.current.reset();
-    simStateRef.current = { lastHistoryTime: 0, lastMetricsUpdate: 0, trail: [] };
+    simStateRef.current = { lastHistoryTime: 0, lastMetricsUpdate: 0 };
     onMetricsUpdate({ averageAbsError: 0, maxAbsError: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetTrigger]);
@@ -73,30 +67,13 @@ export function LineFollowerViz({ kp, ki, kd, speed, isRunning, onMetricsUpdate,
         if (stepResult.timeSec - simStateRef.current.lastHistoryTime >= HISTORY_INTERVAL_SEC) {
           engineRef.current.pushHistory({ timeSec: stepResult.timeSec, error: stepResult.error });
           simStateRef.current.lastHistoryTime = stepResult.timeSec;
-          simStateRef.current.trail.push({ x: stepResult.x, y: stepResult.y });
-          if (simStateRef.current.trail.length > 60) simStateRef.current.trail.shift();
         }
       }
 
       if (ranPhysics || !isRunning) {
         const state = engineRef.current.getState();
-        if (carRef.current) {
-          const cx = X_OFFSET + state.x;
-          const cy = MID_Y + state.y;
-          const headingDeg = (state.heading * 180) / Math.PI;
-          carRef.current.setAttribute("transform", `translate(${cx}, ${cy}) rotate(${headingDeg})`);
-        }
-        if (trailRef.current) {
-          if (!isReducedMotion) {
-            const points = simStateRef.current.trail
-              .filter((p) => p.x < state.x || simStateRef.current.trail.indexOf(p) > simStateRef.current.trail.length - 10)
-              .map((p) => `${X_OFFSET + p.x},${MID_Y + p.y}`)
-              .join(" ");
-            trailRef.current.setAttribute("points", points);
-          } else {
-            trailRef.current.setAttribute("points", "");
-          }
-        }
+        scene.current?.place(state.x, state.y, state.heading);
+        chart.current?.draw((state.history as { t: number; error: number }[]).map((point) => ({ t: point.t, value: point.error })), 0);
 
         if (timestampMs - simStateRef.current.lastMetricsUpdate > 200) {
           const metrics = calculateLineFollowerMetrics(engineRef.current.getState());
@@ -125,21 +102,11 @@ export function LineFollowerViz({ kp, ki, kd, speed, isRunning, onMetricsUpdate,
   }, [isRunning, kp, ki, kd, speed, onMetricsUpdate]);
 
   return (
-    <div className="tool-canvas-frame">
-      <svg
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="pid-svg"
-        role="img"
-        aria-label="Top-down view of a car following a curved track, steered by the PID controller"
-        style={{ shapeRendering: "geometricPrecision", width: "100%", height: "240px", backgroundColor: "#050711", border: "1px solid #30395e" }}
-      >
-        <path d={trackPath} fill="none" stroke="var(--pixel-gold)" strokeWidth="3" strokeDasharray="10 8" opacity="0.85" />
-        <polyline ref={trailRef} className="pid-trail" fill="none" stroke="#d9a44173" strokeWidth="2" />
-
-        <g ref={carRef} transform={`translate(${X_OFFSET}, ${MID_Y})`}>
-          <polygon points="14,0 -10,-8 -6,0 -10,8" fill="var(--pixel-cyan)" stroke="var(--ink)" strokeWidth="1.5" />
-        </g>
-      </svg>
+    <div className="pid-scene pid-scene-track">
+      <div className="pid-view" role="img" aria-label="A small car follows a black line on a table.">
+        <ModelViewer load={load} labels={NONE} open={0} />
+      </div>
+      <HistoryChart ref={chart} title="Distance from the line" min={-40} max={40} unit="" label="Distance between the car and the line over the last ten seconds" />
     </div>
   );
 }

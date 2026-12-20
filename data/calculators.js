@@ -7,7 +7,7 @@ const calculatorCatalog = [
     title: "Ohm's Law Calculator",
     category: "Fundamentals",
     summary:
-      "Find voltage, current, or resistance from the other two - the one relationship every circuit obeys.",
+      "Enter two of voltage, current and resistance and get the third.",
     tags: ["Voltage", "Current", "Resistance"],
     sourceUrl: "https://lastminuteengineers.com/ohms-law-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -17,7 +17,7 @@ const calculatorCatalog = [
     title: "Resistor Color Code Calculator",
     category: "Resistors",
     summary:
-      "Turn four color bands into an exact resistance and tolerance, with a picker instead of a chart to squint at.",
+      "Click the bands or type the value. You get the resistance, the tolerance and the real range.",
     tags: ["Resistors", "Color code", "4-band"],
     sourceUrl: "https://lastminuteengineers.com/resistor-color-code-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -27,7 +27,7 @@ const calculatorCatalog = [
     title: "5-Band Resistor Color Code Calculator",
     category: "Resistors",
     summary:
-      "The same idea with one more digit of precision - for the tighter-tolerance resistors that use five bands.",
+      "For precise resistors with five bands. Click the bands or type the value.",
     tags: ["Resistors", "Color code", "5-band"],
     sourceUrl: "https://lastminuteengineers.com/5-band-resistor-color-code-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -37,7 +37,7 @@ const calculatorCatalog = [
     title: "Series Resistor Calculator",
     category: "Resistors",
     summary:
-      "Add resistors end to end and their resistances just add up. Enter a few values, get the total.",
+      "Add the resistors in your chain and get the total resistance.",
     tags: ["Resistors", "Series circuit"],
     sourceUrl: "https://lastminuteengineers.com/series-resistor-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -47,7 +47,7 @@ const calculatorCatalog = [
     title: "Parallel Resistor Calculator",
     category: "Resistors",
     summary:
-      "Wire resistors side by side and the math flips - flip each value, add them, flip the sum back.",
+      "Add the resistors you connected side by side and get the total resistance.",
     tags: ["Resistors", "Parallel circuit"],
     sourceUrl: "https://lastminuteengineers.com/parallel-resistor-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -57,7 +57,7 @@ const calculatorCatalog = [
     title: "Voltage Divider Calculator",
     category: "Fundamentals",
     summary:
-      "Two resistors in series split a voltage in proportion to their size - the trick behind most sensor circuits.",
+      "Enter the input voltage and two resistors to get the output voltage. Useful to read a 5 V sensor on a 3.3 V pin.",
     tags: ["Voltage divider", "Resistors"],
     sourceUrl: "https://lastminuteengineers.com/voltage-divider-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -67,7 +67,7 @@ const calculatorCatalog = [
     title: "RC Time Constant Calculator",
     category: "Timing & Filters",
     summary:
-      "How fast a resistor and capacitor charge or discharge together, boiled down to one number: tau.",
+      "Enter a resistor and a capacitor to see how fast the capacitor charges.",
     tags: ["RC circuit", "Capacitors", "Timing"],
     sourceUrl: "https://lastminuteengineers.com/rc-time-constant-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -77,7 +77,7 @@ const calculatorCatalog = [
     title: "555 Timer Astable Circuit Calculator",
     category: "Timing & Filters",
     summary:
-      "Set two resistors and a capacitor to tune a free-running 555 timer's frequency and duty cycle.",
+      "Enter two resistors and a capacitor to get the frequency and duty cycle of a 555 square wave.",
     tags: ["555 timer", "Astable", "Frequency"],
     sourceUrl: "https://lastminuteengineers.com/555-timer-astable-circuit-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -87,7 +87,7 @@ const calculatorCatalog = [
     title: "555 Timer Monostable Circuit Calculator",
     category: "Timing & Filters",
     summary:
-      "One trigger, one pulse - work out exactly how long a 555 timer's one-shot output stays high.",
+      "Enter a resistor and a capacitor to get the length of one 555 pulse.",
     tags: ["555 timer", "Monostable", "Pulse width"],
     sourceUrl: "https://lastminuteengineers.com/555-timer-monostable-circuit-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -97,7 +97,7 @@ const calculatorCatalog = [
     title: "Capacitive Reactance Calculator",
     category: "Timing & Filters",
     summary:
-      "See how much a capacitor resists AC current at a given frequency - resistance's frequency-dependent cousin.",
+      "Enter the capacitance and the frequency to see how much the capacitor opposes the AC current.",
     tags: ["Capacitors", "AC circuits", "Reactance"],
     sourceUrl: "https://lastminuteengineers.com/capacitive-reactance-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -107,7 +107,7 @@ const calculatorCatalog = [
     title: "LED Series Resistor Calculator",
     category: "Fundamentals",
     summary:
-      "The one calculation every LED circuit needs, so the LED lights up instead of burning out.",
+      "Enter the supply, the LED voltage and the current to get the resistor that protects the LED.",
     tags: ["LED", "Resistors", "Current limiting"],
     sourceUrl: "https://lastminuteengineers.com/led-series-resistor-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -117,7 +117,7 @@ const calculatorCatalog = [
     title: "Battery Life Calculator",
     category: "Fundamentals",
     summary:
-      "Estimate how many hours a battery will actually power a project once real-world efficiency is factored in.",
+      "Enter the battery capacity and the load current to estimate how many hours it will run.",
     tags: ["Battery", "Power budget"],
     sourceUrl: "https://lastminuteengineers.com/battery-life-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -127,7 +127,7 @@ const calculatorCatalog = [
     title: "RMS Voltage Calculator",
     category: "Timing & Filters",
     summary:
-      "Convert an AC signal's peak voltage into the steady DC-equivalent value that actually does the work.",
+      "Convert the peak voltage of a sine wave to RMS, which is the number printed on the wall socket.",
     tags: ["AC circuits", "RMS"],
     sourceUrl: "https://lastminuteengineers.com/rms-voltage-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -137,7 +137,7 @@ const calculatorCatalog = [
     title: "High Pass Filter Calculator",
     category: "Timing & Filters",
     summary:
-      "Find the cutoff frequency of an RC filter that lets highs through and blocks the lows.",
+      "Enter a resistor and a capacitor to get the cutoff frequency. Signals above it pass.",
     tags: ["Filters", "RC circuit", "Cutoff frequency"],
     sourceUrl: "https://lastminuteengineers.com/high-pass-filter-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -147,7 +147,7 @@ const calculatorCatalog = [
     title: "Low Pass Filter Calculator",
     category: "Timing & Filters",
     summary:
-      "The same RC pair, wired the other way round - keep the lows, roll off everything above the cutoff.",
+      "Enter a resistor and a capacitor to get the cutoff frequency. Signals below it pass.",
     tags: ["Filters", "RC circuit", "Cutoff frequency"],
     sourceUrl: "https://lastminuteengineers.com/low-pass-filter-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -157,7 +157,7 @@ const calculatorCatalog = [
     title: "Op-Amp Gain Calculator",
     category: "Timing & Filters",
     summary:
-      "Two resistors decide how much an op-amp amplifies a signal - and whether it flips polarity on the way.",
+      "Enter two resistors to get the gain of an inverting or non-inverting op-amp.",
     tags: ["Op-amp", "Gain", "Amplifier"],
     sourceUrl: "https://lastminuteengineers.com/op-amp-gain-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -167,7 +167,7 @@ const calculatorCatalog = [
     title: "Capacitor Code-Value Converter",
     category: "Conversions",
     summary:
-      "Decode the three-digit number printed on a small ceramic capacitor into a real, usable capacitance.",
+      "Type the three digits printed on a ceramic capacitor, like 104, and get its value.",
     tags: ["Capacitors", "Component codes"],
     sourceUrl: "https://lastminuteengineers.com/capacitor-code-value-converter/",
     sourceLabel: SOURCE_LABEL
@@ -177,7 +177,7 @@ const calculatorCatalog = [
     title: "Capacitance Conversion",
     category: "Conversions",
     summary:
-      "Move between farads, microfarads, nanofarads, and picofarads without losing track of the decimal point.",
+      "Convert between F, mF, µF, nF and pF.",
     tags: ["Capacitors", "Unit conversion"],
     sourceUrl: "https://lastminuteengineers.com/capacitance-conversion/",
     sourceLabel: SOURCE_LABEL
@@ -187,7 +187,7 @@ const calculatorCatalog = [
     title: "Temperature Conversion",
     category: "Conversions",
     summary:
-      "Celsius, Fahrenheit, and Kelvin - three scales for the same thing, converted both ways at once.",
+      "Convert between Celsius, Fahrenheit and Kelvin.",
     tags: ["Temperature", "Unit conversion"],
     sourceUrl: "https://lastminuteengineers.com/temperature-conversion/",
     sourceLabel: SOURCE_LABEL
@@ -197,7 +197,7 @@ const calculatorCatalog = [
     title: "Decimal, Binary, Octal and Hex Converter",
     category: "Number Systems",
     summary:
-      "Type a number in any base and read it back in all four at once - decimal, binary, octal, and hex.",
+      "Type a number in any base and see it in decimal, binary, octal and hex.",
     tags: ["Number bases", "Binary", "Hex"],
     sourceUrl: "https://lastminuteengineers.com/decimal-binary-octal-hex-converter/",
     sourceLabel: SOURCE_LABEL
@@ -207,7 +207,7 @@ const calculatorCatalog = [
     title: "Binary Bit Shift Calculator",
     category: "Number Systems",
     summary:
-      "Slide a binary number's bits left or right and see exactly how that multiplies or divides it by two.",
+      "Shift a binary number left or right and see how its value changes.",
     tags: ["Binary", "Bitwise"],
     sourceUrl: "https://lastminuteengineers.com/binary-bit-shift-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -217,7 +217,7 @@ const calculatorCatalog = [
     title: "One's Complement Calculator",
     category: "Number Systems",
     summary:
-      "Flip every bit in a binary number - the building block behind how computers represent negative numbers.",
+      "Flip every bit of a binary number and see the result.",
     tags: ["Binary", "Complement"],
     sourceUrl: "https://lastminuteengineers.com/ones-1s-complement-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -227,7 +227,7 @@ const calculatorCatalog = [
     title: "Two's Complement Calculator",
     category: "Number Systems",
     summary:
-      "The actual system computers use to store negative numbers in binary, one bit-flip past one's complement.",
+      "See how a computer stores a negative number in binary.",
     tags: ["Binary", "Complement", "Signed integers"],
     sourceUrl: "https://lastminuteengineers.com/twos-2s-complement-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -236,7 +236,7 @@ const calculatorCatalog = [
     slug: "ascii-to-hex-converter",
     title: "ASCII to HEX Converter",
     category: "Number Systems",
-    summary: "See the raw hex bytes your text actually turns into once a computer gets hold of it.",
+    summary: "Type text and see the hex bytes the computer stores.",
     tags: ["ASCII", "Hex", "Text encoding"],
     sourceUrl: "https://lastminuteengineers.com/ascii-to-hex-converter/",
     sourceLabel: SOURCE_LABEL
@@ -245,7 +245,7 @@ const calculatorCatalog = [
     slug: "hex-to-ascii-converter",
     title: "HEX to ASCII Converter",
     category: "Number Systems",
-    summary: "Turn a string of hex byte values back into the readable text it was encoding.",
+    summary: "Paste hex bytes and read the text inside them.",
     tags: ["ASCII", "Hex", "Text encoding"],
     sourceUrl: "https://lastminuteengineers.com/hex-to-ascii-converter/",
     sourceLabel: SOURCE_LABEL
@@ -255,7 +255,7 @@ const calculatorCatalog = [
     title: "Log Base 2 Calculator",
     category: "Number Systems",
     summary:
-      "Find out how many times a number has to double to reach another - the question log base 2 answers.",
+      "Find how many times you double 1 to reach a number, and how many bits you need.",
     tags: ["Logarithms", "Binary"],
     sourceUrl: "https://lastminuteengineers.com/log-base-2-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -265,7 +265,7 @@ const calculatorCatalog = [
     title: "Binary Calculator",
     category: "Number Systems",
     summary:
-      "Add, subtract, multiply, or divide two binary numbers directly, without converting to decimal first.",
+      "Add, subtract, multiply or divide two binary numbers.",
     tags: ["Binary", "Arithmetic"],
     sourceUrl: "https://lastminuteengineers.com/binary-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -275,7 +275,7 @@ const calculatorCatalog = [
     title: "Hex Calculator",
     category: "Number Systems",
     summary:
-      "The same arithmetic, base 16 - handy for anyone reading memory addresses or register values all day.",
+      "Add, subtract, multiply or divide two hex numbers, like addresses and register values.",
     tags: ["Hex", "Arithmetic"],
     sourceUrl: "https://lastminuteengineers.com/hex-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -285,7 +285,7 @@ const calculatorCatalog = [
     title: "Acceleration Calculator",
     category: "Physics & Math",
     summary:
-      "Work out how quickly something is speeding up or slowing down from its change in velocity over time.",
+      "Enter the change in speed and the time to get the acceleration.",
     tags: ["Motion", "Physics"],
     sourceUrl: "https://lastminuteengineers.com/acceleration-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -295,7 +295,7 @@ const calculatorCatalog = [
     title: "Force, Mass & Acceleration Calculator",
     category: "Physics & Math",
     summary:
-      "Newton's second law, solved for whichever of force, mass, or acceleration you don't already know.",
+      "Enter two of force, mass and acceleration and get the third.",
     tags: ["Motion", "Physics", "Newton's laws"],
     sourceUrl: "https://lastminuteengineers.com/force-mass-acceleration-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -305,7 +305,7 @@ const calculatorCatalog = [
     title: "Speed Distance Time Calculator",
     category: "Physics & Math",
     summary:
-      "The classic travel formula, rearranged to solve for whichever of the three you're missing.",
+      "Enter two of speed, distance and time and get the third.",
     tags: ["Motion", "Physics"],
     sourceUrl: "https://lastminuteengineers.com/speed-distance-time-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -315,7 +315,7 @@ const calculatorCatalog = [
     title: "Wavelength Calculator",
     category: "Physics & Math",
     summary:
-      "Find the physical length of one wave cycle from its speed and frequency - light, sound, or radio.",
+      "Enter the wave speed and the frequency to get the length of one wave.",
     tags: ["Waves", "Physics", "RF"],
     sourceUrl: "https://lastminuteengineers.com/wavelength-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -325,7 +325,7 @@ const calculatorCatalog = [
     title: "Frequency-to-Period Calculator",
     category: "Physics & Math",
     summary:
-      "Frequency and period are just each other's reciprocal - flip one to get the other, either direction.",
+      "Convert frequency to period, or period to frequency.",
     tags: ["Waves", "Timing"],
     sourceUrl: "https://lastminuteengineers.com/frequency-to-period-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -335,7 +335,7 @@ const calculatorCatalog = [
     title: "Percentage Change Calculator",
     category: "Physics & Math",
     summary:
-      "See exactly how much something grew or shrank, expressed the way everyone actually talks about it.",
+      "Enter the old and the new value to see how much it went up or down.",
     tags: ["Math", "Percentages"],
     sourceUrl: "https://lastminuteengineers.com/percentage-change-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -344,7 +344,7 @@ const calculatorCatalog = [
     slug: "square-root-calculator",
     title: "Square Root Calculator",
     category: "Physics & Math",
-    summary: "The number that multiplies by itself to give you the one you started with.",
+    summary: "Enter a number to get its square root.",
     tags: ["Math", "Roots"],
     sourceUrl: "https://lastminuteengineers.com/square-root-calculator/",
     sourceLabel: SOURCE_LABEL
@@ -354,7 +354,7 @@ const calculatorCatalog = [
     title: "Cube Root Calculator",
     category: "Physics & Math",
     summary:
-      "Same idea as a square root, one dimension further - the number that multiplies by itself three times.",
+      "Enter a number to get its cube root. Negative numbers work too.",
     tags: ["Math", "Roots"],
     sourceUrl: "https://lastminuteengineers.com/cube-root-calculator/",
     sourceLabel: SOURCE_LABEL

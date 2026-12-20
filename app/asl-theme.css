@@ -1377,12 +1377,10 @@ button,
   display: none;
 }
 
-.asl-prompts-register .project-grid,
 .asl-library-register .project-grid {
   gap: var(--sp-7);
 }
 
-.asl-prompts-register .post-card,
 .asl-library-register .post-card {
   display: grid;
   grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
@@ -1397,8 +1395,6 @@ button,
   box-shadow: none;
 }
 
-.asl-prompts-register .post-card:hover,
-.asl-prompts-register .post-card:focus-visible,
 .asl-library-register .post-card:hover,
 .asl-library-register .post-card:focus-visible {
   background: var(--asl-raised);
@@ -1407,7 +1403,6 @@ button,
   transform: none;
 }
 
-.asl-prompts-register .post-card h2,
 .asl-library-register .post-card h2 {
   grid-row: 1 / 3;
   margin: 0;
@@ -1415,19 +1410,16 @@ button,
   font: var(--type-h3);
 }
 
-.asl-prompts-register .post-card p,
 .asl-library-register .post-card p {
   margin: 0;
   color: var(--asl-text-secondary);
   font: var(--type-body);
 }
 
-.asl-prompts-register .post-card .tag-row,
 .asl-library-register .post-card .tag-row {
   align-self: end;
 }
 
-.asl-prompts-register .post-card .tag,
 .asl-library-register .post-card .tag,
 .asl-page.article-page .tag {
   color: var(--asl-muted);
@@ -2305,8 +2297,7 @@ code, kbd, samp { font-family: var(--font-mono); font-size: 0.92em; }
 }
 
 @media (max-width: 639px) {
-  .asl-prompts-register .post-card,
-  .asl-library-register .post-card {
+.asl-library-register .post-card {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     min-height: 0;
@@ -2314,8 +2305,7 @@ code, kbd, samp { font-family: var(--font-mono); font-size: 0.92em; }
     padding: var(--sp-6);
   }
 
-  .asl-prompts-register .post-card h2,
-  .asl-library-register .post-card h2 {
+.asl-library-register .post-card h2 {
     grid-row: auto;
   }
 

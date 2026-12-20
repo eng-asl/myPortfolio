@@ -21,10 +21,10 @@ test("Security Mission Shell and workspace components satisfy contract requireme
 
   assert.match(shellCode, /data-security-mission/);
   assert.match(shellCode, /Security Mission/);
-  assert.match(shellCode, /From objective to command, one choice at a time\./);
-  assert.match(shellCode, /Guided/);
-  assert.match(shellCode, /Customize/);
-  assert.match(shellCode, /Advanced/);
+  assert.match(shellCode, /Security Command Builder/);
+  assert.match(shellCode, /"guided", "Basic"/);
+  assert.match(shellCode, /"customize", "More"/);
+  assert.match(shellCode, /"advanced", "All"/);
 
   assert.match(navCode, /Browse by objective/);
   assert.match(navCode, /Browse by tool/);

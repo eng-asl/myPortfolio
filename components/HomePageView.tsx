@@ -2,10 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { PublicImage } from "@/components/PublicImage";
+import { DeviceLayers } from "@/components/model3d/DeviceLayers";
 import { PostCard } from "@/components/PostCard";
 import { profile, projects, workingMethod } from "@/data/portfolio";
 import { workCategories } from "@/data/work-categories";
 import { engineeringTools } from "@/data/tools";
+import { calculators } from "@/data/calculators";
+import { CalculatorThumbnail } from "@/components/tools/CalculatorThumbnail";
 import { getAllPosts } from "@/lib/content";
 import { getSecurityNotesAsPostSummaries } from "@/data/notes/security";
 import { getElectronicsNotesAsPostSummaries } from "@/data/notes/electronics";
@@ -20,12 +23,18 @@ import { createHomePageJsonLd } from "@/lib/seo";
 // instead of being mirrored.
 const TECH_DIR = "auto";
 
+// Shown on the home page next to the six workbenches
+const homeCalculators = ["resistor-color-code-calculator", "voltage-divider-calculator"];
+
 export function HomePageView({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
   const isAr = locale === "ar";
   const prefix = isAr ? "/ar" : "";
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
-  const featuredTools = engineeringTools.slice(0, 3);
+  const featuredTools = [
+    ...engineeringTools,
+    ...calculators.filter((tool) => homeCalculators.includes(tool.slug)).map((tool) => ({ id: tool.slug, title: tool.title, description: tool.summary, href: `/tools/${tool.slug}`, coverImage: undefined }))
+  ].slice(0, 8);
   // Electronics notes are pinned first; the rest follow newest first.
   const byNewest = (a: { updatedAt?: string; publishedAt: string }, b: { updatedAt?: string; publishedAt: string }) =>
     Date.parse(b.updatedAt || b.publishedAt) - Date.parse(a.updatedAt || a.publishedAt);
@@ -145,6 +154,8 @@ export function HomePageView({ locale }: { locale: Locale }) {
         </aside>
       </section>
 
+      <DeviceLayers locale={locale} />
+
       <section className="home-section shell">
         <header className="home-section-head">
           <div>
@@ -185,14 +196,12 @@ export function HomePageView({ locale }: { locale: Locale }) {
           {featuredTools.map((tool) => (
             <Link className="tool-entry" href={tool.href} key={tool.id}>
               <div className="tool-cover" aria-hidden="true">
-                {tool.coverImage ? <PublicImage src={tool.coverImage} alt="" original /> : <i />}
+                {tool.coverImage ? <PublicImage src={tool.coverImage} alt="" original /> : <CalculatorThumbnail visualKey={tool.id} title={tool.title} />}
               </div>
               <div className="tool-copy" dir={isAr ? "ltr" : undefined} lang={isAr ? "en" : undefined}>
-                <p>UTILITY / {tool.highlight || "LIVE"}</p>
                 <h3>{tool.title}</h3>
                 <span>{tool.description}</span>
               </div>
-              <b>{dictionary.home.open}</b>
             </Link>
           ))}
         </div>
@@ -207,19 +216,11 @@ export function HomePageView({ locale }: { locale: Locale }) {
           </div>
           <p>{dictionary.home.brainSub}</p>
         </header>
-        <div className="brain-grid">
-          <div className="notes-list" dir={isAr ? "ltr" : undefined} lang={isAr ? "en" : undefined}>
+        <div className="notes-list" dir={isAr ? "ltr" : undefined} lang={isAr ? "en" : undefined}>
             {notes.map((note, index) => {
               const noteHref = note.href ? `${note.href.replace(/\/?$/, "/")}` : `/notes/${note.slug}/`;
               return <PostCard key={note.slug} post={{ ...note, href: noteHref }} index={index} />;
             })}
-          </div>
-          <aside className="prompt-panel">
-            <p className="eyebrow">{dictionary.home.promptEyebrow}</p>
-            <code>/blueprint</code><code>/handwritten</code><code>/machineview</code><code>/sequence</code>
-            <p>{dictionary.home.promptSub}</p>
-            <Link className="btn-secondary" href="/prompts/">{dictionary.home.browsePrompts}</Link>
-          </aside>
         </div>
         <Link className="text-link" href={`${prefix}/notes/`}>{dictionary.home.browseNotes}</Link>
       </section>
@@ -230,8 +231,8 @@ export function HomePageView({ locale }: { locale: Locale }) {
           {workingMethod.map((item) => (
             <div key={item.step}>
               <span>{item.step}</span>
-              <h3 dir={isAr ? "ltr" : undefined} lang={isAr ? "en" : undefined}>{item.label}</h3>
-              <p dir={isAr ? "ltr" : undefined} lang={isAr ? "en" : undefined}>{item.description}</p>
+              <h3>{item[isAr ? "ar" : "en"].label}</h3>
+              <p>{item[isAr ? "ar" : "en"].description}</p>
             </div>
           ))}
         </div>

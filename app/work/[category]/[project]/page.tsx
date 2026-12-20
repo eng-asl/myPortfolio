@@ -6,6 +6,8 @@ import { groupWork } from "@/data/work-categories";
 import { WorkEntry } from "@/components/WorkCollection";
 import { BiovetyCaseStudy } from "@/components/BiovetyCaseStudy";
 import { BiovetySiteArchive } from "@/components/BiovetySiteArchive";
+import { LockDemo } from "@/components/model3d/LockDemo";
+import { RobotTeardown } from "@/components/model3d/RobotTeardown";
 import { JsonLd } from "@/components/JsonLd";
 import { WorkBreadcrumb } from "@/components/WorkHub";
 import {
@@ -17,6 +19,8 @@ import styles from "@/components/WorkPages.module.css";
 
 // Changes whenever the project's lead image changes, so link-preview caches (LinkedIn) refetch og.jpg.
 const shareImageVersion = (project: Project) => createHash("sha1").update(project.image || project.slug).digest("hex").slice(0, 8);
+// Projects that can be shown as a live 3D model; it goes first, before anything to read.
+const models: Record<string, React.ComponentType> = { "multi-mcu-security-lock": LockDemo, "megasumo-autonomous-robot": RobotTeardown };
 const groups = groupWork(projects);
 export function generateStaticParams() { return groups.flatMap(group => group.projects.map((project: Project) => ({ category: group.id, project: project.slug }))); }
 export const dynamicParams = false;
@@ -33,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 }
 export default async function ProjectPage({ params }: { params: Promise<{ category: string; project: string }> }) {
  const { group, project } = await resolve(params);
+ const Model = models[project.slug];
  const isBiovety = project.slug === "biovety-website";
  const breadcrumb = createBreadcrumbJsonLd([
   { name: "Home", pathname: "/" },
@@ -46,7 +51,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ catego
    <JsonLd data={breadcrumb} />
    <WorkBreadcrumb category={group} project={project.title} />
    <header className={styles.heading}><h1>{project.title}</h1></header>
-   <div className={styles.detail}>{isBiovety ? <><BiovetyCaseStudy project={project} /><BiovetySiteArchive /></> : <WorkEntry project={project} category={group.id} />}</div>
+   <div className={styles.detail}>{Model && <Model />}{isBiovety ? <><BiovetyCaseStudy project={project} /><BiovetySiteArchive /></> : <WorkEntry project={project} category={group.id} />}</div>
   </div>
  );
 }

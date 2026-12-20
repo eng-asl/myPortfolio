@@ -145,7 +145,7 @@ test(
       await client.send("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
 
       const routes = [
-        { path: "/tools/pid-simulator/", h1: "Interactive PID Simulator" },
+        { path: "/tools/pid-simulator/", h1: "PID Simulator" },
         { path: "/tools/sensor-code-generator/", h1: "Embedded Code Workbench" },
         { path: "/tools/battery-estimator/", h1: "ESP32 Battery Life & Power Estimator" }
       ];

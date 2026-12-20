@@ -5,10 +5,11 @@ import type { MobileScreen } from "@/data/mobile-screens";
 import styles from "./MobileScreenGallery.module.css";
 import { PublicImage } from "./PublicImage";
 
+// Only part of the sheet is visible, so the browser must fetch it larger than the phone frame.
 function ScreenImage({ screen }: { screen: MobileScreen }) {
   const { crop } = screen;
   return <span className={styles.screen} style={{ aspectRatio: `${crop.width} / ${crop.height}` }}>
-    <PublicImage src={screen.src} alt={screen.title} loading="lazy" draggable={false} style={{
+    <PublicImage src={screen.src} alt={screen.title} sizes={`${Math.round((crop.width > crop.height ? 620 : 240) * screen.sourceWidth / crop.width)}px`} loading="lazy" draggable={false} style={{
       width: `${screen.sourceWidth / crop.width * 100}%`,
       height: `${screen.sourceHeight / crop.height * 100}%`,
       left: `${-crop.x / crop.width * 100}%`,

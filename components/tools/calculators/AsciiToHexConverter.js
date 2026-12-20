@@ -8,7 +8,6 @@ import {
   CalculatorResults,
   CalculatorTextArea,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -64,12 +63,8 @@ export function AsciiToHexConverter() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A computer never stores the letter &ldquo;A&rdquo; - it stores the number 65. ASCII is
-            just an agreed-upon table that maps every character you can type to a number, and hex is
-            the compact way engineers usually write that number down.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A computer does not store the letter A. It stores the number 65. ASCII is the table that gives every character a number, and hex is the short way to write that number.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -78,24 +73,15 @@ export function AsciiToHexConverter() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Take a string, and look up each character&rsquo;s position in the ASCII table one at a
-              time. That position is a plain decimal number between 0 and 255, which converts to exactly
-              two hex digits. String those hex pairs together, usually with a space between characters,
-              and you&rsquo;ve got the raw bytes a program or a serial monitor would actually see.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Each character is looked up in the table, then its number is written as two hex digits. This is what you see in a serial monitor or a hex dump.</p>
+        </ToolSection>
 
-          <Mnemonic tag="One char, two hex digits" phrase="ASCII always fits in a single byte">
-            <p>
-              Every standard ASCII character maxes out at 127 - well under 256 - so it never needs more
-              than two hex digits. If you ever see three or more per character, you&rsquo;re looking at
-              a different encoding.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>One character is one byte, and one byte is two hex digits. Standard ASCII stops at 127 (7F).</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Text: "Hi"</p>
               <p className="step">'H' = 72 decimal = 48 hex</p>

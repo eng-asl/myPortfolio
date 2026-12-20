@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -76,12 +75,8 @@ export function BinaryCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Binary arithmetic works exactly like decimal arithmetic - you just run out of digits
-            sooner. Where decimal carries after 9, binary carries after 1. Same rules, smaller
-            alphabet.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Binary arithmetic follows the same rules as decimal. The only difference is when you carry: decimal carries after 9, binary carries after 1.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -93,23 +88,15 @@ export function BinaryCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Line the two binary numbers up by place value, just like long addition in decimal. Add
-              column by column from the right; any time a column sums to 2 or more, write down the
-              remainder and carry a 1 into the next column. Subtraction, multiplication, and division
-              follow their decimal-arithmetic counterparts the same way, just base 2 instead of base 10.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Put the two numbers under each other and work from the right. When a column reaches 2, write the remainder and carry 1 to the next column.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Carry at 2, not 10" phrase="Same arithmetic, earlier carries">
-            <p>
-              If you can add decimal numbers, you can add binary ones - the only rule that changes is
-              when you carry. In binary, 1 + 1 = 10, not 2.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>1 + 1 = 10 in binary. If you are not sure about an answer, convert both numbers to decimal and check it.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">1010 (10) + 11 (3)</p>
               <p className="step">10 + 3 = 13</p>

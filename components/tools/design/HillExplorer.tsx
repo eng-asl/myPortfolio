@@ -91,7 +91,7 @@ export default function HillExplorer() {
           <label className={styles.field}>
             Output
             <textarea value={output} readOnly spellCheck={false} aria-live="polite" />
-            <small>Uppercase letters only - each block of {size} letters is a column vector multiplied by the key matrix mod 26.</small>
+            <small>Uppercase letters only. Each block of {size} letters is a column vector multiplied by the key matrix mod 26.</small>
           </label>
         )}
       </div>
@@ -138,7 +138,7 @@ export default function HillExplorer() {
         <p className="mono">C = K × P (mod 26)</p>
         <p>
           Each block of {size} plaintext letters becomes a column vector, multiplied by the key matrix mod 26 to get
-          the ciphertext block. Decoding multiplies by the key&rsquo;s modular inverse instead - the key matrix must
+          the ciphertext block. Decoding multiplies by the key&rsquo;s modular inverse instead. The key matrix must
           have a determinant that is coprime with 26, or it cannot be inverted.
         </p>
       </section>

@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -89,12 +88,8 @@ export function SpeedDistanceTimeCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Speed is just a way of answering &ldquo;how far, in how long?&rdquo; in a single number.
-            Cover more ground in the same time, or the same ground in less time, and speed goes up
-            either way.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Speed is how much distance you cover in a unit of time. If you know two of the three, you can find the third.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -102,23 +97,15 @@ export function SpeedDistanceTimeCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              If something covers 100 meters in 10 seconds, it&rsquo;s covering 10 meters every second -
-              divide the distance by the time and you get the rate. Run that backward and distance is
-              just speed multiplied by however long you kept it up; time is distance split into
-              speed-sized chunks.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>100 metres in 10 seconds is 10 metres every second. For the distance, multiply speed by time. For the time, divide distance by speed.</p>
+        </ToolSection>
 
-          <Mnemonic tag="DST triangle" phrase="Distance on top, Speed and Time below">
-            <p>
-              Same triangle trick as Ohm&rsquo;s Law: D over S×T. Cover the one you want - D alone means
-              divide, S or T alone means D over the other one.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Keep the units together. If the speed is in km/h, the time must be in hours.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Distance = 100 m, Time = 10 s</p>
               <p className="step">Speed = 100 ÷ 10</p>

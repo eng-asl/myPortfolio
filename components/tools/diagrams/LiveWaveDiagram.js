@@ -5,7 +5,7 @@ export function LiveWaveDiagram({ cycle, unit, symbol, caption }) {
   const window = Math.min(Number.MAX_VALUE, Math.max(Number.MIN_VALUE, decade) * 10);
   const cycles = Math.max(1, Math.min(10, window / cycle));
   const span = 280 / cycles;
-  const points = Array.from({length:401}, (_,i) => [20+i*0.7,95-32*Math.cos(i/400*cycles*2*Math.PI)].join(",")).join(" ");
+  const points = Array.from({length:401}, (_,i) => [(20+i*0.7).toFixed(1),(95-32*Math.cos(i/400*cycles*2*Math.PI)).toFixed(2)].join(",")).join(" ");
   const number = (n) => Number(n.toPrecision(4)).toString();
   return <DiagramFrame viewBox="0 0 320 180" caption={(caption || "") + ". Axis rescales by decade."}>
     <line x1="20" y1="95" x2="300" y2="95" stroke="var(--ink)" opacity="0.35" />

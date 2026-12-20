@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -100,13 +99,8 @@ export function BinaryBitShiftCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Every binary digit is worth twice the one to its right. Slide the whole pattern one place
-            left and every bit is suddenly worth double what it was - the value doubles. Slide it
-            right and every bit is worth half - the value halves. A bit shift is multiplication or
-            division by two, done by moving digits instead of doing arithmetic.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Every bit is worth double the bit on its right. So moving all the bits one place left doubles the number, and moving them one place right halves it.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -115,26 +109,15 @@ export function BinaryBitShiftCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Shifting left by one is the same move as writing a decimal number and adding a zero on the
-              end - ×10 in decimal becomes ×2 in binary. Shifting right drops the last digit, which is
-              the binary equivalent of integer-dividing by 10 in decimal. Shift by more than one place
-              and you&rsquo;re just repeating the move - shift left by 3 is ×2×2×2, or ×8.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>A shift by n places multiplies or divides by 2ⁿ. Shifting left by 3 is the same as × 8. Bits that fall off the edge are lost.</p>
+        </ToolSection>
 
-          <Mnemonic
-            tag="Left grows, right shrinks"
-            phrase="The arrow points at what happens to the value"
-          >
-            <p>
-              The shift arrow doesn&rsquo;t describe the bits, it describes the result: ≪ points away
-              from zero (the value grows), ≫ points toward zero (the value shrinks).
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Left makes it bigger, right makes it smaller. In firmware you use it to reach one bit in a register, like 1 &lt;&lt; 5.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">5 in 8-bit binary: 00000101</p>
               <p className="step">Shift left by 2: 00010100</p>

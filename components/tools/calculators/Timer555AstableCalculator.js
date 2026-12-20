@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -85,12 +84,8 @@ export function Timer555AstableCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            In astable mode, a 555 timer never settles - it charges a capacitor up, discharges it back
-            down, and repeats forever, producing a square wave with no input signal needed at all. Two
-            resistors and a capacitor set the pace.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>In this mode the 555 never stops. It charges the capacitor, discharges it and repeats, so you get a square wave without any input.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -100,24 +95,15 @@ export function Timer555AstableCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              The capacitor charges through both R1 and R2 together, which sets how long the output
-              stays high. It then discharges through R2 alone, which sets how long the output stays low.
-              Because charging always uses more resistance than discharging, the high time is always
-              longer than the low time - a plain 555 astable can never produce a perfect 50/50 square
-              wave.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>It charges through R1 and R2, and discharges through R2 only. So the high time is always longer than the low time.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Charge high, discharge low" phrase="R1 helps you rise, only R2 lets you fall">
-            <p>
-              R1 only ever appears in the charging (high) time. If you remember that one fact, both
-              formulas fall out of it - discharging just drops R1 from the same shape of equation.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>You can&rsquo;t get an exact 50% duty cycle from this circuit. Make R2 much bigger than R1 to get close to it.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">R1 = 1 kΩ, R2 = 10 kΩ, C = 100 nF</p>
               <p className="step">t_high = 0.693 × 11,000 × 1e-7 ≈ 0.76 ms</p>

@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -64,12 +63,8 @@ export function OnesComplementCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            One&rsquo;s complement is the simplest operation you can do to a binary number: flip every
-            bit. Every 0 becomes a 1 and every 1 becomes a 0. It looks trivial, but it&rsquo;s the
-            first of two steps computers use to represent negative numbers in binary.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>One&rsquo;s complement means flipping every bit: 0 becomes 1 and 1 becomes 0.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -78,23 +73,15 @@ export function OnesComplementCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Write out the number in binary at a fixed width, then invert each digit in place - no
-              carrying, no borrowing, just a straight swap. Whatever bits were 1s are now 0s and vice
-              versa. The result is the number&rsquo;s complement: together, the original and its
-              one&rsquo;s complement always add up to all 1s.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Write the number at a fixed width, like 8 bits, then flip each digit. The width matters, because the zeros on the left also flip.</p>
+        </ToolSection>
 
-          <Mnemonic tag="NOT" phrase="Every bit becomes what it wasn't">
-            <p>
-              No math, just opposites. If you can flip a light switch, you can do one&rsquo;s
-              complement.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>The number plus its one&rsquo;s complement is always all ones. This is also the first step of two&rsquo;s complement.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">18 in 8-bit binary: 00010010</p>
               <p className="step">Flip every bit: 11101101</p>

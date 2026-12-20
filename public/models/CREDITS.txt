@@ -1,0 +1,4 @@
+Circuit board models in this folder
+Board layouts: Ahmed Ibrahim Asl (sources in scripts/boards).
+Electronic part models: KiCad 3D library, https://gitlab.com/kicad/libraries/kicad-packages3D
+Licence: CC BY-SA 4.0 with the KiCad library exception. Meshes were simplified and recoloured for the web.

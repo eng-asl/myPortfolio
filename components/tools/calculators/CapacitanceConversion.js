@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -59,13 +58,8 @@ export function CapacitanceConversion() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Capacitance is measured in farads, but a farad is an enormous unit - most real capacitors
-            are millions or billions of times smaller. In practice you&rsquo;ll almost always see µF,
-            nF, or pF printed on the component, so converting between them is a daily occurrence, not
-            an edge case.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A farad is very big. Real capacitors are in µF, nF or pF, so you will convert between them all the time.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -74,23 +68,15 @@ export function CapacitanceConversion() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Every prefix is just a power of ten away from the farad: milli is a thousandth, micro is a
-              millionth, nano is a billionth, pico is a trillionth. Convert into farads first as a
-              common baseline, then convert back out to whichever unit you actually need.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The tool changes your value to farads first, then to the other units.</p>
+        </ToolSection>
 
-          <Mnemonic tag="m, µ, n, p" phrase="Each step down is a thousand times smaller">
-            <p>
-              Milli, micro, nano, pico - each one is exactly a thousand times smaller than the last.
-              Know that one fact and you can convert between any pair just by counting how many steps
-              apart they are.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Each step from m to µ to n to p is 1,000 times smaller. So 0.1 µF = 100 nF = 100,000 pF.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">100 nF</p>
               <p className="step">100 × 10⁻⁹ = 1 × 10⁻⁷ F</p>

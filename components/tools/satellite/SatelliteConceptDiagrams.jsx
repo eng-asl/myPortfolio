@@ -69,7 +69,7 @@ export default function SatelliteConceptDiagrams({ slug }) {
           Select a subsystem to follow its responsibility. The TT&C station on Earth supports
           spacecraft operations; user terminals carry customer traffic.
         </p>
-        <h3>Bus — spacecraft support</h3>
+        <h3>Bus, spacecraft support</h3>
         <div className={styles.topicButtons}>
           {subsystemRows.slice(0, -1).map(([id, label]) => (
             <button
@@ -82,7 +82,7 @@ export default function SatelliteConceptDiagrams({ slug }) {
             </button>
           ))}
         </div>
-        <h3>Payload — mission traffic</h3>
+        <h3>Payload, mission traffic</h3>
         <button
           data-subsystem="payload"
           aria-pressed={subsystem === "payload"}

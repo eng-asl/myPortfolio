@@ -1,5 +1,5 @@
 .behavior { width:100%; min-width:0; color:var(--asl-text); }
-.behavior h2 { margin:0 0 8px; font-size:clamp(1.4rem,3vw,2rem); color:var(--asl-gold); }
+.behavior h2 { margin:0 0 8px; font-size:1.15rem; padding:0; border:0; color:var(--asl-gold); }
 .behavior p { margin:0 0 14px; line-height:1.6; }
 .behavior > svg { width:100%; height:auto; overflow:visible; }
 .behavior > svg text { fill:var(--asl-text-secondary); font:12px sans-serif; }
@@ -22,3 +22,11 @@
 .circuit { margin-top:18px; }
 .circuit h3 { margin:0 0 12px; font-size:1rem; color:var(--asl-text); }
 @media(prefers-reduced-motion:reduce) { .cursor,.once { animation:none; } }
+.behavior h2::before { display:none !important; }
+.behavior > svg { max-height:170px; }
+.behavior p { margin-bottom:6px; }
+@media(min-width:1000px) {
+  .behavior { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:0 20px; align-content:start; }
+  .behavior > * { grid-column:1; }
+  .behavior > .circuit { grid-column:2; grid-row:1/9; margin:0; }
+}

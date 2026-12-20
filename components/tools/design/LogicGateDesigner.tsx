@@ -26,16 +26,13 @@ export default function LogicGateDesigner() {
   }
   return (
     <>
+      <div className={ui.bench}>
       <section className={styles.panel}>
-        <p className={styles.eyebrow}>01 / Describe the behavior</p>
         <h2>When should the output turn on?</h2>
-        <p>
-          Choose the input conditions. Requirements within a row are combined with AND; separate
-          rows are combined with OR. No Boolean expression is needed.
-        </p>
+        <p>Set the inputs in each row. All of a row must be true, and any one row is enough.</p>
         <div className={styles.toolbar}>
           <label>
-            Number of inputs
+            Inputs
             <select
               aria-label="Number of inputs"
               value={count}
@@ -54,10 +51,9 @@ export default function LogicGateDesigner() {
               ])
             }
           >
-            Reset to example rules
+            Reset
           </button>
         </div>
-        <p className={styles.caption}>The example turns Y on when A is ON and all other inputs are OFF, or when A is OFF and B is ON. Resetting replaces your current rules; input switches stay unchanged.</p>
         <div className={ui.rules}>
           {rules.map((row, r) => (
             <div className={ui.rule} key={r}>
@@ -76,9 +72,9 @@ export default function LogicGateDesigner() {
                       )
                     }
                   >
-                    <option value="1">Is ON · 1</option>
-                    <option value="0">Is OFF · 0</option>
-                    <option value="-1">Does not matter</option>
+                    <option value="1">ON</option>
+                    <option value="0">OFF</option>
+                    <option value="-1">Any</option>
                   </select>
                 </label>
               ))}
@@ -97,15 +93,14 @@ export default function LogicGateDesigner() {
             disabled={rules.length >= 4}
             onClick={() => setRules((old) => [...old, Array(count).fill(-1)])}
           >
-            + Add alternative condition
+            + Add a row
           </button>
-          <span>Up to four rules. An all-ignored rule always turns Y on.</span>
+          <span>Up to four rows</span>
         </div>
       </section>
       <div className={ui.workspace}>
         <section className={styles.panel}>
-          <p className={styles.eyebrow}>02 / Test the circuit</p>
-          <h2>Your generated gate network</h2>
+          <h2>The circuit</h2>
           <div className={styles.toolbar}>
             {inputs.map((v, i) => (
               <button
@@ -207,10 +202,8 @@ export default function LogicGateDesigner() {
           </p>
         </section>
         <section className={styles.panel}>
-          <p className={styles.eyebrow}>03 / Verify every case</p>
           <h2>Truth table</h2>
-          <p>The highlighted row is the current input. Select a row to test it.</p>
-          <table className={styles.truth}>
+                    <table className={styles.truth}>
             <thead>
               <tr>
                 {inputs.map((_, i) => (
@@ -245,6 +238,7 @@ export default function LogicGateDesigner() {
             </tbody>
           </table>
         </section>
+      </div>
       </div>
       <section className={styles.explainPanel}>
         <h2>From a rule to real electronics</h2>

@@ -2,7 +2,7 @@ import { DiagramFrame } from "./Symbols";
 
 // A simple isometric cube with its edge and volume labeled.
 export function CubeVolumeDiagram({ volume, edge, caption }) {
-  const size = Number.isFinite(edge) ? 95 * (2 / Math.PI) * Math.atan(Math.log1p(Math.abs(edge))) : 0;
+  const size = Number.isFinite(edge) ? Number((95 * (2 / Math.PI) * Math.atan(Math.log1p(Math.abs(edge)))).toFixed(2)) : 0;
   const skew = size * 0.4;
   const x = 110 - (size + skew) / 2;
   const y = 120 - size - skew;

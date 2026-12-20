@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -122,12 +121,8 @@ export function AccelerationCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Acceleration isn&rsquo;t speed - it&rsquo;s how fast speed itself is changing. A car
-            holding a steady 60 km/h has zero acceleration no matter how fast it&rsquo;s going; a car
-            going from 0 to 60 in five seconds has a lot.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Acceleration is how fast the speed changes. A car that stays at 60 km/h has zero acceleration. A car that goes from 0 to 60 in five seconds has a lot.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -139,23 +134,15 @@ export function AccelerationCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Take the velocity you ended with, subtract the velocity you started with, and that
-              difference is how much speed you gained (or lost). Spread that gain over however long it
-              took to happen, and you get a rate - the gain per second, which is exactly what
-              acceleration means.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Take the final speed, subtract the starting speed, then divide by the time. The answer is how much speed you gain every second.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Δv / t" phrase="Change in speed, spread over time">
-            <p>
-              Acceleration is just a rate, like speed itself is a rate. Speed is distance change over
-              time; acceleration is speed change over time - one level up.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Speed is distance over time. Acceleration is speed over time. If the answer is negative, the thing is slowing down.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">v_i = 0 m/s, v_f = 20 m/s, t = 4 s</p>
               <p className="step">a = (20 − 0) / 4</p>

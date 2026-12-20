@@ -56,7 +56,7 @@ export default function PlayfairExplorer() {
         <label className={styles.field}>
           Input
           <textarea value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} spellCheck={false} />
-          <small>J is merged into I, and non-letters are removed - Playfair only encrypts a 25-letter alphabet.</small>
+          <small>J becomes I, and anything that is not a letter is removed. Playfair works with 25 letters only.</small>
         </label>
         {error ? (
           <p role="status" className={styles.note}>
@@ -69,7 +69,7 @@ export default function PlayfairExplorer() {
             <small>
               {decode
                 ? 'Decoding recovers the digraph-expanded letters exactly - any X inserted to split a double letter or pad an odd length stays in the result.'
-                : 'Uppercase letters only, in pairs - double letters and an odd final letter are padded with X.'}
+                : 'Uppercase letters only, in pairs. Double letters and an odd final letter are padded with X.'}
             </small>
           </label>
         )}

@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from "react";
 import {
+  CalculatorField,
   CalculatorLearning,
   CalculatorPanel,
   CalculatorResult,
   CalculatorResults,
   ColorSwatchPicker,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -16,15 +16,18 @@ import {
   DIGIT_COLORS,
   MULTIPLIER_COLORS,
   TOLERANCE_COLORS,
-  formatOhms
+  bandsForOhms,
+  formatOhms,
+  parseOhms
 } from "@/lib/resistorColors";
-import { ResistorBandsDiagram } from "../diagrams/ResistorBandsDiagram";
+import { ResistorView } from "../ResistorView";
 
 export function ResistorColorCodeCalculator() {
   const [d1, setD1] = useState(1); // Brown
   const [d2, setD2] = useState(0); // Black
   const [mult, setMult] = useState(100); // Red
   const [tol, setTol] = useState(5); // Gold
+  const [typed, setTyped] = useState("");
 
   const value = useMemo(() => (d1 * 10 + d2) * mult, [d1, d2, mult]);
   const min = value * (1 - tol / 100);
@@ -37,51 +40,42 @@ export function ResistorColorCodeCalculator() {
     TOLERANCE_COLORS.find((c) => c.tolerance === tol)?.hex
   ];
 
+  const bandSettings = [
+    { colors: DIGIT_COLORS, key: "digit", value: d1, set: setD1 },
+    { colors: DIGIT_COLORS, key: "digit", value: d2, set: setD2 },
+    { colors: MULTIPLIER_COLORS, key: "multiplier", value: mult, set: setMult },
+    { colors: TOLERANCE_COLORS, key: "tolerance", value: tol, set: setTol }
+  ];
+  const nextColor = (index) => {
+    const { colors, key, value: current, set } = bandSettings[index];
+    const at = colors.findIndex((color) => color[key] === current);
+    set(colors[(at + 1) % colors.length][key]);
+  };
+  const typeValue = (event) => {
+    setTyped(event.target.value);
+    const found = bandsForOhms(parseOhms(event.target.value), 2);
+    if (!found) return;
+    [setD1, setD2].forEach((set, index) => set(found.digits[index]));
+    setMult(found.multiplier);
+  };
+
   return (
     <div className="article-body" data-calculator-experience>
-      <CalculatorPanel compact visual={<ResistorBandsDiagram bands={bandHexes} />}>
-        <ColorSwatchPicker
-          label="Band 1 (1st digit)"
-          colors={DIGIT_COLORS}
-          value={d1}
-          onChange={setD1}
-          colorKey="digit"
-        />
-        <ColorSwatchPicker
-          label="Band 2 (2nd digit)"
-          colors={DIGIT_COLORS}
-          value={d2}
-          onChange={setD2}
-          colorKey="digit"
-        />
-        <ColorSwatchPicker
-          label="Band 3 (multiplier)"
-          colors={MULTIPLIER_COLORS}
-          value={mult}
-          onChange={setMult}
-          colorKey="multiplier"
-        />
-        <ColorSwatchPicker
-          label="Band 4 (tolerance)"
-          colors={TOLERANCE_COLORS}
-          value={tol}
-          onChange={setTol}
-          colorKey="tolerance"
-        />
+      <CalculatorPanel compact visual={<ResistorView bands={bandHexes} onBand={nextColor} />}>
+        <ColorSwatchPicker label="1st digit" colors={DIGIT_COLORS} value={d1} onChange={setD1} colorKey="digit" />
+        <ColorSwatchPicker label="2nd digit" colors={DIGIT_COLORS} value={d2} onChange={setD2} colorKey="digit" />
+        <ColorSwatchPicker label="Multiply by" colors={MULTIPLIER_COLORS} value={mult} onChange={setMult} colorKey="multiplier" />
+        <ColorSwatchPicker label="Tolerance" colors={TOLERANCE_COLORS} value={tol} onChange={setTol} colorKey="tolerance" />
+        <CalculatorField label="Or type the value" placeholder="4.7k" value={typed} onChange={typeValue} inputMode="text" />
         <CalculatorResults>
           <CalculatorResult label="Resistance" value={formatOhms(value)} />
-          <CalculatorResult label="Tolerance" value={`± ${tol}%`} />
-          <CalculatorResult label="Range" value={`${formatOhms(min)} to ${formatOhms(max)}`} />
+          <CalculatorResult label="It can really be" value={`${formatOhms(min)} to ${formatOhms(max)}`} />
         </CalculatorResults>
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A resistor is too small to print a number on, so manufacturers paint the number instead -
-            as a sequence of colored bands. Learn the code once and any resistor in the drawer becomes
-            readable at a glance, no multimeter required.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A resistor is too small to print a number on, so the value is painted as colours.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -93,24 +87,15 @@ export function ResistorColorCodeCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Four bands, four jobs. The first two bands are digits - they spell out a two-digit number.
-              The third band is a multiplier - it tells you how many zeros to add (or, for gold and
-              silver, how far to shift the decimal point). The fourth band is tolerance - how far the
-              real resistance is allowed to drift from that number.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The first two bands are digits, the third is the multiplier and the fourth is the tolerance. Start from the band closest to the edge. Gold or silver is usually the last one.</p>
+        </ToolSection>
 
-          <Mnemonic phrase="Big Bears Race Over Yellow Grass, Blue Violets Grow Wild">
-            <p>
-              Black, Brown, Red, Orange, Yellow, Green, Blue, Violet, Grey, White - digits 0 through 9,
-              in the order the bands are always printed. The sentence walks the color wheel in the same
-              order the bands do, so once it&rsquo;s stuck, so is the code.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>The colours from 0 to 9 are: black, brown, red, orange, yellow, green, blue, violet, grey, white.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Bands: Brown, Black, Red, Gold</p>
               <p className="step">Digits: 1, 0 → 10</p>

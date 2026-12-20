@@ -11,43 +11,43 @@ import styles from "./SecurityMission.module.css";
 const STEP_COPY: Record<string, { kicker: string; title: string; body: string }> = {
   scope: {
     kicker: "01 / Safe operating context",
-    title: "Confirm where this command will run",
-    body: "Set the authorized environment and output shell before choosing a security objective.",
+    title: "Where will you run the command?",
+    body: "Choose your system and your shell. Use it only on systems you have permission to test.",
   },
   objective: {
     kicker: "02 / Mission outcome",
-    title: "What are you trying to accomplish?",
-    body: "Start from an outcome, a familiar tool, or a curated multi-command workflow.",
+    title: "What do you want to do?",
+    body: "Start from a goal, a tool you know, or a ready workflow.",
   },
   tool: {
     kicker: "03 / Compatible tool",
-    title: "Choose the instrument for this mission",
-    body: "Only tools with a verified action for the selected objective and platform appear here.",
+    title: "Which tool?",
+    body: "You see only the tools that can do this goal on your system.",
   },
   action: {
     kicker: "04 / Verified recipe",
-    title: "Choose the command outcome",
-    body: "Each action is a registry-owned recipe backed by source evidence.",
+    title: "What should the command do?",
+    body: "Each choice was checked against the tool's own documentation.",
   },
   target: {
     kicker: "05 / Authorized target",
-    title: "Define the lab target",
-    body: "These values become quoted command arguments. Keep every target inside your approved scope.",
+    title: "What is the target?",
+    body: "Type the address of your lab machine. Keep it inside what you are allowed to test.",
   },
   configure: {
     kicker: "06 / Command behavior",
-    title: "Tune the command",
-    body: "Guided shows necessary choices. Customize and Advanced reveal more controls without discarding values.",
+    title: "Which options?",
+    body: "Basic shows what you need. More and All add options, and your values stay.",
   },
   review: {
     kicker: "07 / Preflight review",
-    title: "Check the mission before copying",
-    body: "Review scope, platform, selections, warnings, and every value that affects the command.",
+    title: "Check before you copy",
+    body: "Read the target, the options and the warnings once more.",
   },
   generate: {
     kicker: "08 / Local artifacts",
-    title: "Copy or download the result",
-    body: "Security Mission generates text locally and never executes a command.",
+    title: "Copy the command or download it",
+    body: "This page only writes the text. It never runs anything.",
   },
 };
 

@@ -1,0 +1,21 @@
+.section.section { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: 24px; }
+.view { height: min(760px, calc(100svh - var(--header-height, 68px) - 48px)); min-height: 480px; min-width: 0; }
+.copy { align-self: start; padding-top: clamp(24px, 7vh, 72px); }
+.copy h2 { margin: 14px 0 28px; color: var(--text-primary); font: var(--type-h1); font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.045em; }
+.copy small { display: block; margin-top: 20px; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { border-top: 1px solid var(--line-hairline); }
+.list li:last-child { border-bottom: 1px solid var(--line-hairline); }
+.list button { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 18px; font-weight: 600; text-align: start; cursor: pointer; }
+.list button span { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-hairline); font-size: 13px; transition: background 180ms, color 180ms; }
+.list button:hover span { border-color: var(--accent); }
+.list li[data-open] button span { border-color: var(--accent); background: var(--accent); color: var(--accent-on, #14100a); }
+.list li > div { padding-block: 0 18px; padding-inline-start: 44px; }
+.list p { margin: 0 0 12px; color: var(--text-secondary); font: var(--type-body); }
+
+@media (max-width: 900px) {
+  .section.section { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 40px; }
+  .view { grid-row: 1; height: 46svh; min-height: 320px; }
+  .copy h2 { margin-bottom: 18px; }
+  .copy { padding-top: 0; }
+}

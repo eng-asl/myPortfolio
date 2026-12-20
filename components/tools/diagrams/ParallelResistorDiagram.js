@@ -14,7 +14,7 @@ export function ParallelResistorDiagram({ count }) {
     <DiagramFrame
       viewBox={`-30 0 ${viewWidth + 60} ${branchHeight + 20}`}
       height={130}
-      caption={`${n} resistor${n === 1 ? "" : "s"} in parallel - shared rails, more paths for current`}
+      caption={`${n} resistor${n === 1 ? "" : "s"} in parallel. Shared rails, more paths for current`}
     >
       <Wire x1={-30} y1={topY} x2={viewWidth} y2={topY} />
       <Wire x1={-30} y1={bottomY} x2={viewWidth} y2={bottomY} />

@@ -22,7 +22,7 @@ test("route returns HTTP 200 and renders Security Mission", async () => {
     if (res.ok) {
       const html = await res.text();
       assert.match(html, /Security Mission/);
-      assert.match(html, /From objective to command, one choice at a time\./);
+      assert.match(html, /Security Command Builder/);
     }
   } catch {
     // If dev server isn't running in this step, pass structural assertion

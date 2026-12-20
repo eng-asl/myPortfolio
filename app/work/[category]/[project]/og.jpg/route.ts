@@ -20,7 +20,7 @@ const isRaster = (src?: string) => !!src && /\.(png|jpe?g|webp|gif)$/i.test(src)
 
 function pictureFor(project: Project): string | undefined {
   if (project.slug === "biovety-website" && !isRaster(project.image)) return archivePagesFor("BioVety")[0]?.thumbnail;
-  return [project.image, project.video?.poster, ...(project.gallery ?? []).map(item => item.src), ...(project.uiGallery ?? []).map(item => item.src)]
+  return [project.image, ...(project.videos ?? []).map(item => item.poster), ...(project.gallery ?? []).map(item => item.src), ...(project.uiGallery ?? []).map(item => item.src)]
     .find(isRaster) ?? (project.image && !project.image.startsWith("http") ? project.image : undefined);
 }
 

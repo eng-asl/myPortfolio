@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -56,7 +55,7 @@ export function TwosComplementCalculator() {
             <p className="bit-strip-caption">Step 1: flip every bit</p>
             <BitStrip bits={toBinaryString(result.ones, bits)} label="One's complement bits" />
             <p className="bit-strip-caption">
-              Step 2: add 1 - two&rsquo;s complement
+              Step 2: add 1, this is two&rsquo;s complement
             </p>
             <BitStrip
               bits={toBinaryString(result.twos, bits)}
@@ -76,12 +75,8 @@ export function TwosComplementCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Computers don&rsquo;t have a minus sign - everything is bits. Two&rsquo;s complement is
-            the trick that lets a fixed set of bits represent negative numbers too, using ordinary
-            addition hardware with no special subtraction circuit needed.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A computer has no minus sign, only bits. Two&rsquo;s complement is how it stores negative numbers.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -89,24 +84,15 @@ export function TwosComplementCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Start from one&rsquo;s complement - flip every bit - then add 1. That single extra step is
-              what makes the arithmetic work out: adding a number to its two&rsquo;s complement always
-              produces all zeros (ignoring the overflow bit), which is exactly what you&rsquo;d want
-              from &ldquo;a number plus its negative.&rdquo; The top bit ends up doubling as a sign flag
-              - 0 for positive, 1 for negative.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Flip every bit, then add 1. The first bit becomes the sign: 0 is positive and 1 is negative.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Flip, then +1" phrase="One's complement with one extra step">
-            <p>
-              If you already know one&rsquo;s complement, you know two&rsquo;s complement - just add 1
-              to the result. That&rsquo;s the entire difference between the two.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>With 8 bits the range is −128 to 127. If your sensor gives 65,535 when you expect −1, you read a signed value as unsigned.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">18 in 8-bit binary: 00010010</p>
               <p className="step">One's complement: 11101101</p>

@@ -1,6 +1,6 @@
 .equation {
-  margin: 16px 0;
-  padding: 20px 24px;
+  margin: 0 0 12px;
+  padding: 12px 16px;
   border: 1px solid var(--line-hairline);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -8,16 +8,15 @@
 }
 .label {
   display: block;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  font-size: 0.9rem;
+    text-transform: none;
+  margin-bottom: 2px;
 }
 .math {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 8px 0;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
 }
 .math :global(.katex-display) {
   margin: 0;

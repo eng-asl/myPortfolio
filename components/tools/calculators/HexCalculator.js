@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -78,12 +77,8 @@ export function HexCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Memory addresses, color codes, register values - a lot of the numbers engineers work with
-            day to day show up in hex, not decimal. Being able to do quick arithmetic directly in hex
-            saves a constant back-and-forth conversion.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Memory addresses, register values and colours are all written in hex. Doing the math in hex saves you from converting every time.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -91,24 +86,15 @@ export function HexCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Hex has sixteen digits - 0 through 9, then A through F standing in for 10 through 15. Add
-              or subtract column by column exactly like decimal, except a column only carries once it
-              passes 15, not 9. Everything else about long addition, subtraction, multiplication, and
-              division carries straight over.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Hex has sixteen digits: 0 to 9, then A to F for 10 to 15. You add and subtract the same way as decimal, but you carry after 15.</p>
+        </ToolSection>
 
-          <Mnemonic tag="A to F = 10 to 15" phrase="Six extra digits, six extra letters">
-            <p>
-              The whole system hinges on remembering that A is 10 and F is 15 - everything in between
-              follows the alphabet in order. Once that maps in your head, hex arithmetic is just decimal
-              arithmetic that carries later.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>A is 10 and F is 15. FF is 255, the biggest value in one byte.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">2A (42) + F (15)</p>
               <p className="step">42 + 15 = 57</p>

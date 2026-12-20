@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/content";
-import { getAllPrompts } from "@/lib/prompts";
 import { getAllSecurityNotes } from "@/data/notes/security";
 import { getAllElectronicsNotes } from "@/data/notes/electronics";
 import { getAllVirtualizationNotes } from "@/data/notes/virtualization";
@@ -10,7 +9,6 @@ export const dynamic = 'force-static';
 
 export async function GET() {
   const posts = getAllPosts();
-  const prompts = getAllPrompts();
   const securityNotes = getAllSecurityNotes();
   const virtualizationNotes = getAllVirtualizationNotes();
 
@@ -38,13 +36,6 @@ export async function GET() {
       title: p.title,
       summary: p.summary,
       url: `/notes/${p.slug}`,
-      tags: p.tags
-    })),
-    ...prompts.map(p => ({
-      type: "prompt",
-      title: p.title,
-      summary: p.summary,
-      url: `/prompts/${p.slug}`,
       tags: p.tags
     })),
     ...engineeringTools.map(t => ({

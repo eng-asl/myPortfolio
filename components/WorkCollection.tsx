@@ -33,34 +33,57 @@ export function WorkEntry({ project, compact = false, category }: { project: Pro
       {compact && category === "apps-ui" && isPlaceholder && <p className={styles.imageNote}>Preview placeholder · app screenshots not yet added</p>}
       {compact && project.imageNote && <p className={styles.imageNote}>{project.imageNote}</p>}
       <div className={styles.entryMeta}><span>{project.website ? "Company website" : project.category}</span>{project.year && project.year !== "Client work" && <span>{project.year}</span>}</div>
-      <h3>{compact ? <Link href={destination}>{project.title}</Link> : project.title}</h3><p>{project.description}</p>
+      {compact && <h3><Link href={destination}>{project.title}</Link></h3>}<p>{project.description}</p>
       {compact ? <Link className={styles.action} href={destination}>Explore project <span aria-hidden="true">↗</span></Link> : <>
       {project.role && <p>{project.role}</p>}
       <ul className={styles.tags} aria-label="Project technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
       <p className={styles.outcome}>{project.outcome}</p>
-      {project.video && <figure className={styles.video}>
-        <video controls playsInline preload="metadata" poster={project.video.poster} aria-label={project.video.caption}>
-          <source src={project.video.src} type="video/mp4" />
-          Your browser does not support embedded video. <a href={project.video.src}>Open the project video</a>.
-        </video>
-        <figcaption>{project.video.caption}</figcaption>
-        <a className={styles.action} href={project.video.src} target="_blank" rel="noreferrer">Open video <span aria-hidden="true">↗</span></a>
-      </figure>}
-      {project.testimonial && <ClientTestimonial testimonial={project.testimonial} />}
       {project.imageNote && <p className={styles.imageNote}>{project.imageNote}</p>}
-      {project.links?.some(link => link.icon) && <ul className={styles.iconLinks} aria-label="Project links">{project.links.filter(link => link.icon).map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer" aria-label={link.label} title={link.label}><SocialIcon label={link.icon!} className={styles.brandIcon} /><span>{link.icon}</span></a></li>)}</ul>}
-      {project.links?.filter(link => !link.icon).map(link => link.href.startsWith("#") ? <Link className={styles.action} key={link.href} href={`/work/recognition/${link.href}`}>{link.label}<span aria-hidden="true">↗</span></Link> : <a className={styles.action} key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}
-      {project.gallery?.length ? (() => {
-        const images = <div>{project.gallery.map(image => <a key={image.src} href={image.src} target="_blank" rel="noreferrer"><PublicImage src={image.src} alt={image.alt} sizesPreset="project-gallery" loading="lazy" /></a>)}</div>;
-        return project.galleryOpen
-          ? <section className={`${styles.evidence} ${styles.evidenceOpen}`} aria-label={`${project.title} project images`}>{images}</section>
-          : <details className={styles.evidence}><summary>{project.galleryLabel ?? `View original project images (${project.gallery.length})`}</summary>{images}</details>;
-      })() : null}
-      {project.uiGallery?.length ? <details className={styles.mobileEvidence}><summary>Mobile app screens ({mobileScreens[project.slug]?.length ?? project.uiGallery.length})</summary>
-        {mobileScreens[project.slug] && <MobileScreenGallery screens={mobileScreens[project.slug]} project={project.title} />}
-        <details className={`${styles.evidence} ${styles.interfaces}`}><summary>View original UI images</summary><div>{project.uiGallery.map(image => <a key={image.src} href={image.src} target="_blank" rel="noreferrer"><PublicImage src={image.src} alt={image.alt} sizesPreset="project-detail" loading="lazy" /></a>)}</div></details>
-      </details> : null}
+      <ProjectVideos videos={project.videos} />
+      {project.testimonial && <ClientTestimonial testimonial={project.testimonial} />}
+      <ProjectLinks links={project.links} />
+      <ProjectImages images={project.gallery} title={project.title} />
+      <ProjectScreens project={project} />
       </>}
     </div>
   </article>;
+}
+
+// The sections below are the same on every project page. Each one shows only when the project has that content,
+// and everything is visible without opening anything.
+function ProjectVideos({ videos }: Pick<Project, "videos">) {
+  return videos?.map(video => <figure key={video.src} className={styles.video}>
+    <video controls playsInline preload="metadata" poster={video.poster} aria-label={video.caption}>
+      <source src={video.src} type="video/mp4" />
+      Your browser does not support embedded video. <a href={video.src}>Open the project video</a>.
+    </video>
+    <figcaption>{video.caption}</figcaption>
+  </figure>);
+}
+
+function ProjectLinks({ links = [] }: Pick<Project, "links">) {
+  const branded = links.filter(link => link.icon);
+  return <>
+    {branded.length > 0 && <ul className={styles.iconLinks} aria-label="Project links">{branded.map(link => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer"><SocialIcon label={link.icon!} className={styles.brandIcon} /><span>{link.label}</span></a></li>)}</ul>}
+    {links.filter(link => !link.icon).map(link => link.href.startsWith("#")
+      ? <Link className={styles.action} key={link.href} href={`/work/recognition/${link.href}`}>{link.label}<span aria-hidden="true">↗</span></Link>
+      : <a className={styles.action} key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}
+  </>;
+}
+
+function ProjectImages({ images, title }: { images: Project["gallery"]; title: string }) {
+  if (!images?.length) return null;
+  return <section className={styles.evidence} aria-label={`${title} images`}>
+    {images.map(image => <a key={image.src} href={image.src} target="_blank" rel="noreferrer"><PublicImage src={image.src} alt={image.alt} sizesPreset="project-gallery" loading="lazy" /></a>)}
+  </section>;
+}
+
+/** App screens cut out of the original sheets, then any sheet that has no cut-out screens. */
+function ProjectScreens({ project }: { project: Project }) {
+  const screens = mobileScreens[project.slug] ?? [];
+  const sheets = project.uiGallery?.filter(sheet => !screens.some(screen => screen.src === sheet.src));
+  return <>
+    {screens.length > 0 && <section className={styles.screens} aria-label={`${project.title} app screens`}><MobileScreenGallery screens={screens} project={project.title} /></section>}
+    <ProjectImages images={sheets} title={`${project.title} app design`} />
+  </>;
 }

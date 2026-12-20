@@ -245,7 +245,7 @@ test("the public AI generator route renders one Model Mission builder", async (t
   assert.match(html, /Model Mission/);
   assert.match(
     html,
-    /From problem to Python, one decision at a time\./,
+    /AI Script Generator/,
   );
   assert.match(html, /Predict a category/);
   assert.match(html, /Predict a number/);

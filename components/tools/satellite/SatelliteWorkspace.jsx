@@ -27,6 +27,7 @@ import SatelliteMath from "./SatelliteMath";
 import SatelliteLinkPlot from "./SatelliteLinkPlot";
 import SatelliteGiven from "./SatelliteGiven";
 import SatellitePrintSolution from "./SatellitePrintSolution";
+import { ToolHeader } from "../ToolHeader";
 import styles from "./SatelliteWorkspace.module.css";
 
 const bands = [
@@ -232,7 +233,7 @@ export default function SatelliteWorkspace({ slug, routeRoot = "satellite", loca
   const [values, setValues] = useState(() => initialValues(slug)),
     [history, setHistory] = useState([]),
     [notice, setNotice] = useState(""),
-    [revealed, setRevealed] = useState(false),
+    [revealed, setRevealed] = useState(true),
     [temperatureUnit, setTemperatureUnit] = useState("K"),
     [nfInput, setNfInput] = useState("nf");
   useEffect(() => {
@@ -373,7 +374,7 @@ export default function SatelliteWorkspace({ slug, routeRoot = "satellite", loca
   if (!tool) return null;
   const formulas = satelliteFormulas.filter((f) => f.tool === slug);
   return (
-    <article className={`${styles.workspace}`}>
+    <article className={`${styles.workspace} tool-inset`}>
       {data && revealed && !computation.error && (
         <SatellitePrintSolution
           tool={tool}
@@ -383,23 +384,16 @@ export default function SatelliteWorkspace({ slug, routeRoot = "satellite", loca
           mode={CALCULATION_MODE}
         />
       )}
-      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href={locale === "ar" ? "/ar/tools/" : "/tools/"}>{locale === "ar" ? "الأدوات" : "Tools"}</Link>
-        <span>/</span>
-        <Link href={`/${locale === "ar" ? "ar/" : ""}tools/category/${routeRoot === "rf" ? "rf-engineering" : "satellite"}/`}>{locale === "ar" ? (routeRoot === "rf" ? "هندسة الترددات اللاسلكية" : "الأقمار الصناعية") : (routeRoot === "rf" ? "RF Engineering" : "Satellite")}</Link>
-        <span>/</span>
-        <span aria-current="page">{locale === "ar" ? arabicToolNames[slug] : tool.title}</span>
-      </nav>
-      <header className={styles.heading}>
-        <p className={styles.kicker}>{tool.group}</p>
-        <h1>{locale === "ar" ? arabicToolNames[slug] : tool.title}</h1>
-        <p>{tool.summary}</p>
-        {locale === "ar" ? <p className={styles.muted}>المحتوى التفصيلي متاح بالإنجليزية، بينما الحسابات والوحدات والنتائج تعمل بنفس المحرك الهندسي.</p> : null}
-      </header>
+      <ToolHeader
+        title={locale === "ar" ? arabicToolNames[slug] : tool.title}
+        summary={locale === "ar" ? "الشرح بالإنجليزي، والحسابات والوحدات والنتايج شغالة زي النسخة الإنجليزي بالظبط." : tool.summary}
+        backHref={`/${locale === "ar" ? "ar/" : ""}tools/category/${routeRoot === "rf" ? "rf-engineering" : "satellite"}/`}
+        backLabel={locale === "ar" ? (routeRoot === "rf" ? "هندسة الترددات اللاسلكية" : "الأقمار الصناعية") : (routeRoot === "rf" ? "RF Engineering" : "Satellite")}
+      />
       {
         <>
           {satelliteInputs[slug] && (
-            <section className={styles.workbench} aria-label="Engineering calculator">
+            <section data-tool-body className={styles.workbench} aria-label="Engineering calculator">
               <form
                 className={styles.inputPanel}
                 onSubmit={(e) => {
@@ -415,7 +409,7 @@ export default function SatelliteWorkspace({ slug, routeRoot = "satellite", loca
                       key={p.name}
                       onClick={() => {
                         setValues((v) => ({ ...v, ...p.values }));
-                        setRevealed(false);
+                        setRevealed(true);
                       }}
                     >
                       {p.name}
@@ -625,9 +619,6 @@ export default function SatelliteWorkspace({ slug, routeRoot = "satellite", loca
                 <button data-action="calculate" type="submit" className={styles.calculate}>
                   {locale === "ar" ? "احسب واعرض النتائج" : "Calculate and show results"}
                 </button>
-                <p className={styles.muted}>
-                  Diagrams update as you edit. Run Calculate to refresh numerical results.
-                </p>
               </form>
               <div className={styles.outputPanel}>
                 {computation.error ? (

@@ -122,7 +122,7 @@ export default function VigenereExplorer() {
               {mode === 'vigenere'
                 ? 'Each letter of the message lines up with the keyword letter that shifts it, wrapping the keyword as many times as needed.'
                 : decode
-                  ? 'The first letters use the keyword; every letter after that is shifted by the plaintext letter this tool just recovered - reconstructed one step at a time, left to right.'
+                  ? 'The first letters use the keyword; every letter after that is shifted by the plaintext letter this tool just recovered. Reconstructed one step at a time, left to right.'
                   : 'The first letters use the keyword; every letter after that is shifted by the plaintext letter that came before it in the message itself.'}
             </p>
             <div className={styles.alphabet}>
@@ -140,7 +140,7 @@ export default function VigenereExplorer() {
       )}
       <p className={styles.note}>
         {mode === 'vigenere'
-          ? 'A repeating keyword is a weakness: once an attacker guesses the keyword length, each position becomes a plain shift cipher. Not secure encryption - do not use it to protect real secrets.'
+          ? 'A repeating keyword is a weakness: once an attacker guesses the keyword length, each position becomes a plain shift cipher. Not secure encryption. Do not use it to protect real secrets.'
           : 'Autokey removes the repeating-key weakness by folding the plaintext into the key stream itself, but it is still a classical substitution cipher, not secure encryption for real secrets.'}
       </p>
     </>

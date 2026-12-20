@@ -15,7 +15,7 @@ export default function FlybackSchematic({mode,phase,result:r,output,selected,on
   return <g key={name} data-bridge-diode={name} transform={`translate(${x1} ${y1}) rotate(${angle})`}><title>{`${name}: anode to cathode`}</title>{wire(`M0 0H${c-15}M${c+15} 0H${length}M${c-15} -13L${c+15} 0L${c-15} 13ZM${c+15} -17V17`)}</g>;
  };
  return <div className={ui.circuitSheet}>
- <div className={ui.sheetHeading}><span>COMPONENT SCHEMATIC / DCM FLYBACK</span><strong>{store?'Q1 ON · D5 blocks':transfer?'Q1 OFF · D5 conducts':'Q1 OFF · D5 blocks'}</strong></div>
+ <div className={ui.sheetHeading}><span>What the switch is doing</span><strong>{store?'Q1 ON · D5 blocks':transfer?'Q1 OFF · D5 conducts':'Q1 OFF · D5 blocks'}</strong></div>
  <svg className={ui.schematic} viewBox="0 0 1200 610" role="img" aria-label="Isolated flyback component schematic with bridge rectifier, input capacitor, N-channel MOSFET, coupled windings, output diode and load">
   <title>Component-level flyback power stage</title>
   <desc>Separate primary and secondary returns. AC rectification is not synchronized to the high-frequency switching phase. Gate drive is functional; protection, compensation and controller supply are not specified.</desc>

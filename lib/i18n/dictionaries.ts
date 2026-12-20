@@ -21,19 +21,16 @@ const dictionaries = {
       evidenceSub: "Explore the hardware, firmware, and integration work behind each project.",
       readProjectLog: "Read the complete project log",
       workbenchEyebrow: "WORKBENCH / LIVE",
-      workbenchHeading: "Tools built from the work.",
-      workbenchSub: "Practical helpers for calculations, code generation, and engineering decisions. Each tool explains what it assumes.",
-      openWorkbench: "Open the complete workbench",
+      workbenchHeading: "Tools I made and use.",
+      workbenchSub: "Type your values and get the answer. Free, and everything runs in your browser.",
+      openWorkbench: "See all the tools",
       open: "OPEN",
       brainEyebrow: "FIELD NOTES",
-      brainHeading: "A working digital brain.",
-      brainSub: "Walkthroughs, programming notes, electronics, Linux, networking, and reusable prompt guides.",
+      brainHeading: "Notes from what I study and build.",
+      brainSub: "Walkthroughs, programming notes, electronics, Linux and networking.",
       minRead: "MIN READ",
-      promptEyebrow: "PROMPT INDEX / QUICK ACCESS",
-      promptSub: "Search and reuse visual and technical prompt patterns without starting from an empty page.",
-      browsePrompts: "Browse prompt guides",
       browseNotes: "Read all engineering notes",
-      methodEyebrow: "OPERATING METHOD"
+      methodEyebrow: "HOW I WORK"
     }
   },
   ar: {
@@ -56,19 +53,16 @@ const dictionaries = {
       evidenceSub: "شوف الهاردوير والفيرموير وربط المكونات في كل مشروع.",
       readProjectLog: "شوف سجل المشاريع كامل",
       workbenchEyebrow: "ورشة العمل / شغالة دلوقتي",
-      workbenchHeading: "أدوات اتبنت من شغل حقيقي.",
-      workbenchSub: "أدوات عملية للحسابات وتوليد الكود وقرارات هندسية. كل أداة بتشرح إيه الافتراضات بتاعتها.",
-      openWorkbench: "افتح ورشة العمل كاملة",
+      workbenchHeading: "أدوات عملتها وبستخدمها.",
+      workbenchSub: "اكتب الأرقام وخد النتيجة. ببلاش، وكله شغال جوه المتصفح.",
+      openWorkbench: "شوف كل الأدوات",
       open: "افتح",
       brainEyebrow: "ملاحظات ميدانية",
-      brainHeading: "دماغ رقمي شغال.",
-      brainSub: "شروحات، ملاحظات برمجة، إلكترونيات، لينكس، شبكات، وأدلة برومبت جاهزة لإعادة الاستخدام.",
+      brainHeading: "ملاحظات من اللي بذاكره وببنيه.",
+      brainSub: "شروحات، ملاحظات برمجة، إلكترونيات، لينكس وشبكات.",
       minRead: "دقيقة قراءة",
-      promptEyebrow: "فهرس البرومبت / وصول سريع",
-      promptSub: "دوّر على أنماط برومبت بصرية وتقنية وأعد استخدامها من غير ما تبدأ من صفحة فاضية.",
-      browsePrompts: "تصفّح أدلة البرومبت",
       browseNotes: "تصفّح كل الملاحظات الهندسية",
-      methodEyebrow: "طريقة العمل"
+      methodEyebrow: "بشتغل إزاي"
     }
   }
 } as const;

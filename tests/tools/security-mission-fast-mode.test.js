@@ -18,9 +18,9 @@ test("the default entry mode is tool search, not the objective wizard", () => {
   assert.equal(state.navigatorTab, "tool");
 });
 
-test("the learning-level switch is tucked behind a disclosure, not shown open by default", () => {
+test("the options level is one compact group in the tool header", () => {
   const source = readFileSync("components/tools/security-mission/SecurityMissionShell.tsx", "utf8");
-  assert.match(source, /<details className=\{styles\.levelDisclosure\}>/);
+  assert.match(source, /className="tool-level" role="group"/);
 });
 
 test("SecurityExplanation opens the shared floating window instead of an inline dl panel", () => {

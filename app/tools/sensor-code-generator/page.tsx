@@ -154,7 +154,7 @@ export default function SensorCodeGeneratorPage() {
     <ToolShell
       slug="sensor-code-generator"
       title="Embedded Code Workbench"
-      description="Choose a sensor, communication workflow, or board interface. Start from a working example, adjust real wiring values, and copy a documented starter project."
+      description="Pick your sensor, your board and your pins. Copy the code and the wiring next to it."
     >
       <div className="embedded-workbench">
         <div className="embedded-family-tabs" role="tablist" aria-label="Embedded code family">
@@ -164,12 +164,11 @@ export default function SensorCodeGeneratorPage() {
               type="button"
               role="tab"
               aria-selected={selection.family === family.id}
-              aria-pressed={selection.family === family.id}
+              title={family.summary}
               onClick={() => chooseFamily(family.id)}
               key={family.id}
             >
-              <strong>{family.label}</strong>
-              <span>{family.summary}</span>
+              {family.label}
             </button>
           ))}
         </div>
@@ -182,29 +181,26 @@ export default function SensorCodeGeneratorPage() {
 
         <div className="embedded-workbench-grid">
           <section className="embedded-controls" aria-labelledby="embedded-configuration-title">
-            <div className="embedded-section-heading">
-              <span className="mono">CONFIGURATION</span>
-              <h2 id="embedded-configuration-title">Choose the hardware path</h2>
-            </div>
+            <h2 id="embedded-configuration-title">Your hardware</h2>
 
             <label className="tool-input">
-              <span>{selection.family === "sensor" ? "Sensor" : selection.family === "communication" ? "Communication workflow" : "Board interface"}</span>
+              <span>{selection.family === "sensor" ? "Sensor" : selection.family === "communication" ? "What to send" : "Interface"}</span>
               <select value={selection.target} onChange={(event) => chooseTarget(event.target.value)}>
                 {familyTargets.map((target) => (
-                  <option value={target.id} key={target.id}>{target.label} - {target.summary}</option>
+                  <option value={target.id} key={target.id}>{target.label}</option>
                 ))}
               </select>
             </label>
 
             <label className="tool-input">
-              <span>Target environment</span>
+              <span>Board and framework</span>
               <select value={selection.environment} onChange={(event) => chooseEnvironment(event.target.value)}>
                 {environments.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
               </select>
             </label>
 
             <label className="tool-input">
-              <span>Protocol or bus</span>
+              <span>Bus</span>
               <select
                 value={selection.protocol}
                 onChange={(event) => setSelection((current) => ({ ...current, protocol: event.target.value }))}
@@ -215,7 +211,7 @@ export default function SensorCodeGeneratorPage() {
 
             {activeSchema.length ? (
               <div className="embedded-parameter-group">
-                <h3>Wiring and calibration</h3>
+                <h3>Pins and calibration</h3>
                 {activeSchema.map((field) => (
                   <label className="tool-input" key={field.key}>
                     <span>{field.label}</span>
@@ -246,14 +242,11 @@ export default function SensorCodeGeneratorPage() {
           </section>
 
           <section className="embedded-output" aria-live="polite" aria-labelledby="embedded-output-title">
-            <div className="embedded-section-heading">
-              <span className="mono">GENERATED STARTER</span>
-              <h2 id="embedded-output-title">Code, wiring, and dependencies</h2>
-            </div>
+            <h2 id="embedded-output-title" className="sr-only">Code, wiring and libraries</h2>
             {!result.ok ? (
               <div className="embedded-error">
-                <strong>That combination is not available.</strong>
-                <p>Choose one of the environment and protocol pairs shown in the controls.</p>
+                <strong>I don&rsquo;t have code for this pair.</strong>
+                <p>Choose another board or bus from the lists.</p>
               </div>
             ) : (
               <>
@@ -268,10 +261,10 @@ export default function SensorCodeGeneratorPage() {
                     <ul>{result.notes.map((note: string) => <li key={note}>{note}</li>)}</ul>
                   </div>
                   <div>
-                    <h3>Dependencies</h3>
+                    <h3>Libraries</h3>
                     {result.dependencies.length ? (
                       <ul>{result.dependencies.map((dependency: any) => <li key={dependency.name}>{dependency.name} <code>{dependency.version}</code></li>)}</ul>
-                    ) : <p>Uses board-core libraries only.</p>}
+                    ) : <p>You don&rsquo;t need to install anything.</p>}
                   </div>
                 </div>
               </>

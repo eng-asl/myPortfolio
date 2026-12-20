@@ -54,14 +54,14 @@ const rawToolSearchSeeds: Record<string, ToolSearchSeed | readonly [string, stri
   "bridge-rectifier-designer": ["full wave bridge rectifier calculator", "Enter the transformer secondary, load current, diode drop, capacitance, and mains frequency to estimate DC output and ripple."],
   "linear-regulator-stability-designer": ["linear regulator capacitor and heat calculator", "Enter input voltage, output voltage, load current, and capacitor values to estimate regulator loss, heat, and headroom."],
   "security-command-builder": {
-    primaryQuery: "security command builder for authorized labs",
+    primaryQuery: "security command builder",
     example: "Choose an authorized network-enumeration objective and a lab target to build a safely quoted command with every flag explained.",
-    directAnswer: "Use Security Mission only for systems you own or are explicitly authorized to test. Choose an objective, tool, action, and lab target to build a safely quoted command, inspect every token, and export a repeatable runbook. The workbench teaches command structure; it does not grant authorization or replace scope, logging, and professional review.",
+    directAnswer: "Choose the goal, the tool and the target, and the command is written for you with every flag explained. You can copy it or download it as a runbook. Nothing runs from this page. Use it only on systems you own or are authorized to test.",
   },
   "gradify": {
     primaryQuery: "university GPA and graduation planner",
     example: "Enter completed courses and grades to calculate GPA, then use the Delta Engineering planner to test prerequisites and a semester-by-semester graduation path.",
-    directAnswer: "Use Gradify to calculate semester and cumulative GPA, compare grading scales, and plan a graduation path. Delta Engineering students can also import a transcript, check prerequisites, edit detected student details, and build semester plans. Always confirm program rules, course availability, and official records with the university before registration.",
+    directAnswer: "Choose your university, write your courses and grades, and you get the semester GPA and the cumulative GPA. If you study at Delta Engineering, you can import your transcript and plan the semesters left until graduation. Check the plan with your university before you register.",
   },
 };
 

@@ -9,7 +9,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -56,13 +55,8 @@ export function PercentageChangeCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Saying a value &ldquo;went up by 20&rdquo; means something different depending on where it
-            started. Percentage change fixes that - it always measures the change relative to where
-            you began, so a jump from 80 to 100 and a jump from 8,000 to 10,000 both read the same
-            way: up 25%.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Percentage change compares how much a value moved to where it started. From 80 to 100 and from 8,000 to 10,000 are both 25%.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -71,22 +65,15 @@ export function PercentageChangeCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              First find the plain change - new value minus old value. That number alone doesn&rsquo;t
-              mean much without context, so divide it by the old value to turn it into a fraction of
-              where you started. Multiply by 100 to read that fraction as a percentage.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Subtract the old value from the new one, divide by the old value, then multiply by 100.</p>
+        </ToolSection>
 
-          <Mnemonic tag="New minus Old, over Old" phrase="Always divide by where you started">
-            <p>
-              The easiest mistake is dividing by the new value instead of the old one. Anchor it:
-              percentage change always measures against the starting point, never the ending one.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Always divide by the old value, not the new one. A drop of 50% needs a rise of 100% to come back.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Old = 80, New = 100</p>
               <p className="step">(100 − 80) / 80 × 100</p>

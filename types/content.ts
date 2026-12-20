@@ -38,27 +38,6 @@ export interface WritingSeries {
   posts: Post[];
 }
 
-export interface PromptFrontmatter {
-  title: string;
-  summary: string;
-  tags: string[];
-  model: string;
-  publishedAt: string;
-  draft?: boolean;
-}
-
-export interface PromptItem {
-  slug: string;
-  title: string;
-  summary: string;
-  tags: string[];
-  model: string;
-  publishedAt: string;
-  draft: boolean;
-  content: string;
-  html: string;
-}
-
 export interface LibraryItem {
   slug: string;
   title: string;

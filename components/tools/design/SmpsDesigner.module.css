@@ -80,3 +80,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+.safety { margin:0 0 12px !important; padding:6px 12px; border-left:3px solid var(--state-alert); max-width:none !important; }
+.modes { margin:0 0 10px; gap:0; }
+.modes button { padding:6px 10px !important; text-align:center; }
+.targetFields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; margin-bottom:10px; }
+.targetFields label { align-content:end; font-size:.9rem; line-height:1.25; }
+.circuitSheet { margin-block:8px; }
+.sheetHeading { padding:6px 12px; font-size:.95rem; }
+.schematic { min-width:0; }
+.sheetValues { padding:8px 12px; gap:8px; }
+.sheetValues dt { margin-bottom:2px; font-size:.85rem; }
+.sheetNote { display:none; }
+.timeline { margin:8px 0; }
+.timeline > div { display:flex; justify-content:space-between; gap:8px; padding:4px 10px; }
+.timeline b { font-size:.85rem; }
+.results { grid-template-columns:1fr; gap:0; }
+.results > div { grid-template-columns:1fr auto; align-items:baseline; padding:6px 0; gap:10px; font-size:.95rem; }
+.results strong { font-size:1.05rem; }
+.workspace { gap:14px; }
+@media(min-width:1200px){.workspace{grid-template-columns:minmax(270px,.62fr) minmax(0,1.6fr) minmax(250px,.62fr);align-items:start}}
+@media(max-width:760px){.circuitSheet{overflow-x:auto}.schematic{min-width:760px}}

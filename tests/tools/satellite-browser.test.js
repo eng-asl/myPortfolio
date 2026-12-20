@@ -5,7 +5,7 @@ import { mkdir } from "node:fs/promises";
 import { satelliteCalculators } from "../../data/satellite-course.js";
 import { rfCalculators } from "../../data/rf-calculators.js";
 const base = process.env.TEST_BASE_URL || "http://127.0.0.1:3000";
-test("primary outputs require an explicit Calculate action", async () => {
+test("the example result is shown at once and Calculate keeps it", async () => {
   const browser = await puppeteer.launch({
     executablePath:
       process.env.CHROME_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -14,7 +14,7 @@ test("primary outputs require an explicit Calculate action", async () => {
   try {
     const page = await browser.newPage();
     await page.goto(base + "/tools/satellite/orbit/", { waitUntil: "networkidle0" });
-    assert.equal(await page.$("[data-result]"), null);
+    assert.ok(await page.$("[data-result]"));
     assert.ok(await page.$("[data-orbit-plot]"));
     await page.click('[data-action="calculate"]');
     assert.ok(await page.$("[data-result]"));

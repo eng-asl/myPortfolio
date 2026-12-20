@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -75,13 +74,8 @@ export function LedSeriesResistorCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            An LED has no built-in resistance to speak of - wire one straight to a battery and it
-            draws as much current as the supply can give, which is usually enough to destroy it in
-            about a second. The series resistor&rsquo;s only job is to eat the extra voltage the LED
-            doesn&rsquo;t need, so the current stays at a safe level.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>An LED does not limit its own current. If you connect it directly to the supply, it takes too much and burns. The series resistor is what protects it.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -89,25 +83,15 @@ export function LedSeriesResistorCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              An LED has a fixed forward voltage - the voltage it drops once it&rsquo;s lit, regardless
-              of the supply. Whatever voltage is left over from the supply has to be absorbed by
-              something else in the loop, or it forces too much current through the LED. That something
-              else is the resistor: it drops the leftover voltage while limiting current to whatever the
-              LED is rated for.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>The LED keeps its forward voltage, and the resistor takes what is left. Divide that leftover voltage by the current you want.</p>
+        </ToolSection>
 
-          <Mnemonic phrase="Source minus Forward, over Flow">
-            <p>
-              Subtract what the LED keeps (its forward voltage) from what the supply gives (source
-              voltage), then divide by how much current you want flowing. Leftover voltage, over desired
-              flow.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>If the exact value is not available, take the next higher one. The LED will be a little dimmer, but safe.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Vsupply = 5 V, Vforward = 2 V, I = 20 mA</p>
               <p className="step">R = (5 − 2) / 0.02</p>

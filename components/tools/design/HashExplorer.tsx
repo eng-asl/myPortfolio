@@ -63,7 +63,7 @@ export default function HashExplorer() {
         <label className={styles.field} style={{ gridColumn: '1 / -1' }}>
           Input
           <textarea value={text} maxLength={20000} onChange={(e) => setText(e.target.value)} spellCheck={false} />
-          <small>Hashed entirely in your browser - the text never leaves this page.</small>
+          <small>Hashed entirely in your browser. The text never leaves this page.</small>
         </label>
       </div>
       <p role="status">{notice}</p>

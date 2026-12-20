@@ -34,7 +34,7 @@ const parts: Record<string, [string, string]> = {
   ],
   switch: [
     "Switch and controller",
-    "PWM sets the ON interval. The displayed blocking voltage is only the ideal bus plus reflected voltage—not a MOSFET rating recommendation. Leakage spikes, a clamp/snubber, current sensing, gate drive, controller supply and protection are not modeled."
+    "PWM sets the ON interval. The displayed blocking voltage is only the ideal bus plus reflected voltage, not a MOSFET rating recommendation. Leakage spikes, a clamp/snubber, current sensing, gate drive, controller supply and protection are not modeled."
   ],
   diode: [
     "Secondary rectifier",
@@ -104,37 +104,22 @@ export default function SmpsDesigner() {
     : [];
   return (
     <>
-      <section className={styles.panel}>
-        <p className={styles.eyebrow}>One topology / Two input arrangements</p>
-        <h2>Where does the power come from?</h2>
-        <div className={ui.modes}>
-          {(["ac", "dc"] as Mode[]).map((m) => (
-            <button key={m} aria-pressed={mode === m} onClick={() => choose(m)}>
-              <strong>{m === "ac" ? "AC mains → isolated DC" : "DC source → isolated DC"}</strong>
-              <span>
-                {m === "ac"
-                  ? "Like a compact wall adapter: rectifier and reservoir first."
-                  : "Like a battery-fed isolated converter: no mains rectifier."}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p>
-          Both use a fixed-frequency DCM flyback model. Changing mode loads its example values. The
-          existing buck tool is a different, non-isolated step-down topology.
-        </p>
-      </section>
-      <p className={styles.error} role="note">
+      <p className={ui.safety} role="note">
         {mode === "ac"
-          ? "Mains safety: rectified mains can be lethal and capacitors can remain charged after unplugging. This is an educational estimator, not a safe-to-build schematic. Do not prototype the mains stage on a solderless breadboard."
-          : "DC-input safety: switching spikes and stored energy still require appropriate ratings and protection. A DC source is not automatically safe or isolated."}{" "}
-        A transformer symbol does not certify isolation. A qualified design review and hardware
-        testing are required.
+          ? "Rectified mains can kill, and the capacitors stay charged after you unplug. Use this to learn and estimate. It is not a schematic to build from."
+          : "Switching spikes and stored energy still need the right ratings and protection, even from a DC source."}{" "}
+        A real supply needs a qualified review and tests.
       </p>
       <div className={ui.workspace}>
         <section className={styles.panel}>
-          <p className={styles.eyebrow}>01 / Targets and assumptions</p>
-          <h2>Set the operating point</h2>
+          <h2>Your supply</h2>
+          <div className={ui.modes}>
+            {(["ac", "dc"] as Mode[]).map((m) => (
+              <button key={m} aria-pressed={mode === m} onClick={() => choose(m)}>
+                {m === "ac" ? "From AC mains" : "From DC"}
+              </button>
+            ))}
+          </div>
           <div className={ui.targetFields}>
             {fields.map((label, i) =>
               mode === "dc" && i === 8 ? null : (
@@ -153,11 +138,7 @@ export default function SmpsDesigner() {
               )
             )}
           </div>
-          <p className={styles.caption}>
-            ON + transfer must stay below 100%. Remaining time is idle. Example values illustrate
-            the model; they are not recommended component ratings.
-          </p>
-          <button onClick={() => choose(mode)}>Reset this example</button>
+          <button onClick={() => choose(mode)}>Reset</button>
           {error && (
             <p className={styles.error} role="alert">
               {error}
@@ -165,7 +146,6 @@ export default function SmpsDesigner() {
           )}
         </section>
         <section className={styles.panel}>
-          <p className={styles.eyebrow}>02 / Follow one switching cycle</p>
           <h2>{mode === "ac" ? "Mains-fed flyback" : "DC-fed flyback"}</h2>
           <div className={styles.toolbar}>
             {phases.map(([id, label]) => (
@@ -191,10 +171,6 @@ export default function SmpsDesigner() {
                   onSelect={setPart}
                 />
               </div>
-              <p className={styles.caption}>
-                Scroll horizontally on a small screen. Gold shows the highlighted path; dashed
-                control lines are not power wires.
-              </p>
               <div className={ui.timeline} aria-label="Cycle timing at minimum input">
                 {[r.duty, r.transfer, r.idle].map((v, i) => (
                   <div key={i} style={{ flex: v }} data-active={phase === phases[i][0]}>
@@ -220,11 +196,9 @@ export default function SmpsDesigner() {
           <h3>{parts[part][0]}</h3>
           <p aria-live="polite">{parts[part][1]}</p>
         </section>
-      </div>
       {r && (
-        <section className={styles.explainPanel}>
-          <p className={styles.eyebrow}>03 / Analytical results, not a bill of materials</p>
-          <h2>First-pass design estimates</h2>
+        <section className={styles.panel}>
+          <h2>First estimates</h2>
           <div className={ui.results}>
             {metrics.map(([label, v]) => (
               <div key={label}>
@@ -233,14 +207,14 @@ export default function SmpsDesigner() {
               </div>
             ))}
           </div>
-          <p>
-            Calculations include the entered secondary diode drop but otherwise assume lossless
-            transfer, ideal coupling and fixed frequency. At higher input voltage the controller
-            must reduce ON time. Voltage stresses shown are ideal lower estimates; they omit leakage
-            spikes and ringing. Do not select parts directly at these numbers.
-          </p>
         </section>
       )}
+      </div>
+      <p className={styles.note}>
+        The math counts the output diode drop and treats everything else as ideal. At a higher input the controller must
+        shorten the ON time. Real voltage stress is higher because of leakage spikes and ringing, so don&rsquo;t choose
+        parts right at these numbers.
+      </p>
       <section className={styles.foot}>
         <h2>How the calculation works</h2>
         <MathEquation

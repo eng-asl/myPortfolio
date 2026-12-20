@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -40,7 +39,7 @@ export function RcTimeConstantCalculator() {
             firstLabel="R"
             second="capacitor"
             secondLabel="C"
-            caption="R charges C - Vout is the voltage building up across the capacitor"
+            caption="R charges C. Vout is the voltage on the capacitor."
           />
         )}
       >
@@ -77,12 +76,8 @@ export function RcTimeConstantCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A capacitor doesn&rsquo;t charge instantly - it fills up like a bucket under a tap. A
-            resistor in the circuit controls how fast that bucket fills. Put the two together and
-            there&rsquo;s a single number that describes the pace: the RC time constant, tau (τ).
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>A capacitor doesn&rsquo;t charge at once. It fills like a bucket, and the resistor is the tap. The time constant τ tells you how fast.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -91,29 +86,15 @@ export function RcTimeConstantCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              A bigger resistor is a narrower tap - it slows the flow of charge into the capacitor. A
-              bigger capacitor is a bigger bucket - it takes more charge to fill to the same level. Slow
-              the flow or grow the bucket and either way, filling takes longer. So the time constant
-              just grows with both.
-            </p>
-            <p>
-              In one time constant, a charging capacitor reaches about 63% of its final voltage. After
-              roughly five time constants (5τ), it&rsquo;s considered fully charged for practical
-              purposes.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>A bigger resistor slows the flow and a bigger capacitor needs more charge, so both make it slower. After one τ it reaches about 63%.</p>
+        </ToolSection>
 
-          <Mnemonic tag="τ = RC" phrase="Resistance times Capacitance, that's it">
-            <p>
-              No division, no square roots - the two letters you fed in are the two letters you
-              multiply. If you can remember there&rsquo;s nothing else to the formula, you&rsquo;ve
-              remembered the formula.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>After 5τ you can treat it as full. With R in kΩ and C in µF, the answer comes out in ms.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">R = 10 kΩ, C = 100 µF</p>
               <p className="step">τ = 10,000 × 0.0001</p>

@@ -140,7 +140,7 @@ export default function OrbitInstrument({ values, results }) {
           <text x="28" y="392" className={styles.orbitSvgNote}>
             Solid and dashed sectors each span 5% of one period.
           </text>
-          {earthEnlarged ? <text x="28" y="370" className={styles.orbitSvgNote}>Earth marker enlarged for readability — not to scale.</text> : null}
+          {earthEnlarged ? <text x="28" y="370" className={styles.orbitSvgNote}>Earth marker enlarged for readability, not to scale.</text> : null}
         </svg>
       </div>
 

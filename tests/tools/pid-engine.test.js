@@ -229,3 +229,14 @@ test('calculatePidMetrics - only the most recent 30 history samples count toward
   });
   assert.strictEqual(metrics.steadyStateError, 0);
 });
+
+test('PID Engine - Kd is a brake: the same gains with Kd overshoot less', () => {
+  const peak = (kd) => {
+    const engine = createPidEngine();
+    for (let i = 0; i < 120 * 15; i += 1) {
+      engine.step({ dt: 1 / 120, mass: 1, damping: 0.8, target: 70, kp: 2, ki: 0.5, kd, plant: 'drone' });
+    }
+    return engine.getState().peakPosition;
+  };
+  assert.ok(peak(2) < peak(0) - 5, `expected Kd to cut the peak, got ${peak(0)} without and ${peak(2)} with`);
+});

@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -47,12 +46,8 @@ export function SquareRootCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Squaring a number means multiplying it by itself. A square root undoes that - it asks
-            &ldquo;what number, multiplied by itself, gives me this?&rdquo; It shows up anywhere areas
-            turn back into side lengths, or RMS calculations turn power back into voltage.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>The square root asks: which number, multiplied by itself, gives this one? You use it to go from an area back to a side length.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -60,24 +55,15 @@ export function SquareRootCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              12 × 12 = 144, so the square root of 144 is 12 - the operation just runs backward.
-              There&rsquo;s no simple arithmetic shortcut for most numbers (that&rsquo;s why calculators
-              exist for this), but the idea stays the same: find the number that, squared, lands exactly
-              on your target.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>12 × 12 = 144, so the square root of 144 is 12. Most numbers don&rsquo;t give a clean answer, so the result is rounded.</p>
+        </ToolSection>
 
-          <Mnemonic tag="√" phrase="What times itself gets you here">
-            <p>
-              Keep a handful of perfect squares memorized - 1, 4, 9, 16, 25, 36, 49, 64, 81, 100 - and
-              you can eyeball most everyday square roots, or at least bracket them, without reaching for
-              a calculator.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>To check the answer, multiply it by itself. You should get your number back.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">x = 144</p>
               <p className="step">12 × 12 = 144</p>

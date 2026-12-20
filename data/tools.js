@@ -1,9 +1,9 @@
 export const engineeringTools = [
   {
     id: "battery-estimator",
-    title: "ESP32 Battery Life & Power Estimator",
+    title: "ESP32 Battery Life Estimator",
     description:
-      "Calculate ESP32 battery life from sleep and active duty cycles. Estimates total runtime and average current draw.",
+      "Choose a board and a battery, then see how long it runs with deep sleep.",
     href: "/tools/battery-estimator",
     icon: "BATTERY_SYS",
     highlight: "Hardware & power",
@@ -13,7 +13,7 @@ export const engineeringTools = [
     id: "sensor-code-generator",
     title: "Sensor Code Generator",
     description:
-      "Generate Arduino, ESP-IDF, and PlatformIO boilerplate for common sensors to jumpstart hardware bring-up.",
+      "Choose a board and a sensor, set the pins, and copy the code for Arduino, PlatformIO or ESP-IDF.",
     href: "/tools/sensor-code-generator",
     icon: "CODE_GEN",
     highlight: "Firmware bring-up",
@@ -21,9 +21,9 @@ export const engineeringTools = [
   },
   {
     id: "pid-simulator",
-    title: "Interactive PID Simulator",
+    title: "PID Simulator",
     description:
-      "Tune proportional, integral, and derivative gains with a live physics loop to visualize system response.",
+      "Change Kp, Ki and Kd and watch a drone or a line follower react.",
     href: "/tools/pid-simulator",
     icon: "CONTROL_SYS",
     highlight: "Control systems",
@@ -33,7 +33,7 @@ export const engineeringTools = [
     id: "ai-script-generator",
     title: "AI Script Generator",
     description:
-      "A guided, step-by-step builder that generates a complete, runnable Python training project - not a snippet - for YOLO detection, sensor time-series, and edge image classification.",
+      "Choose the task, answer a few questions and take a full Python project for detection, sensor data or image classification.",
     href: "/tools/ai-script-generator",
     icon: "AI_GEN",
     highlight: "Edge ML",
@@ -41,9 +41,9 @@ export const engineeringTools = [
   },
   {
     id: "security-command-builder",
-    title: "Security Mission",
+    title: "Security Command Builder",
     description:
-      "Build, validate, and learn security-tool commands for authorized labs - 22/22 eCPPT objectives covered, with safe shell quoting and secret redaction built in.",
+      "Choose a security tool, fill the options and copy the command with every flag explained. Only for systems you have permission to test.",
     href: "/tools/security-command-builder",
     icon: "SECURITY_CLI",
     highlight: "Authorized security",
@@ -53,7 +53,7 @@ export const engineeringTools = [
     id: "gradify",
     title: "Gradify: GPA & Graduation Planner",
     description:
-      "Calculate university GPA, plan a target, and explore grading scales. Includes Delta engineering transcript import, prerequisite checks, semester planning, and PDF reports.",
+      "Calculate your GPA, plan the grades you need and check your university's grading scale. Delta Engineering students can import a transcript.",
     href: "/tools/gradify",
     icon: "GRADIFY",
     category: "Academic planning",

@@ -3400,96 +3400,6 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "tutorial-cover",
     "sizesPreset": "tool-card"
   },
-  "/media/optimized/tutorial-intro-embedded.webp": {
-    "source": "/media/optimized/tutorial-intro-embedded.webp",
-    "width": 1400,
-    "height": 788,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/240.webp",
-        "width": 240,
-        "bytes": 21434
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/320.webp",
-        "width": 320,
-        "bytes": 36434
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/480.webp",
-        "width": 480,
-        "bytes": 71836
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/640.webp",
-        "width": 640,
-        "bytes": 113826
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/960.webp",
-        "width": 960,
-        "bytes": 213774
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/1280.webp",
-        "width": 1280,
-        "bytes": 353946
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-intro-embedded/1400.webp",
-        "width": 1400,
-        "bytes": 398210
-      }
-    ],
-    "role": "tutorial-cover",
-    "sizesPreset": "tool-card"
-  },
-  "/media/optimized/tutorial-ros.webp": {
-    "source": "/media/optimized/tutorial-ros.webp",
-    "width": 1400,
-    "height": 788,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/240.webp",
-        "width": 240,
-        "bytes": 12160
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/320.webp",
-        "width": 320,
-        "bytes": 18958
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/480.webp",
-        "width": 480,
-        "bytes": 35726
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/640.webp",
-        "width": 640,
-        "bytes": 57088
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/960.webp",
-        "width": 960,
-        "bytes": 103036
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/1280.webp",
-        "width": 1280,
-        "bytes": 167714
-      },
-      {
-        "src": "/media/generated/responsive/media/optimized/tutorial-ros/1400.webp",
-        "width": 1400,
-        "bytes": 188058
-      }
-    ],
-    "role": "tutorial-cover",
-    "sizesPreset": "tool-card"
-  },
   "/media/portfolio/agribot-award-stage.jpg": {
     "source": "/media/portfolio/agribot-award-stage.jpg",
     "width": 1280,
@@ -3900,86 +3810,6 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
         "src": "/media/generated/responsive/media/portfolio/ic-esi-2026-team/1080.webp",
         "width": 1080,
         "bytes": 842644
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "gallery-thumb"
-  },
-  "/media/portfolio/lock-password.png": {
-    "source": "/media/portfolio/lock-password.png",
-    "width": 1280,
-    "height": 602,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/320.webp",
-        "width": 320,
-        "bytes": 38336
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/480.webp",
-        "width": 480,
-        "bytes": 76378
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/640.webp",
-        "width": 640,
-        "bytes": 118126
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/768.webp",
-        "width": 768,
-        "bytes": 170938
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/960.webp",
-        "width": 960,
-        "bytes": 245178
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-password/1280.webp",
-        "width": 1280,
-        "bytes": 337546
-      }
-    ],
-    "role": "gallery-evidence",
-    "sizesPreset": "gallery-thumb"
-  },
-  "/media/portfolio/lock-running.png": {
-    "source": "/media/portfolio/lock-running.png",
-    "width": 1280,
-    "height": 601,
-    "avif": [],
-    "webp": [
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/320.webp",
-        "width": 320,
-        "bytes": 36896
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/480.webp",
-        "width": 480,
-        "bytes": 75110
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/640.webp",
-        "width": 640,
-        "bytes": 122520
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/768.webp",
-        "width": 768,
-        "bytes": 168050
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/960.webp",
-        "width": 960,
-        "bytes": 243250
-      },
-      {
-        "src": "/media/generated/responsive/media/portfolio/lock-running/1280.webp",
-        "width": 1280,
-        "bytes": 343498
       }
     ],
     "role": "gallery-evidence",
@@ -5035,6 +4865,86 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     "role": "interface-screenshot",
     "sizesPreset": "gallery-thumb"
   },
+  "/media/portfolio/showcase/megasumo/megasumo-demo-2-poster.webp": {
+    "source": "/media/portfolio/showcase/megasumo/megasumo-demo-2-poster.webp",
+    "width": 1280,
+    "height": 576,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/320.webp",
+        "width": 320,
+        "bytes": 32064
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/480.webp",
+        "width": 480,
+        "bytes": 56056
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/640.webp",
+        "width": 640,
+        "bytes": 73666
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/768.webp",
+        "width": 768,
+        "bytes": 107528
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/960.webp",
+        "width": 960,
+        "bytes": 159258
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-2-poster/1280.webp",
+        "width": 1280,
+        "bytes": 222964
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "gallery-thumb"
+  },
+  "/media/portfolio/showcase/megasumo/megasumo-demo-poster.webp": {
+    "source": "/media/portfolio/showcase/megasumo/megasumo-demo-poster.webp",
+    "width": 1280,
+    "height": 576,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/320.webp",
+        "width": 320,
+        "bytes": 63794
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/480.webp",
+        "width": 480,
+        "bytes": 124176
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/640.webp",
+        "width": 640,
+        "bytes": 191864
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/768.webp",
+        "width": 768,
+        "bytes": 272696
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/960.webp",
+        "width": 960,
+        "bytes": 402324
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/megasumo/megasumo-demo-poster/1280.webp",
+        "width": 1280,
+        "bytes": 656972
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "gallery-thumb"
+  },
   "/media/portfolio/showcase/muscle-monitoring/cover-asl-v1.webp": {
     "source": "/media/portfolio/showcase/muscle-monitoring/cover-asl-v1.webp",
     "width": 1672,
@@ -5724,6 +5634,116 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     ],
     "role": "project-cover",
     "sizesPreset": "project-card"
+  },
+  "/media/portfolio/showcase/security-lock/proteus-door-open.webp": {
+    "source": "/media/portfolio/showcase/security-lock/proteus-door-open.webp",
+    "width": 2000,
+    "height": 940,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/320.webp",
+        "width": 320,
+        "bytes": 29938
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/480.webp",
+        "width": 480,
+        "bytes": 66426
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/640.webp",
+        "width": 640,
+        "bytes": 129728
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/768.webp",
+        "width": 768,
+        "bytes": 181886
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/960.webp",
+        "width": 960,
+        "bytes": 273734
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/1280.webp",
+        "width": 1280,
+        "bytes": 407266
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/1600.webp",
+        "width": 1600,
+        "bytes": 592946
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/1920.webp",
+        "width": 1920,
+        "bytes": 803224
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-door-open/2000.webp",
+        "width": 2000,
+        "bytes": 758634
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "gallery-thumb"
+  },
+  "/media/portfolio/showcase/security-lock/proteus-new-password.webp": {
+    "source": "/media/portfolio/showcase/security-lock/proteus-new-password.webp",
+    "width": 2000,
+    "height": 941,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/320.webp",
+        "width": 320,
+        "bytes": 29732
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/480.webp",
+        "width": 480,
+        "bytes": 65700
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/640.webp",
+        "width": 640,
+        "bytes": 127112
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/768.webp",
+        "width": 768,
+        "bytes": 181072
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/960.webp",
+        "width": 960,
+        "bytes": 267672
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/1280.webp",
+        "width": 1280,
+        "bytes": 401472
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/1600.webp",
+        "width": 1600,
+        "bytes": 583752
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/1920.webp",
+        "width": 1920,
+        "bytes": 792514
+      },
+      {
+        "src": "/media/generated/responsive/media/portfolio/showcase/security-lock/proteus-new-password/2000.webp",
+        "width": 2000,
+        "bytes": 755230
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "gallery-thumb"
   },
   "/media/portfolio/showcase/smart-mosque/cover.webp": {
     "source": "/media/portfolio/showcase/smart-mosque/cover.webp",
@@ -6879,6 +6899,101 @@ export const publicImageManifest: Record<string, PublicImageFamily> = {
     ],
     "role": "gallery-evidence",
     "sizesPreset": "gallery-thumb"
+  },
+  "/media/teaching/ic-esi-2026.jpg": {
+    "source": "/media/teaching/ic-esi-2026.jpg",
+    "width": 700,
+    "height": 573,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/teaching/ic-esi-2026/320.webp",
+        "width": 320,
+        "bytes": 94628
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/ic-esi-2026/480.webp",
+        "width": 480,
+        "bytes": 191608
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/ic-esi-2026/640.webp",
+        "width": 640,
+        "bytes": 310040
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/ic-esi-2026/700.webp",
+        "width": 700,
+        "bytes": 333304
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/teaching/scientific-day-poster.jpg": {
+    "source": "/media/teaching/scientific-day-poster.jpg",
+    "width": 1105,
+    "height": 574,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/320.webp",
+        "width": 320,
+        "bytes": 62688
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/480.webp",
+        "width": 480,
+        "bytes": 122462
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/640.webp",
+        "width": 640,
+        "bytes": 201816
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/768.webp",
+        "width": 768,
+        "bytes": 273130
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/960.webp",
+        "width": 960,
+        "bytes": 399270
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/scientific-day-poster/1105.webp",
+        "width": 1105,
+        "bytes": 472050
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
+  },
+  "/media/teaching/smart-irrigation-prototype.jpg": {
+    "source": "/media/teaching/smart-irrigation-prototype.jpg",
+    "width": 488,
+    "height": 568,
+    "avif": [],
+    "webp": [
+      {
+        "src": "/media/generated/responsive/media/teaching/smart-irrigation-prototype/320.webp",
+        "width": 320,
+        "bytes": 141156
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/smart-irrigation-prototype/480.webp",
+        "width": 480,
+        "bytes": 283620
+      },
+      {
+        "src": "/media/generated/responsive/media/teaching/smart-irrigation-prototype/488.webp",
+        "width": 488,
+        "bytes": 269236
+      }
+    ],
+    "role": "gallery-evidence",
+    "sizesPreset": "article"
   },
   "/media/tools/design/aes-hex-calculator-instrument-v2.png": {
     "source": "/media/tools/design/aes-hex-calculator-instrument-v2.png",

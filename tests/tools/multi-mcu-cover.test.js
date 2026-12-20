@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const portfolioSource = readFileSync("data/portfolio.ts", "utf8");
 const projectBlock = portfolioSource.slice(
@@ -8,17 +8,14 @@ const projectBlock = portfolioSource.slice(
   portfolioSource.indexOf('slug: "megasumo-autonomous-robot"')
 );
 
-test("Multi-MCU Security Lock uses an authored architecture SVG", () => {
-  assert.match(projectBlock, /image: asset\("\/media\/portfolio\/multi-mcu-security-lock-architecture\.svg"\)/);
-  const svg = readFileSync("public/media/portfolio/multi-mcu-security-lock-architecture.svg", "utf8");
-  for (const label of ["HMI MCU", "CONTROL MCU", "AUTHENTICATED UART", "KEYPAD", "DISPLAY", "EEPROM", "ALARM", "MOTOR DRIVER", "LOCK ACTUATOR", "TRUST BOUNDARY"]) {
-    assert.match(svg, new RegExp(label));
-  }
-  assert.doesNotMatch(svg, /<image\b|data:image|\.png|\.webp|\.jpe?g/i);
+test("the security lock shows its real Proteus screenshots, not a generated diagram", () => {
+  assert.doesNotMatch(projectBlock, /\.svg/);
+  const images = [...projectBlock.matchAll(/asset\("([^"]+)"\)/g)].map((match) => match[1]);
+  assert.equal(images.length, 2);
+  for (const image of images) assert.ok(existsSync(`public${image}`), image);
 });
 
-test("original Proteus evidence remains in the project gallery", () => {
-  assert.equal((projectBlock.match(/Original Proteus simulation/g) ?? []).length, 2);
-  assert.match(projectBlock, /lock-running\.png/);
-  assert.match(projectBlock, /lock-password\.png/);
+test("the security lock is called a simulation and links to its code", () => {
+  assert.match(projectBlock, /simulation in Proteus/);
+  assert.match(projectBlock, /github\.com\/eng-asl\/Door-Lock-System-Avr32/);
 });

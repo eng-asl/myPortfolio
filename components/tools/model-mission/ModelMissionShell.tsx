@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 
 import { useModelMission } from "@/lib/hooks/useModelMission";
 import {
@@ -16,6 +15,7 @@ import {
 import { MissionCodePanel } from "./MissionCodePanel";
 import { MissionStepPanel } from "./MissionStepPanel";
 import { WorkflowRail } from "./WorkflowRail";
+import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolDirectAnswer, ToolSearchHook, ToolSearchSchema } from "@/components/tools/ToolSearchHook";
 import styles from "./ModelMission.module.css";
 
@@ -141,65 +141,25 @@ export function ModelMissionShell() {
       } as React.CSSProperties}
     >
       <div className={styles.shell}>
-        <header className={styles.hero}>
-          <div>
-            <Link href="/tools/" className={styles.backLink}>
-              Back to tools
-            </Link>
-            <span className={styles.kicker}>AI / ML guided builder</span>
-            <h1>Model Mission</h1>
-            <p>
-              From problem to Python, one decision at a time.
-            </p>
-          </div>
-          <div className={styles.heroReadout}>
-            <span>Active mission</span>
-            <strong>{task.title}</strong>
-            <small>{task.technicalTerm}</small>
-          </div>
-        </header>
-
-        <ToolDirectAnswer slug="ai-script-generator" />
-        <ToolSearchSchema slug="ai-script-generator" />
-
-        <details className={styles.levelDisclosure}>
-          <summary>
-            Guided mode: safe defaults shown
-            {state.project.learningLevel !== "guided"
-              ? ` (currently: ${state.project.learningLevel})`
-              : ""}
-          </summary>
-          <div
-            className={styles.levelSwitch}
-            role="group"
-            aria-label="Explanation level"
-          >
-            {[
-              ["guided", "Guided", "Safe defaults"],
-              ["customize", "Customize", "More choices"],
-              ["advanced", "Advanced", "Production controls"],
-            ].map(([value, label, help]) => (
+        <ToolHeader title="AI Script Generator" summary="Choose the task, answer a few questions and take the Python file. The code updates on the right.">
+          <div className="tool-level" role="group" aria-label="How many options to show">
+            <span>Options</span>
+            {[["guided", "Basic"], ["customize", "More"], ["advanced", "All"]].map(([value, label]) => (
               <button
                 type="button"
                 key={value}
                 aria-pressed={state.project.learningLevel === value}
-                data-active={
-                  state.project.learningLevel === value
-                    ? "true"
-                    : "false"
-                }
-                onClick={() => dispatch({
-                  type: "set-learning-level",
-                  level: value,
-                })}
+                data-active={state.project.learningLevel === value ? "true" : "false"}
+                onClick={() => dispatch({ type: "set-learning-level", level: value })}
               >
-                <strong>{label}</strong>
-                <span>{help}</span>
+                {label}
               </button>
             ))}
           </div>
-        </details>
+        </ToolHeader>
+        <ToolSearchSchema slug="ai-script-generator" />
 
+        <div data-tool-body>
         <WorkflowRail
           activeStepId={state.stepId}
           onChoose={(stepId) => dispatch({
@@ -314,6 +274,9 @@ export function ModelMissionShell() {
           </div>
         </div>
 
+        </div>
+
+        <ToolDirectAnswer slug="ai-script-generator" />
         <ToolSearchHook slug="ai-script-generator" />
       </div>
     </section>

@@ -53,7 +53,7 @@
 .universityStatus p { margin: 6px 0 0; color: var(--text-secondary); font-size: .875rem; }
 .statusBadge { display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-size: .875rem; font-weight: 500; }
 .testedBadge { color: var(--text-primary); }
-.testedBadge > span { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-accent); border-radius: 50%; color: var(--text-accent); font-size: .75rem; }
+.testedBadge > span { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-accent); border-radius: 50%; color: var(--text-accent); font-size: .8125rem; }
 .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 20px; border-bottom: 1px solid var(--line-hairline); }
 .tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 65px; margin-bottom: -1px; padding: 10px 18px 12px; color: var(--text-secondary); background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; text-align: left; }
 .tabs button:hover { color: var(--text-primary); background: var(--bg-hover); }
@@ -66,8 +66,8 @@
 .panel { padding: 24px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--line-hairline); border-radius: 6px; }
 .panelHeading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; }
 .panelHeading h2 { margin-bottom: 0; }
-.eyebrow { display: block; margin: 0 0 8px; color: var(--text-secondary); font: 400 .6875rem/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-.scaleTag { flex-shrink: 0; padding: 4px 8px; color: var(--text-secondary); border: 1px solid var(--line-hairline); border-radius: 3px; font: 400 .6875rem/1.5 var(--font-mono); }
+.eyebrow { display: block; margin: 0 0 8px; color: var(--text-secondary); font: 400 .8125rem/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.scaleTag { flex-shrink: 0; padding: 4px 8px; color: var(--text-secondary); border: 1px solid var(--line-hairline); border-radius: 3px; font: 400 .8125rem/1.5 var(--font-mono); }
 .muted { margin-bottom: 16px; color: var(--text-secondary); font-size: 1rem; line-height: 1.65; }
 .entryMode { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 0; margin: 0 0 12px; border: 0; }
 .entryMode legend { float: left; display: flex; align-items: center; min-height: 44px; margin: 0 18px 0 0; color: var(--text-secondary); font-size: .875rem; }
@@ -76,7 +76,7 @@
 .courseHeaders,
 .courseRow { display: grid; grid-template-columns: minmax(120px, 1fr) 88px 190px 44px; gap: 10px; align-items: start; }
 .courseHeaders { margin-bottom: 8px; color: var(--text-secondary); font-size: .8125rem; }
-.courseHeaders small { color: var(--text-muted); font-size: .75rem; }
+.courseHeaders small { color: var(--text-muted); font-size: .8125rem; }
 .courseList { display: flex; flex-direction: column; gap: 12px; }
 .field .mobileLabel { display: none; }
 .iconButton { display: grid; place-items: center; flex-shrink: 0; min-width: 44px; min-height: 46px; padding: 4px; color: var(--text-secondary); background: transparent; border: 1px solid var(--line-hairline); font-size: 1.35rem !important; line-height: 1; }
@@ -89,7 +89,7 @@
 .addCourse:hover { color: var(--text-link-hover); }
 .priorDetails { margin-top: 18px; border-top: 1px solid var(--line-hairline); border-bottom: 1px solid var(--line-hairline); }
 .priorDetails summary { padding: 16px 0; min-height: 52px; color: var(--text-primary); cursor: pointer; font-size: .9375rem; }
-.priorDetails summary > span { margin-left: 8px; color: var(--text-muted); font-size: .75rem; }
+.priorDetails summary > span { margin-left: 8px; color: var(--text-muted); font-size: .8125rem; }
 .priorDetails .muted { margin-bottom: 16px; font-size: .875rem; }
 .priorDetails .twoFields { margin-bottom: 22px; }
 .twoFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -106,7 +106,7 @@
 .notice { margin: 12px 0 0; color: var(--text-secondary); font-size: .8125rem; }
 .notice:empty { display: none; }
 .draftActions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line-hairline); color: var(--text-muted); }
-.draftActions > span:last-child { margin-left: auto; font-size: .75rem; }
+.draftActions > span:last-child { margin-left: auto; font-size: .8125rem; }
 .helpText { margin: 12px 0 0; color: var(--text-secondary); font-size: .8125rem; line-height: 1.65; }
 .errorBox { margin-top: 18px; padding: 14px 16px; border-left: 2px solid var(--state-alert); background: var(--state-alert-a12); font-size: .875rem; }
 .errorBox ul { margin: 8px 0 0; padding-left: 18px; }
@@ -120,7 +120,7 @@
 .resultCard:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
 .resultLabel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 20px; }
 .resultLabel .eyebrow { margin: 0; color: var(--text-primary); }
-.liveIndicator { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: .6875rem; }
+.liveIndicator { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: .8125rem; }
 .liveIndicator::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 .gpaReadout { display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
 .gpaReadout strong { color: var(--text-accent); font: 500 4.25rem/1.1 var(--font-display); letter-spacing: -.06em; }
@@ -149,7 +149,7 @@
 .gradeTable { width: 100%; margin-top: 22px; border-collapse: collapse; text-align: left; font-size: .9375rem; }
 .gradeTable th,
 .gradeTable td { padding: 12px 10px; border-bottom: 1px solid var(--line-hairline); }
-.gradeTable thead th { color: var(--text-secondary); font-size: .75rem; font-weight: 400; }
+.gradeTable thead th { color: var(--text-secondary); font-size: .8125rem; font-weight: 400; }
 .gradeTable tbody th { color: var(--text-primary); font-weight: 600; }
 .gradeTable tbody td { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .gradeTable tbody td:nth-child(2) { color: var(--text-accent); font-family: var(--font-mono); }
@@ -162,7 +162,7 @@
 .plannerUnavailable > p { max-width: 720px; color: var(--text-secondary); }
 .plannerUnavailable .primaryButton { margin-top: 8px; }
 .loading { display: flex; align-items: center; min-height: 200px; padding: 32px; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--line-hairline); }
-.footerNote { display: flex; justify-content: space-between; gap: 24px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line-hairline); color: var(--text-secondary); font-size: .75rem; }
+.footerNote { display: flex; justify-content: space-between; gap: 24px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line-hairline); color: var(--text-secondary); font-size: .8125rem; }
 .footerNote p { flex: 1; margin: 0; max-width: 560px; }
 .footerNote p:last-child { text-align: right; }
 .footerNote a { color: var(--text-link); text-decoration: none; }
@@ -222,7 +222,7 @@
   .courseRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 44px; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line-hairline); }
   .courseName { grid-column: 1 / -1; }
   .field .mobileLabel { display: block; font-size: .8125rem; }
-  .mobileLabel small { color: var(--text-muted); font-size: .75rem; }
+  .mobileLabel small { color: var(--text-muted); font-size: .8125rem; }
   .removeCourse { align-self: end; }
   .courseRow .field :is(input, select) { padding-inline: 10px; }
   .twoFields { gap: 12px; }
@@ -240,7 +240,7 @@
   .gradeTable td { padding: 12px 6px; }
   .gradeTable { font-size: .875rem; }
   .customScale { grid-template-columns: minmax(0, 1fr); }
-  .footerNote { flex-direction: column; gap: 10px; font-size: .75rem; }
+  .footerNote { flex-direction: column; gap: 10px; font-size: .8125rem; }
   .footerNote p:last-child { text-align: left; }
   .plannerUnavailable { padding: 24px 18px; }
 }
@@ -286,4 +286,59 @@
   .printReport h1 { font-size: 24pt; }
   .printReport table { width: 100%; border-collapse: collapse; margin: 24px 0; }
   .printReport :is(th, td) { padding: 8px; border-bottom: 1px solid #bbb; text-align: left; }
+}
+
+/* Laptop fit: courses on the left, the GPA beside them, no scrolling for a normal semester. */
+.workspace { width: 100%; max-width: none; margin: 0; padding: 0 var(--page-gutter) 40px; }
+.workspace .eyebrow { display: none; }
+.workspace .resultLabel .eyebrow { display: block; font-family: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.workspace h2 { margin-bottom: 4px; font-size: 1.2rem; }
+.setup { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 20px; margin-bottom: 12px; }
+.setup .toolNavigation { gap: 0; margin: 0; }
+.setup .toolNavigation a { display: flex; align-items: center; min-height: 42px; padding: 6px 16px; text-decoration: none; }
+.setup .toolNavigation a + a { border-left: 0; }
+.setup .toolNavigation a[aria-current="page"] { color: var(--accent-on); background: var(--accent); border-color: var(--accent); }
+.setup .universityBar { flex: 1 1 460px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 0; background: none; border: 0; }
+.setup .universityField { flex-direction: row; align-items: center; gap: 10px; }
+.setup .universityField > span { flex: 0 0 auto; }
+.setup .universityField select { min-height: 42px; padding-block: 6px; }
+.setup .universityStatus { padding: 0; border: 0; }
+.setup .universityStatus p { display: none; }
+.panel, .resultCard { padding: 14px 16px; border-radius: 0; }
+.mainColumn, .calculator { gap: 12px; }
+.panelHeading { margin-bottom: 0; }
+.panel .muted { margin-bottom: 4px; font-size: .95rem; line-height: 1.45; }
+.entryMode { margin-bottom: 4px; }
+.entryMode legend, .entryMode label { min-height: 34px; }
+.courseHeaders { margin-bottom: 4px; }
+.courseList { gap: 8px; }
+.courseRow .field :is(input, select) { min-height: 40px; padding-block: 5px; }
+.courseRow .iconButton { min-height: 40px; }
+.addCourse { margin-top: 4px; }
+.priorDetails { margin-top: 6px; }
+.priorDetails summary { min-height: 0; padding: 10px 0; }
+.formActions { margin-top: 10px; }
+.draftActions { margin-top: 6px; padding-top: 4px; }
+.resultLabel { margin-bottom: 4px; }
+.gpaReadout strong { font-size: 3rem; }
+.gpaTrack { margin-top: 8px; }
+.resultExplanation { min-height: 0; margin: 8px 0; font-size: .9rem; line-height: 1.45; }
+.resultStats > div { padding: 6px 0; }
+.resultStats .cumulativeStat { padding-top: 8px; margin-top: 0; }
+.exportButtons { margin-top: 10px; }
+.formulaNote { margin-top: 10px; }
+.liveIndicator::before { border-radius: 0; }
+.sectionCards { gap: 14px; margin-bottom: 24px; }
+.sectionCard { gap: 8px; padding: 20px; text-decoration: none; }
+.sectionCard p { margin: 0; color: var(--text-secondary); font-size: 1rem; line-height: 1.5; }
+.sectionAction { padding-top: 12px; }
+.gradeTable { margin-top: 8px; }
+.gradeTable th, .gradeTable td { padding: 6px 10px; }
+.guideGrid { gap: 14px; }
+@media (max-width: 760px) {
+  .sectionCards { grid-template-columns: 1fr; }
+  .setup .universityBar { flex-basis: 100%; grid-template-columns: 1fr; }
+  .setup .toolNavigation { width: 100%; }
+  .setup .toolNavigation a { flex: 1; justify-content: center; min-height: 44px; padding: 4px 8px; font-size: .9rem; text-align: center; }
+  .courseRow .field :is(input, select), .courseRow .iconButton { min-height: 44px; }
 }

@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -47,12 +46,8 @@ export function CubeRootCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Cubing a number means multiplying it by itself twice more - a volume instead of an area. A
-            cube root undoes that: it asks what number, multiplied by itself three times, gives you
-            this one. Unlike square roots, negative numbers have real cube roots too.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>The cube root asks: which number, multiplied by itself three times, gives this one? You use it to go from a volume back to a side length.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -60,22 +55,15 @@ export function CubeRootCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              3 × 3 × 3 = 27, so the cube root of 27 is 3. It&rsquo;s the same idea as a square root,
-              just one multiplication deeper - which is exactly why it comes up when you&rsquo;re
-              working backward from a volume to a side length.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>3 × 3 × 3 = 27, so the cube root of 27 is 3. Negative numbers also work: the cube root of −8 is −2.</p>
+        </ToolSection>
 
-          <Mnemonic tag="∛" phrase="What times itself three times gets you here">
-            <p>
-              Keep a few perfect cubes handy - 1, 8, 27, 64, 125 - the same way you&rsquo;d keep perfect
-              squares handy. They cover most of the quick mental checks you&rsquo;ll actually need.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Remember 1, 8, 27, 64 and 125. They are the cubes of 1 to 5.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">x = 27</p>
               <p className="step">3 × 3 × 3 = 27</p>

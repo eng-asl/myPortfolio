@@ -118,7 +118,7 @@ test("home follows the approved editorial instrument composition", () => {
   assert.match(home, /className="portrait-instrument"/);
   assert.match(home, /className="project-ledger"/);
   assert.match(home, /className="tool-ledger"/);
-  assert.match(home, /className="brain-grid"/);
+  assert.match(home, /className="notes-list"/);
   assert.doesNotMatch(home, /PixelWorld|SystemHud|data-text=/);
   // The hero headline copy itself now lives in the i18n dictionary, not inline in the component.
   const dictionaries = read("lib/i18n/dictionaries.ts");

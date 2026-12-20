@@ -37,14 +37,13 @@ async function validateDirectory(dirPath, requiredFields) {
 }
 
 const writingResult = await validateDirectory("writing", ["title", "summary", "category", "tags", "publishedAt", "draft"]);
-const promptsResult = await validateDirectory("prompts", ["title", "summary", "tags", "model", "publishedAt", "draft"]);
 const libraryResult = await validateDirectory("library", ["title", "summary", "tags", "publishedAt", "draft", "rights", "attribution", "pdfPath"]);
 
-const totalFailures = [...writingResult.failures, ...promptsResult.failures, ...libraryResult.failures];
+const totalFailures = [...writingResult.failures, ...libraryResult.failures];
 
 if (totalFailures.length) {
   console.error(totalFailures.join("\n"));
   process.exit(1);
 }
 
-console.log(`Validated ${writingResult.files} articles, ${promptsResult.files} prompts, and ${libraryResult.files} library items.`);
+console.log(`Validated ${writingResult.files} articles and ${libraryResult.files} library items.`);

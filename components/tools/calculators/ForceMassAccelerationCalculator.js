@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -99,12 +98,8 @@ export function ForceMassAccelerationCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Push on something and it accelerates - how much it accelerates depends on how hard you
-            push and how much there is to move. Newton&rsquo;s second law is the sentence that pins
-            that relationship down exactly.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Newton&rsquo;s second law connects three things: how hard you push, how heavy the object is, and how fast it accelerates.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -113,23 +108,15 @@ export function ForceMassAccelerationCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Push twice as hard on the same object and it accelerates twice as fast - force and
-              acceleration scale together directly. But push the same amount on something twice as heavy
-              and it only accelerates half as fast - mass resists acceleration. Combine both
-              observations and force has to equal mass times acceleration.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Double the force and the acceleration doubles. Double the mass with the same force and the acceleration is cut in half.</p>
+        </ToolSection>
 
-          <Mnemonic tag="F = ma" phrase="Heavier needs harder">
-            <p>
-              Same shape as Ohm&rsquo;s Law&rsquo;s triangle: F on top, m and a on the bottom. Cover
-              what you want, multiply or divide whatever is left.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Use kg, m/s² and newtons. When you choose a robot motor, this is the force it must give before you add friction.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">m = 10 kg, a = 5 m/s²</p>
               <p className="step">F = 10 × 5</p>

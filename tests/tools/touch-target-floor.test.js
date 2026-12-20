@@ -22,8 +22,6 @@ test("the calculator finder's 'browse all calculators' link meets the 44px floor
 });
 
 test("Security Mission and Model Mission 'back to tools' links meet the 44px floor", () => {
-  const securityCss = read("components/tools/security-mission/SecurityMission.module.css");
-  const modelCss = read("components/tools/model-mission/ModelMission.module.css");
-  assert.match(securityCss, /\.backLink \{[^}]*min-height:\s*44px/s);
-  assert.match(modelCss, /\.backLink \{[^}]*min-height:\s*44px/s);
+  const css = read("app/tool-fit.css");
+  assert.match(css, /@media \(pointer: coarse\)[\s\S]*\.tool-head-back \{[^}]*min-height:\s*44px/);
 });

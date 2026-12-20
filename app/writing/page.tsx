@@ -37,11 +37,6 @@ export default function WritingPage() {
           <strong>Open the engineering document shelf</strong>
           <small>Read reference documents without leaving the site.</small>
         </Link>
-        <Link href="/prompts">
-          <span className="mono">PROMPTS / INDEX</span>
-          <strong>Reuse a visual or technical workflow</strong>
-          <small>Slash-style guides for repeatable results.</small>
-        </Link>
       </section>
 
       <section

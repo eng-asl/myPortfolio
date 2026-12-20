@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -69,13 +68,8 @@ export function RmsVoltageCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            An AC voltage is constantly changing - it doesn&rsquo;t sit at one value the way a battery
-            does. RMS voltage is the single steady number that would deliver the exact same heating
-            power as that constantly-changing AC signal, which is why it&rsquo;s what gets printed on
-            wall sockets instead of the peak voltage.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>AC voltage changes all the time, so one number is not enough to describe it. RMS is the DC voltage that gives the same heat in a resistor.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -84,23 +78,15 @@ export function RmsVoltageCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              A sine wave spends most of its time well below its peak - it only touches the very top for
-              an instant each cycle. Average the power delivered across the whole cycle (which means
-              squaring the voltage, averaging that, then rooting it back - Root Mean Square) and for a
-              clean sine wave, the answer always works out to the peak divided by √2.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>For a clean sine wave, RMS is the peak divided by √2. This is only true for a sine wave, not for a square wave or PWM.</p>
+        </ToolSection>
 
-          <Mnemonic tag="÷ √2" phrase="RMS is peak, taken down a notch">
-            <p>
-              For a sine wave, RMS is always about 70.7% of the peak (1 ÷ √2). Peak-to-peak is just
-              double the peak - keep those two divisions straight and the rest follows.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>RMS is about 70.7% of the peak. Egyptian mains at 220 V RMS reaches about 311 V at the peak.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Vpeak = 325 V (typical 230 V mains)</p>
               <p className="step">Vrms = 325 ÷ √2</p>

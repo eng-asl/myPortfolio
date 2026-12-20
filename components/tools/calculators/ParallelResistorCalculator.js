@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -74,12 +73,8 @@ export function ParallelResistorCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Wire resistors side by side instead of end to end and current suddenly has more than one
-            path home. More paths means less overall opposition - the combined resistance always ends
-            up lower than the smallest single resistor in the group.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Resistors side by side give the current more than one path, so the total resistance goes down.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -87,24 +82,15 @@ export function ParallelResistorCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Each resistor lets through a share of current proportional to how easily it conducts - its
-              conductance, which is just 1 ÷ R. Add more paths and you add more conductance, so the
-              shares add up. To turn that combined conductance back into a resistance, flip it once more
-              at the end.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Turn each resistor into 1 ÷ R, add them, then flip the result. That flip at the end is the step people forget.</p>
+        </ToolSection>
 
-          <Mnemonic tag="FAF" phrase="Flip, Add, Flip">
-            <p>
-              Flip every resistance to a fraction (1 ÷ R), add the fractions together, then flip the
-              total back over. Three steps, same order, every time - no matter how many resistors join
-              the party.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>The answer must be smaller than your smallest resistor. Two equal resistors give you half of one.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">R1 = 220 Ω, R2 = 330 Ω</p>
               <p className="step">1/R_total = 1/220 + 1/330 = 0.00758</p>

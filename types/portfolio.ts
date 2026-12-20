@@ -49,8 +49,8 @@ export interface TechnologyGroup {
 
 export interface WorkingMethodItem {
   step: string;
-  label: string;
-  description: string;
+  en: { label: string; description: string };
+  ar: { label: string; description: string };
 }
 
 export interface GalleryItem {
@@ -78,10 +78,8 @@ export interface Project {
   tags: string[];
   image: string;
   gallery?: GalleryItem[];
-  galleryLabel?: string;
-  /** Show the gallery images directly instead of inside a collapsed disclosure. */
-  galleryOpen?: boolean;
-  video?: { src: string; poster: string; caption: string };
+  /** Played on the page, in this order. */
+  videos?: { src: string; poster: string; caption: string }[];
   uiGallery?: GalleryItem[];
   imageNote?: string;
   links?: SocialLink[];

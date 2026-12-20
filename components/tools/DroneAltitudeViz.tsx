@@ -1,6 +1,9 @@
 "use client";
-import React, { useRef, useEffect } from "react";
+import React, { useCallback, useRef, useEffect } from "react";
+import { ModelViewer } from "@/components/model3d/ModelViewer";
+import type { DroneScene } from "@/components/model3d/pidScenes";
 import { createPidEngine, calculatePidMetrics } from "@/lib/tools/pid-physics";
+import { HistoryChart, type HistoryChartHandle } from "./HistoryChart";
 
 interface DroneAltitudeVizProps {
   kp: number;
@@ -17,22 +20,16 @@ interface DroneAltitudeVizProps {
 const FIXED_STEP_SEC = 1 / 120;
 const MAX_FRAME_SEC = 0.1;
 const HISTORY_INTERVAL_SEC = 1 / 30;
-const MAX_HEIGHT = 100;
-const VIEW_W = 1000;
-const VIEW_H = 260;
-const GROUND_Y = VIEW_H - 20;
-const CEILING_Y = 20;
-
-function heightToY(height: number) {
-  const clamped = Math.max(0, Math.min(MAX_HEIGHT, height));
-  return GROUND_Y - (clamped / MAX_HEIGHT) * (GROUND_Y - CEILING_Y);
-}
+const NONE: { id: string; text: string }[] = [];
 
 export function DroneAltitudeViz({ kp, ki, kd, target, mass, damping, isRunning, onMetricsUpdate, resetTrigger }: DroneAltitudeVizProps) {
-  const droneRef = useRef<SVGGElement>(null);
-  const targetLineRef = useRef<SVGLineElement>(null);
-  const trailRef = useRef<SVGPolylineElement>(null);
-  const thrustRef = useRef<SVGPathElement>(null);
+  const scene = useRef<DroneScene | null>(null);
+  const chart = useRef<HistoryChartHandle>(null);
+  const load = useCallback(async () => {
+    const { buildDrone } = await import("@/components/model3d/pidScenes");
+    scene.current = await buildDrone();
+    return scene.current;
+  }, []);
 
   const engineRef = useRef(createPidEngine());
   const simStateRef = useRef({
@@ -112,29 +109,8 @@ export function DroneAltitudeViz({ kp, ki, kd, target, mass, damping, isRunning,
 
       if (ranPhysics || !isRunning) {
         const state = engineRef.current.getState();
-        if (droneRef.current && targetLineRef.current && trailRef.current) {
-          const y = heightToY(state.position);
-          droneRef.current.setAttribute("transform", `translate(500, ${y})`);
-          const targetY = heightToY(target);
-          targetLineRef.current.setAttribute("y1", String(targetY));
-          targetLineRef.current.setAttribute("y2", String(targetY));
-
-          if (thrustRef.current) {
-            const intensity = Math.max(0, Math.min(1, (lastForce + 20) / 70));
-            thrustRef.current.setAttribute("opacity", String(0.15 + intensity * 0.7));
-          }
-
-          if (!isReducedMotion) {
-            const points = (state.history as any[]).map((h, i) => {
-              const hy = heightToY(h.position);
-              const x = 40 + (i / 300) * 120;
-              return `${x},${hy}`;
-            }).join(" ");
-            trailRef.current.setAttribute("points", points);
-          } else {
-            trailRef.current.setAttribute("points", "");
-          }
-        }
+        scene.current?.place(state.position, target, Math.max(0, Math.min(1, (lastForce + 20) / 70)));
+        chart.current?.draw((state.history as { t: number; position: number }[]).map((point) => ({ t: point.t, value: point.position })), target);
 
         if (timestampMs - simStateRef.current.lastMetricsUpdate > 200) {
           const metrics = calculatePidMetrics({ state, target, travelStartPos: simStateRef.current.travelStartPos });
@@ -167,29 +143,11 @@ export function DroneAltitudeViz({ kp, ki, kd, target, mass, damping, isRunning,
   }, [isRunning, kp, ki, kd, target, mass, damping, onMetricsUpdate]);
 
   return (
-    <div className="tool-canvas-frame">
-      <svg
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="pid-svg"
-        role="img"
-        aria-label="Drone hovering at its current altitude, with a dashed line marking the target height"
-        style={{ shapeRendering: "geometricPrecision", width: "100%", height: "240px", backgroundColor: "#050711", border: "1px solid #30395e" }}
-      >
-        <line x1="0" x2={VIEW_W} y1={GROUND_Y} y2={GROUND_Y} stroke="#3a4568" strokeWidth="3" />
-        <line ref={targetLineRef} className="pid-target" x1="0" x2={VIEW_W} y1={GROUND_Y} y2={GROUND_Y} stroke="var(--pixel-gold)" strokeWidth="2" strokeDasharray="6 6" />
-        <polyline ref={trailRef} className="pid-trail" fill="none" stroke="#d9a44173" strokeWidth="2" />
-
-        <g ref={droneRef} transform={`translate(500, ${GROUND_Y})`}>
-          <path ref={thrustRef} d="M -22 8 L -10 34 L 10 34 L 22 8 Z" fill="var(--pixel-cyan)" opacity="0.15" />
-          <line x1="-30" y1="0" x2="30" y2="0" stroke="var(--ink)" strokeWidth="3" />
-          <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--ink)" strokeWidth="3" />
-          <circle cx="-30" cy="0" r="9" fill="none" stroke="var(--ink)" strokeWidth="2" />
-          <circle cx="30" cy="0" r="9" fill="none" stroke="var(--ink)" strokeWidth="2" />
-          <circle cx="0" cy="-14" r="9" fill="none" stroke="var(--ink)" strokeWidth="2" />
-          <circle cx="0" cy="14" r="9" fill="none" stroke="var(--ink)" strokeWidth="2" />
-          <rect x="-10" y="-8" width="20" height="16" rx="3" fill="var(--pixel-cyan)" />
-        </g>
-      </svg>
+    <div className="pid-scene">
+      <div className="pid-view" role="img" aria-label="A drone beside a measuring pole. The gold frame is the target height.">
+        <ModelViewer load={load} labels={NONE} open={0} />
+      </div>
+      <HistoryChart ref={chart} title="Height" min={0} max={100} unit="%" label="Height of the drone over the last ten seconds, with the target as a dashed line" />
     </div>
   );
 }

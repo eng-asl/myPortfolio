@@ -9,7 +9,6 @@ import {
   CalculatorResults,
   CalculatorSelect,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -112,13 +111,8 @@ export function OhmsLawCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            Push electricity through a wire and three things share the room: how hard you&rsquo;re
-            pushing (voltage), how much charge is actually moving (current), and how much the wire
-            fights back against that flow (resistance). Squeeze one of them and the other two react.
-            Ohm&rsquo;s Law is just the sentence that keeps them honest.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>Voltage is the push, current is the flow, and resistance is what slows the flow. If you know two of them, you can find the third.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -130,25 +124,15 @@ export function OhmsLawCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Start from something intuitive: the harder you push (more voltage), the more current flows
-              - so current grows with voltage. Now add resistance: for the same push, a wire that
-              resists more lets less current through - so current shrinks as resistance grows. Put those
-              two observations together and current has to be voltage divided by resistance.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>More voltage gives more current. More resistance gives less current. So the current is the voltage divided by the resistance.</p>
+        </ToolSection>
 
-          <Mnemonic tag="VIR" phrase="Very Important Rule">
-            <p>
-              Stack the letters in a triangle - V on top, I and R side by side underneath. Cover the
-              quantity you&rsquo;re solving for; whatever is left tells you whether to multiply or
-              divide. Cover V and you&rsquo;re left with I next to R - multiply. Cover I or R and
-              you&rsquo;re left with V over the other - divide.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>Draw a triangle with V on top and I and R below. Cover the one you want and the other two show you the math.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Known: V = 12 V, R = 4 Ω</p>
               <p className="step">I = V ÷ R = 12 ÷ 4</p>

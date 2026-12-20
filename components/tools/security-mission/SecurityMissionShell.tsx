@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   useEffect,
   useState,
@@ -20,6 +19,7 @@ import { CommandPreviewPanel } from "./CommandPreviewPanel";
 import { SecurityMissionRail } from "./SecurityMissionRail";
 import { SecurityMissionStepPanel } from "./SecurityMissionStepPanel";
 import { WorkflowPreviewPanel } from "./WorkflowPreviewPanel";
+import { ToolHeader } from "@/components/tools/ToolHeader";
 import { ToolDirectAnswer, ToolSearchHook } from "@/components/tools/ToolSearchHook";
 import styles from "./SecurityMission.module.css";
 
@@ -113,13 +113,6 @@ export function SecurityMissionShell() {
     });
   };
 
-  const activeMission =
-    workflow?.title
-    ?? action?.title
-    ?? tool?.name
-    ?? objective?.title
-    ?? "Choose a mission";
-
   return (
     <section
       className={`${styles.root} asl-security-mission-shell`}
@@ -136,66 +129,23 @@ export function SecurityMissionShell() {
       } as React.CSSProperties}
     >
       <div className={styles.shell}>
-        <header className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <Link href="/tools/" className={styles.backLink}>
-              Back to tools
-            </Link>
-            <span className={styles.kicker}>Authorized command workbench</span>
-            <h1>Security Mission</h1>
-            <p>From objective to command, one choice at a time.</p>
-          </div>
-          <div className={styles.heroReadout}>
-            <span>Active mission</span>
-            <strong>{activeMission}</strong>
-            <small>
-              {state.project.mode} / {state.project.platform} / {state.project.shell}
-            </small>
-          </div>
-        </header>
-
-        <div className={styles.scopeBar} aria-label="Mission safety status">
-          <span><i data-status="safe" /> Local generation only</span>
-          <span><i data-status="scope" /> {state.project.authorizationContext.replaceAll("-", " ")}</span>
-          <span><i data-status="count" /> 109 tools / 159 actions</span>
-        </div>
-
-        <ToolDirectAnswer slug="security-command-builder" />
-
-        <details className={styles.levelDisclosure}>
-          <summary>
-            Every option is shown by default - narrow it down
-            {state.project.learningLevel !== "advanced" ? ` (currently: ${state.project.learningLevel})` : ""}
-          </summary>
-          <div
-            className={styles.levelSwitch}
-            role="group"
-            aria-label="Explanation level"
-          >
-            {[
-              ["guided", "Guided", "Required choices and safe defaults"],
-              ["customize", "Customize", "Common tuning and output choices"],
-              ["advanced", "Advanced", "Every option, no fields hidden"],
-            ].map(([value, label, help]) => (
+        <ToolHeader title="Security Command Builder" summary="Choose a tool, fill the options and copy the command. Nothing runs here. Use it only where you have permission.">
+          <div className="tool-level" role="group" aria-label="How many options to show">
+            <span>Options</span>
+            {[["guided", "Basic"], ["customize", "More"], ["advanced", "All"]].map(([value, label]) => (
               <button
                 type="button"
                 key={value}
                 aria-pressed={state.project.learningLevel === value}
-                data-active={
-                  state.project.learningLevel === value ? "true" : "false"
-                }
-                onClick={() => dispatch({
-                  type: "set-learning-level",
-                  level: value,
-                })}
+                data-active={state.project.learningLevel === value ? "true" : "false"}
+                onClick={() => dispatch({ type: "set-learning-level", level: value })}
               >
-                <strong>{label}</strong>
-                <span>{help}</span>
+                {label}
               </button>
             ))}
           </div>
-        </details>
-
+        </ToolHeader>
+        <div data-tool-body>
         <SecurityMissionRail
           currentStepId={state.stepId}
           onGoToStep={goToStep}
@@ -332,6 +282,9 @@ export function SecurityMissionShell() {
             )}
           </section>
         </div>
+        </div>
+
+        <ToolDirectAnswer slug="security-command-builder" />
         <ToolSearchHook slug="security-command-builder" />
       </div>
     </section>

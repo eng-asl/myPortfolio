@@ -34,8 +34,6 @@ const ROUTES = [
   "/notes/",
   "/notes/library/",
   "/notes/library/test-document/",
-  "/prompts/",
-  "/prompts/visual-direction-index/",
   "/contact/",
   "/tools/",
   "/tools/category/circuit-design/",
@@ -57,8 +55,6 @@ const screenshotRoutes = new Map([
   ["/contact/", "contact"],
   ["/work/", "work"],
   ["/writing/", "writing"],
-  ["/prompts/", "prompts"],
-  ["/prompts/visual-direction-index/", "prompt-detail"],
   ["/notes/library/", "library"],
   ["/notes/library/test-document/", "library-detail"],
   ["/tools/", "tools"],
@@ -482,13 +478,6 @@ test(
               const routeShellPaddingAsymmetry = routeShellPaddings.length
                 ? Math.max(...routeShellPaddings.map(({ left, right }) => Math.abs(left - right)))
                 : 0;
-              const promptGrid = document.querySelector(".asl-prompts-register .project-grid");
-              const promptGridRect = promptGrid?.getBoundingClientRect() ?? null;
-              const promptCard = document.querySelector(".asl-prompts-register .post-card");
-              const promptCardStyle = promptCard ? getComputedStyle(promptCard) : null;
-              // Promoted from h3 to h2 so the page doesn't skip a heading level (h1 straight to h3).
-              const promptCardHeading = promptCard?.querySelector("h2");
-              const promptCardSummary = promptCard?.querySelector("p");
               const routeIntro = document.querySelector(".asl-page > .page-intro");
               const routeIntroBefore = routeIntro ? getComputedStyle(routeIntro, "::before") : null;
               const routeIntroAfter = routeIntro ? getComputedStyle(routeIntro, "::after") : null;
@@ -673,12 +662,6 @@ test(
                 routeShellPaddingMin,
                 routeShellPaddingMax,
                 routeShellPaddingAsymmetry,
-                promptGridLeft: promptGridRect?.left ?? 0,
-                promptGridRight: promptGridRect?.right ?? doc.clientWidth,
-                promptCardBackground: promptCardStyle?.backgroundColor ?? "",
-                promptCardShadow: promptCardStyle?.boxShadow ?? "",
-                promptCardHeadingColor: promptCardHeading ? getComputedStyle(promptCardHeading).color : "",
-                promptCardSummaryColor: promptCardSummary ? getComputedStyle(promptCardSummary).color : "",
                 routeIntroBeforeDisplay: routeIntroBefore?.display ?? "none",
                 routeIntroAfterDisplay: routeIntroAfter?.display ?? "none",
                 routeIntroAfterRight: routeIntroAfter ? parseFloat(routeIntroAfter.right) || 0 : 0,
@@ -813,12 +796,6 @@ test(
             routeShellPaddingMin,
             routeShellPaddingMax,
             routeShellPaddingAsymmetry,
-            promptGridLeft,
-            promptGridRight,
-            promptCardBackground,
-            promptCardShadow,
-            promptCardHeadingColor,
-            promptCardSummaryColor,
             routeIntroBeforeDisplay,
             routeIntroAfterDisplay,
             routeIntroAfterRight,
@@ -958,30 +935,6 @@ test(
               failures.push(
                 `${route} @ ${viewport.label}: the measured-work label does not align to the content gutter ` +
                   `(${routeIntroAfterRight.toFixed(1)}px)`
-              );
-            }
-          }
-          if (route === "/prompts/" && viewport.width >= 1366) {
-            const expectedGutter = Math.min(72, Math.max(20, clientWidth * 0.04));
-            if (
-              promptGridLeft < expectedGutter - 1.5 ||
-              promptGridRight > clientWidth - expectedGutter + 1.5
-            ) {
-              failures.push(
-                `${route} @ ${viewport.label}: prompt cards touch a viewport edge ` +
-                  `(left=${promptGridLeft.toFixed(1)}, right=${promptGridRight.toFixed(1)})`
-              );
-            }
-            if (
-              promptCardBackground !== "rgb(18, 22, 28)" ||
-              promptCardShadow !== "none" ||
-              promptCardHeadingColor !== primaryTextColor ||
-              promptCardSummaryColor !== "rgb(138, 147, 161)"
-            ) {
-              failures.push(
-                `${route} @ ${viewport.label}: prompt cards retain legacy blue styling ` +
-                  `(${promptCardBackground}, ${promptCardShadow}, ` +
-                  `${promptCardHeadingColor}, ${promptCardSummaryColor})`
               );
             }
           }

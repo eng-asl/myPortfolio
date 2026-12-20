@@ -1,9 +1,9 @@
 .schematicScroll {
   overflow-x: auto;
   border: 1px solid var(--border-color, #8892a433);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--bg-surface);
-  margin: 1rem 0;
+  margin: 8px 0;
 }
 .schematic {
   display: block;
@@ -39,7 +39,7 @@
 .phases button {
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--border-color, #8892a466);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
@@ -55,7 +55,7 @@
 }
 .status {
   line-height: 1.7;
-  min-height: 3.5em;
+  
   color: var(--text-secondary);
 }
 .sources {
@@ -74,3 +74,5 @@
   gap: 0.6rem;
   margin-block: 1.2rem;
 }
+.schematic { max-height: min(400px, 54dvh); }
+.phases { margin-top: 0; }

@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -39,12 +38,8 @@ export function HexToAsciiConverter() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            This is ASCII-to-hex run backward: given the raw hex byte values a device sent or stored,
-            recover the readable text they were meant to represent. Useful the moment you&rsquo;re
-            staring at a hex dump and need to know what it actually says.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>This is the opposite of ASCII to hex. You have the raw bytes from a device and you want to read the text.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -53,22 +48,15 @@ export function HexToAsciiConverter() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              Split the hex string into pairs of digits - each pair is one byte, one character. Convert
-              each pair back to a decimal number, then look that number up in the ASCII table to get its
-              character. Line the characters up in order and you&rsquo;ve got the original text back.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Split the hex into pairs. Each pair is one byte, and each byte is one character in the ASCII table.</p>
+        </ToolSection>
 
-          <Mnemonic tag="Pair up, then look up" phrase="Two hex digits in, one character out">
-            <p>
-              Always split hex into pairs before converting - a lone digit isn&rsquo;t a byte. If the
-              string has an odd number of digits, something upstream dropped a character.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>If the number of digits is odd, a digit is missing. Check where you copied it from.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">Hex: 48 69</p>
               <p className="step">48 hex = 72 decimal = 'H'</p>

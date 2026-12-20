@@ -57,15 +57,15 @@ type MissionStepPanelProps = {
 };
 
 const STEP_COPY: Record<string, { title: string; description: string }> = {
-  goal: { title: "What do you want the model to do?", description: "Start with the prediction you need. The technical name stays visible so you learn the vocabulary while building." },
-  data: { title: "Choose the data source", description: "Use a learning dataset or point the generated script at your own files." },
-  inspect: { title: "Decide what to inspect", description: "Understand columns, shapes, missing values, and targets before training." },
-  split: { title: "Protect the final test", description: "Choose how much data trains, tunes, and honestly tests the model." },
-  prepare: { title: "Prepare data for the algorithm", description: "Handle missing values, scaling, categories, imbalance, or task-specific transforms." },
-  model: { title: "Choose and shape the model", description: "Begin with a readable baseline, then expose the parameters that change model behavior." },
-  train: { title: "Configure learning", description: "Set repeatable training values such as seed, epochs, batch size, and learning rate." },
-  evaluate: { title: "Choose evidence that matches the goal", description: "The generated script reports task-compatible metrics and keeps the test set separate." },
-  generate: { title: "Review the mission", description: "Your complete Python script updates in the code workspace as every decision changes." },
+  goal: { title: "What do you want the model to do?", description: "Choose what it should predict. The technical name is written beside it." },
+  data: { title: "Where is your data?", description: "Use a ready dataset to learn, or type the path of your own files." },
+  inspect: { title: "What do you want to check first?", description: "Look at the columns, the shapes and the missing values before training." },
+  split: { title: "How much data is for testing?", description: "Train on one part, tune on the second, and keep the last part for the final test." },
+  prepare: { title: "How should the data be prepared?", description: "Missing values, scaling, categories and unbalanced classes." },
+  model: { title: "Which model?", description: "Start with a simple one. Then change its settings and compare." },
+  train: { title: "How should it train?", description: "Seed, epochs, batch size and learning rate." },
+  evaluate: { title: "How will you know it works?", description: "The script prints the right metrics for the task, on the test part only." },
+  generate: { title: "Check everything", description: "The Python script is ready on the side. It changes with every choice you make." },
 };
 
 function lessonFor(stepId: string) {

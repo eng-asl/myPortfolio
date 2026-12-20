@@ -15,14 +15,14 @@ for (const { file, bands } of ROUTES) {
   test(`${file}: resistor diagram, band controls, and result precede all explanatory headings`, () => {
     const source = readFileSync(file, "utf8");
 
-    const diagramIndex = source.indexOf("<ResistorBandsDiagram");
+    const diagramIndex = source.indexOf("<ResistorView");
     const panelOpen = source.indexOf("<CalculatorPanel");
     const panelClose = source.indexOf("</CalculatorPanel>");
     const firstSwatchIndex = source.indexOf("<ColorSwatchPicker");
     const resultsIndex = source.indexOf("<CalculatorResults>");
     const learningIndex = source.indexOf("<CalculatorLearning>");
 
-    assert.ok(diagramIndex > -1, "ResistorBandsDiagram must be present");
+    assert.ok(diagramIndex > -1, "ResistorView must be present");
     assert.ok(diagramIndex > panelOpen && diagramIndex < panelClose, "diagram must be inside CalculatorPanel");
     assert.ok(diagramIndex < firstSwatchIndex, "diagram must precede the band selectors");
     assert.ok(firstSwatchIndex < resultsIndex, "band selectors must precede the result");
@@ -37,9 +37,8 @@ for (const { file, bands } of ROUTES) {
 test("ColorSwatchPicker preserves named labels, aria-pressed state, and relies on the shared focus-visible style rather than stacked borders", () => {
   const ui = readFileSync("components/tools/CalculatorUI.js", "utf8");
 
-  assert.match(ui, /aria-label=\{color\.name\}/);
+  assert.match(ui, /aria-label=\{`\$\{color\.name\}, \$\{bandMark\(color\)\}`\}/);
   assert.match(ui, /aria-pressed=\{selected\?\.name === color\.name\}/);
-  assert.match(ui, /<span className="sr-only">\{color\.name\}<\/span>/);
 
   const css = readFileSync("app/asl-tools.css", "utf8");
   const activeSwatchRule = css.match(/\.asl-calculator-shell \.swatch\.active\s*\{([^}]*)\}/s);
@@ -58,6 +57,6 @@ test("live resistor preview stays bound to the currently selected bands", () => 
   for (const { file } of ROUTES) {
     const source = readFileSync(file, "utf8");
     assert.match(source, /bandHexes/, `${file} should compute band colors from the selected state`);
-    assert.match(source, /<ResistorBandsDiagram bands=\{bandHexes\}/, `${file} must bind the diagram to live state`);
+    assert.match(source, /<ResistorView bands=\{bandHexes\}/, `${file} must bind the diagram to live state`);
   }
 });

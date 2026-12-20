@@ -8,7 +8,6 @@ import {
   CalculatorResult,
   CalculatorResults,
   LearningDisclosure,
-  Mnemonic,
   ToolSection,
   WorkedExample
 } from "../CalculatorUI";
@@ -51,12 +50,8 @@ export function WavelengthCalculator() {
       </CalculatorPanel>
 
       <CalculatorLearning>
-        <ToolSection title="What's going on">
-          <p>
-            A wave is a pattern that repeats as it travels - a radio signal, a sound, a ripple in
-            water. Wavelength is simply the physical length of one full repeat, measured in meters,
-            and it depends on how fast the wave travels and how often it repeats.
-          </p>
+        <ToolSection title="What does it mean?">
+          <p>The wavelength is the length of one full wave. It depends on how fast the wave travels and how many times it repeats each second.</p>
         </ToolSection>
 
         <ToolSection title="The formula">
@@ -65,24 +60,15 @@ export function WavelengthCalculator() {
         </ToolSection>
 
         <LearningDisclosure>
-          <ToolSection title="Build it up">
-            <p>
-              If a wave repeats faster (higher frequency) but travels at the same speed, each repeat has
-              to be squeezed into a shorter stretch of space - the wavelength shrinks. If it travels
-              faster without repeating any more often, each repeat gets to stretch out further before
-              the next one starts - the wavelength grows. Wavelength is speed shared out among however
-              many repeats happen per second.
-            </p>
-          </ToolSection>
+          <ToolSection title="How does it work?">
+          <p>Divide the speed by the frequency. A higher frequency means a shorter wave. Use 343 m/s for sound in air and about 3 × 10⁸ m/s for radio.</p>
+        </ToolSection>
 
-          <Mnemonic tag="λ = v/f" phrase="Faster repeats, shorter waves">
-            <p>
-              Frequency is on the bottom, so it works against wavelength: crank frequency up and
-              wavelength has to come down, for the same wave speed.
-            </p>
-          </Mnemonic>
+          <ToolSection title="What should I remember?">
+          <p>A Wi-Fi signal at 2.4 GHz has a wavelength of about 12.5 cm. This is why its antennas are small.</p>
+        </ToolSection>
 
-          <ToolSection title="Worked example">
+          <ToolSection title="Example">
             <WorkedExample>
               <p className="step">v = speed of light = 3 × 10⁸ m/s</p>
               <p className="step">f = 100 MHz (FM radio) = 1 × 10⁸ Hz</p>

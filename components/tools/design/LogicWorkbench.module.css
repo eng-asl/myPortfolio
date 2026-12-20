@@ -83,3 +83,13 @@
     margin-left: 0;
   }
 }
+
+/* Laptop: rules, circuit and truth table stand next to each other. */
+.bench { display: grid; gap: 14px; }
+@media (min-width: 1100px) {
+  .bench { grid-template-columns: minmax(300px, .75fr) minmax(0, 1.3fr) minmax(230px, .55fr); align-items: start; }
+  .bench .workspace { display: contents; }
+  .bench .rule { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px; }
+  .bench .rule b { flex-basis: 100%; }
+  .bench .rule label { flex: 1 1 70px; }
+}

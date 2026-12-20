@@ -107,7 +107,7 @@ export const satelliteTools = [
   tool(
     "frequency-bands",
     "Frequency Band Explorer",
-    "Compare microwave bands, services, wavelength and weather sensitivity.",
+    "Choose a frequency band and see its wavelength, what it is used for, and how much rain affects it.",
     0,
     "explorer",
     ["L, S, C, X, Ku, K and Ka bands", "FSS, MSS and BSS", "Wavelength", "Rain sensitivity"],
@@ -141,7 +141,7 @@ export const satelliteTools = [
   tool(
     "orbit",
     "Satellite Orbit and Kepler Workbench",
-    "Connect altitude, orbital shape, speed, period and Earth coverage.",
+    "Enter the altitude to get the speed, the period and how much of the Earth the satellite sees.",
     0,
     "workbench",
     [
@@ -205,7 +205,7 @@ export const satelliteTools = [
   tool(
     "look-angles",
     "GEO Look Angle Calculator",
-    "Point an earth-station antenna using azimuth, elevation and slant range.",
+    "Enter your location and the satellite position to know where to point the dish.",
     0,
     "calculator",
     ["Subsatellite point", "Azimuth and elevation", "Slant range", "Visibility"],
@@ -287,7 +287,7 @@ export const satelliteTools = [
   tool(
     "power-lifetime",
     "Satellite Power and Lifetime Calculator",
-    "Size beginning-of-life power for degradation and eclipse requirements.",
+    "Size the solar panels and the battery of a satellite for the end of its life.",
     1,
     "calculator",
     ["BOL and EOL", "Solar degradation", "Battery eclipse support", "Lifetime constraints"],
@@ -369,7 +369,7 @@ export const satelliteTools = [
   tool(
     "antenna",
     "Parabolic Dish and Antenna Designer",
-    "Relate dish size, aperture efficiency, gain and pointing tolerance.",
+    "Enter the dish size and the frequency to get the gain, the beam width and how well you must point it.",
     2,
     "calculator",
     ["Wavelength", "Physical and effective aperture", "Gain and dBi", "Beamwidth", "Sidelobes"],
@@ -409,7 +409,7 @@ export const satelliteTools = [
   tool(
     "rf-path",
     "RF Path, PFD and Received Power Calculator",
-    "Follow transmitted power through spreading and receive aperture.",
+    "Follow the power from the transmitter to the receiver and see how much arrives.",
     2,
     "calculator",
     ["Inverse square law", "EIRP", "PFD", "FSPL", "Friis received power", "Losses"],
@@ -449,7 +449,7 @@ export const satelliteTools = [
   tool(
     "noise-gt",
     "Noise, Noise Figure and G/T Workbench",
-    "Refer noise to an input plane and evaluate receiver sensitivity.",
+    "Enter the gains and losses of your receiver to get its noise temperature and G/T.",
     2,
     "workbench",
     [
@@ -512,7 +512,7 @@ export const satelliteTools = [
   tool(
     "link-budget",
     "Satellite Link Budget Workbench",
-    "Combine uplink, downlink and digital performance requirements.",
+    "Add the uplink, the downlink and the data rate to check that the link works.",
     3,
     "workbench",
     ["EIRP and path loss", "C/N0", "C/N", "Eb/N0", "FT composite links", "Margin", "Path noise"],
@@ -565,7 +565,7 @@ export const satelliteTools = [
   tool(
     "doppler-delay",
     "Doppler and Propagation Delay Tool",
-    "Separate carrier frequency shift from geometric signal flight time.",
+    "See how much the frequency shifts and how long the signal takes to arrive.",
     3,
     "calculator",
     ["Radial velocity", "Approach and recession", "One-way and round-trip delay"],
@@ -597,7 +597,7 @@ export const satelliteTools = [
   tool(
     "multiple-access",
     "Multiple Access, SCPC and TDMA Planner",
-    "Allocate limited satellite spectrum, time and transmit power.",
+    "See how many users can share one satellite transponder by frequency or by time.",
     3,
     "workbench",
     [

@@ -89,7 +89,7 @@ export function PixelWorld() {
           <rect className="pixel-web-anchor" x="410" y="150" width="8" height="8" />
         </g>
 
-        {/* Spider-Man pixel-art web-slinger - swings on animation */}
+        {/* Spider-Man pixel-art web-slinger. Swings on animation */}
         <g className="pixel-slinger-group">
           {/* Web strand from swing point */}
           <line className="pixel-web-line" x1="480" y1="136" x2="480" y2="200" />
