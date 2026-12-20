@@ -173,7 +173,7 @@ p { color: var(--ink-soft); }
 
 .page-intro { display: grid; min-height: auto; padding-top: 82px; padding-bottom: 56px; border-bottom: 2px solid var(--line); }
 .page-intro::before { display: block; width: 74px; height: 8px; margin-bottom: 28px; content: ""; background: var(--pixel-cyan); box-shadow: 16px 0 0 #4a547d, 32px 0 0 #2d355a; }
-.page-intro h1, .contact-lead h1, .not-found h1, .article-title-grid h1 { max-width: 980px; margin-bottom: 24px; font-size: clamp(2.5rem,7vw,5.7rem); text-shadow: 5px 5px 0 #1e2543; }
+.page-intro h1, .contact-lead h1, .article-title-grid h1 { max-width: 980px; margin-bottom: 24px; font-size: clamp(2.5rem,7vw,5.7rem); text-shadow: 5px 5px 0 #1e2543; }
 .page-lede { max-width: 70ch; color: #b9c1dc; font-family: var(--font-reading); font-size: 1.08rem; line-height: 1.75; }
 .archive-header { padding: 12px 14px; margin-bottom: 24px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
 
@@ -265,7 +265,6 @@ p { color: var(--ink-soft); }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--pixel-cyan); }
 .footer-bottom { padding-block: 20px; margin-top: 60px; color: var(--muted); border-top: 1px solid #30395e; font-size: 0.75rem; letter-spacing: .04em; }
 .footer-bottom a { min-height: 44px; color: var(--pixel-cyan); }
-.not-found { min-height: 70vh; padding-block: 100px; }
 :focus-visible { outline: 3px solid var(--pixel-cyan); outline-offset: 4px; }
 
 html.motion-enabled main { opacity: .99; transform: translateY(4px); }
@@ -334,7 +333,7 @@ body::before { border-width: 4px; }
   .profile-data > div  { display: grid; grid-template-columns: 74px 1fr; }
   .technology-rail { width: calc(100% - 28px); }
   .section-heading { display: grid; gap: 16px; }
-  .section-heading h2, .page-intro h1, .contact-lead h1, .not-found h1, .article-title-grid h1 { text-shadow: 3px 3px 0 #1e2543; }
+  .section-heading h2, .page-intro h1, .contact-lead h1, .article-title-grid h1 { text-shadow: 3px 3px 0 #1e2543; }
   .project-grid, .expertise-grid, .tutorial-grid  { display: grid; grid-template-columns: 1fr; }
   .expertise-item { min-height: auto; }
   .post-card  { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; padding: 16px; }

@@ -10,6 +10,10 @@ export interface ModelStage {
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const GHOST = 0.16;
+/** Idle turn of a free model, in radians per second. */
+const IDLE = 0.45;
+/** How long a free model keeps still, facing the viewer, after its values change. */
+const HOLD_MS = 6000;
 
 /** Draws only when something changed, so the page costs nothing while idle. */
 export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Map<string, HTMLElement>, instant: boolean): ModelStage {
@@ -40,6 +44,7 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = view.floor;
   floor.receiveShadow = true;
+  floor.visible = !view.free;
   scene.add(floor, model.root);
 
   // Each part gets its own copy of its materials, so a layer can fade without touching the others.
@@ -64,8 +69,25 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
   let shown = 0;
   let focus: string | null = null;
   let dragYaw = 0;
+  const pose = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), view.yaw);
+  const twist = new THREE.Quaternion();
+  const axis = new THREE.Vector3();
+  const speedNow = new THREE.Vector2(instant ? 0 : IDLE, 0);
+  /** The starting pose shows the readable side, so a held model turns back to it. */
+  const facing = pose.clone();
+  let holdUntil = 0;
+  let wake = 0;
+  /** Turns a free model around the screen's own axes, so it always follows the pointer. */
+  const tumble = (x: number, y: number) => {
+    pose.premultiply(twist.setFromAxisAngle(axis.set(0, 1, 0).applyQuaternion(camera.quaternion), x));
+    pose.premultiply(twist.setFromAxisAngle(axis.set(1, 0, 0).applyQuaternion(camera.quaternion), y)).normalize();
+  };
   let frame = 0;
   let lastTime = 0;
+  let lastX: number | null = null;
+  let lastY = 0;
+  let lastMove = 0;
+  let travelled = 0;
   let linkedAt = -1;
 
   const draw = (time = performance.now()) => {
@@ -94,7 +116,28 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
       }
       for (const item of layer.meshes) item.castShadow = layer.solid > 0.6;
     }
-    model.root.rotation.y = view.yaw + shown * view.turn + dragYaw;
+    if (view.free) {
+      if (lastX === null && time < holdUntil) {
+        if (instant) pose.copy(facing);
+        else pose.slerp(facing, 1 - Math.exp(-seconds * 5));
+        speedNow.set(0, 0);
+        if (pose.angleTo(facing) > 0.001) moving = true;
+        else {
+          // Still and facing the viewer: sleep until the hold ends, then spin again
+          window.clearTimeout(wake);
+          wake = window.setTimeout(request, holdUntil - time + 16);
+        }
+      } else if (lastX === null && !instant) {
+        const fade = 1 - Math.exp(-seconds * 1.4);
+        speedNow.x += (Math.sign(speedNow.x || 1) * IDLE - speedNow.x) * fade;
+        speedNow.y -= speedNow.y * fade;
+        tumble(speedNow.x * seconds, speedNow.y * seconds);
+        moving = true;
+      }
+      model.root.quaternion.copy(pose);
+    } else {
+      model.root.rotation.y = view.yaw + shown * view.turn + dragYaw;
+    }
 
     const { clientWidth: width, clientHeight: height } = canvas;
     // Narrow screens need more distance so the spread parts stay in view.
@@ -137,8 +180,8 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
 
   const listeners = new AbortController();
   const { signal } = listeners;
-  let lastX: number | null = null;
-  let downX = 0;
+  // A free model also turns up and down, so a finger on it must not scroll the page.
+  if (view.free) canvas.style.touchAction = "none";
   const ray = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const targetAt = (event: PointerEvent) => {
@@ -149,7 +192,12 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
     return ray.intersectObjects(model.targets, false)[0]?.object.name;
   };
   canvas.addEventListener("pointerdown", (event) => {
-    lastX = downX = event.clientX;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    lastMove = event.timeStamp;
+    travelled = 0;
+    speedNow.set(0, 0);
+    holdUntil = 0;
     canvas.setPointerCapture(event.pointerId);
   }, { signal });
   canvas.addEventListener("pointermove", (event) => {
@@ -157,17 +205,35 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
       if (model.targets) canvas.style.cursor = targetAt(event) ? "pointer" : "";
       return;
     }
-    dragYaw += (event.clientX - lastX) * 0.008;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    travelled += Math.abs(dx) + Math.abs(dy);
+    if (view.free) {
+      tumble(dx * 0.01, dy * 0.01);
+      const gap = Math.max(8, event.timeStamp - lastMove) / 1000;
+      speedNow.set((dx * 0.01) / gap, (dy * 0.01) / gap).clampLength(0, 14);
+      lastMove = event.timeStamp;
+    } else {
+      dragYaw += dx * 0.008;
+    }
     lastX = event.clientX;
+    lastY = event.clientY;
     request();
   }, { signal });
   canvas.addEventListener("pointerup", (event) => {
     lastX = null;
-    const name = Math.abs(event.clientX - downX) < 6 ? targetAt(event) : undefined;
+    // Held still before letting go: it was placed, not thrown
+    if (event.timeStamp - lastMove > 90) speedNow.set(0, 0);
+    const name = travelled < 6 ? targetAt(event) : undefined;
     if (name) model.onPick?.(name);
+    request();
   }, { signal });
-  canvas.addEventListener("pointercancel", () => { lastX = null; }, { signal });
+  canvas.addEventListener("pointercancel", () => { lastX = null; request(); }, { signal });
   model.redraw = request;
+  if (view.free) model.hold = () => {
+    holdUntil = performance.now() + HOLD_MS;
+    request();
+  };
 
   return {
     setOpen(value) {
@@ -180,6 +246,7 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
     },
     dispose() {
       cancelAnimationFrame(frame);
+      window.clearTimeout(wake);
       resize.disconnect();
       listeners.abort();
       scene.traverse((object) => {

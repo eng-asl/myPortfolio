@@ -1468,28 +1468,6 @@ h3 {
   line-height: 1.25;
 }
 
-.not-found {
-  display: grid;
-  min-height: 68vh;
-  padding-block: 100px;
-  place-content: center;
-  text-align: center;
-}
-
-.not-found h1 {
-  max-width: 700px;
-  font-size: clamp(3rem, 7vw, 6rem);
-  line-height: 1;
-}
-
-.not-found p:not(.eyebrow) {
-  color: var(--muted);
-}
-
-.not-found .button {
-  justify-self: center;
-}
-
 .site-footer {
   color: var(--night-text);
   background: var(--night);

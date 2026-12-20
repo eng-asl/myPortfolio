@@ -30,7 +30,7 @@ function ring(from: number, to: number, steps: number, extra = 0) {
 }
 
 /** An axial resistor soldered on a small board. The bands take the colours picked in the calculator. */
-export async function buildResistor(count: number, name = "R1"): Promise<ResistorModel> {
+export async function buildResistor(count: number, name = "R1", back = ""): Promise<ResistorModel> {
   const root = new THREE.Group();
   const { parts, part } = createParts(root);
   const stage = part("resistor", [0, 0, 0], [0, 0, 0], [0, 1]);
@@ -53,7 +53,23 @@ export async function buildResistor(count: number, name = "R1"): Promise<Resisto
   });
   const boardTop = new THREE.MeshStandardMaterial({ map: top, roughness: 0.5 });
   const edge = material(0xb7a25e, 0.8);
-  const board = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 2.1), [edge, edge, boardTop, edge, edge, edge]);
+  const under = paint(1024, 384, (c) => {
+    c.fillStyle = "#123a2b";
+    c.fillRect(0, 0, 1024, 384);
+    c.fillStyle = "#c9ccd0";
+    for (const x of [91, 933]) {
+      c.beginPath();
+      c.arc(x, 192, 26, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.fillStyle = "#e9ece6";
+    c.font = "700 58px Arial";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText(back, 512, 192);
+  });
+  const boardBack = new THREE.MeshStandardMaterial({ map: under, roughness: 0.5 });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 2.1), [edge, edge, boardTop, boardBack, edge, edge]);
   board.position.y = -0.62;
   board.receiveShadow = true;
   stage.add(board);

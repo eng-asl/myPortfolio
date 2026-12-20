@@ -1,0 +1,13 @@
+section.page { display: grid; margin-inline: auto; justify-items: center; align-content: center; gap: 14px; min-height: 76vh; padding-block: 24px 56px; text-align: center; }
+.digits { display: flex; align-items: center; gap: 10px; }
+.digits button { width: 76px; height: 92px; padding: 0 0 10px; border: 1px solid var(--asl-text-secondary); background: linear-gradient(var(--band), var(--band)) bottom / 100% 12px no-repeat; color: var(--asl-text); font-size: 60px; font-weight: 700; line-height: 1; cursor: pointer; }
+.digits button:hover { border-color: var(--asl-gold); }
+.digits span { font-size: 40px; color: var(--asl-text); }
+.model { width: min(100%, 720px); height: clamp(290px, 46vh, 430px); margin-block: -24px; }
+.model > div { height: 100%; grid-template-rows: minmax(0, 1fr); }
+.page h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.2; text-shadow: none; }
+.page p { max-width: 60ch; margin: 0; }
+.page p[data-found] { color: var(--asl-gold); font-weight: 600; }
+.page nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.page nav a + a { color: var(--asl-text); background: transparent; border-color: var(--asl-text-secondary); }
+.page nav a + a:hover { border-color: var(--asl-gold); }

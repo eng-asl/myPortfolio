@@ -29,7 +29,8 @@ export interface Model3D {
   root: THREE.Group;
   parts: ModelPart[];
   anchors: Record<string, THREE.Object3D>;
-  view: { yaw: number; turn: number; closed: number; open: number; pitch: number; lookClosed: number; lookOpen: number; floor: number; fit?: number };
+  /** With `free`, the model spins slowly and can be thrown around to any angle. It then has no floor. */
+  view: { yaw: number; turn: number; closed: number; open: number; pitch: number; lookClosed: number; lookOpen: number; floor: number; fit?: number; free?: boolean };
   links?: Link[];
   /** Parts that react to a click, by object name. */
   targets?: THREE.Object3D[];
@@ -38,6 +39,8 @@ export interface Model3D {
   tick?: (seconds: number) => boolean;
   /** Filled in by the stage: ask for a new frame after changing the model. */
   redraw?: () => void;
+  /** Set by the stage for a free model: stop spinning and face the viewer for a while. */
+  hold?: () => void;
 }
 
 export type Vec3 = [number, number, number];
