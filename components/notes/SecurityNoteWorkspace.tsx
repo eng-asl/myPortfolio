@@ -24,6 +24,7 @@ import { slugifyHeading } from "@/lib/ai-markdown";
 import type { NoteWindowPosition } from "./useNoteDraggable";
 import MathEquation from "@/components/tools/design/MathEquation";
 import { NoteTerminal } from "./NoteTerminal";
+import { LAB_SECTION, NoteLab } from "./labs/NoteLab";
 import { PayloadFigure } from "./PayloadFigure";
 import { DiagramPlate } from "./DiagramPlate";
 import { XorLab } from "./XorLab";
@@ -317,7 +318,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
   }, [note.diagrams]);
 
   const tocItems: TocItem[] = useMemo(() => {
-    return note.parts.map((part) => {
+    const items: TocItem[] = note.parts.map((part) => {
       if (part.tocSubheadings) {
         return {
           id: `part-${part.id}`,
@@ -347,7 +348,8 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
         subheadings
       };
     });
-  }, [note.parts]);
+    return note.lab ? [...items, { ...LAB_SECTION, subheadings: [] }] : items;
+  }, [note.parts, note.lab]);
 
   const captureTrigger = (event?: React.MouseEvent<HTMLElement>) => {
     if (event?.currentTarget instanceof HTMLElement) {
@@ -1141,6 +1143,7 @@ export function SecurityNoteWorkspace({ note, navigation }: SecurityNoteWorkspac
             )}
           </article>
         </div>
+        {note.lab ? <NoteLab lab={note.lab} /> : null}
       </div>
 
       <FloatingNoteWindow

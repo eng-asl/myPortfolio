@@ -30,7 +30,7 @@ test("security note data, Markdown generator, shared article pages, and componen
     "app/notes/security/page.tsx",
     "app/notes/security/[folder]/page.tsx",
     "app/notes/security/[folder]/[slug]/page.tsx",
-    ...readdirSync("components/notes").map((name) => join("components/notes", name))
+    ...readdirSync("components/notes", { recursive: true }).filter((name) => /\.\w+$/.test(name)).map((name) => join("components/notes", name))
   ];
 
   for (const file of filesToCheck) {

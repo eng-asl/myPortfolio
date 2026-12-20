@@ -316,6 +316,8 @@ export interface SecurityNoteEntry {
   references?: NoteReferenceLink[];
   authorAttributionNote?: string;
   inlineInspectorsOnly?: boolean;
+  /** Adds an exercise at the end of the note. The name picks it from components/notes/labs. */
+  lab?: "rms";
 }
 
 export interface SecurityFolderEntry {

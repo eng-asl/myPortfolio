@@ -3,11 +3,14 @@ import { createParts, cylinder, material, mesh, paint, type Model3D } from "./mo
 
 export interface ResistorModel extends Model3D {
   setBands: (colors: string[]) => void;
+  /** 0 is cold, 1 is glowing. */
+  setHeat: (heat: number) => void;
 }
 
 const BODY = 1.5;
 const CAP = 0.36;
 const WAIST = 0.29;
+const HOT = new THREE.Color(0x5a1606);
 
 /** Radius of the painted body at a position from -BODY to BODY: two round caps and a thinner middle. */
 function radiusAt(x: number) {
@@ -27,7 +30,7 @@ function ring(from: number, to: number, steps: number, extra = 0) {
 }
 
 /** An axial resistor soldered on a small board. The bands take the colours picked in the calculator. */
-export async function buildResistor(count: number): Promise<ResistorModel> {
+export async function buildResistor(count: number, name = "R1"): Promise<ResistorModel> {
   const root = new THREE.Group();
   const { parts, part } = createParts(root);
   const stage = part("resistor", [0, 0, 0], [0, 0, 0], [0, 1]);
@@ -46,7 +49,7 @@ export async function buildResistor(count: number): Promise<ResistorModel> {
     c.strokeRect(236, 158, 552, 196);
     c.font = "700 54px Arial";
     c.textAlign = "center";
-    c.fillText("R1", 512, 128);
+    c.fillText(name, 512, 128);
   });
   const boardTop = new THREE.MeshStandardMaterial({ map: top, roughness: 0.5 });
   const edge = material(0xb7a25e, 0.8);
@@ -94,6 +97,17 @@ export async function buildResistor(count: number): Promise<ResistorModel> {
         surface.metalness = metal ? 0.75 : 0;
         surface.roughness = metal ? 0.3 : 0.45;
       });
+      model.redraw?.();
+    },
+    setHeat(heat) {
+      // The light paint has to darken first, or the red glow only washes it out.
+      const surface = body.material as THREE.MeshStandardMaterial;
+      surface.color.set(0xdcc596).lerp(HOT, Math.min(1, heat * 1.6));
+      for (const item of [body, ...bands]) {
+        const glow = item.material as THREE.MeshStandardMaterial;
+        glow.emissive.set(0xff2a00);
+        glow.emissiveIntensity = heat ** 1.5 * (item === body ? 2.4 : 0.8);
+      }
       model.redraw?.();
     }
   };

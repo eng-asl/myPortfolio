@@ -10,6 +10,7 @@ export const rmsPeakAverageNote: SecurityNoteEntry = {
   "updatedAt": "2026-12-06",
   "difficulty": "Fundamentals",
   "readingTime": 5,
+  "lab": "rms",
   "tags": [
     "Electronics",
     "AC",

@@ -1,0 +1,67 @@
+.exercise { min-width: 0; scroll-margin-top: 0; }
+.exercise h2 { margin: 0 0 12px; color: var(--asl-text); font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+.lab { --lab-blue: #7db4dc; min-width: 0; border: 1px solid var(--asl-line); background: var(--asl-surface); }
+:global(:root[data-theme="light"]) .lab { --lab-blue: #1f6a9c; }
+.loading { display: grid; place-items: center; min-height: 100%; margin: 0; color: var(--asl-text-secondary); }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--asl-line); }
+.steps button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; color: var(--asl-text-secondary); background: none; border: 0; border-bottom: 2px solid transparent; font-size: 1rem; font-weight: 600; text-align: start; cursor: pointer; }
+.steps button + button { border-inline-start: 1px solid var(--asl-line); }
+.steps b { color: var(--asl-gold); }
+.steps button:hover, .steps [aria-current] { color: var(--asl-text); }
+.steps [aria-current] { border-bottom-color: var(--asl-gold); }
+
+.body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr); }
+.view { display: grid; min-width: 0; height: min(440px, calc(100svh - 285px)); min-height: 330px; padding: 12px; }
+.panel { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 18px; border-inline-start: 1px solid var(--asl-line); }
+.panel p { margin: 0; color: var(--asl-text); font-size: 1rem; line-height: 1.5; }
+
+.panel :global(.tool-range) { grid-template-columns: 6.4rem minmax(0, 1fr) 5.4rem; }
+
+.heat { position: relative; min-width: 0; min-height: 0; height: 100%; }
+.heat > div:first-child { position: absolute; inset: 0; }
+.heatNames { position: absolute; inset-inline: 0; top: 8%; display: grid; grid-template-columns: 1fr 1fr; margin: 0; text-align: center; pointer-events: none; }
+.heatNames span { color: var(--asl-text); font-size: 1.1rem; font-weight: 700; }
+
+.chart { width: 100%; height: 100%; min-height: 0; }
+.chart text { fill: var(--asl-text); font-size: 17px; }
+.grid { stroke: var(--asl-line); stroke-width: 1; }
+.axis { stroke: var(--asl-text-secondary); stroke-width: 1.5; }
+.curve { fill: none; stroke: var(--asl-gold); stroke-width: 3; stroke-linejoin: round; }
+.above { fill: var(--asl-gold); opacity: 0.28; }
+.below { fill: var(--lab-blue); opacity: 0.28; }
+.level line { stroke-width: 2.5; stroke-dasharray: 9 6; }
+.level[data-tone="rms"] line { stroke: var(--lab-blue); }
+.level[data-tone="mean"] line { stroke: var(--asl-text); }
+.level text { font-weight: 600; }
+.level[data-tone="rms"] text { fill: var(--lab-blue); }
+
+.shapes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.shapes button { min-height: 40px; padding: 4px 6px; color: var(--asl-text-secondary); background: var(--asl-page); border: 1px solid var(--asl-line); font-size: 0.95rem; cursor: pointer; }
+.shapes button + button { border-inline-start: 0; }
+.shapes [aria-pressed="true"] { color: var(--accent-on); background: var(--gold-500); }
+
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--asl-line); border: 1px solid var(--asl-line); }
+.values div { padding: 8px 12px; background: var(--asl-page); }
+.values dt { color: var(--asl-text-secondary); font-size: 0.9rem; }
+.values dd { margin: 0; color: var(--asl-text); font-size: 1.25rem; font-weight: 700; }
+
+.levelControl { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.action { min-height: 40px; min-width: 150px; padding: 6px 14px; color: var(--accent-on); background: var(--gold-500); border: 0; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.action:disabled { opacity: 0.45; cursor: default; }
+.panel .task { padding-inline-start: 12px; border-inline-start: 3px solid var(--lab-blue); font-weight: 600; }
+.panel .task[data-done] { border-color: var(--asl-gold); }
+
+@media (pointer: coarse) {
+  .action, .shapes button { min-height: 44px; }
+}
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps button { padding-inline: 12px; font-size: 0.95rem; }
+  .steps button:nth-child(3) { border-inline-start: 0; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .panel :global(.tool-range) { grid-template-columns: minmax(0, 1fr) 8.4rem; }
+  .view { height: auto; min-height: 0; aspect-ratio: 1.75; padding: 4px; }
+  .chart text { font-size: 24px; }
+  .panel { padding: 14px; border-inline-start: 0; border-top: 1px solid var(--asl-line); }
+}
