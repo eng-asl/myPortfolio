@@ -59,11 +59,11 @@
   - [Smart Mosque Model](https://eng-asl.com/work/embedded-iot/smart-mosque-model/): Applied IoT model for automatically managing mosque energy and ventilation.
   - [AgriBot Architecture](https://eng-asl.com/work/embedded-iot/agribot-architecture/): An agricultural robot that combines crop selection, fertilizer recommendations, leaf-disease diagnosis, and remote device management through Firewire OTA.
   - [Wireless ROV Control System](https://eng-asl.com/work/embedded-iot/wireless-rov-control/): An ESP32 control system with NRF24L01+ radios for bidirectional telemetry and commands between an operator and a remotely operated vehicle.
-  - [Multi-MCU Security Lock](https://eng-asl.com/work/embedded-iot/multi-mcu-security-lock/): An access-control prototype that separates the human-machine interface from the electronic control unit to limit the effect of physical tampering.
+  - [Multi-MCU Security Lock](https://eng-asl.com/work/embedded-iot/multi-mcu-security-lock/): A door lock with two microcontrollers. The keypad and the screen are outside the door. The password and the motor are inside. So if someone pulls the keypad off the wall, they still don't have the password. I wrote the drivers and both programs in C, and tested it as a simulation in Proteus.
   - [Firewire Enterprise OTA](https://eng-asl.com/work/embedded-iot/firewire-enterprise-ota/): A remote firmware and hardware management platform for edge devices, with version tracking, device assignment, and health telemetry.
 - [Robotics](https://eng-asl.com/work/robotics/): Physical autonomous builds that sense, actuate, and respond in real environments.
   - [AVR32 Autonomous Car](https://eng-asl.com/work/robotics/amit-avr-autonomous-car/): Graduation project for the AMIT Embedded Systems Diploma: an AVR-based autonomous car that detects and avoids obstacles using an ultrasonic sensor and servo motor.
-  - [MegaSumo Autonomous Robot](https://eng-asl.com/work/robotics/megasumo-autonomous-robot/): Competition firmware and sensor logic for an autonomous sumo robot, built around fast control loops and arena-tuned behavior.
+  - [MegaSumo Autonomous Robot](https://eng-asl.com/work/robotics/megasumo-autonomous-robot/): A sumo robot that fights on its own, with no remote. Four ultrasonic sensors look for the other robot, one on each side. Four line sensors watch for the white edge, so it doesn't drive out of the ring. I wrote the code that decides where it goes.
   - [Rocket League ESP32 Car](https://eng-asl.com/work/robotics/rocket-league-esp32/): A wireless ESP32 vehicle controlled with synchronized PS4 controller input over Bluetooth.
   - [Human Follower Car](https://eng-asl.com/work/robotics/human-follower-car/): A mobile robot that combines ultrasonic and vision sensing to detect and follow a moving person.
 - [Apps & UI Design](https://eng-asl.com/work/apps-ui/): Companion mobile apps, Flutter interfaces, and control surfaces built for hardware products.
@@ -90,8 +90,8 @@
 - [Unit conversion tools](https://eng-asl.com/tools/category/conversions/): Temperature and capacitance converters with explicit units and assumptions.
 - [Number-system tools](https://eng-asl.com/tools/category/number-systems/): Binary, hexadecimal, complements, shifts, and multi-base conversion tools.
 - [Physics and math tools](https://eng-asl.com/tools/category/physics-math/): Motion, force, wavelength, frequency, percentages, roots, and logarithm calculators.
-- [Satellite](https://eng-asl.com/tools/category/satellite/): Plan orbit geometry, spacecraft power, propagation timing, and end-to-end satellite links with connected engineering calculators.
-- [RF Engineering](https://eng-asl.com/tools/category/rf-engineering/): Plan carriers and antennas, trace RF paths, evaluate receiver noise, and estimate multiple-access capacity.
+- [Satellite](https://eng-asl.com/tools/category/satellite/): Orbits, dish pointing, satellite power and the full link budget.
+- [RF Engineering](https://eng-asl.com/tools/category/rf-engineering/): Bands, antennas, signal path, receiver noise and sharing a channel.
 - [Gradify](https://eng-asl.com/tools/gradify/): University GPA calculation and a Delta Engineering transcript and graduation planner.
 - [Model Mission](https://eng-asl.com/tools/ai-script-generator/): Guided computer vision project builder with YOLO26, YOLOE open-vocabulary detection, monocular depth, and U-Net segmentation examples.
 - [Sensor Code Generator](https://eng-asl.com/tools/sensor-code-generator/): Arduino, ESP-IDF, and PlatformIO code for sensors, I2C, SPI, UART, Bluetooth, Wi-Fi, ESP-NOW, and other embedded interfaces.
