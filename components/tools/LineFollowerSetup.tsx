@@ -11,6 +11,7 @@ export interface CarDesign extends CarSpec {
   spot: number; maxSpeed: number; lag: number; skid: number; sensitivity: number;
 }
 export type PresetKey = keyof typeof CAR_PRESETS | "custom";
+const SENSOR_COUNTS = Object.fromEntries(Array.from({ length: 16 }, (_, i) => [String(i + 1), `${i + 1} sensor${i ? "s" : ""}`]));
 
 export function designFrom(key: keyof typeof CAR_PRESETS): CarDesign {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -30,8 +31,8 @@ interface Props {
   onCustom: (object: THREE.Object3D | null) => void;
 }
 
-const select = (id: string, label: string, value: string, options: Record<string, string>, onChange: (value: string) => void) => (
-  <div className="lf-pick">
+const select = (id: string, label: string, value: string, options: Record<string, string>, onChange: (value: string) => void, hint?: string) => (
+  <div className="lf-pick" title={hint}>
     <label htmlFor={id}>{label}</label>
     <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
       {Object.entries(options).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
@@ -110,17 +111,18 @@ export function LineFollowerSetup({ preset, design, track, view, onPreset, onDes
 
   return (
     <div className="lf-setup">
-      <div className="lf-picks">
-        {select("lf-car", "Car", preset, presets, (key) => (key === "custom" ? onDesign(design) : onPreset(key as keyof typeof CAR_PRESETS)))}
+      {/* One screen: four choices in a 2 x 2 grid, the kit's description as a tooltip */}
+      <div className="lf-picks lf-picks-2">
+        {select("lf-car", "Car", preset, presets, (key) => (key === "custom" ? onDesign(design) : onPreset(key as keyof typeof CAR_PRESETS)), note)}
         {select("lf-track", "Track", track, TRACKS, onTrack)}
+        {select("lf-sensors", "Sensors", String(design.sensors), SENSOR_COUNTS, (value) => onDesign({ ...design, sensors: Number(value) }, true), "How many light sensors on the bar")}
         {select("lf-view", "Camera", view, CAR_VIEWS, (key) => onView(key as CarView))}
       </div>
-      <p className="lf-note">{note}</p>
-      {range("sensors", "Sensors", 1, 16, 1, undefined, true)}
       {range("sensitivity", "Sensitivity", 5, 99, 1, "%", true)}
 
       <details className="lf-build" open={preset === "custom" || undefined}>
         <summary>Build your own car</summary>
+        <p className="lf-note">{note}</p>
         {range("pitch", "Sensor spacing", 4, 40, 0.5, "mm")}
         {range("sensorAhead", "Sensors ahead", 20, 250, 1, "mm")}
         {range("wheelTrack", "Wheel track", 50, 300, 1, "mm")}
@@ -156,7 +158,7 @@ export function LineFollowerSetup({ preset, design, track, view, onPreset, onDes
           <input ref={opener} type="file" accept=".json" hidden onChange={(event) => openDesign(event.target.files?.[0])} />
         </div>
       </details>
-      {problem ? <p className="tool-input-notice" role="alert">{problem}</p> : null}
+      {problem ? <p className="tool-input-notice lf-problem" role="alert">{problem}</p> : null}
     </div>
   );
 }

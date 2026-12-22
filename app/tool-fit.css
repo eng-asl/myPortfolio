@@ -469,3 +469,20 @@ section.tool-page {
 .lf-file .button { min-height: 36px; padding: 4px 12px; font-size: 0.92rem; text-transform: none; cursor: pointer; }
 .lf-file input[type="file"]:not([hidden]) { position: absolute; width: 1px; height: 1px; opacity: 0; }
 @media (min-width: 641px) { .pid-scene-track { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.lf-picks-2 { grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.pid-simulator:has(.lf-setup) { gap: 8px; }
+.pid-simulator:has(.lf-setup) .tool-range { min-height: 40px; }
+.lf-setup { gap: 6px; }
+.lf-build { padding: 4px 10px; }
+/* Car panel on a laptop: label beside each menu and slightly shorter rows, so Pause stays on screen */
+@media (pointer: fine) {
+  .lf-picks-2 .lf-pick { grid-template-columns: 3.6rem minmax(0, 1fr); align-items: center; gap: 6px; }
+  .lf-picks-2 .lf-pick select { min-height: 32px; }
+  .pid-simulator:has(.lf-setup) .tool-range { min-height: 36px; }
+  .pid-simulator:has(.lf-setup) .tool-range-value input { min-height: 32px; }
+}
+/* Pause and Start stay right under the main settings; "Build your own car" opens below them */
+.lf-setup { display: contents; }
+.pid-simulator:has(.lf-setup) .lf-build { order: 2; }
+.pid-simulator:has(.lf-setup) .pid-actions { order: 1; }
+.pid-simulator:has(.lf-setup) .lf-problem { order: 3; }
