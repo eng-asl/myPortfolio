@@ -117,7 +117,7 @@
   :root main .publication-conference-evidence { grid-column: 2; grid-row: auto; max-width: 320px; margin-top: 10px; }
 }
 
-/* Phone: who first (a centred profile card), then one clear message and two full buttons */
+/* Phone: who first (the Agent 101 card, centred), then one clear message and two full buttons */
 @media (max-width: 860px) {
   :root main .publication-record, :root main .publication-record:has(.publication-conference-evidence) { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   :root main .publication-record > * { grid-column: 1; }
@@ -126,22 +126,26 @@
   .site-footer .footer-arabic { justify-self: start; }
 }
 @media (max-width: 560px) {
-  :root main .home-hero-copy { padding: 20px 20px 28px; }
-  :root main .home-title-stack h1 { order: 1; margin: 22px 0 14px; font-size: clamp(2.15rem, 9.6vw, 2.6rem); line-height: 1.02; }
+  :root main .home-hero-copy { padding: 24px 20px 28px; }
+  :root main .home-title-stack h1 { order: 1; margin: 24px 0 14px; font-size: clamp(2.15rem, 9.6vw, 2.6rem); line-height: 1.02; }
   :root main .home-mobile-title-line:last-child { font-size: 1em; }
   :root main .home-intro { order: 2; font-size: 1.1rem; line-height: 1.55; }
   :root main .home-actions { order: 3; gap: 10px; margin-top: 20px; }
   :root main .home-actions a, :root main .home-actions .home-action-tools { min-height: 52px; margin: 0; font-size: 1rem; }
   :root main .home-actions .home-action-tools { border: 1px solid var(--line-strong); text-decoration: none; }
-  /* A centred profile card: big square photo, name and role under it, gold line between */
-  :root main .home-mobile-identity { order: 0; display: flex; flex-direction: column; align-items: stretch; align-self: center; width: clamp(220px, 66vw, 290px); margin: 4px auto 0; padding: 0; gap: 0; background: var(--bg-surface); border: 1px solid var(--line-hairline); }
+  /* The desktop "Agent 101" frame as a centred card: gold corners, an even mat round the photo, the gold line, then who he is */
+  :root main .home-mobile-identity { position: relative; order: 0; display: flex; flex-direction: column; align-items: stretch; align-self: center; width: clamp(230px, 68vw, 300px); margin: 0 auto; padding: 12px; gap: 0; background: var(--portrait-mat); border: 1px solid var(--line-accent); }
+  :root main .home-mobile-identity::before, :root main .home-mobile-identity::after { position: absolute; width: 18px; height: 18px; content: ""; pointer-events: none; }
+  :root main .home-mobile-identity::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  :root main .home-mobile-identity::after { right: -1px; bottom: -1px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
   :root main .home-mobile-identity > * { min-width: 0; }
   :root main .home-mobile-identity > picture, :root main .home-mobile-identity > img { display: block; width: 100%; }
-  :root main .home-mobile-identity img { width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; object-fit: cover; object-position: center 15%; }
-  :root main .home-mobile-identity-copy { padding: 12px 14px; text-align: center; border-top: 2px solid var(--accent); }
-  :root main .home-mobile-identity strong { font-size: 1.15rem; }
-  :root main .home-mobile-identity small { max-width: none; margin-inline: auto; font-size: .95rem; }
-  :root main .home-mobile-capabilities { display: none; }
+  :root main .home-mobile-identity img { width: 100%; height: auto; aspect-ratio: 4 / 5; border: 0; border-radius: 0; object-fit: cover; object-position: center 18%; background: #fff; }
+  :root main .home-mobile-identity-copy { margin-top: 12px; padding: 10px 2px 0; text-align: center; background: transparent; border-top: 2px solid var(--accent); }
+  :root main .home-mobile-identity strong { color: var(--text-inverse); font-size: 1.05rem; }
+  :root main .home-mobile-identity small { max-width: none; margin-inline: auto; color: var(--text-inverse); opacity: .75; font-size: .875rem; }
+  :root main .home-mobile-capabilities { display: block; margin-top: 6px; color: var(--accent); font-size: clamp(.5rem, 2.3vw, .58rem); letter-spacing: .01em; white-space: nowrap; text-align: center; }
+  :root [dir="rtl"] .home-mobile-capabilities { font-family: var(--font-loaded-plex-arabic), var(--font-sans); font-size: .68rem; letter-spacing: 0; }
   :root main .home-research-line { order: 5; margin-top: 20px; font-size: 1rem; }
   :root main .home-quick-access { order: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   :root main .home-quick-access a { min-height: 40px; font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
@@ -191,3 +195,4 @@
 @media (max-width: 860px) { :root main :is(.tool-head-summary, [data-tool-search-hook] p) { font-size: 1rem; } }
 :root main :is([data-security-mission], [data-model-mission], [data-tool-search-hook]) p { font-size: 1rem; }
 :root main .contact-socials a + a { margin-top: 0; }
+

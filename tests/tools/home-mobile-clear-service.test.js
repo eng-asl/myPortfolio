@@ -116,9 +116,10 @@ test("mobile homepage leads with a proportional clear-service identity while des
         assert.equal(mobile.capabilities, "PROTOTYPING · FIRMWARE · SYSTEM INTEGRATION");
         assert.equal(mobile.identityVisible, true);
         assert.equal(mobile.desktopPortraitHidden, true);
-        // Ahmed 2026-12-22: on a phone, who he is comes first, as a centred card: square photo, name under it.
+        // Ahmed 2026-12-22: on a phone, who he is comes first, in the desktop "Agent 101" frame: a centred card,
+        // an even 12 px mat round the photo, name under it.
         assert.ok(
-          Math.abs(mobile.portraitWidth - mobile.identityWidth) <= 2 && mobile.portraitWidth >= 210 && mobile.portraitWidth <= 290,
+          Math.abs(mobile.identityWidth - mobile.portraitWidth - 26) <= 2 && mobile.portraitWidth >= 200 && mobile.portraitWidth <= 280,
           `${width}/${theme}: ${mobile.portraitWidth}`
         );
         assert.ok(
