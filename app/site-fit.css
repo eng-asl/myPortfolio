@@ -196,3 +196,14 @@
 :root main :is([data-security-mission], [data-model-mission], [data-tool-search-hook]) p { font-size: 1rem; }
 :root main .contact-socials a + a { margin-top: 0; }
 
+
+/* Half a laptop screen and tablets (561 to 860 px): keep the desktop layout, photo beside the text,
+   so the photo is seen at once instead of a huge photo under everything */
+@media (min-width: 561px) and (max-width: 860px) {
+  :root main .home-hero { grid-template-columns: minmax(0, 1fr) clamp(210px, 34vw, 300px); }
+  :root main .home-hero-copy { padding-block: 28px 32px; padding-inline: 28px 18px; }
+  :root main .home-portrait { display: flex; justify-content: flex-start; padding-block: 28px; padding-inline: 0 24px; }
+  :root main .portrait-status { display: none; }
+  :root main .home-title-stack h1 { font-size: clamp(2.4rem, 6.4vw, 3.4rem); }
+  :root main .home-actions { flex-wrap: wrap; }
+}
