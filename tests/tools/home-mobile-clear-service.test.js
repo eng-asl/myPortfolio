@@ -66,6 +66,7 @@ test("mobile homepage leads with a proportional clear-service identity while des
           portraitWidth: rect(portrait)?.width,
           identityWidth: rect(identity)?.width,
           identityCopyLeft: rect(identityCopy)?.left,
+          identityCentre: rect(identity) ? rect(identity).left + rect(identity).width / 2 : null,
           portraitRight: rect(portrait)?.right,
           nameFont: font(name),
           roleFont: font(role),
@@ -115,15 +116,16 @@ test("mobile homepage leads with a proportional clear-service identity while des
         assert.equal(mobile.capabilities, "PROTOTYPING · FIRMWARE · SYSTEM INTEGRATION");
         assert.equal(mobile.identityVisible, true);
         assert.equal(mobile.desktopPortraitHidden, true);
-        // Ahmed 2026-12-22: on a phone, who he is comes first, as one compact row: square photo, then name.
+        // Ahmed 2026-12-22: on a phone, who he is comes first, as a centred card: square photo, name under it.
         assert.ok(
-          mobile.portraitWidth >= 112 && mobile.portraitWidth <= 160,
+          Math.abs(mobile.portraitWidth - mobile.identityWidth) <= 2 && mobile.portraitWidth >= 210 && mobile.portraitWidth <= 290,
           `${width}/${theme}: ${mobile.portraitWidth}`
         );
         assert.ok(
-          mobile.identityCopyLeft >= mobile.portraitRight - 1,
-          `${width}/${theme}: name is not beside the portrait`
+          mobile.identityCopyLeft < mobile.portraitRight,
+          `${width}/${theme}: name is not under the portrait`
         );
+        assert.ok(Math.abs(mobile.identityCentre - width / 2) <= 2, `${width}/${theme}: card is not centred`);
         assert.ok(mobile.nameFont >= 16);
         assert.ok(mobile.roleFont >= 14);
         assert.ok(
@@ -164,7 +166,7 @@ test("mobile homepage leads with a proportional clear-service identity while des
           `${width}/${theme}: tools action is underlined`
         );
         assert.ok(
-          mobile.titleLineWidths.every((lineWidth) => lineWidth <= mobile.identityWidth),
+          mobile.titleLineWidths.every((lineWidth) => lineWidth <= mobile.actionsWidth + 1),
           `${width}/${theme}: headline phrase overflows`
         );
         assert.deepEqual(
