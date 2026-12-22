@@ -63,8 +63,10 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
     return { part, meshes, materials: [...own.values()], solid: 1 };
   });
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.02, 60);
   const point = new THREE.Vector3();
+  const eye = new THREE.Vector3(), look = new THREE.Vector3(), eyeGoal = new THREE.Vector3(), lookGoal = new THREE.Vector3();
+  let framed = false;
   let target = 0;
   let shown = 0;
   let focus: string | null = null;
@@ -140,12 +142,33 @@ export function startStage(canvas: HTMLCanvasElement, model: Model3D, labels: Ma
     }
 
     const { clientWidth: width, clientHeight: height } = canvas;
-    // Narrow screens need more distance so the spread parts stay in view.
-    const distance = THREE.MathUtils.lerp(view.closed, view.open, shown) * Math.max(1, (view.fit ?? 0.94) / camera.aspect);
-    const lookY = THREE.MathUtils.lerp(view.lookClosed, view.lookOpen, shown);
-    camera.position.set(0, lookY + distance * Math.sin(view.pitch), distance * Math.cos(view.pitch));
-    camera.lookAt(0, lookY, 0);
     model.root.updateMatrixWorld(true);
+    const shot = model.camera?.(seconds);
+    if (shot) {
+      // A moving camera: placed in the model's own space, so dragging the model still turns the view.
+      const distance = shot.distance * Math.max(1, 1.1 / camera.aspect);
+      const flat = distance * Math.cos(shot.pitch);
+      eyeGoal.set(shot.target.x + flat * Math.sin(shot.yaw), shot.target.y + distance * Math.sin(shot.pitch), shot.target.z + flat * Math.cos(shot.yaw)).applyMatrix4(model.root.matrixWorld);
+      lookGoal.copy(shot.target).applyMatrix4(model.root.matrixWorld);
+    } else {
+      // Narrow screens need more distance so the spread parts stay in view.
+      const distance = THREE.MathUtils.lerp(view.closed, view.open, shown) * Math.max(1, (view.fit ?? 0.94) / camera.aspect);
+      const lookY = THREE.MathUtils.lerp(view.lookClosed, view.lookOpen, shown);
+      eyeGoal.set(0, lookY + distance * Math.sin(view.pitch), distance * Math.cos(view.pitch));
+      lookGoal.set(0, lookY, 0);
+    }
+    if (!framed || instant || !model.camera) {
+      eye.copy(eyeGoal);
+      look.copy(lookGoal);
+      framed = true;
+    } else {
+      const glide = 1 - Math.exp(-seconds * 4);
+      eye.lerp(eyeGoal, glide);
+      look.lerp(lookGoal, glide);
+      if (eye.distanceToSquared(eyeGoal) > 1e-6 || look.distanceToSquared(lookGoal) > 1e-6) moving = true;
+    }
+    camera.position.copy(eye);
+    camera.lookAt(look);
     if (model.links && linkedAt !== shown) {
       for (const item of model.links) updateLink(item, model.root);
       linkedAt = shown;

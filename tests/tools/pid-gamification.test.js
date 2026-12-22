@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 test("LineFollowerViz pushes history from step()'s return value, not getState()'s transient fields", () => {
   const source = readFileSync("components/tools/LineFollowerViz.tsx", "utf8");
   assert.match(source, /const stepResult = engineRef\.current\.step\(/);
-  assert.match(source, /pushHistory\(\{ timeSec: stepResult\.timeSec, error: stepResult\.error \}\)/);
+  assert.match(source, /pushHistory\(\{ t: stepResult\.timeSec, error: stepResult\.error \}\)/);
 });
 
 test("the PID Simulator page offers both vehicles and keeps per-vehicle gain state separate", () => {

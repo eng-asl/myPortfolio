@@ -450,3 +450,22 @@ section.tool-page {
 .tool-result-card .metric-value { letter-spacing: 0; text-transform: none; }
 .calculator-panel:has(section h2) .calculator-workspace-layout { align-items: start; }
 .calculator-panel:has(.band-picker) .calculator-result-value { font-size: 1.25rem; }
+
+/* --- Line follower: car, track, camera and your own design --- */
+.pid-view { position: relative; }
+.lf-strip { position: absolute; inset-inline: 10px; bottom: 10px; display: flex; gap: 3px; justify-content: center; pointer-events: none; }
+.lf-strip i { flex: 0 1 22px; height: 12px; background: color-mix(in srgb, var(--asl-text) calc(var(--level, 0) * 70%), var(--asl-page)); border: 1px solid var(--asl-line); }
+.lf-strip i[data-on] { background: #ff3b24; border-color: #ff3b24; box-shadow: 0 0 6px #ff3b2499; }
+.lf-setup { display: grid; gap: 8px; }
+.lf-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; align-items: end; }
+.lf-pick { display: grid; gap: 3px; min-width: 0; }
+.lf-pick label { font-size: 0.85rem; color: var(--asl-text-secondary); }
+.lf-pick select { min-width: 0; min-height: 34px; padding: 3px 6px; color: var(--asl-text); background: var(--asl-page); border: 1px solid var(--asl-line); font-size: 0.92rem; }
+.lf-note { margin: 0; color: var(--asl-text-secondary); font-size: 0.85rem; line-height: 1.4; }
+.lf-build { border: 1px solid var(--asl-line); padding: 6px 10px; }
+.lf-build[open] { display: grid; gap: 8px; }
+.lf-build summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+.lf-file { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lf-file .button { min-height: 36px; padding: 4px 12px; font-size: 0.92rem; text-transform: none; cursor: pointer; }
+.lf-file input[type="file"]:not([hidden]) { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@media (min-width: 641px) { .pid-scene-track { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }

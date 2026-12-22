@@ -39,11 +39,18 @@ export interface Model3D {
   tick?: (seconds: number) => boolean;
   /** Filled in by the stage: ask for a new frame after changing the model. */
   redraw?: () => void;
+  /**
+   * Optional moving camera, asked on every frame, in the model's own coordinates. `yaw` is the side the
+   * camera stands on (0 = in front, on +z). Return null to use the fixed view. The stage eases towards it.
+   */
+  camera?: (seconds: number) => Shot | null;
   /** Set by the stage for a free model: stop spinning and face the viewer for a while. */
   hold?: () => void;
 }
 
 export type Vec3 = [number, number, number];
+
+export interface Shot { target: THREE.Vector3; distance: number; pitch: number; yaw: number }
 
 export const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
 export const cylinder = (r: number, h: number, sides = 32) => new THREE.CylinderGeometry(r, r, h, sides);

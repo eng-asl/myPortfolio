@@ -117,7 +117,7 @@
   :root main .publication-conference-evidence { grid-column: 2; grid-row: auto; max-width: 320px; margin-top: 10px; }
 }
 
-/* Phone: one clear message, two full buttons, then the square portrait */
+/* Phone: who first (square photo and name in one compact row), then one clear message and two full buttons */
 @media (max-width: 860px) {
   :root main .publication-record, :root main .publication-record:has(.publication-conference-evidence) { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   :root main .publication-record > * { grid-column: 1; }
@@ -126,22 +126,24 @@
   .site-footer .footer-arabic { justify-self: start; }
 }
 @media (max-width: 560px) {
-  :root main .home-hero-copy { padding: 28px 20px; }
-  :root main .home-title-stack h1 { order: 1; margin: 0 0 14px; font-size: clamp(2.3rem, 11.4vw, 3rem); line-height: 1.02; }
+  :root main .home-hero-copy { padding: 20px 20px 28px; }
+  :root main .home-title-stack h1 { order: 1; margin: 22px 0 14px; font-size: clamp(2.15rem, 9.6vw, 2.6rem); line-height: 1.02; }
   :root main .home-mobile-title-line:last-child { font-size: 1em; }
   :root main .home-intro { order: 2; font-size: 1.1rem; line-height: 1.55; }
   :root main .home-actions { order: 3; gap: 10px; margin-top: 20px; }
   :root main .home-actions a, :root main .home-actions .home-action-tools { min-height: 52px; margin: 0; font-size: 1rem; }
   :root main .home-actions .home-action-tools { border: 1px solid var(--line-strong); text-decoration: none; }
-  :root main .home-mobile-identity { order: 4; display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 24px; padding: 0; border: 1px solid var(--line-hairline); }
-  :root main .home-mobile-identity img { width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; object-position: center 12%; }
-  :root main .home-mobile-identity-copy { padding: 14px 16px; border-top: 2px solid var(--accent); }
+  :root main .home-mobile-identity { --hero-photo: clamp(116px, 36vw, 156px); order: 0; display: flex; flex-direction: row; align-items: center; gap: 0; margin: 0; padding: 0; border: 1px solid var(--line-hairline); border-inline-start: 2px solid var(--accent); }
+  :root main .home-mobile-identity > * { min-width: 0; }
+  :root main .home-mobile-identity > picture, :root main .home-mobile-identity > img { flex: 0 0 var(--hero-photo); display: block; width: var(--hero-photo); }
+  :root main .home-mobile-identity img { width: var(--hero-photo); height: var(--hero-photo); aspect-ratio: 1; border: 0; border-radius: 0; object-position: center 15%; }
+  :root main .home-mobile-identity-copy { flex: 1 1 auto; padding: 12px 14px; }
   :root main .home-mobile-identity strong { font-size: 1.15rem; }
   :root main .home-mobile-identity small { max-width: none; font-size: .95rem; }
   :root main .home-mobile-capabilities { display: none; }
   :root main .home-research-line { order: 5; margin-top: 20px; font-size: 1rem; }
   :root main .home-quick-access { order: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-  :root main .home-quick-access a { min-height: 44px; font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
+  :root main .home-quick-access a { min-height: 40px; font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
   :root main .tool-ledger { grid-template-columns: 1fr; gap: 10px; }
   :root main .tool-entry { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
   :root main .tool-cover { grid-column: auto; height: 100%; min-height: 88px; aspect-ratio: auto; border: 0; border-inline-end: 1px solid var(--line-hairline); }

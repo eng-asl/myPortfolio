@@ -4,7 +4,11 @@ import React, { useState, useCallback, useMemo } from "react";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { ToolRange } from "@/components/tools/ToolRange";
 import { DroneAltitudeViz } from "@/components/tools/DroneAltitudeViz";
-import { LineFollowerViz } from "@/components/tools/LineFollowerViz";
+import { LineFollowerViz, type LineMetrics } from "@/components/tools/LineFollowerViz";
+import { LineFollowerSetup, designFrom, type CarDesign, type PresetKey } from "@/components/tools/LineFollowerSetup";
+import { CAR_PRESETS } from "@/lib/tools/line-follower-physics";
+import { DRONE_VIEWS, type CarView, type DroneView } from "@/components/model3d/pidScenes";
+import type * as THREE from "three";
 import { ToolResultCard } from "@/components/tools/ToolResultCard";
 
 type Vehicle = "drone" | "car";
@@ -60,7 +64,7 @@ const LESSONS: Lesson[] = [
     title: "A different kind of system",
     label: "4. Line follower",
     blurb:
-      "Same controller, different job: it steers a car on a line. Low Kp goes wide in the turns. High Kp without Kd makes the car zigzag.",
+      "Same controller, new job: steer a car with a bar of light sensors. Low Kp goes wide in the turns, too much Kd makes the motors chatter. Change the car, the sensors and the track, or build your own.",
     vehicle: "car",
     vehicleLocked: true,
     lockedGains: {}
@@ -87,12 +91,13 @@ export default function PidSimulatorPage() {
     mass: 1,
     damping: 0.8
   });
-  const [carParams, setCarParams] = useState({
-    kp: 0.09,
-    ki: 0.015,
-    kd: 0.03,
-    speed: 40
-  });
+  const [carParams, setCarParams] = useState({ ...CAR_PRESETS.kit2wd.gains });
+  const [carPreset, setCarPreset] = useState<PresetKey>("kit2wd");
+  const [carDesign, setCarDesign] = useState<CarDesign>(() => designFrom("kit2wd"));
+  const [track, setTrack] = useState("oval");
+  const [carView, setCarView] = useState<CarView>("follow");
+  const [droneView, setDroneView] = useState<DroneView>("classic");
+  const [customCar, setCustomCar] = useState<THREE.Object3D | null>(null);
   const [freeVehicle, setFreeVehicle] = useState<Vehicle>("drone");
 
   const [isRunning, setIsRunning] = useState(true);
@@ -103,7 +108,7 @@ export default function PidSimulatorPage() {
     steadyStateError: 0,
     settlingTime: null as number | null
   });
-  const [carMetrics, setCarMetrics] = useState({ averageAbsError: 0, maxAbsError: 0 });
+  const [carMetrics, setCarMetrics] = useState<LineMetrics>({ averageAbsError: 0, maxAbsError: 0, bestLap: null, lost: 0 });
 
   const lesson = useMemo(
     () => LESSONS.find((item) => item.id === lessonId) || LESSONS[0],
@@ -121,9 +126,18 @@ export default function PidSimulatorPage() {
   const handleDroneMetricsUpdate = useCallback((newMetrics: any) => {
     setDroneMetrics(newMetrics);
   }, []);
-  const handleCarMetricsUpdate = useCallback((newMetrics: any) => {
+  const handleCarMetricsUpdate = useCallback((newMetrics: LineMetrics) => {
     setCarMetrics(newMetrics);
   }, []);
+  const choosePreset = (key: keyof typeof CAR_PRESETS) => {
+    setCarPreset(key);
+    setCarDesign(designFrom(key));
+    setCarParams({ ...CAR_PRESETS[key].gains });
+  };
+  const changeDesign = (design: CarDesign, keepPreset = false) => {
+    setCarDesign(design);
+    if (!keepPreset) setCarPreset("custom");
+  };
 
   const handleReset = () => {
     setResetTrigger((prev) => prev + 1);
@@ -195,13 +209,25 @@ export default function PidSimulatorPage() {
             {droneRange("target", "Target height", 10, 90, 1, "%")}
             {droneRange("mass", "Drone mass", 0.5, 5, 0.1, "kg")}
             {droneRange("damping", "Air drag", 0, 5, 0.05)}
+            <div className="lf-picks">
+              <div className="lf-pick">
+                <label htmlFor="droneView">Camera</label>
+                <select id="droneView" value={droneView} onChange={(event) => setDroneView(event.target.value as DroneView)}>
+                  {Object.entries(DRONE_VIEWS).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+                </select>
+              </div>
+            </div>
           </>
         ) : (
           <>
-            {carRange("kp", "Kp, steer", 0.5, 0.005)}
-            {carRange("ki", "Ki, memory", 0.15, 0.001)}
+            {carRange("kp", "Kp, steer", 3, 0.01)}
+            {carRange("ki", "Ki, memory", 1, 0.01)}
             {carRange("kd", "Kd, brake", 0.3, 0.005)}
-            {carRange("speed", "Speed", 80, 1, 10)}
+            {carRange("speed", "Speed, % of top", 100, 1, 5)}
+            <LineFollowerSetup
+              preset={carPreset} design={carDesign} track={track} view={carView}
+              onPreset={choosePreset} onDesign={changeDesign} onTrack={setTrack} onView={setCarView} onCustom={setCustomCar}
+            />
           </>
         )}
 
@@ -216,11 +242,12 @@ export default function PidSimulatorPage() {
           <DroneAltitudeViz
             kp={droneParams.kp} ki={droneParams.ki} kd={droneParams.kd}
             target={droneParams.target} mass={droneParams.mass} damping={droneParams.damping}
-            isRunning={isRunning} resetTrigger={resetTrigger} onMetricsUpdate={handleDroneMetricsUpdate}
+            isRunning={isRunning} view={droneView} resetTrigger={resetTrigger} onMetricsUpdate={handleDroneMetricsUpdate}
           />
         ) : (
           <LineFollowerViz
             kp={carParams.kp} ki={carParams.ki} kd={carParams.kd} speed={carParams.speed}
+            car={carDesign} track={track} view={carView} custom={customCar}
             isRunning={isRunning} resetTrigger={resetTrigger} onMetricsUpdate={handleCarMetricsUpdate}
           />
         )}
@@ -234,8 +261,9 @@ export default function PidSimulatorPage() {
             </>
           ) : (
             <>
-              <ToolResultCard label="Average error" value={carMetrics.averageAbsError.toFixed(1)}><p>Distance from the line, last second</p></ToolResultCard>
-              <ToolResultCard label="Biggest error" value={carMetrics.maxAbsError.toFixed(1)}><p>The widest moment in the last second</p></ToolResultCard>
+              <ToolResultCard label="Off the line" value={carMetrics.averageAbsError.toFixed(1)} unit="mm"><p>Average, last second</p></ToolResultCard>
+              <ToolResultCard label="Best lap" value={carMetrics.bestLap !== null ? carMetrics.bestLap.toFixed(1) : "not yet"} unit={carMetrics.bestLap !== null ? "s" : ""}><p>Fastest full lap</p></ToolResultCard>
+              <ToolResultCard label="Lost the line" value={String(carMetrics.lost)}><p>Times it left the track</p></ToolResultCard>
             </>
           )}
         </div>

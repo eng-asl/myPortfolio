@@ -81,7 +81,7 @@ test("mobile homepage leads with a proportional clear-service identity while des
           actionTextDecorations: actionStyles.map((style) => style.textDecorationLine),
           actionsWidth: rect(document.querySelector(".home-actions"))?.width,
           actionLabels: actions.map((action) => action.innerText.trim()),
-          order: [rect(title)?.top, rect(intro)?.top, rect(actions[0])?.top, rect(identity)?.top],
+          order: [rect(identity)?.top, rect(title)?.top, rect(intro)?.top, rect(actions[0])?.top],
           domOrder,
           overflow: document.documentElement.scrollWidth - innerWidth,
           h1Count: document.querySelectorAll("h1").length,
@@ -115,13 +115,14 @@ test("mobile homepage leads with a proportional clear-service identity while des
         assert.equal(mobile.capabilities, "PROTOTYPING · FIRMWARE · SYSTEM INTEGRATION");
         assert.equal(mobile.identityVisible, true);
         assert.equal(mobile.desktopPortraitHidden, true);
+        // Ahmed 2026-12-22: on a phone, who he is comes first, as one compact row: square photo, then name.
         assert.ok(
-          Math.abs(mobile.portraitWidth - mobile.identityWidth) <= 2,
+          mobile.portraitWidth >= 112 && mobile.portraitWidth <= 160,
           `${width}/${theme}: ${mobile.portraitWidth}`
         );
         assert.ok(
-          mobile.identityCopyLeft < mobile.portraitRight,
-          `${width}/${theme}: name is not under the portrait`
+          mobile.identityCopyLeft >= mobile.portraitRight - 1,
+          `${width}/${theme}: name is not beside the portrait`
         );
         assert.ok(mobile.nameFont >= 16);
         assert.ok(mobile.roleFont >= 14);

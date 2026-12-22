@@ -1,7 +1,7 @@
 "use client";
 import React, { useCallback, useRef, useEffect } from "react";
 import { ModelViewer } from "@/components/model3d/ModelViewer";
-import type { DroneScene } from "@/components/model3d/pidScenes";
+import type { DroneScene, DroneView } from "@/components/model3d/pidScenes";
 import { createPidEngine, calculatePidMetrics } from "@/lib/tools/pid-physics";
 import { HistoryChart, type HistoryChartHandle } from "./HistoryChart";
 
@@ -13,6 +13,8 @@ interface DroneAltitudeVizProps {
   mass: number;
   damping: number;
   isRunning: boolean;
+  /** Camera: the classic side view, or one of the moving show-off views. */
+  view?: DroneView;
   onMetricsUpdate: (metrics: { overshoot: number; steadyStateError: number; settlingTime: number | null }) => void;
   resetTrigger: number;
 }
@@ -22,14 +24,20 @@ const MAX_FRAME_SEC = 0.1;
 const HISTORY_INTERVAL_SEC = 1 / 30;
 const NONE: { id: string; text: string }[] = [];
 
-export function DroneAltitudeViz({ kp, ki, kd, target, mass, damping, isRunning, onMetricsUpdate, resetTrigger }: DroneAltitudeVizProps) {
+export function DroneAltitudeViz({ kp, ki, kd, target, mass, damping, isRunning, view = "classic", onMetricsUpdate, resetTrigger }: DroneAltitudeVizProps) {
   const scene = useRef<DroneScene | null>(null);
   const chart = useRef<HistoryChartHandle>(null);
   const load = useCallback(async () => {
     const { buildDrone } = await import("@/components/model3d/pidScenes");
     scene.current = await buildDrone();
+    scene.current.setView(viewRef.current);
     return scene.current;
   }, []);
+  const viewRef = useRef(view);
+  useEffect(() => {
+    viewRef.current = view;
+    scene.current?.setView(view);
+  }, [view]);
 
   const engineRef = useRef(createPidEngine());
   const simStateRef = useRef({
