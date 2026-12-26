@@ -159,7 +159,7 @@ footer{padding:22px 0 44px;color:var(--text-muted);font-size:13.5px;border-top:1
 <section>
   <h2>Assumptions and sources</h2>
   <ul class="src">
-    <li><b>SCD41:</b> 77 mC per single shot and 0.20 mA idle at 3.3 V, from <a href="https://sensirion.com/en/media/documents/077BC86F/62BF01B9/CD_AN_SCD4x_Low_Power_Operation_D1.pdf">Sensirion's SCD4x low-power application note</a>.</li>
+    <li><b>SCD41:</b> 77 mC per single shot and 0.20 mA idle at 3.3 V, from <a href="https://sensirion.com/products/catalog/SCD41">Sensirion's SCD4x low-power application note</a>.</li>
     <li><b>Sunrise:</b> single mode, 8 samples: 17 µA at a 60 s period and 3 µA at 300 s, from the <a href="https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP16381.pdf">Senseair Sunrise DT datasheet</a>, table 4.3.1. Modelled as about 1 mC per measurement.</li>
     <li><b>E-ink:</b> about 8 mA during refresh (26.4 mW at 3.3 V, <a href="https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_Manual">Waveshare 1.54"</a>), 2 s full and 0.3 s partial. Panel and driver specific.</li>
     <li><b>BLE and MCU:</b> estimates (about 15 µA at a 1 s advertising interval, 3 µA sleep) until a specific SoC is chosen; check with the vendor's power profiler.</li>

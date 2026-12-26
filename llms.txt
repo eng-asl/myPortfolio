@@ -1,15 +1,22 @@
 # Ahmed Ibrahim Asl
 
-> Portfolio of Ahmed Ibrahim Asl, an Embedded Systems & IoT R&D Engineer, teaching assistant, and technical educator based in Egypt.
+> Ahmed Ibrahim Asl is an embedded and IoT engineer in Egypt. He builds connected devices for clients: a custom ESP32 or ESP8266 board, its firmware, and an app if needed, and the client gets all the source files. He also finishes or fixes ESP32 firmware and reviews the security of IoT devices.
+
+## Services
+
+- [Custom ESP32 board with firmware](https://eng-asl.com/services/esp32-board/): A KiCad board and its firmware for one product, from idea to a tested device.
+- [Finish or fix ESP32 firmware](https://eng-asl.com/services/esp32-firmware/): For a prototype that half works, resets, or needs one more feature.
+- [IoT device security review](https://eng-asl.com/services/iot-security-review/): A written check of one connected device: updates, network, keys and the board.
+- [Contact](https://eng-asl.com/contact/): Send a project. Reply within a day.
 
 ## Core pages
 
-- [Home](https://eng-asl.com/): Overview of Ahmed's embedded systems, IoT, robotics, research, teaching work, and free engineering tools.
+- [Home](https://eng-asl.com/): What Ahmed builds for clients, client work with a review, and the tools he uses.
 - [Work](https://eng-asl.com/work/): Embedded firmware, robotics, IoT telemetry, secure hardware, OTA management, Flutter, and interface projects.
-- [About](https://eng-asl.com/about/): Experience, university teaching, technical capabilities, publications, CV, and workshops.
+- [About](https://eng-asl.com/about/): Who Ahmed is, how he works, certificates (eCPPT), education, CV and research.
 - [Engineering notes](https://eng-asl.com/notes/): Published engineering field notes, Security documentation, Linux and cybersecurity walkthroughs, and the Learn With Me series.
-- [Tools](https://eng-asl.com/tools/): Searchable electronics calculators and guided engineering workbenches.
-- [Contact](https://eng-asl.com/contact/): Email and professional profiles.
+- [Tools](https://eng-asl.com/tools/): Twelve engineering tools he uses on real projects, such as PID, SMPS and ESP32 battery life.
+- [Contact](https://eng-asl.com/contact/): Send a project, email or WhatsApp.
 
 ## Machine-readable documentation
 
@@ -67,9 +74,10 @@
   - [Rocket League ESP32 Car](https://eng-asl.com/work/robotics/rocket-league-esp32/): A wireless ESP32 vehicle controlled with synchronized PS4 controller input over Bluetooth.
   - [Human Follower Car](https://eng-asl.com/work/robotics/human-follower-car/): A mobile robot that combines ultrasonic and vision sensing to detect and follow a moving person.
 - [Apps & UI Design](https://eng-asl.com/work/apps-ui/): Companion mobile apps, Flutter interfaces, and control surfaces built for hardware products.
+  - [ASLgotchi](https://eng-asl.com/work/apps-ui/aslgotchi/): A companion app for my own pwnagotchi, a pocket pet on a Raspberry Pi that listens to Wi-Fi. I designed it in Figma, built it in Flutter for Android phones, tablets and Windows, and wrote the Python plugin it talks to on the Pi. The pet shows its mood, tells you what it caught, and borrows the phone's GPS to remember where. You can name it, keep more than one, and see the catches on five kinds of map. I also built the PC screen in Rust to compare: it started in 161 ms against 274 ms for Flutter, so I kept one Flutter codebase. The app is tested on an Android 16 emulator and on Windows against a virtual pet that runs the same Pi code. Pairing with the real device is the next step.
   - [Plant Care AI](https://eng-asl.com/work/apps-ui/plant-care-ai/): A plant-monitoring system that combines soil and temperature sensing, leaf-disease detection, and a Flutter app.
   - [AgriBot Mobile App UI](https://eng-asl.com/work/apps-ui/agribot-mobile-ui/): A mobile interface for monitoring AgriBot sensor data and controlling the graduation-project robot.
-  - [Dad4Hire Mobile App UI](https://eng-asl.com/work/apps-ui/dad4hire-mobile-ui/): Task flows and mobile interface design for the Dad4Hire concept developed with Google DSC at EELU.
+  - [Dad4Hire](https://eng-asl.com/work/apps-ui/dad4hire-mobile-ui/): Redesigned app to book a trusted helper for one day (school meeting, sports day, birthday, ride), inspired by the series Baba Geh; checked helpers, no pretending, the parent stays in charge; English and Arabic.
 - [B2B Technical Modernization](https://eng-asl.com/work/web-development/): Enterprise web architecture, searchable product catalogs, and infrastructure migrations for industrial firms.
   - [Biovety International](https://eng-asl.com/work/web-development/biovety-website/): Website redesign, catalogue structure, domain, hosting, and business email setup for a veterinary health business moving from its legacy Eurokem presence to the new BioVety identity.
   - [Miraj Academy](https://eng-asl.com/work/web-development/miraj-academy-website/): Website design for technical training and engineering R&D, connecting visitors with services, engineering projects, courses, and learning resources.

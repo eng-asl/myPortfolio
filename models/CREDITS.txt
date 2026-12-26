@@ -2,3 +2,7 @@ Circuit board models in this folder
 Board layouts: Ahmed Ibrahim Asl (sources in scripts/boards).
 Electronic part models: KiCad 3D library, https://gitlab.com/kicad/libraries/kicad-packages3D
 Licence: CC BY-SA 4.0 with the KiCad library exception. Meshes were simplified and recoloured for the web.
+
+Part models from the GrabCAD Community Library (converted from STEP, simplified and recoloured for the web):
+HC-SR04 ultrasonic sensor: "HC-SR04" by Hanspeter Flütsch, https://grabcad.com/library/hc-sr04-13
+Arduino Uno R3, L298N driver and IR module: built from KiCad footprints and 3D library (sources in scripts/boards).
