@@ -1,0 +1,673 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "Embroidery House products",
+ "itemListElement": [
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/loom-silio-embroidered-bed-sheet-set/#product",
+   "name": "Embroidered bed sheet set, Loom Silio",
+   "description": "A white bed sheet set with striped ruffles and an embroidered lace band on the sheet and pillows. The set stays white and the trim changes, in seven colours.",
+   "url": "https://eng-asl.com/embroidery-house/collections/loom-silio-embroidered-bed-sheet-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/loom-silio-embroidered-bed-sheet-set-1140.webp",
+    "https://eng-asl.com/embroidery-house/img/embroidered-lace-pillowcase-detail-1304.webp",
+    "https://eng-asl.com/embroidery-house/img/embroidered-bed-sheet-lace-edge-1304.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Loom"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "sku": "9302",
+   "mpn": "9302",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Bed sheet",
+     "value": "240 × 280 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Bolster case",
+     "value": "45 × 175 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pillow case",
+     "value": "60 × 75 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pieces",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Colours",
+     "value": "7"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Loom"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Model code",
+     "value": "9302"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/loom-silio-embroidered-bed-sheet-set/#product",
+   "name": "طقم ملاية سرير مطرز، لووم سيليو",
+   "description": "طقم ملاية أبيض بكرانيش مقلّمة وشريط دانتيل مطرز على طرف الملاية والمخدات. الطقم ثابت ولون الشريط بيتغير، في 7 ألوان.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/loom-silio-embroidered-bed-sheet-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/loom-silio-embroidered-bed-sheet-set-1140.webp",
+    "https://eng-asl.com/embroidery-house/img/embroidered-lace-pillowcase-detail-1304.webp",
+    "https://eng-asl.com/embroidery-house/img/embroidered-bed-sheet-lace-edge-1304.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Loom"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "sku": "9302",
+   "mpn": "9302",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "ملاية السرير",
+     "value": "240 × 280 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس الخدادية",
+     "value": "45 × 175 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس المخدة",
+     "value": "60 × 75 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "عدد القطع",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "الألوان",
+     "value": "7"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Loom"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كود الموديل",
+     "value": "9302"
+    }
+   ]
+  },
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/solo-kanti-embroidered-bed-set/#product",
+   "name": "Embroidered bed set, Solo Kanti",
+   "description": "Raised embroidery in the same colour as the fabric, so the pattern shows with the light. Six calm colours.",
+   "url": "https://eng-asl.com/embroidery-house/collections/solo-kanti-embroidered-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/solo-kanti-embroidered-bed-set-1266.webp",
+    "https://eng-asl.com/embroidery-house/img/egyptian-cotton-bedding-pink-1266.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Solo"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Bed sheet",
+     "value": "240 × 280 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Bolster case",
+     "value": "45 × 160 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pillow case",
+     "value": "55 × 70 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Colours",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Solo"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/solo-kanti-embroidered-bed-set/#product",
+   "name": "طقم سرير مطرز، سولو كانتي",
+   "description": "تطريز بارز بنفس لون القماش، فالرسمة بتبان مع الضوء. 6 ألوان هادية.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/solo-kanti-embroidered-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/solo-kanti-embroidered-bed-set-1266.webp",
+    "https://eng-asl.com/embroidery-house/img/egyptian-cotton-bedding-pink-1266.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Solo"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "ملاية السرير",
+     "value": "240 × 280 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس الخدادية",
+     "value": "45 × 160 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس المخدة",
+     "value": "55 × 70 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "الألوان",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Solo"
+    }
+   ]
+  },
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/percale-ema-printed-egyptian-cotton-bedding/#product",
+   "name": "Egyptian cotton bed sheets, Percale Ema",
+   "description": "A printed satin bed sheet set in 100% Egyptian cotton, finished with guipure lace. Ten designs, from small flowers to wide checks.",
+   "url": "https://eng-asl.com/embroidery-house/collections/percale-ema-printed-egyptian-cotton-bedding/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/percale-ema-printed-cotton-satin-bedding-1224.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Percale"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "sku": "03318",
+   "mpn": "03318",
+   "material": "100% Egyptian cotton",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Bed sheet",
+     "value": "250 × 280 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Bolster case",
+     "value": "45 × 180 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pillow case, 2 pieces",
+     "value": "75 × 60 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pieces",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Fabric",
+     "value": "100% Egyptian cotton"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Designs",
+     "value": "10"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Percale"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Model code",
+     "value": "03318"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/percale-ema-printed-egyptian-cotton-bedding/#product",
+   "name": "ملايات سرير قطن مصري، بركال إيما",
+   "description": "طقم ملاية ساتان مطبوع من قطن مصري 100% بتشطيب جيبير. 10 تصميمات، من الورد الصغير للكاروهات.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/percale-ema-printed-egyptian-cotton-bedding/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/percale-ema-printed-cotton-satin-bedding-1224.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Percale"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "sku": "03318",
+   "mpn": "03318",
+   "material": "100% Egyptian cotton",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "ملاية السرير",
+     "value": "250 × 280 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس الخدادية",
+     "value": "45 × 180 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس المخدة، عدد 2",
+     "value": "75 × 60 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "عدد القطع",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "الخامة",
+     "value": "قطن مصري 100%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "التصميمات",
+     "value": "10"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Percale"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كود الموديل",
+     "value": "03318"
+    }
+   ]
+  },
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/percale-zora-printed-egyptian-cotton-bedding/#product",
+   "name": "Printed Egyptian cotton bedding, Percale Zora",
+   "description": "Printed satin bedding in 100% Egyptian cotton, with a light trim along the edge. Ten designs in flowers, leaves and stripes.",
+   "url": "https://eng-asl.com/embroidery-house/collections/percale-zora-printed-egyptian-cotton-bedding/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/percale-zora-printed-cotton-satin-bedding-1191.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Percale"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "sku": "03319",
+   "mpn": "03319",
+   "material": "100% Egyptian cotton",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Bed sheet",
+     "value": "250 × 280 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Bolster case",
+     "value": "45 × 180 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pillow case, 2 pieces",
+     "value": "75 × 60 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Pieces",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Fabric",
+     "value": "100% Egyptian cotton"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Designs",
+     "value": "10"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Percale"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Model code",
+     "value": "03319"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/percale-zora-printed-egyptian-cotton-bedding/#product",
+   "name": "ملايات قطن ستان مطبوعة، بركال زورا",
+   "description": "ملايات ساتان مطبوعة من قطن مصري 100% بشريط خفيف على الطرف. 10 تصميمات ورد وورق شجر وخطوط.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/percale-zora-printed-egyptian-cotton-bedding/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/percale-zora-printed-cotton-satin-bedding-1191.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Percale"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "sku": "03319",
+   "mpn": "03319",
+   "material": "100% Egyptian cotton",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "ملاية السرير",
+     "value": "250 × 280 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس الخدادية",
+     "value": "45 × 180 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كيس المخدة، عدد 2",
+     "value": "75 × 60 سم"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "عدد القطع",
+     "value": "4"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "الخامة",
+     "value": "قطن مصري 100%"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "التصميمات",
+     "value": "10"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Percale"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كود الموديل",
+     "value": "03319"
+    }
+   ]
+  },
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/lemog-white-embroidered-bed-set/#product",
+   "name": "White embroidered bedding set, Lemog",
+   "description": "White bedding with embroidered flowers and ruffled edges. Six pieces, and the flowers come in seven thread colours.",
+   "url": "https://eng-asl.com/embroidery-house/collections/lemog-white-embroidered-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/lemog-white-embroidered-bed-set-1485.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Lemog"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "sku": "15932",
+   "mpn": "15932",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Pieces",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Colours",
+     "value": "7"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Lemog"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Model code",
+     "value": "15932"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/lemog-white-embroidered-bed-set/#product",
+   "name": "طقم سرير أبيض مطرز، ليموج",
+   "description": "طقم أبيض بورد مطرز وكرانيش على الأطراف. 6 قطع، والورد متاح بـ 7 ألوان خيط.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/lemog-white-embroidered-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/lemog-white-embroidered-bed-set-1485.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Lemog"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "sku": "15932",
+   "mpn": "15932",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "عدد القطع",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "الألوان",
+     "value": "7"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Lemog"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "كود الموديل",
+     "value": "15932"
+    }
+   ]
+  },
+  {
+   "inLanguage": "en",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/collections/solo-white-kids-room-bed-set/#product",
+   "name": "Kids' room bed sheet set, Solo White",
+   "description": "One plain colour with light embroidery, made for twin beds and children's rooms.",
+   "url": "https://eng-asl.com/embroidery-house/collections/solo-white-kids-room-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/solo-white-kids-room-bed-set-1215.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Solo"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "Bed sheets and bedding",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Colours",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Brand",
+     "value": "Solo"
+    }
+   ]
+  },
+  {
+   "inLanguage": "ar",
+   "@type": "Product",
+   "@id": "https://eng-asl.com/embroidery-house/ar/collections/solo-white-kids-room-bed-set/#product",
+   "name": "ملايات سرير أطفال سادة بتطريز هادي، سولو وايت",
+   "description": "لون واحد بتطريز هادي، مناسب لغرف الأطفال والسريرين.",
+   "url": "https://eng-asl.com/embroidery-house/ar/collections/solo-white-kids-room-bed-set/",
+   "image": [
+    "https://eng-asl.com/embroidery-house/img/solo-white-kids-room-bed-set-1215.webp"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Solo"
+   },
+   "manufacturer": {
+    "@id": "https://eng-asl.com/embroidery-house/#organization"
+   },
+   "category": "ملايات ومفارش سرير",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "Egypt"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "الألوان",
+     "value": "6"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "العلامة",
+     "value": "Solo"
+    }
+   ]
+  }
+ ]
+}

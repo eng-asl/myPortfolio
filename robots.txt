@@ -34,3 +34,4 @@ Disallow: /work/ui-preview/
 Disallow: /concepts/
 
 Sitemap: https://eng-asl.com/sitemap.xml
+Sitemap: https://eng-asl.com/embroidery-house/sitemap.xml
