@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.400
+The system starts from zero.
+
+00:00:05.500 --> 00:00:11.000
+This function resets the EEPROM.
+
+00:00:11.100 --> 00:00:15.400
+It asks me for a password, from one to five digits.
+
+00:00:15.500 --> 00:00:18.600
+I type 1, then Enter.
+
+00:00:18.700 --> 00:00:22.400
+Now I can turn the system on,
+
+00:00:22.500 --> 00:00:26.300
+or close the door.
+
+00:00:26.400 --> 00:00:29.400
+If I trigger the interrupt,
+
+00:00:29.500 --> 00:00:33.800
+I can set a new password: 1, 2.
+
+00:00:33.900 --> 00:00:37.800
+Now I want to switch the system off.
+
+00:00:37.900 --> 00:00:42.800
+The password was 1, 2. Let's try only 1.
+
+00:00:42.900 --> 00:00:46.000
+Wrong password.
+
+00:00:46.100 --> 00:00:49.000
+I try 1 again. Wrong again.
+
+00:00:49.100 --> 00:00:54.000
+And once more.
+
+00:00:55.000 --> 00:01:00.200
+Now I enter the right password.

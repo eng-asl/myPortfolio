@@ -99,8 +99,6 @@
 - [Unit conversion tools](https://eng-asl.com/tools/category/conversions/): Temperature and capacitance converters with explicit units and assumptions.
 - [Number-system tools](https://eng-asl.com/tools/category/number-systems/): Binary, hexadecimal, complements, shifts, and multi-base conversion tools.
 - [Physics and math tools](https://eng-asl.com/tools/category/physics-math/): Motion, force, wavelength, frequency, percentages, roots, and logarithm calculators.
-- [Satellite](https://eng-asl.com/tools/category/satellite/): Orbits, dish pointing, satellite power and the full link budget.
-- [RF Engineering](https://eng-asl.com/tools/category/rf-engineering/): Bands, antennas, signal path, receiver noise and sharing a channel.
 - [Gradify](https://eng-asl.com/tools/gradify/): University GPA calculation and a Delta Engineering transcript and graduation planner.
 - [Model Mission](https://eng-asl.com/tools/ai-script-generator/): Guided computer vision project builder with YOLO26, YOLOE open-vocabulary detection, monocular depth, and U-Net segmentation examples.
 - [Sensor Code Generator](https://eng-asl.com/tools/sensor-code-generator/): Arduino, ESP-IDF, and PlatformIO code for sensors, I2C, SPI, UART, Bluetooth, Wi-Fi, ESP-NOW, and other embedded interfaces.
