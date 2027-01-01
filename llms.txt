@@ -82,6 +82,7 @@
   - [Embroidery House, concept](https://eng-asl.com/work/web-development/embroidery-house-website/): A portfolio concept by Ahmed Asl for a bedding factory website, in English and Arabic. Not the factory's official website.
   - [Biovety International](https://eng-asl.com/work/web-development/biovety-website/): Website redesign, catalogue structure, domain, hosting, and business email setup for a veterinary health business moving from its legacy Eurokem presence to the new BioVety identity.
   - [Miraj Academy](https://eng-asl.com/work/web-development/miraj-academy-website/): Website design for technical training and engineering R&D, connecting visitors with services, engineering projects, courses, and learning resources.
+  - [FLAT Men Shoes (concept)](https://eng-asl.com/work/web-development/flat-men-shoes-concept/): Self-started concept website for a men's shoe factory in Cairo, with a carton builder and a 3D box designer. Not ordered by the factory and not its official website.
 - [Video & Media](https://eng-asl.com/work/video-media/): Editing, motion graphics, and visual documentation for engineering communities.
   - [Dragons Battle Final Call](https://eng-asl.com/work/video-media/dragons-battle-promo/): A short competition-registration video edited with rapid cuts and typographic overlays.
 
