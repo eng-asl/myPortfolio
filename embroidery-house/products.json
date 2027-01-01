@@ -2,6 +2,7 @@
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "Embroidery House products",
+ "description": "Portfolio concept by Ahmed Asl, not official factory data.",
  "itemListElement": [
   {
    "inLanguage": "en",

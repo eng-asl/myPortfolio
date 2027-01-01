@@ -7,6 +7,7 @@ Allow: /
 Disallow: /api/
 Disallow: /work/ui-preview/
 Disallow: /concepts/
+Disallow: /embroidery-house/catalogue/
 
 User-Agent: OAI-SearchBot
 User-Agent: ChatGPT-User
@@ -18,6 +19,7 @@ Allow: /
 Disallow: /api/
 Disallow: /work/ui-preview/
 Disallow: /concepts/
+Disallow: /embroidery-house/catalogue/
 
 User-Agent: GPTBot
 User-Agent: ClaudeBot
@@ -32,6 +34,6 @@ Allow: /
 Disallow: /api/
 Disallow: /work/ui-preview/
 Disallow: /concepts/
+Disallow: /embroidery-house/catalogue/
 
 Sitemap: https://eng-asl.com/sitemap.xml
-Sitemap: https://eng-asl.com/embroidery-house/sitemap.xml
