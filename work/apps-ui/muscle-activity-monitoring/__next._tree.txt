@@ -15,5 +15,5 @@
 :HL["/_next/static/media/dda2c5944c1d02d1-s.p.0af27si8jwinc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/097jc84527idi.css","style"]
 :HL["/_next/static/chunks/043iw0d9zo86f.css","style"]
-:HL["/_next/static/chunks/2-qswgmiuiojz.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"work","param":null,"prefetchHints":4192,"slots":{"children":{"name":"category","param":{"type":"d","key":"apps-ui","siblings":["papers","recognition","ui-preview"]},"prefetchHints":4192,"slots":{"children":{"name":"project","param":{"type":"d","key":"muscle-activity-monitoring","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"hhyGr5GBQ82jUmpDKBS5p"}
+:HL["/_next/static/chunks/0hvfjgj8_jtv1.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"work","param":null,"prefetchHints":4192,"slots":{"children":{"name":"category","param":{"type":"d","key":"apps-ui","siblings":["papers","recognition","ui-preview"]},"prefetchHints":4192,"slots":{"children":{"name":"project","param":{"type":"d","key":"muscle-activity-monitoring","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"BX5uML23oMG2F_uF18_xi"}
